@@ -12,10 +12,10 @@ How this file is used:
 ## Walk I
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| I-a | I-12 | "the eateries on Mo‘oheau ... including the local Kozo Sushi" | Kozo Sushi is at 625 Kapahulu Ave | "including the local Kozo Sushi on Kapahulu Avenue" | 22 Nov | waiting |
-| I-b | I-27 | "the newly created Centennial Park" | renovated 2026, not new | drop "newly created" | 22 Nov | waiting |
-| I-c | I-28 | "Waikīkī Beach Walk, is a recently created walkway" | opened 2007 | "created in 2007" | 22 Nov | waiting |
-| I-d | I-5 | "A bridge is planned to span the canal to Kālaimoku Street." | still planned (Ala Pono) | no change | 22 Nov | waiting |
+| I-a | I-12 | "the eateries on Mo‘oheau ... including the local Kozo Sushi" | Kozo Sushi is at 625 Kapahulu Ave | "including the local Kozo Sushi on Kapahulu Avenue" | 22 Nov | no-go: her red No-go of 25 Nov, forwarded 28 Nov |
+| I-b | I-27 | "the newly created Centennial Park" | renovated 2026, not new | drop "newly created" | 22 Nov | go 28 Nov (this PR): her red Go of 25 Nov, forwarded 28 Nov |
+| I-c | I-28 | "Waikīkī Beach Walk, is a recently created walkway" | opened 2007 | "created in 2007" | 22 Nov | go 28 Nov (this PR): her red Go of 25 Nov, forwarded 28 Nov ('created in 2007') |
+| I-d | I-5 | "A bridge is planned to span the canal to Kālaimoku Street." | still planned (Ala Pono) | no change | 22 Nov | no change (her red 'no change. Go', 25 Nov) |
 | I-e | I-2 | Genki Balls "recently" | time word | drop "recently" | earlier list | done (go 25 Nov: her "Delete recently") |
 | I-f | I-4 | "Until recently, the Mālia, a sacred canoe, was housed..." | time word | her wording | earlier list | done (go 25 Nov: her rewrite) |
 | I-g | I-13 | "it was constructed 100 years ago, in 1927." | 1927 is 99 years ago and the count grows | her rewrite: "it was constructed over 100 years ago." | her email 25 Nov | done (go 25 Nov) |
@@ -32,61 +32,72 @@ How this file is used:
 | III-a | III-14 | Ho‘okela paragraph ("If you have time to spare ... true Hawaiian culture.") | | delete | her email 22 Nov | done (8be9a59) |
 | III-b | III-13 | pin in the water | | pin on land | her email 22 Nov | done (8be9a59) |
 | III-c | III-9 | "Historic tours are offered throughout the week" | tours twice a week, free for hotel guests | "offered twice a week" | 22 Nov | done (go 25 Nov: her edit: "Historic tours are offered: check dates and times in the main lobby.") |
-| III-d | III-2 | "The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s niece." | Outrigger's page for the mural names Kawena Kamakawiwo‘ole, "the grand-niece of Israel Kamakawiwo‘ole", at the bow of the canoe, and does not mention an ‘ukulele (https://outrigger.com/hawaii/oahu/outrigger-reef-waikiki-beach-resort/activities/artwork/kamea-hadar) | "The girl at the bow of the canoe is Israel ‘Iz’ Kamakawiwo‘ole’s grand-niece." (or her wording) | | new |
-| III-e | III-9 | "a plaque on the almost 100-year-old Banyan tree" | the book says the tree was planted in 1904, so it is about 122 years old, and the count grows each year | "a plaque on the Banyan tree, planted in 1904," (the book's own date) | | new |
+| III-d | III-2 | "The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s niece." | Outrigger's page for the mural names Kawena Kamakawiwo‘ole, "the grand-niece of Israel Kamakawiwo‘ole", at the bow of the canoe, and does not mention an ‘ukulele (https://outrigger.com/hawaii/oahu/outrigger-reef-waikiki-beach-resort/activities/artwork/kamea-hadar) | "The girl at the bow of the canoe is Israel ‘Iz’ Kamakawiwo‘ole’s grand-niece." (or her wording) | 27 Nov | waiting: her 28 Nov note 'Let me check this one in person' |
+| III-e | III-9 | "a plaque on the almost 100-year-old Banyan tree" | the book says the tree was planted in 1904, so it is about 122 years old, and the count grows each year | "For years there was a plaque on the over 100-year-old Banyan tree" (Nick, 27 Nov: "over 100 years old", like her fire station rewrite; first sent 27 Nov with "planted in 1904", corrected the same day) | 27 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 
 ## Walk IV
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| IV-a | IV-23, V-19, V-15 | "Ho‘okela Hawaiian Heritage and Culture Center" | renamed Uluniu, daily programs | delete like Walk III, or rename to Uluniu | 22 Nov | waiting |
-| IV-b | IV-13 | "Waikīkī Business Plaza, which houses Top of Waikīkī" | closed 2020 | "which once housed" | 22 Nov | waiting |
-| IV-c | IV-28 | "St. Augustine Church and a related museum" | Damien and Marianne center, open status unclear | add "(check if open)" | 22 Nov | waiting |
+| IV-a | IV-23, V-19, V-15 | "Ho‘okela Hawaiian Heritage and Culture Center" | renamed Uluniu, daily programs | delete like Walk III, or rename to Uluniu | 22 Nov | go 28 Nov (this PR): her red 'delete these too' (IV-23, V-19, V-15) |
+| IV-b | IV-13 | "Waikīkī Business Plaza, which houses Top of Waikīkī" | closed 2020 | "which once housed" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| IV-c | IV-28 | "St. Augustine Church and a related museum" | Damien and Marianne center, open status unclear | add "(check if open)" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | IV-d | IV-23 | "A plaque behind one of the columns in the atrium recalls James Steiner (1860-1939) ..." | | delete the sentence | her email 25 Nov | done (go 25 Nov) |
 | IV-e | IV-13 | the three chant lines run together | | each Hawaiian line directly above its English, no blank line between, a blank line between pairs | her email 25 Nov | done (go 25 Nov) |
+| IV-f | IV-10 | "Makai of Kalākaua Avenue is newly named “Waikīkī Beach Walk”" | time word; Waikīkī Beach Walk opened in 2007 (same as I-c) | "Makai of Kalākaua Avenue is “Waikīkī Beach Walk,” named in 2007" (Nick, 27 Nov; https://archives.starbulletin.com/2008/02/10/business/story02.html) | 27 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| IV-g | IV-22 | "a plaque on the almost 100-year-old Indian Banyan tree" | the book says the tree was planted in 1904, so it is about 122 years old, and the count grows (same as III-e) | "For years, there was a plaque on the over 100-year-old Indian Banyan tree" (Nick, 27 Nov) | 27 Nov | go 28 Nov (this PR): her red 'Delete this completely' (the plaque sentences) |
+| IV-h | IV-17 | "Federated Department Stores, which own Macy’s and Bloomingdale’s, took over the Liberty House chain ... in 2001." | Federated was renamed Macy's, Inc. in 2007 (https://en.wikipedia.org/wiki/Macy%27s,_Inc. ; https://chainstoreage.com/news/shareholders-approve-name-change-macys) | "Federated Department Stores (now Macy’s, Inc.), which owns Macy’s and Bloomingdale’s, took over the Liberty House chain ... in 2001." (Nick, 27 Nov: okay to send) | 27 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| IV-i | IV-17 | "American Factors, today known as Amfac, Inc." | Amfac Hawaii went bankrupt in 2002 and was reorganized as Kaanapali Land, LLC; the bankruptcy closed in 2005 (https://en.wikipedia.org/wiki/Amfac ; Kaanapali Land SEC filings, e.g. https://www.sec.gov/Archives/edgar/data/0001230058/000089262625000011/kaa-k24.htm) | "American Factors, later known as Amfac, Inc." | 27 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+
+## Walk V
+| ID | Stop | Book text | Finding | Suggested change | Sent | Status |
+|---|---|---|---|---|---|---|
+| V-a | V-10 | "had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day ... At least, an authentic grass shack has been preserved!" | The original grass house was destroyed by high winds in 2003; a replica was built and reopened on the grounds in 2012. The Tea Room reopened in 2018 as Wai‘oli Kitchen and Bake Shop (the name Walk X uses). (https://en.wikipedia.org/wiki/Salvation_Army_Wai%CA%BBoli_Tea_Room) | "had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today." (or her wording) | | new |
+
+IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 
 ## Walks VI and VII
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| VII-a | VII-2 | "www.artonthezoofencehi.com" | site is artonthezoofence.com | fix address | 22 Nov | waiting |
-| VII-b | VII-5 | "open every day except Christmas Day" | also closed Honolulu Marathon day | add Marathon day | 22 Nov | waiting |
+| VII-a | VII-2 | "www.artonthezoofencehi.com" | site is artonthezoofence.com | fix address | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| VII-b | VII-5 | "open every day except Christmas Day" | also closed Honolulu Marathon day | add Marathon day | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VII-c | VII-5 | "In 2021-2023 Hō‘ailona lived in California" | returned Sept 2025 | add "He returned to the aquarium in 2025." | 22 Nov | done (go 25 Nov: her rewrite) |
-| VII-d | VII-6 | "will someday be renovated and restored" | future undecided | "its future is still being decided" | 22 Nov | waiting |
+| VII-d | VII-6 | "will someday be renovated and restored" | future undecided | "its future is still being decided" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VII-e | VII-18 | "www.kuileicliffs.org" | could not confirm site works | remove link | 22 Nov | done (go 25 Nov: her "Remove the entire line") |
-| VII-f | VII-1 | "recently renamed ... Queen’s Promenade" | time word | drop "recently" | 22 Nov | waiting |
-| VII-g | VII-7 | "Enjoy the newly installed beach showers!" | time word | "Enjoy the beach showers!" | 22 Nov | waiting |
+| VII-f | VII-1 | "recently renamed ... Queen’s Promenade" | time word | drop "recently" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| VII-g | VII-7 | "Enjoy the newly installed beach showers!" | time word | "Enjoy the beach showers!" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 
 ## Walk VIII
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| VIII-a | VIII-20 | "Queen Theater - with optimistic renovation plans afoot" | for sale June 2026; city reluctant to buy | "whose future is uncertain" | 22 Nov | waiting |
+| VIII-a | VIII-20 | "Queen Theater - with optimistic renovation plans afoot" | for sale June 2026; city reluctant to buy | "whose future is uncertain" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VIII-b | VIII-10, XII-11 | "7-foot telescope on its roof" | not confirmed | ask her | 22 Nov | done (go 25 Nov: she says the telescope is gone: both paragraphs deleted, with the web address) |
 
 ## Walk IX
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| IX-a | IX-22 | "WAIOLA STORE open every day 12-6" | about 10 or 11 to 6 | "(check hours)" | 22 Nov | waiting |
+| IX-a | IX-22 | "WAIOLA STORE open every day 12-6" | about 10 or 11 to 6 | "(check hours)" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 
 ## Walk X
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| X-a | X-39, X-42 | "you need a reservation for the Arboretum" | no reservations needed now | drop reservation line, keep phone | 22 Nov | waiting |
-| X-b | X-39 | "Open Tuesday through Saturday 8 to 1." (Wai‘oli) | listings disagree | "Check www.waiolikitchen.com for hours." | 22 Nov | waiting |
-| X-c | X-44 | Farmers' Market "from 8 to 2" | now 7 to 2 | "from 7 to 2" | 22 Nov | waiting |
-| X-d | X-44 | "our newly renovated Mānoa Marketplace" | time word | drop "newly renovated" | 22 Nov | waiting |
-| X-e | X-51 | "has recently been revealed" | time word | drop "recently" | 22 Nov | waiting |
-| X-f | X-38 | "recently lovingly restored as housing" | time word | drop "recently" | 22 Nov | waiting |
+| X-a | X-39, X-42 | "you need a reservation for the Arboretum" | no reservations needed now | drop reservation line, keep phone | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| X-b | X-39 | "Open Tuesday through Saturday 8 to 1." (Wai‘oli) | listings disagree | "Check www.waiolikitchen.com for hours." | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| X-c | X-44 | Farmers' Market "from 8 to 2" | now 7 to 2 | "from 7 to 2" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| X-d | X-44 | "our newly renovated Mānoa Marketplace" | time word | drop "newly renovated" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| X-e | X-51 | "has recently been revealed" | time word | drop "recently" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| X-f | X-38 | "recently lovingly restored as housing" | time word | drop "recently" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 
 ## Walk XII
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| XII-a | XII-24 | "Stan Sheriff Center/ SimpliFi Arena" (title and text) | renamed Bankoh Arena, Aug 2025 | "Bankoh Arena" in both places | 22 Nov | waiting |
+| XII-a | XII-24 | "Stan Sheriff Center/ SimpliFi Arena" (title and text) | renamed Bankoh Arena, Aug 2025 | "Bankoh Arena" in both places | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' (title and text) |
 | XII-b | XII-3 | "it was constructed in 1927." | same fire station as I-13 | "it was constructed over 100 years ago." (her note: "this change elsewhere - walk XII.3") | her email 25 Nov | done (go 25 Nov) |
 
 ## Look-at stops (scripts/georef/look_stops.json)
 | Walk | Stops | Sent | Status |
 |---|---|---|---|
 | III | 2, 5, 6, 8 | her call 22 Nov | done |
-| I | 9 only (was 3, 5, 13, 16, 21) | 22 Nov | go (this PR): her reply 25 Nov 21:23Z: "Walk I, Stop 9 is the only 'look at' stop in that walk." |
+| I | 9 only (was 3, 5, 13, 16, 21) | 22 Nov | done (#36): her reply 25 Nov 21:23Z: "Walk I, Stop 9 is the only 'look at' stop in that walk." |
 | II | 4, 6, 17 | 22 Nov | waiting |
 | IV | 3, 7, 9, 10, 11, 13, 14, 15, 16, 21, 23, 24 | 22 Nov | waiting |
 | V | 4, 6, 16 | 22 Nov | waiting |
@@ -110,8 +121,13 @@ Her answer for the other walks (25 Nov, 21:23Z, under the list): "No - most of t
 ## Checked and still correct (22 Nov 2026)
 Army Museum (II-17), Hau Tree (II-13), Lappert's (II-12), Kani Ka Pila (III-2), Macy's (IV-17), Royal Hawaiian Band Sunday concerts, Art on the Zoo Fence hours (VI-13), South Shore Grill and Diamond Head Market, City Mill Kaimukī, Good Guys, Waiola Kapahulu, Nijiya and Longs, Mānoa Valley Inn, Mānoa Heritage Center, John Young Museum, whiteterns.org. www.waimeavalley.net (III-6) loads (checked 26 Nov); its exhibit page shows ‘ulu maika as artifacts, and no page found today says whether the games area is still set up.
 
+## Answers received 28 Nov 2026
+She forwarded her 25 Nov red answers (I-a to I-d, missed then because they came in a separate reply) and answered the 22 Nov and 27 Nov lists in red in 'Go/No-Go'. Applied in the PR for branch mom/2026-11-28-answers. Still waiting: III-d (she will check the mural in person), V-a (new), the look-at stops for Walks II and IV to XII (she will review each walk), Q-1 to Q-3.
+
 ## Daily re-check log
 One line per run: date, walk checked, new items added (IDs) or "none".
 - 2026-11-22: all walks (first full pass).
 - 2026-11-24 and 2026-11-25: Walks I and II, logged in PRs #32 and #33 (not yet merged).
 - 2026-11-26: Walk III. New: III-d, III-e. Checked and fine: Royal Hawaiian Hotel has Herb Kane's last painting on permanent display, at the entrance to the Monarch Room (https://www.hawaiimagazine.com/historic-hawaii-foundation-honors-herb-kane-unveils-big-island-artists-last-painting/, 2011); Moana's historical artifacts are in the second-floor lobby of the Banyan Wing, with tours (https://www.historichotels.org/us/hotels-resorts/moana-surfrider-a-westin-resort-and-spa); Kamea Hadar's mural is at the Outrigger Reef (link under III-d); waimeavalley.net loads. Not checked: the Sheraton beach walkway closure (III-3), no reliable current page found.
+- 2026-11-27: Walk IV. New: IV-f, IV-g, IV-h, IV-i (sent to her 27 Nov at Nick's word, with the banyan wording for III-e and IV-g changed to "over 100-year-old"). Checked and fine: Waikīkī Community Center still runs from the old St. Augustine school building at 310 Paoakalani Ave (2026 grant application, https://data.capitol.hawaii.gov/sessions/session2026/2026GIA-Apps/WaikikiCommunityCenter_OP_2026-01-23_1052_Redacted.pdf). Already listed: IV-a (Ho‘okela), IV-b (Top of Waikīkī), IV-c (St. Augustine museum). Not checked: which store is in the Gump Building today (IV-9, "a popular retail store" is general enough to stay), Duke's and the ABC store plaque.
+- 2026-11-28: Walk V. New: V-a (the grass house at Wai‘oli). Checked and fine: the Princess Ka‘iulani Hotel is still open; Kyo-ya plans to demolish and rebuild it, with construction "tentatively targeted to begin ... as early as 2029" (https://www.kyoyahotelsandresorts.com/princess-kaiulani/), so V-2 stays for now and is worth a look each year; the Waikīkī Beach Marriott towers are still named Paoakalani and Kealohilani (https://www.marriott.com/stay/fact-sheet/HNLMC); the Stone of Līloa sits outside the Archives Building on the ‘Iolani Palace grounds (https://imagesofoldhawaii.com/liloa/). Already listed: IV-a (Ho‘okela, V-15 and V-19). Not checked: the ‘Āinahau Vista plaque, the lobby portrait at the Princess Ka‘iulani.

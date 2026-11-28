@@ -54,3 +54,13 @@ export function hawaiianDirection(bearing: number): string {
   for (const d of dirs) if (Math.abs(headingDelta(bearing, d[0])) < Math.abs(headingDelta(bearing, best[0]))) best = d;
   return best[1];
 }
+
+/**
+ * A link that opens the phone's maps app with walking directions to a point.
+ * iOS: Apple Maps (daddr + dirflg=w). Android: Google Maps URLs (api=1, travelmode=walking),
+ * which open the Google Maps app when it is installed and the browser otherwise.
+ */
+export function walkingDirectionsUrl(p: LatLng, os: string): string {
+  const q = `${p.lat},${p.lng}`;
+  return os === 'ios' ? `http://maps.apple.com/?daddr=${q}&dirflg=w` : `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=walking`;
+}
