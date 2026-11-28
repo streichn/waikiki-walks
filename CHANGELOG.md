@@ -5,6 +5,7 @@
 - Walk page: a "Directions to the start" row under the walk's chips opens Apple Maps (iPhone) or Google Maps (Android) with walking directions to stop 1, the way VoiceMap's "Get Directions" works. It shows only when Veneeta's map prints stop 1, and screen readers read it as a link with the stop's name.
 - Walk page: the Share button in the top bar did nothing when tapped; it is gone until there is something to share (a store link).
 - The walking screen's "Walking directions" button and the new row share one link builder (src/lib/geo.ts), and a failed hand-off to the maps app no longer throws.
+- Veneeta's answers of 28 Nov applied as text fixes (docs/MOM_REVIEW.md): Walk I 27 and 28; Walk III 9 (over 100-year-old banyan); Walk IV 10, 13, 17, 28, the Ho‘okela lines deleted in IV-23, V-15 and V-19, the IV-22 plaque sentences deleted; Walk VII 1, 2, 5, 6, 7; Walk VIII 20; Walk IX 22; Walk X 38, 39, 42, 44, 51; Walk XII 24 (Bankoh Arena, title and text). Walk I 12 stays as printed (her No-go). A text fix now also reaches a caption already attached to its photo.
 - Review list: one new item from the Walk V re-check (V-a, the grass house at Wai‘oli: the original was lost in 2003 and rebuilt in 2012).
 
 ## 2026-11-27
