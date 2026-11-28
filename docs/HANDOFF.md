@@ -29,6 +29,9 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Some numbers sit off her line (Walk III: 2, 5, 6, 8, from Veneeta). The walker looks at them from the line; there is no arrival alert, and the walker taps Next. At Nick's request, Claude applied the same rule to every walk (75 stops in scripts/georef/look_stops.json, each with its reason); they are going to Veneeta to confirm. Change that list only with Nick's or Veneeta's word.
 - The book text's bold "Walk ..." directions say where to go; when the line and the text disagree, ask Veneeta.
 
+## 2026-11-28 · Scheduled run
+- Built on PR #37 (not yet merged). Walk page: Directions to the start (stop 1) and the dead Share button removed. Re-check: Walk V, new V-a. Her mail since 27 Nov was the house pages (already answered by Nick on 27 Nov) and a note on his children's book. The web preview is unchanged (its published app.js is still newer than main; not republished).
+
 ## 2026-11-27 · Scheduled run
 - Walk IV re-check: new IV-f to IV-i, sent to her 27 Nov at Nick's word (banyan wording "over 100-year-old", Nick). III-d and III-e also sent today.
 - Text: PARA_JOINS in build_data.py rejoins three page-break splits before a capital letter.

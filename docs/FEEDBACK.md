@@ -78,3 +78,6 @@
 
 ## 2026-11-27 · Scheduled run
 - No new app comments. Her mail since the last run: "I love these emails. And I love you !" (26 Nov 15:34Z, good-morning thread), and a note to Nick on his own children's book ("Greece?", "it could have more pages"). Neither is about the app.
+
+## 2026-11-28 · Scheduled run
+- No new app comments. Her mail since the last run (27 Nov): Linda Legrande's eight Mānoa house pages to proofread, and her redone Pu‘u Pueo intro ("My one change in red was 'gods' to 'deities'"). Already answered from Nick's account the same day (27 Nov 21:16Z) with corrected red copies and four questions. Also a note on Nick's children's book ("Hank was a little chubbier than in your depictions"). None is about the app.
