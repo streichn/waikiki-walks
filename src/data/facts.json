@@ -151,43 +151,43 @@
  },
  {
   "id": "f26",
+  "text": "Makai of Kalākaua Avenue is “Waikīkī Beach Walk,” named in 2007 – not to be confused with the street Beachwalk, which you just crossed ‘Ewa of here.",
+  "walkId": "IV",
+  "stopId": "IV-10"
+ },
+ {
+  "id": "f27",
   "text": "Helumoa Road, ‘chicken scratch,’ is our only reminder of this important place in ancient Hawaiian times.",
   "walkId": "IV",
   "stopId": "IV-11"
  },
  {
-  "id": "f27",
+  "id": "f28",
   "text": "Duke’s Restaurant, named for Duke Kahanamoku, Hawai‘i’s famed sportsman, is where Don Ho first made a name for himself.",
   "walkId": "IV",
   "stopId": "IV-21"
  },
  {
-  "id": "f28",
+  "id": "f29",
   "text": "Queen Kapi‘olani retreated to Pualeilani after her husband, King Kalākaua, died in 1891; she died at her home in Pualeilani in 1899, less than 3 months after Princess Ka‘iulani’s death in nearby ‘Āinahau!",
   "walkId": "IV",
   "stopId": "IV-23"
  },
  {
-  "id": "f29",
+  "id": "f30",
   "text": "The 50 years mentioned on the plaque, back to 1949, refer to their first store in Kaimukī (mauka of Waikīkī).",
   "walkId": "IV",
   "stopId": "IV-08"
  },
  {
-  "id": "f30",
+  "id": "f31",
   "text": "The first public school and first church in Waikīkī were established on the mauka- ‘Ewa corner of Kalākaua Avenue and Ka‘iulani Street, as located on 1874 and 1897 maps.",
   "walkId": "IV",
   "stopId": "IV-20"
  },
  {
-  "id": "f31",
-  "text": "The original Surfrider Hotel opened in 1952 as Waikīkī’s first post-Moana high-rise hotel.",
-  "walkId": "IV",
-  "stopId": "IV-22"
- },
- {
   "id": "f32",
-  "text": "On July 3, 1935, the popular Hawai‘i Calls radio program was first broadcast from the Banyan Court of the Moana Hotel.",
+  "text": "The original Surfrider Hotel opened in 1952 as Waikīkī’s first post-Moana high-rise hotel.",
   "walkId": "IV",
   "stopId": "IV-22"
  },
