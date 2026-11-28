@@ -1,6 +1,6 @@
 """Builds the web preview (preview/site/) from the app's data. Publish site/ as the artifact.
 Usage: python3 -I preview/build_preview.py   (run from the repo root; needs Pillow)"""
-import base64, glob, io, json, os
+import base64, glob, hashlib, io, json, os, re
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,12 +47,22 @@ if os.path.isdir(AUD):
     import subprocess, tempfile
     def dur(f):
         return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip())
+    _man = json.load(open(f'{AUD}/manifest.json')) if os.path.exists(f'{AUD}/manifest.json') else {'stops': {}}
+    def _prep(t):  # mirror of make_narration.py prepare()
+        t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
+        t = re.sub(r'\bRd\.', 'Road', t); t = re.sub(r'\bft\b', 'feet', t); t = re.sub(r'[*•]', '', t)
+        t = t.replace(' – ', ', ').replace(' - ', ', ')
+        return re.sub(r'\s+', ' ', t).strip()
     for w in walks:
         for st in w['stops']:
-            need = 1 + sum(1 for b in st['blocks'] if b['kind'] in ('p', 'direction', 'tagline'))
+            texts = [f"Stop {st['n']}. {st['title']}."] + [_prep(b['text']) for b in st['blocks'] if b['kind'] in ('p', 'direction', 'tagline')]
+            need = len(texts)
             src = f"{AUD}/{w['id']}/{st['id']}"
             clips = [f'{src}/{i:02d}.mp3' for i in range(need)]
             if not all(os.path.exists(c) for c in clips): continue
+            # Only when every clip was recorded from today's text (a changed paragraph waits for the next run).
+            got = {e['file']: e.get('hash') for e in _man['stops'].get(st['id'], [])}
+            if any(got.get(f"{w['id']}/{st['id']}/{i:02d}.mp3") != hashlib.sha1((_man.get('voice', 'Sulafat') + t).encode()).hexdigest()[:12] for i, t in enumerate(texts)): continue
             os.makedirs(f"{SITE}/audio/{w['id']}", exist_ok=True)
             out = f"{SITE}/audio/{w['id']}/{st['id']}.mp3"
             if not os.path.exists(out) or os.path.getmtime(out) < max(os.path.getmtime(c) for c in clips):
