@@ -2,6 +2,7 @@
 
 ## 2026-11-29
 
+- Review list: V-a (the Wai‘oli grass house) sent to Veneeta. One new item from the Walk VI re-check: VI-a, the year the Galapagos tortoises came to the zoo (the book says 1928; the Star-Advertiser and the zoo give 1929 and 1932). No app text changes.
 - Arrival alerts also fire where her dotted line passes a stop, not only at the printed number. End-to-end demo walks of all twelve walks stalled at the first stop whose number sits beside her line (86 stops are 36 to 508 m from it, so a walker on the route never came within the 35 m radius). Each stop now carries that spot (`line` in walks.json, built by scripts/build_data.py); the walking screen counts either point, and the background geofence is centered on the line spot.
 
 ## 2026-11-28
