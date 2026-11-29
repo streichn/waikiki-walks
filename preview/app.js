@@ -474,7 +474,7 @@ function blocksHtml(blocks, stopId) {
     // Open zoomed so her map fills the height between the header and the sheet (no empty band below it), until the walker zooms.
     if (!S.bookZoomUser && g) {
       const W = $app.clientWidth || 390, H = $app.clientHeight || 800, vis = H - 110;
-      S.bookZoom = Math.max(1, Math.min(5, vis / (W * g.h / g.w)));
+      S.bookZoom = bookFitZoom(vis / (W * g.h / g.w));
     }
     return `<div class="bookpane" id="bookpane"><div class="bookimg" style="width:${(S.bookZoom || 1.6) * 100}%"><div class="bookwrap">${img(g ? g.file : w.bookMap, '', 'Walk ' + wn(w.id) + ' map ' + (k + 1) + ' from the book')}${bookPins(w)}</div></div></div>${tabs}
       <button class="pinchk" data-act="pinchk" aria-pressed="${!!S.showPins}">${S.showPins ? 'Hide' : 'Check:'} app pins</button>
@@ -583,7 +583,7 @@ function blocksHtml(blocks, stopId) {
     const Layer = L.GridLayer.extend({ createTile(c) { const t = document.createElement('img'); const k = `${c.z}/${c.x}/${c.y}`; if (T[k]) t.src = T[k]; else { t.style.background = '#e9e5dc'; } t.alt = ''; return t; } });
     const map = L.map(el, { zoomControl: false, attributionControl: false, minZoom: 13, maxZoom: 18, touchZoom: true, bounceAtZoomLimits: false });
     new Layer({ maxNativeZoom: 16, minNativeZoom: 14, tileSize: 256 }).addTo(map);
-    map.on('dragstart', () => { if (S.follow !== 'off') { S.follow = 'off'; el.style.transform = ''; const b = document.querySelector('[data-act="locate"]'); if (b) { b.classList.remove('on'); b.innerHTML = ic('navigate'); } } });
+    map.on('dragstart', () => { if (S.follow !== 'off') { S.follow = 'off'; el.style.transform = ''; const b = document.querySelector('[data-act="locate"]'); if (b) { b.classList.remove('on'); b.innerHTML = ic(viewIcon()); b.setAttribute('aria-label', viewLabel()); } } });
     const pts = w.stops.map((s) => [s.lat, s.lng]);
     // Only stops her book map prints get a pin, so this map shows what her map shows.
     const lim = lastOpen(w);
@@ -639,8 +639,10 @@ function blocksHtml(blocks, stopId) {
         me.setLatLng([p.lat, p.lng]);
         const c = me.getElement() && me.getElement().querySelector('.cone'); if (c) c.style.transform = `rotate(${heading || 0}deg)`;
         // Follow mode keeps the walker centered, as in Apple Maps.
-        if (S.follow !== 'off') map.setView([p.lat, p.lng], Math.max(map.getZoom(), 17), { animate: true });
-        if (S.follow === 'heading') { el.style.transform = `rotate(${-(heading || 0)}deg) scale(1.45)`; el.style.transformOrigin = '50% 50%'; } else { el.style.transform = ''; }
+        // The dot sits in the middle of the map you can see, above the bottom sheet, and the map turns around it.
+        const bot = (opts.bottom || 0) / 2;
+        if (S.follow !== 'off') { const z = Math.max(map.getZoom(), 17); map.setView(map.unproject(map.project([p.lat, p.lng], z).add([0, bot]), z), z, { animate: true }); }
+        if (S.follow === 'heading') { el.style.transform = `rotate(${-(heading || 0)}deg) scale(1.45)`; el.style.transformOrigin = `50% ${Math.round(el.clientHeight / 2 - bot)}px`; } else { el.style.transform = ''; }
       },
     };
     api.fit();
@@ -676,7 +678,7 @@ function blocksHtml(blocks, stopId) {
     return `<div id="go" style="position:absolute;inset:0">
       <div class="mapwrap">${S.mapStyle === 'book' && bookOk(w) ? bookPane(w) : '<div class="map" id="gmap"></div><div class="attrib">© OpenStreetMap contributors</div>' + zoomBtns()}${styleSwitch(w)}${overlayCtl(w)}</div>
       <div class="gohead"><button class="iconbtn" data-act="minimize" aria-label="Minimize walk">${ic('down')}</button><div class="gopill"><div class="label">Walk ${wn(w.id)} · ${visited.length}/${w.stops.length}</div><div>${esc(w.title)}</div></div><button class="iconbtn" data-act="end" aria-label="End walk">${ic('close')}</button></div>
-      ${S.demo ? `<button class="simtoggle" data-act="sim" aria-pressed="${S.sim}">${S.sim ? '⏸ Pause demo walk' : '▶ Resume demo walk'}</button>` : ''}${true ? `<div class="simbar"><button class="mapbtn ${S.follow !== 'off' ? 'on' : ''}" data-act="locate" aria-label="Center on me">${ic(S.follow === 'heading' ? 'compass' : 'navigate')}</button><button class="mapbtn" data-act="whole" aria-label="Show whole walk">${ic('map')}</button></div>` : ''}
+      ${S.demo ? `<button class="simtoggle" data-act="sim" aria-pressed="${S.sim}">${S.sim ? '⏸ Pause demo walk' : '▶ Resume demo walk'}</button>` : ''}${true ? `<div class="simbar"><button class="mapbtn ${S.follow !== 'off' ? 'on' : ''}" data-act="locate" aria-label="${viewLabel()}">${ic(viewIcon())}</button></div>` : ''}
       ${S.arrivedBanner !== null ? `<div class="arrived" role="status">${hib(26, '#fff')}<span>You’ve arrived: ${esc(w.stops[S.arrivedBanner].title)}</span></div>` : ''}
       <div class="sheet" id="sheet">
         <div class="grab" id="grab" role="button" aria-label="Drag or tap to resize"><span class="handle"></span></div>
@@ -1092,14 +1094,29 @@ function blocksHtml(blocks, stopId) {
 
   // Fill the pane's full height under the header with her map, measured on the real pane once it is on screen
   // (and again when the image or the window size changes), until the walker zooms by hand.
+  // How her map opens (Nick, 29 Nov 2026). Walk page: the whole map page, centered, so the walk reads at a glance.
+  // Walking: filled to the screen height and centered on the walker's dot, or on the stop being walked to before GPS has a fix.
+  // One map-view button, as in Apple Maps and Tesla (Nick, 29 Nov 2026): tap to go
+  // whole walk -> follow (zoomed in on the dot, north up) -> turns with you (heading up) -> whole walk.
+  const viewIcon = () => (S.follow === 'heading' ? 'compass' : S.follow === 'follow' ? 'navigate' : 'map');
+  const viewLabel = () => (S.follow === 'heading' ? 'Map turns with you. Tap for the whole walk' : S.follow === 'follow' ? 'Following you. Tap to turn the map with you' : 'Whole walk. Tap to follow you');
+  function bookFitZoom(fill) { return S.view === 'go' ? Math.max(1, Math.min(5, fill)) : Math.max(0.35, Math.min(1, fill)); }
+  function centerBookPage(bp) {
+    const bi = bp.querySelector('.bookimg'); if (!bi) return;
+    S.bookAuto = Date.now();
+    bp.scrollTo({ left: Math.max(0, (bi.offsetWidth - bp.clientWidth) / 2), top: Math.max(0, (bi.offsetHeight - bp.clientHeight) / 2), behavior: 'auto' });
+  }
   function fitBook(bp) {
     const bi = bp.querySelector('.bookimg'), im = bi && bi.querySelector('img'); if (!im) return;
     const fit = () => {
       if (S.bookZoomUser || !bp.isConnected) return;
       const ratio = (im.naturalHeight && im.naturalWidth) ? im.naturalHeight / im.naturalWidth : (im.offsetHeight / Math.max(1, im.offsetWidth));
       if (!ratio || !bp.clientWidth) return;
-      const z = Math.max(1, Math.min(5, (bp.clientHeight - 110) / (bp.clientWidth * ratio)));
+      const z = bookFitZoom((bp.clientHeight - 110 - (S.view === 'go' ? 0 : 60)) / (bp.clientWidth * ratio));
       if (Math.abs(z - (S.bookZoom || 0)) > 0.01) { S.bookZoom = z; bi.style.width = z * 100 + '%'; }
+      if (S.view !== 'go') centerBookPage(bp);
+      else if (S.me && document.getElementById('bme') && document.getElementById('bme').style.display !== 'none') centerBookOnMe(false);
+      else centerBookOnStop(false);
     };
     fit(); if (!im.complete) im.addEventListener('load', fit, { once: true });
     if (!window._bookFitResize) { window._bookFitResize = true; window.addEventListener('resize', () => { const p = document.getElementById('bookpane'); if (p) fitBook(p); }); }
@@ -1230,12 +1247,25 @@ function blocksHtml(blocks, stopId) {
         return gmap && gmap.fit();
       }
       if (a === 'locate') {
-        if (!S.me) return toast(S.sim ? 'Starting the demo walk…' : 'Waiting for your location…');
-        S.follow = S.follow === 'off' ? 'follow' : S.follow === 'follow' ? 'heading' : 'off';
-        el.classList.toggle('on', S.follow !== 'off'); el.innerHTML = ic(S.follow === 'heading' ? 'compass' : 'navigate');
-        if (S.mapStyle === 'book') { S.bookFollow = S.follow !== 'off'; if (S.bookFollow) centerBookOnMe(true); return toast(S.bookFollow ? 'Following you' : 'Free map'); }
-        if (gmap) { gmap.me(S.me, S.heading); if (S.follow === 'off') { document.getElementById('gmap').style.transform = ''; } }
-        return toast(S.follow === 'off' ? 'Free map' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
+        const next = S.follow === 'off' ? 'follow' : S.follow === 'follow' ? 'heading' : 'off';
+        if (next !== 'off' && !S.me) return toast(S.sim ? 'Starting the demo walk…' : 'Waiting for your location…');
+        S.follow = next;
+        el.classList.toggle('on', S.follow !== 'off'); el.innerHTML = ic(viewIcon()); el.setAttribute('aria-label', viewLabel());
+        if (S.mapStyle === 'book') {
+          const bp = document.getElementById('bookpane'), bi = bp && bp.querySelector('.bookimg');
+          if (S.follow === 'off') { // the whole page of her map
+            S.bookFollow = false; S.bookZoomUser = true; S.bookZoom = 1; if (bi) bi.style.width = '100%'; S.bookAuto = Date.now(); if (bp) bp.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+          } else {
+            if (S.follow === 'follow' && bi) { S.bookZoomUser = true; S.bookZoom = Math.max(S.bookZoom || 1, 2.4); bi.style.width = S.bookZoom * 100 + '%'; }
+            S.bookFollow = true; centerBookOnMe(true);
+          }
+          return toast(S.follow === 'off' ? 'Whole walk' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
+        }
+        if (gmap) {
+          if (S.follow === 'off') { document.getElementById('gmap').style.transform = ''; gmap.fit(); }
+          else { gmap.map.setZoom(18, { animate: false }); gmap.me(S.me, S.heading); }
+        }
+        return toast(S.follow === 'off' ? 'Whole walk' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
       }
       if (a === 'layers') return openLayers(w);
       if (a === 'pinchk') { S.showPins = !S.showPins; const sc = document.getElementById('bookpane').scrollTop; render(); const bp = document.getElementById('bookpane'); if (bp) { S.bookAuto = Date.now(); bp.scrollTop = sc; } return; }
