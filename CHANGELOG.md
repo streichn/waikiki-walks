@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29
+
+- Arrival alerts also fire where her dotted line passes a stop, not only at the printed number. End-to-end demo walks of all twelve walks stalled at the first stop whose number sits beside her line (86 stops are 36 to 508 m from it, so a walker on the route never came within the 35 m radius). Each stop now carries that spot (`line` in walks.json, built by scripts/build_data.py); the walking screen counts either point, and the background geofence is centered on the line spot.
+
 ## 2026-11-28
 
 - Walk page: a "Directions to the start" row under the walk's chips opens Apple Maps (iPhone) or Google Maps (Android) with walking directions to stop 1, the way VoiceMap's "Get Directions" works. It shows only when Veneeta's map prints stop 1, and screen readers read it as a link with the stop's name.

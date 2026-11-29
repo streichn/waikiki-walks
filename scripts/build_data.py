@@ -1038,6 +1038,39 @@ if _missing:
 _pj_missing = [(k, t) for k, ts in PARA_JOINS.items() for t in ts if (k, t) not in PARA_JOINS_USED]
 if _pj_missing:
     raise SystemExit(f'paragraph joins not found: {_pj_missing}')
+# Where the walker passes each stop: the point on her dotted line nearest the printed number (a perpendicular
+# from the number to the line, Nick 27 Nov 2026). A number printed beside her line can sit 40 to 170 m from it,
+# so arrival alerts count this spot as well as the pin. Stored only when it is more than 10 m from the pin.
+def _spot_on_line(stops, routes, i):
+    import math
+    main = [k for k, x in enumerate(stops) if x.get('geo') == 'book' and not x.get('side')]
+    if i not in main:
+        return None
+    j = main.index(i)
+    def leg(a, b):
+        A, B = stops[a], stops[b]
+        key = str(A['n']) if b == a + 1 else f"{A['n']}>{B['n']}"
+        return routes.get(key) or []
+    cand = (leg(main[j - 1], i) if j > 0 else []) + (leg(i, main[j + 1]) if j + 1 < len(main) else [])
+    if len(cand) < 2:
+        return None
+    k = math.cos(math.radians(21.3)); P = (stops[i]['lng'] * 111320 * k, stops[i]['lat'] * 110574)
+    best = None
+    for a, b in zip(cand, cand[1:]):
+        A = (a[1] * 111320 * k, a[0] * 110574); B = (b[1] * 111320 * k, b[0] * 110574)
+        dx, dy = B[0] - A[0], B[1] - A[1]; L2 = dx * dx + dy * dy
+        t = max(0.0, min(1.0, ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / L2)) if L2 else 0.0
+        d = math.hypot(A[0] + t * dx - P[0], A[1] + t * dy - P[1])
+        if best is None or d < best[0]:
+            best = (d, (round(a[0] + t * (b[0] - a[0]), 6), round(a[1] + t * (b[1] - a[1]), 6)))
+    return best if best and best[0] > 10 else None
+_routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
+for w in walks:
+    for i, st in enumerate(w['stops']):
+        st.pop('line', None)
+        got = _spot_on_line(w['stops'], _routes.get(w['id'], {}), i)
+        if got:
+            st['line'] = {'lat': got[1][0], 'lng': got[1][1]}
 json.dump(walks, open(f'{OUT}/walks.json', 'w'), ensure_ascii=False, indent=1)
 with open(f'{ROOT}/review/stops_review.csv', 'w', newline='') as fh:
     wr = csv.DictWriter(fh, fieldnames=list(review[0].keys()))
