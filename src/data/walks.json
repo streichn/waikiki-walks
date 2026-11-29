@@ -190,7 +190,11 @@
     "lng": -157.83222,
     "geo": "book",
     "page": "p1-25",
-    "radius": 76
+    "radius": 76,
+    "line": {
+     "lat": 21.288218,
+     "lng": -157.831924
+    }
    },
    {
     "id": "I-03",
@@ -232,7 +236,11 @@
     "lng": -157.829546,
     "geo": "book",
     "page": "p1-26",
-    "radius": 65
+    "radius": 65,
+    "line": {
+     "lat": 21.286461,
+     "lng": -157.829787
+    }
    },
    {
     "id": "I-04",
@@ -250,7 +258,11 @@
     "lng": -157.828308,
     "geo": "book",
     "page": "p1-27",
-    "radius": 45
+    "radius": 45,
+    "line": {
+     "lat": 21.285307,
+     "lng": -157.828422
+    }
    },
    {
     "id": "I-05",
@@ -271,7 +283,11 @@
     "lng": -157.827643,
     "geo": "book",
     "page": "p1-27",
-    "radius": 84
+    "radius": 84,
+    "line": {
+     "lat": 21.284964,
+     "lng": -157.828027
+    }
    },
    {
     "id": "I-06",
@@ -336,7 +352,11 @@
     "lng": -157.82071,
     "geo": "book",
     "page": "p1-28",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.283349,
+     "lng": -157.82532
+    }
    },
    {
     "id": "I-08",
@@ -438,7 +458,11 @@
     "lng": -157.819663,
     "geo": "book",
     "page": "p1-29",
-    "radius": 45
+    "radius": 45,
+    "line": {
+     "lat": 21.284111,
+     "lng": -157.819786
+    }
    },
    {
     "id": "I-11",
@@ -478,7 +502,11 @@
     "lng": -157.818723,
     "geo": "book",
     "page": "p1-30",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.283365,
+     "lng": -157.818898
+    }
    },
    {
     "id": "I-12",
@@ -555,7 +583,11 @@
     "lng": -157.816266,
     "geo": "book",
     "page": "p1-31",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.273848,
+     "lng": -157.816638
+    }
    },
    {
     "id": "I-14",
@@ -615,7 +647,11 @@
     "lng": -157.816875,
     "geo": "book",
     "page": "p1-31",
-    "radius": 71
+    "radius": 71,
+    "line": {
+     "lat": 21.274239,
+     "lng": -157.817157
+    }
    },
    {
     "id": "I-15",
@@ -784,7 +820,11 @@
     "lng": -157.821607,
     "geo": "book",
     "page": "p1-34",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.278121,
+     "lng": -157.821705
+    }
    },
    {
     "id": "I-22",
@@ -894,7 +934,7 @@
      },
      {
       "kind": "p",
-      "text": "• Centennial Park: One block makai on the corner of Aloha Drive is the newly created Centennial Park lovingly established by the Rotary Club. It is “an oasis of tropic beauty” that includes green and red Ti plants, Queen Emma spider lilies, and Pōhinahina, an indigenous ground cover.",
+      "text": "• Centennial Park: One block makai on the corner of Aloha Drive is Centennial Park lovingly established by the Rotary Club. It is “an oasis of tropic beauty” that includes green and red Ti plants, Queen Emma spider lilies, and Pōhinahina, an indigenous ground cover.",
       "aside": true
      },
      {
@@ -943,7 +983,7 @@
      },
      {
       "kind": "p",
-      "text": "Lewers Street, aka Waikīkī Beach Walk, is a recently created walkway of stores and restaurants. However, it is also a tribute to Hawaiian music with the statue of Gabby Pahinui (1921-1980) at the makai end of “Beach Walk.” He played the slack key guitar and had a magnificent falsetto voice. He was instrumental in the Hawaiian Renaissance, which began in the 1970s."
+      "text": "Lewers Street, aka Waikīkī Beach Walk, is a walkway, created in 2007, of stores and restaurants. However, it is also a tribute to Hawaiian music with the statue of Gabby Pahinui (1921-1980) at the makai end of “Beach Walk.” He played the slack key guitar and had a magnificent falsetto voice. He was instrumental in the Hawaiian Renaissance, which began in the 1970s."
      }
     ],
     "photos": [],
@@ -1106,7 +1146,11 @@
     "lng": -157.830658,
     "geo": "book",
     "page": "p1-39",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.286019,
+     "lng": -157.830775
+    }
    },
    {
     "id": "I-36",
@@ -1352,7 +1396,11 @@
     "lng": -157.835759,
     "geo": "book",
     "page": "p1-43",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.284735,
+     "lng": -157.835671
+    }
    },
    {
     "id": "II-02",
@@ -1412,7 +1460,12 @@
     "lng": -157.837059,
     "geo": "book",
     "page": "p1-44",
-    "radius": 90
+    "radius": 90,
+    "look": true,
+    "line": {
+     "lat": 21.288102,
+     "lng": -157.836848
+    }
    },
    {
     "id": "II-04",
@@ -1465,7 +1518,11 @@
     "geo": "book",
     "page": "p1-44",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.288645,
+     "lng": -157.834525
+    }
    },
    {
     "id": "II-05",
@@ -1507,7 +1564,11 @@
     "geo": "book",
     "page": "p1-45",
     "radius": 72,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.287142,
+     "lng": -157.836895
+    }
    },
    {
     "id": "II-07",
@@ -1567,7 +1628,11 @@
     "lng": -157.838405,
     "geo": "book",
     "page": "p1-46",
-    "radius": 46
+    "radius": 46,
+    "line": {
+     "lat": 21.285707,
+     "lng": -157.83852
+    }
    },
    {
     "id": "II-09",
@@ -1695,7 +1760,11 @@
     "lng": -157.839146,
     "geo": "book",
     "page": "p1-47",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.28392,
+     "lng": -157.839034
+    }
    },
    {
     "id": "II-11",
@@ -1725,7 +1794,11 @@
     "lng": -157.838769,
     "geo": "book",
     "page": "p1-49",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.283862,
+     "lng": -157.839
+    }
    },
    {
     "id": "II-12",
@@ -1892,11 +1965,6 @@
      },
      {
       "kind": "p",
-      "text": "One plant, in particular, the ‘akia, a small leaf ground cover with tiny yellow flowers and reddish fruits is growing beautifully on the corner of the Ali‘i Tower, as well as on Kālia Avenue. The ‘akia plant is unique to Hawai‘i. The root and bark can be used to stun fish, temporarily, long enough to capture a net-full of fish!",
-      "aside": true
-     },
-     {
-      "kind": "p",
       "text": "Walk around the gardens of the Hilton, reading the plaques to learn about the local plants, some unique to Hawai‘i and nowhere else in the world; others, indigenous plants are native to Hawai‘i and elsewhere in the Pacific. A Loulu Palm tree, unique to Hawai‘i, is located makai of Tapa Tower, in the open courtyard.",
       "aside": true
      },
@@ -1964,11 +2032,11 @@
       "caption": "The view from the Hale Koa beach presents the grandeur of Lē‘ahi and condominium row."
      }
     ],
-    "lat": 21.281621,
-    "lng": -157.836744,
+    "lat": 21.281931,
+    "lng": -157.836923,
     "geo": "book",
     "page": "p1-52",
-    "radius": 90
+    "radius": 60
    },
    {
     "id": "II-15",
@@ -2132,7 +2200,11 @@
     "geo": "book",
     "page": "p1-55",
     "radius": 74,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.279365,
+     "lng": -157.833983
+    }
    },
    {
     "id": "II-18",
@@ -2185,7 +2257,11 @@
     "lng": -157.833809,
     "geo": "book",
     "page": "p1-56",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.28261,
+     "lng": -157.833838
+    }
    },
    {
     "id": "II-19",
@@ -2206,7 +2282,11 @@
     "lng": -157.832464,
     "geo": "book",
     "page": "p1-57",
-    "radius": 45
+    "radius": 45,
+    "line": {
+     "lat": 21.283029,
+     "lng": -157.83252
+    }
    },
    {
     "id": "II-20",
@@ -2369,11 +2449,7 @@
      },
      {
       "kind": "p",
-      "text": "You will pass the Outrigger East/ Reef Hotel that has a lively Kani Ka Pila Grille open-air restaurant. Stop in at night for authentic Hawaiian music. While you are there, feast your eyes on the Waikīkī mural ‘I Ka Wā Ma Mua, Ka Wā Ma Hope’ (‘Through the Past is the Future’) by local artist Kamea Hadar. The little girl playing the ‘ukulele is Israel ‘Iz’"
-     },
-     {
-      "kind": "p",
-      "text": "Kamakawiwo‘ole’s niece."
+      "text": "You will pass the Outrigger East/ Reef Hotel that has a lively Kani Ka Pila Grille open-air restaurant. Stop in at night for authentic Hawaiian music. While you are there, feast your eyes on the Waikīkī mural ‘I Ka Wā Ma Mua, Ka Wā Ma Hope’ (‘Through the Past is the Future’) by local artist Kamea Hadar. The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s niece."
      },
      {
       "kind": "direction",
@@ -2416,7 +2492,11 @@
     "geo": "book",
     "page": "p1-60",
     "radius": 78,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.278867,
+     "lng": -157.831261
+    }
    },
    {
     "id": "III-03",
@@ -2553,7 +2633,11 @@
     "lng": -157.829448,
     "geo": "book",
     "page": "p1-62",
-    "radius": 52
+    "radius": 52,
+    "line": {
+     "lat": 21.276761,
+     "lng": -157.829662
+    }
    },
    {
     "id": "III-05",
@@ -2591,7 +2675,11 @@
     "geo": "book",
     "page": "p1-62",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.27645,
+     "lng": -157.827664
+    }
    },
    {
     "id": "III-06",
@@ -2621,7 +2709,11 @@
     "geo": "book",
     "page": "p1-62",
     "radius": 75,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.27645,
+     "lng": -157.827664
+    }
    },
    {
     "id": "III-07",
@@ -2755,7 +2847,11 @@
     "geo": "book",
     "page": "p1-67",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.276432,
+     "lng": -157.827656
+    }
    },
    {
     "id": "III-09",
@@ -2784,7 +2880,7 @@
      },
      {
       "kind": "p",
-      "text": "On July 3, 1935, the popular Hawai‘i Calls radio program was first broadcast from the Banyan Court of the Moana Hotel. Webley Edwards and Harry Owens were the originators and producers of the show. Broadcast audiences in the courtyard often numbered 2000 people. For years there was a plaque on the almost 100-year-old Banyan tree that stated that Robert Louis Stevenson did much of his writing there, under the tree. However, this tree and Stevenson never met: the tree was planted in 1904 and Stevenson died in Samoa in 1894! So much for historical authenticity! This Banyan tree, 75 feet tall and 150 feet across, is listed on Hawai‘i’s Rare and Exceptional Tree list, giving it protection under state law."
+      "text": "On July 3, 1935, the popular Hawai‘i Calls radio program was first broadcast from the Banyan Court of the Moana Hotel. Webley Edwards and Harry Owens were the originators and producers of the show. Broadcast audiences in the courtyard often numbered 2000 people. For years there was a plaque on the over 100-year-old Banyan tree that stated that Robert Louis Stevenson did much of his writing there, under the tree. However, this tree and Stevenson never met: the tree was planted in 1904 and Stevenson died in Samoa in 1894! So much for historical authenticity! This Banyan tree, 75 feet tall and 150 feet across, is listed on Hawai‘i’s Rare and Exceptional Tree list, giving it protection under state law."
      },
      {
       "kind": "p",
@@ -2807,7 +2903,11 @@
     "lng": -157.826513,
     "geo": "book",
     "page": "p1-67",
-    "radius": 66
+    "radius": 66,
+    "line": {
+     "lat": 21.276033,
+     "lng": -157.826659
+    }
    },
    {
     "id": "III-10",
@@ -2847,7 +2947,11 @@
     "lat": 21.275904,
     "lng": -157.826748,
     "geo": "book",
-    "page": "p1-67"
+    "page": "p1-67",
+    "line": {
+     "lat": 21.27602,
+     "lng": -157.826672
+    }
    },
    {
     "id": "III-11",
@@ -2926,7 +3030,11 @@
     "lng": -157.82604,
     "geo": "book",
     "page": "p1-69",
-    "radius": 63
+    "radius": 63,
+    "line": {
+     "lat": 21.275787,
+     "lng": -157.826216
+    }
    },
    {
     "id": "III-12",
@@ -2942,7 +3050,11 @@
     "lat": 21.275555,
     "lng": -157.826085,
     "geo": "book",
-    "page": "p1-69"
+    "page": "p1-69",
+    "line": {
+     "lat": 21.275635,
+     "lng": -157.82602
+    }
    },
    {
     "id": "III-13",
@@ -3216,12 +3328,11 @@
       "caption": "Streetcar on Waikīkī Road, today’s Kalākaua Avenue. (Hawai‘i State Archives)"
      }
     ],
-    "lat": 21.283933,
-    "lng": -157.831288,
+    "lat": 21.28344,
+    "lng": -157.831633,
     "geo": "book",
     "page": "p1-75",
-    "radius": 85,
-    "look": true
+    "radius": 60
    },
    {
     "id": "IV-04",
@@ -3238,11 +3349,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.283488,
-    "lng": -157.830744,
+    "lat": 21.283156,
+    "lng": -157.831461,
     "geo": "book",
     "page": "p1-76",
-    "radius": 90
+    "radius": 60
    },
    {
     "id": "IV-05",
@@ -3271,7 +3382,12 @@
     "lng": -157.831418,
     "geo": "book",
     "page": "p1-76",
-    "radius": 62
+    "radius": 62,
+    "look": true,
+    "line": {
+     "lat": 21.282461,
+     "lng": -157.831096
+    }
    },
    {
     "id": "IV-06",
@@ -3288,7 +3404,11 @@
     "lng": -157.830707,
     "geo": "book",
     "page": "p1-76",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.282151,
+     "lng": -157.830892
+    }
    },
    {
     "id": "IV-07",
@@ -3321,7 +3441,11 @@
     "geo": "book",
     "page": "p1-76",
     "radius": 75,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.282151,
+     "lng": -157.830892
+    }
    },
    {
     "id": "IV-08",
@@ -3351,7 +3475,11 @@
     "lng": -157.830201,
     "geo": "book",
     "page": "p1-77",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.281202,
+     "lng": -157.83037
+    }
    },
    {
     "id": "IV-09",
@@ -3374,7 +3502,11 @@
     "geo": "book",
     "page": "p1-78",
     "radius": 62,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.27999,
+     "lng": -157.829693
+    }
    },
    {
     "id": "IV-10",
@@ -3384,7 +3516,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Makai of Kalākaua Avenue is newly named “Waikīkī Beach Walk” – not to be confused with the street Beachwalk, which you just crossed ‘Ewa of here. This is actually Lewers Street –the longest north-south street in Waikīkī. At the turn of the 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman, and his family, resided at the present site of the Halekūlani Hotel."
+      "text": "Makai of Kalākaua Avenue is “Waikīkī Beach Walk,” named in 2007 – not to be confused with the street Beachwalk, which you just crossed ‘Ewa of here. This is actually Lewers Street –the longest north-south street in Waikīkī. At the turn of the 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman, and his family, resided at the present site of the Halekūlani Hotel."
      },
      {
       "kind": "p",
@@ -3410,7 +3542,11 @@
     "geo": "book",
     "page": "p1-78",
     "radius": 71,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.279972,
+     "lng": -157.829683
+    }
    },
    {
     "id": "IV-11",
@@ -3444,7 +3580,11 @@
     "geo": "book",
     "page": "p1-78",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.279695,
+     "lng": -157.82948
+    }
    },
    {
     "id": "IV-12",
@@ -3480,7 +3620,11 @@
     "lng": -157.828204,
     "geo": "book",
     "page": "p1-79",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.278145,
+     "lng": -157.827967
+    }
    },
    {
     "id": "IV-13",
@@ -3541,7 +3685,7 @@
      },
      {
       "kind": "p",
-      "text": "• Waikīkī Galleria Tower • Waikīkī Shopping Plaza, which has multi-level stores and restaurants • Waikīkī Business Plaza, which houses Top of Waikīkī, a revolving restaurant, on its 21st floor."
+      "text": "• Waikīkī Galleria Tower • Waikīkī Shopping Plaza, which has multi-level stores and restaurants • Waikīkī Business Plaza, which once housed Top of Waikīkī, a revolving restaurant, on its 21st floor."
      }
     ],
     "photos": [
@@ -3557,7 +3701,11 @@
     "geo": "book",
     "page": "p1-80",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.277828,
+     "lng": -157.827591
+    }
    },
    {
     "id": "IV-14",
@@ -3607,7 +3755,11 @@
     "geo": "book",
     "page": "p1-81",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.277828,
+     "lng": -157.827591
+    }
    },
    {
     "id": "IV-15",
@@ -3637,7 +3789,11 @@
     "geo": "book",
     "page": "p1-81",
     "radius": 63,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.277828,
+     "lng": -157.827591
+    }
    },
    {
     "id": "IV-16",
@@ -3663,7 +3819,11 @@
     "geo": "book",
     "page": "p1-82",
     "radius": 59,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.277828,
+     "lng": -157.827591
+    }
    },
    {
     "id": "IV-17",
@@ -3680,7 +3840,7 @@
      },
      {
       "kind": "p",
-      "text": "Federated Department Stores, which own Macy’s and Bloomingdale’s, took over the Liberty House chain of Department Stores in 2001. This department store has another interesting bit of history to its name change. It was founded in downtown Honolulu as Hackfeld’s Dry Goods in 1849; however, in 1918, during World War I, its Germanic name underwent a change to the patriotic sounding Liberty House. Heinrich Hackfeld was a German sea captain who settled in Hawai‘i. Hackfeld was one of the founding partners of American Factors, today known as Amfac, Inc., the Biggest of Hawai‘i’s “Big Five” companies."
+      "text": "Federated Department Stores (now Macy’s, Inc.), which owns Macy’s and Bloomingdale’s, took over the Liberty House chain of Department Stores in 2001. This department store has another interesting bit of history to its name change. It was founded in downtown Honolulu as Hackfeld’s Dry Goods in 1849; however, in 1918, during World War I, its Germanic name underwent a change to the patriotic sounding Liberty House. Heinrich Hackfeld was a German sea captain who settled in Hawai‘i. Hackfeld was one of the founding partners of American Factors, later known as Amfac, Inc., the Biggest of Hawai‘i’s “Big Five” companies."
      }
     ],
     "photos": [
@@ -3700,7 +3860,11 @@
     "lng": -157.827322,
     "geo": "book",
     "page": "p1-82",
-    "radius": 69
+    "radius": 69,
+    "line": {
+     "lat": 21.277814,
+     "lng": -157.827575
+    }
    },
    {
     "id": "IV-18",
@@ -3741,7 +3905,11 @@
     "lng": -157.826467,
     "geo": "book",
     "page": "p1-83",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.277275,
+     "lng": -157.826979
+    }
    },
    {
     "id": "IV-19",
@@ -3758,7 +3926,11 @@
     "lng": -157.826057,
     "geo": "book",
     "page": "p1-88",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.27716,
+     "lng": -157.826861
+    }
    },
    {
     "id": "IV-20",
@@ -3815,7 +3987,11 @@
     "geo": "book",
     "page": "p1-84",
     "radius": 61,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.27716,
+     "lng": -157.826861
+    }
    },
    {
     "id": "IV-22",
@@ -3868,7 +4044,7 @@
      },
      {
       "kind": "p",
-      "text": "For years, there was a plaque on the almost 100-year-old Indian Banyan tree that stated that Robert Louis Stevenson did much of his writing there, under the tree. However, this tree and Stevenson never met: the tree was planted in 1904 and Stevenson died in Samoa in 1894! This Banyan tree, over 75 feet tall and 150 feet across, is listed on Hawai‘i‘s Rare and Exceptional Tree list, giving it protection under state law."
+      "text": "This Banyan tree, over 75 feet tall and 150 feet across, is listed on Hawai‘i‘s Rare and Exceptional Tree list, giving it protection under state law."
      }
     ],
     "photos": [],
@@ -3876,7 +4052,11 @@
     "lng": -157.826578,
     "geo": "book",
     "page": "p1-84",
-    "radius": 58
+    "radius": 58,
+    "line": {
+     "lat": 21.276658,
+     "lng": -157.826327
+    }
    },
    {
     "id": "IV-23",
@@ -3905,7 +4085,7 @@
      },
      {
       "kind": "p",
-      "text": "The hotel lobby and second floor complete the Hawaiian connection with fascinating old photos. Be sure to visit the Ho‘okela Hawaiian Heritage and Culture Center on the 2nd Floor, Diamond Head Tower (Ho‘okela means ‘excellence’). Monday through Friday 8 to 3. This the place where you will experience true Hawaiian culture."
+      "text": "The hotel lobby and second floor complete the Hawaiian connection with fascinating old photos."
      },
      {
       "kind": "direction",
@@ -3918,7 +4098,11 @@
     "geo": "book",
     "page": "p1-86",
     "radius": 62,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.275712,
+     "lng": -157.825297
+    }
    },
    {
     "id": "IV-24",
@@ -3936,7 +4120,11 @@
     "geo": "book",
     "page": "p1-87",
     "radius": 57,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.275712,
+     "lng": -157.825297
+    }
    },
    {
     "id": "IV-25",
@@ -4019,7 +4207,11 @@
     "lng": -157.82553,
     "geo": "book",
     "page": "p1-87",
-    "radius": 58
+    "radius": 58,
+    "line": {
+     "lat": 21.275665,
+     "lng": -157.825281
+    }
    },
    {
     "id": "IV-26",
@@ -4048,7 +4240,11 @@
     "lng": -157.825145,
     "geo": "book",
     "page": "p1-88",
-    "radius": 61
+    "radius": 61,
+    "line": {
+     "lat": 21.275298,
+     "lng": -157.824902
+    }
    },
    {
     "id": "IV-27",
@@ -4085,11 +4281,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.2746,
-    "lng": -157.823903,
+    "lat": 21.274416,
+    "lng": -157.824284,
     "geo": "book",
     "page": "p1-88",
-    "radius": 74
+    "radius": 60
    },
    {
     "id": "IV-28",
@@ -4138,7 +4334,7 @@
      },
      {
       "kind": "p",
-      "text": "Across Kalākaua Avenue, behind the store fronts, sits St. Augustine Church and a related museum."
+      "text": "Across Kalākaua Avenue, behind the store fronts, sits St. Augustine Church and a related museum (check if open)."
      }
     ],
     "photos": [
@@ -4153,7 +4349,11 @@
     "lng": -157.824083,
     "geo": "book",
     "page": "p1-89",
-    "radius": 69
+    "radius": 69,
+    "line": {
+     "lat": 21.273431,
+     "lng": -157.823786
+    }
    },
    {
     "id": "IV-29",
@@ -4420,7 +4620,11 @@
     "lng": -157.826065,
     "geo": "book",
     "page": "p2-4",
-    "radius": 55
+    "radius": 55,
+    "line": {
+     "lat": 21.276892,
+     "lng": -157.825927
+    }
    },
    {
     "id": "V-02",
@@ -4453,7 +4657,11 @@
     "lng": -157.825607,
     "geo": "book",
     "page": "p2-4",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.277047,
+     "lng": -157.825407
+    }
    },
    {
     "id": "V-03",
@@ -4474,7 +4682,11 @@
     "lng": -157.825346,
     "geo": "book",
     "page": "p2-5",
-    "radius": 56
+    "radius": 56,
+    "line": {
+     "lat": 21.276968,
+     "lng": -157.825473
+    }
    },
    {
     "id": "V-04",
@@ -4496,7 +4708,11 @@
     "geo": "book",
     "page": "p2-5",
     "radius": 66,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.277345,
+     "lng": -157.824994
+    }
    },
    {
     "id": "V-05",
@@ -4583,7 +4799,11 @@
     "lng": -157.82464,
     "geo": "book",
     "page": "p2-5",
-    "radius": 49
+    "radius": 49,
+    "line": {
+     "lat": 21.277551,
+     "lng": -157.824713
+    }
    },
    {
     "id": "V-06",
@@ -4630,7 +4850,11 @@
     "geo": "book",
     "page": "p2-7",
     "radius": 63,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.278565,
+     "lng": -157.823742
+    }
    },
    {
     "id": "V-07",
@@ -4739,7 +4963,11 @@
     "lng": -157.822378,
     "geo": "book",
     "page": "p2-10",
-    "radius": 49
+    "radius": 49,
+    "line": {
+     "lat": 21.277121,
+     "lng": -157.822226
+    }
    },
    {
     "id": "V-09",
@@ -4761,7 +4989,11 @@
     "lng": -157.821357,
     "geo": "book",
     "page": "p2-10",
-    "radius": 54
+    "radius": 54,
+    "line": {
+     "lat": 21.276503,
+     "lng": -157.82119
+    }
    },
    {
     "id": "V-10",
@@ -4791,7 +5023,7 @@
      },
      {
       "kind": "p",
-      "text": "Upon subdivision of the ‘Āinahau land, the grass thatched houses on the property were to be destroyed. Fortunately, Rachel Payne of the Salvation Army noticed a newspaper advertisement offering the grass houses located on the property for sale. One of the grass houses was purchased by James Bergstrom who donated it to the Salvation Army, and had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day. That grass shack is said to be the “Little Grass Shack” where Stevenson lived, wrote, and worked, and, perhaps, even read to Princess Ka‘iulani. At least, an authentic grass shack has been preserved! The interior posts of the hut are made of ‘Ōhi‘a wood, a unique tree, found only in Hawai‘i and nowhere else. The thatch was originally of native pili grasses but has been replaced by the more available exotic (non-native) broom grass. (If this interests you, be sure to walk in Mānoa Valley, Walk X.)"
+      "text": "Upon subdivision of the ‘Āinahau land, the grass thatched houses on the property were to be destroyed. Fortunately, Rachel Payne of the Salvation Army noticed a newspaper advertisement offering the grass houses located on the property for sale. One of the grass houses was purchased by James Bergstrom who donated it to the Salvation Army, and had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today. That grass shack is said to be the “Little Grass Shack” where Stevenson lived, wrote, and worked, and, perhaps, even read to Princess Ka‘iulani. At least, an authentic grass shack has been preserved! The interior posts of the hut are made of ‘Ōhi‘a wood, a unique tree, found only in Hawai‘i and nowhere else. The thatch was originally of native pili grasses but has been replaced by the more available exotic (non-native) broom grass. (If this interests you, be sure to walk in Mānoa Valley, Walk X.)"
      },
      {
       "kind": "direction",
@@ -4878,7 +5110,11 @@
     "lng": -157.819981,
     "geo": "book",
     "page": "p2-12",
-    "radius": 46
+    "radius": 46,
+    "line": {
+     "lat": 21.276525,
+     "lng": -157.819889
+    }
    },
    {
     "id": "V-13",
@@ -4911,7 +5147,11 @@
     "lng": -157.819338,
     "geo": "book",
     "page": "p2-12",
-    "radius": 45
+    "radius": 45,
+    "line": {
+     "lat": 21.275989,
+     "lng": -157.819255
+    }
    },
    {
     "id": "V-14",
@@ -4952,7 +5192,7 @@
      },
      {
       "kind": "caption",
-      "text": "The Towers of Lili‘uokalani Gardens are modeled after the royal kāhili. These kāhili are on display at Ho‘okela at the Hyatt Regency (stop 13). The photo is of Princess Bernice Bishop Pauahi."
+      "text": "The Towers of Lili‘uokalani Gardens are modeled after the royal kāhili. The photo is of Princess Bernice Bishop Pauahi."
      },
      {
       "kind": "caption",
@@ -4984,7 +5224,7 @@
       "file": "p2-13-167.jpg",
       "w": 375,
       "h": 561,
-      "caption": "The Towers of Lili‘uokalani Gardens are modeled after the royal kāhili. These kāhili are on display at Ho‘okela at the Hyatt Regency (stop 13). The photo is of Princess Bernice Bishop Pauahi."
+      "caption": "The Towers of Lili‘uokalani Gardens are modeled after the royal kāhili. The photo is of Princess Bernice Bishop Pauahi."
      }
     ],
     "lat": 21.274102,
@@ -5016,7 +5256,11 @@
     "geo": "book",
     "page": "p2-13",
     "radius": 59,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.272537,
+     "lng": -157.822617
+    }
    },
    {
     "id": "V-17",
@@ -5068,7 +5312,11 @@
     "lng": -157.821587,
     "geo": "book",
     "page": "p2-14",
-    "radius": 58
+    "radius": 58,
+    "line": {
+     "lat": 21.275024,
+     "lng": -157.821824
+    }
    },
    {
     "id": "V-19",
@@ -5090,7 +5338,7 @@
      },
      {
       "kind": "p",
-      "text": "The Pualeilani (‘heavenly flower lei’) Atrium of the Hyatt Regency is particularly restful with its massive waterfalls and plants. If you have time to spare (if not, please do come back), visit the Ho‘okela Hawaiian Heritage and Culture Center on the 2nd Floor, Diamond Head Tower (Ho‘okela means ‘excellence’.) Monday through Friday 8 to 3. This the place where you will experience true Hawaiian culture."
+      "text": "The Pualeilani (‘heavenly flower lei’) Atrium of the Hyatt Regency is particularly restful with its massive waterfalls and plants."
      },
      {
       "kind": "p",
@@ -5110,7 +5358,11 @@
     "lng": -157.824068,
     "geo": "book",
     "page": "p2-15",
-    "radius": 69
+    "radius": 69,
+    "line": {
+     "lat": 21.273829,
+     "lng": -157.823916
+    }
    },
    {
     "id": "V-20",
@@ -5274,7 +5526,11 @@
     "lng": -157.822578,
     "geo": "book",
     "page": "p2-18",
-    "radius": 55
+    "radius": 55,
+    "line": {
+     "lat": 21.27177,
+     "lng": -157.822683
+    }
    },
    {
     "id": "VI-02",
@@ -5432,7 +5688,11 @@
     "lng": -157.819649,
     "geo": "book",
     "page": "p2-20",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.266073,
+     "lng": -157.819421
+    }
    },
    {
     "id": "VI-05",
@@ -5456,7 +5716,11 @@
     "lat": 21.269528,
     "lng": -157.821507,
     "geo": "book",
-    "page": "p2-20"
+    "page": "p2-20",
+    "line": {
+     "lat": 21.269412,
+     "lng": -157.821397
+    }
    },
    {
     "id": "VI-06",
@@ -5496,7 +5760,11 @@
     "lng": -157.820928,
     "geo": "book",
     "page": "p2-22",
-    "radius": 45
+    "radius": 45,
+    "line": {
+     "lat": 21.269499,
+     "lng": -157.821078
+    }
    },
    {
     "id": "VI-07",
@@ -5604,7 +5872,11 @@
     "lat": 21.265912,
     "lng": -157.82063,
     "geo": "book",
-    "page": "p2-24"
+    "page": "p2-24",
+    "line": {
+     "lat": 21.265775,
+     "lng": -157.820612
+    }
    },
    {
     "id": "VI-11",
@@ -5673,7 +5945,11 @@
     "geo": "book",
     "page": "p2-24",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.267272,
+     "lng": -157.818242
+    }
    },
    {
     "id": "VI-12",
@@ -5702,7 +5978,11 @@
     "lng": -157.815444,
     "geo": "book",
     "page": "p2-26",
-    "radius": 52
+    "radius": 52,
+    "line": {
+     "lat": 21.269159,
+     "lng": -157.815588
+    }
    },
    {
     "id": "VI-13",
@@ -5719,7 +5999,11 @@
     "lng": -157.81907,
     "geo": "book",
     "page": "p2-26",
-    "radius": 55
+    "radius": 55,
+    "line": {
+     "lat": 21.269618,
+     "lng": -157.819115
+    }
    },
    {
     "id": "VI-14",
@@ -5914,7 +6198,7 @@
      },
      {
       "kind": "p",
-      "text": "Extending into the water from the end of Kapahulu Avenue is Kapahulu Pier, recently renamed more picturesquely, Queen’s Promenade. A walk to the end of the pier, to the gazebo, is absolutely lovely. Do go!"
+      "text": "Extending into the water from the end of Kapahulu Avenue is Kapahulu Pier, renamed more picturesquely, Queen’s Promenade. A walk to the end of the pier, to the gazebo, is absolutely lovely. Do go!"
      },
      {
       "kind": "p",
@@ -5961,7 +6245,7 @@
      },
      {
       "kind": "p",
-      "text": "Check out Art on the Zoo Fence on Monsarrat Avenue – Saturdays and Sundays, 9am to 3pm. www.artonthezoofencehi.com Art has been on display here since 1953."
+      "text": "Check out Art on the Zoo Fence on Monsarrat Avenue – Saturdays and Sundays, 9am to 3pm. www.artonthezoofence.com Art has been on display here since 1953."
      }
     ],
     "photos": [],
@@ -5969,7 +6253,11 @@
     "lng": -157.822815,
     "geo": "book",
     "page": "p2-31",
-    "radius": 52
+    "radius": 52,
+    "line": {
+     "lat": 21.270676,
+     "lng": -157.822658
+    }
    },
    {
     "id": "VII-03",
@@ -6017,7 +6305,11 @@
     "lng": -157.822616,
     "geo": "book",
     "page": "p2-32",
-    "radius": 61
+    "radius": 61,
+    "line": {
+     "lat": 21.269036,
+     "lng": -157.822961
+    }
    },
    {
     "id": "VII-04",
@@ -6058,7 +6350,11 @@
     "lng": -157.822177,
     "geo": "book",
     "page": "p2-33",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.266508,
+     "lng": -157.822132
+    }
    },
    {
     "id": "VII-05",
@@ -6083,7 +6379,7 @@
      },
      {
       "kind": "p",
-      "text": "The aquarium, which is open every day except Christmas Day, holds over 2,500 organisms and over 420 species of aquatic plant and life forms. The exhibit highlight is that of the endangered Hawaiian Monk Seal, Hō‘ailona, ‘omen or sign,’ as in ‘a sign from the sea.’ In the early 2020s, Hō‘ailona lived in California as scientists studied the monk’s underwater hearing. He returned to the aquarium in 2025. Check the aquarium’s website for exact opening times and dates www.waikikiaquarium.org There is more information about the Hawaiian Monk Seal when you reach Sans Souci Beach (Stop 7 )."
+      "text": "The aquarium, which is open every day except Christmas Day and Honolulu Marathon day, holds over 2,500 organisms and over 420 species of aquatic plant and life forms. The exhibit highlight is that of the endangered Hawaiian Monk Seal, Hō‘ailona, ‘omen or sign,’ as in ‘a sign from the sea.’ In the early 2020s, Hō‘ailona lived in California as scientists studied the monk’s underwater hearing. He returned to the aquarium in 2025. Check the aquarium’s website for exact opening times and dates www.waikikiaquarium.org There is more information about the Hawaiian Monk Seal when you reach Sans Souci Beach (Stop 7 )."
      },
      {
       "kind": "p",
@@ -6103,7 +6399,11 @@
     "lng": -157.821906,
     "geo": "book",
     "page": "p2-34",
-    "radius": 73
+    "radius": 73,
+    "line": {
+     "lat": 21.266002,
+     "lng": -157.821518
+    }
    },
    {
     "id": "VII-06",
@@ -6136,7 +6436,7 @@
      },
      {
       "kind": "p",
-      "text": "The pool itself measures 100 meters by 40 meters, and the structure provided seating for 6,000 spectators. It is in this very pool where Duke Kahanamoku, who went on to win Olympic gold and silver medals in swimming, swam! To this day the Natatorium remains the largest saltwater pool in the United States. Due to its deteriorating condition, the pool portion of the Natatorium was condemned as unfit for use in 1979. It is a National Treasure and will someday be renovated and restored."
+      "text": "The pool itself measures 100 meters by 40 meters, and the structure provided seating for 6,000 spectators. It is in this very pool where Duke Kahanamoku, who went on to win Olympic gold and silver medals in swimming, swam! To this day the Natatorium remains the largest saltwater pool in the United States. Due to its deteriorating condition, the pool portion of the Natatorium was condemned as unfit for use in 1979. It is a National Treasure, and its future is still being decided."
      },
      {
       "kind": "p",
@@ -6245,7 +6545,7 @@
      },
      {
       "kind": "p",
-      "text": "Enjoy the newly installed beach showers!"
+      "text": "Enjoy the beach showers!"
      }
     ],
     "photos": [
@@ -6260,7 +6560,11 @@
     "lng": -157.821894,
     "geo": "book",
     "page": "p2-36",
-    "radius": 47
+    "radius": 47,
+    "line": {
+     "lat": 21.263535,
+     "lng": -157.821736
+    }
    },
    {
     "id": "VII-08",
@@ -6290,7 +6594,11 @@
     "geo": "book",
     "page": "p2-38",
     "radius": 57,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.263591,
+     "lng": -157.821033
+    }
    },
    {
     "id": "VII-09",
@@ -6311,7 +6619,11 @@
     "lng": -157.820786,
     "geo": "book",
     "page": "p2-38",
-    "radius": 58
+    "radius": 58,
+    "line": {
+     "lat": 21.262846,
+     "lng": -157.820489
+    }
    },
    {
     "id": "VII-10",
@@ -6392,7 +6704,11 @@
     "lng": -157.820687,
     "geo": "book",
     "page": "p2-39",
-    "radius": 61
+    "radius": 61,
+    "line": {
+     "lat": 21.262227,
+     "lng": -157.820348
+    }
    },
    {
     "id": "VII-11",
@@ -6428,7 +6744,11 @@
     "lng": -157.820391,
     "geo": "book",
     "page": "p2-40",
-    "radius": 82
+    "radius": 82,
+    "line": {
+     "lat": 21.260958,
+     "lng": -157.81989
+    }
    },
    {
     "id": "VII-12",
@@ -6465,7 +6785,11 @@
     "lng": -157.818105,
     "geo": "book",
     "page": "p2-41",
-    "radius": 62
+    "radius": 62,
+    "line": {
+     "lat": 21.258493,
+     "lng": -157.818004
+    }
    },
    {
     "id": "VII-13",
@@ -6525,7 +6849,11 @@
     "lat": 21.258329,
     "lng": -157.817539,
     "geo": "book",
-    "page": "p2-41"
+    "page": "p2-41",
+    "line": {
+     "lat": 21.258288,
+     "lng": -157.817627
+    }
    },
    {
     "id": "VII-14",
@@ -6563,7 +6891,11 @@
     "lng": -157.816829,
     "geo": "book",
     "page": "p2-42",
-    "radius": 42
+    "radius": 42,
+    "line": {
+     "lat": 21.257568,
+     "lng": -157.816807
+    }
    },
    {
     "id": "VII-15",
@@ -6616,7 +6948,11 @@
     "lng": -157.809657,
     "geo": "book",
     "page": "p2-43",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.255823,
+     "lng": -157.809598
+    }
    },
    {
     "id": "VII-18",
@@ -6641,7 +6977,11 @@
     "lng": -157.806201,
     "geo": "book",
     "page": "p2-43",
-    "radius": 49
+    "radius": 49,
+    "line": {
+     "lat": 21.25542,
+     "lng": -157.80627
+    }
    },
    {
     "id": "VII-19",
@@ -6677,7 +7017,11 @@
     "lng": -157.803718,
     "geo": "book",
     "page": "p2-43",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.256176,
+     "lng": -157.803884
+    }
    },
    {
     "id": "VII-20",
@@ -6694,7 +7038,11 @@
     "lng": -157.817019,
     "geo": "book",
     "page": "p2-44",
-    "radius": 64
+    "radius": 64,
+    "line": {
+     "lat": 21.260472,
+     "lng": -157.817195
+    }
    },
    {
     "id": "VII-21",
@@ -6765,7 +7113,11 @@
     "lng": -157.816113,
     "geo": "book",
     "page": "p2-44",
-    "radius": 68
+    "radius": 68,
+    "line": {
+     "lat": 21.261131,
+     "lng": -157.816418
+    }
    },
    {
     "id": "VII-22",
@@ -6786,7 +7138,11 @@
     "lng": -157.818301,
     "geo": "book",
     "page": "p2-46",
-    "radius": 56
+    "radius": 56,
+    "line": {
+     "lat": 21.261364,
+     "lng": -157.818508
+    }
    },
    {
     "id": "VII-23",
@@ -6814,7 +7170,11 @@
     "lng": -157.816896,
     "geo": "book",
     "page": "p2-46",
-    "radius": 55
+    "radius": 55,
+    "line": {
+     "lat": 21.269371,
+     "lng": -157.816854
+    }
    }
   ]
  },
@@ -6926,7 +7286,11 @@
     "lng": -157.822595,
     "geo": "book",
     "page": "p2-52",
-    "radius": 56
+    "radius": 56,
+    "line": {
+     "lat": 21.271495,
+     "lng": -157.822575
+    }
    },
    {
     "id": "VIII-02",
@@ -6943,7 +7307,11 @@
     "lng": -157.816561,
     "geo": "book",
     "page": "p2-52",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.273279,
+     "lng": -157.816736
+    }
    },
    {
     "id": "VIII-03",
@@ -6985,7 +7353,11 @@
     "lng": -157.816626,
     "geo": "book",
     "page": "p2-52",
-    "radius": 69
+    "radius": 69,
+    "line": {
+     "lat": 21.274095,
+     "lng": -157.816299
+    }
    },
    {
     "id": "VIII-04",
@@ -7030,7 +7402,11 @@
     "lng": -157.816307,
     "geo": "book",
     "page": "p2-53",
-    "radius": 76
+    "radius": 76,
+    "line": {
+     "lat": 21.274736,
+     "lng": -157.815914
+    }
    },
    {
     "id": "VIII-05",
@@ -7071,7 +7447,11 @@
     "lng": -157.814323,
     "geo": "book",
     "page": "p2-53",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.280007,
+     "lng": -157.814103
+    }
    },
    {
     "id": "VIII-07",
@@ -7092,7 +7472,11 @@
     "lng": -157.814863,
     "geo": "book",
     "page": "p2-53",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.281691,
+     "lng": -157.814189
+    }
    },
    {
     "id": "VIII-08",
@@ -7110,7 +7494,11 @@
     "lng": -157.813913,
     "geo": "book",
     "page": "p2-54",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.281062,
+     "lng": -157.814112
+    }
    },
    {
     "id": "VIII-09",
@@ -7128,7 +7516,11 @@
     "geo": "book",
     "page": "p2-54",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.282311,
+     "lng": -157.814053
+    }
    },
    {
     "id": "VIII-10",
@@ -7149,7 +7541,11 @@
     "lng": -157.8142,
     "geo": "book",
     "page": "p2-54",
-    "radius": 75
+    "radius": 75,
+    "line": {
+     "lat": 21.283795,
+     "lng": -157.813749
+    }
    },
    {
     "id": "VIII-11",
@@ -7205,7 +7601,11 @@
     "lng": -157.813044,
     "geo": "book",
     "page": "p2-54",
-    "radius": 79
+    "radius": 79,
+    "line": {
+     "lat": 21.284962,
+     "lng": -157.812768
+    }
    },
    {
     "id": "VIII-12",
@@ -7242,7 +7642,11 @@
     "lng": -157.812713,
     "geo": "book",
     "page": "p2-55",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.287037,
+     "lng": -157.813016
+    }
    },
    {
     "id": "VIII-13",
@@ -7280,7 +7684,11 @@
     "geo": "book",
     "page": "p2-55",
     "radius": 73,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.28911,
+     "lng": -157.812234
+    }
    },
    {
     "id": "VIII-14",
@@ -7325,7 +7733,11 @@
     "lng": -157.810411,
     "geo": "book",
     "page": "p2-55",
-    "radius": 81
+    "radius": 81,
+    "line": {
+     "lat": 21.288593,
+     "lng": -157.810628
+    }
    },
    {
     "id": "VIII-15",
@@ -7355,7 +7767,11 @@
     "geo": "book",
     "page": "p2-56",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.287885,
+     "lng": -157.809141
+    }
    },
    {
     "id": "VIII-16",
@@ -7389,7 +7805,11 @@
     "lng": -157.807162,
     "geo": "book",
     "page": "p2-56",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.287084,
+     "lng": -157.807514
+    }
    },
    {
     "id": "VIII-17",
@@ -7414,7 +7834,11 @@
     "lng": -157.806163,
     "geo": "book",
     "page": "p2-57",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.286198,
+     "lng": -157.805789
+    }
    },
    {
     "id": "VIII-18",
@@ -7442,7 +7866,11 @@
     "lng": -157.801919,
     "geo": "book",
     "page": "p2-57",
-    "radius": 73
+    "radius": 73,
+    "line": {
+     "lat": 21.284127,
+     "lng": -157.801711
+    }
    },
    {
     "id": "VIII-19",
@@ -7471,7 +7899,11 @@
     "lng": -157.80085,
     "geo": "book",
     "page": "p2-58",
-    "radius": 84
+    "radius": 84,
+    "line": {
+     "lat": 21.283563,
+     "lng": -157.800598
+    }
    },
    {
     "id": "VIII-20",
@@ -7480,7 +7912,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The once beautiful golden-age Queen Theater - with optimistic renovation plans afoot - is located on the mauka side of the avenue on the corner of one of the place-named streets, Center Street, between 10th and 13th avenues. The theater opened in 1936 but fell into disuse in the late 1980s."
+      "text": "The once beautiful golden-age Queen Theater - whose future is uncertain - is located on the mauka side of the avenue on the corner of one of the place-named streets, Center Street, between 10th and 13th avenues. The theater opened in 1936 but fell into disuse in the late 1980s."
      },
      {
       "kind": "p",
@@ -7493,7 +7925,11 @@
     "geo": "book",
     "page": "p2-58",
     "radius": 77,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.28315,
+     "lng": -157.79971
+    }
    },
    {
     "id": "VIII-21",
@@ -7526,7 +7962,11 @@
     "geo": "book",
     "page": "p2-58",
     "radius": 72,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.282727,
+     "lng": -157.798876
+    }
    },
    {
     "id": "VIII-22",
@@ -7590,7 +8030,11 @@
     "geo": "book",
     "page": "p2-59",
     "radius": 88,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.281763,
+     "lng": -157.798435
+    }
    },
    {
     "id": "VIII-23",
@@ -7623,7 +8067,11 @@
     "lng": -157.799333,
     "geo": "book",
     "page": "p2-60",
-    "radius": 65
+    "radius": 65,
+    "line": {
+     "lat": 21.278663,
+     "lng": -157.799434
+    }
    },
    {
     "id": "VIII-24",
@@ -7693,7 +8141,11 @@
     "lng": -157.799574,
     "geo": "book",
     "page": "p2-60",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.277764,
+     "lng": -157.798784
+    }
    },
    {
     "id": "VIII-25",
@@ -7801,7 +8253,11 @@
     "lng": -157.802003,
     "geo": "book",
     "page": "p2-62",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.272653,
+     "lng": -157.80141
+    }
    },
    {
     "id": "VIII-29",
@@ -7819,7 +8275,11 @@
     "geo": "book",
     "page": "p2-63",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.272635,
+     "lng": -157.80141
+    }
    },
    {
     "id": "VIII-30",
@@ -7836,7 +8296,11 @@
     "lng": -157.803169,
     "geo": "book",
     "page": "p2-63",
-    "radius": 84
+    "radius": 84,
+    "line": {
+     "lat": 21.270997,
+     "lng": -157.802754
+    }
    },
    {
     "id": "VIII-31",
@@ -7903,7 +8367,11 @@
     "lng": -157.802963,
     "geo": "book",
     "page": "p2-63",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.269497,
+     "lng": -157.803537
+    }
    },
    {
     "id": "VIII-32",
@@ -7937,7 +8405,11 @@
     "geo": "book",
     "page": "p2-64",
     "radius": 53,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.2696,
+     "lng": -157.804782
+    }
    }
   ]
  },
@@ -8099,7 +8571,11 @@
     "lng": -157.816609,
     "geo": "book",
     "page": "p2-68",
-    "radius": 76
+    "radius": 76,
+    "line": {
+     "lat": 21.273929,
+     "lng": -157.81658
+    }
    },
    {
     "id": "IX-03",
@@ -8116,7 +8592,11 @@
     "lng": -157.816198,
     "geo": "book",
     "page": "p2-68",
-    "radius": 68
+    "radius": 68,
+    "line": {
+     "lat": 21.273896,
+     "lng": -157.816324
+    }
    },
    {
     "id": "IX-04",
@@ -8133,7 +8613,11 @@
     "lng": -157.815551,
     "geo": "book",
     "page": "p2-68",
-    "radius": 65
+    "radius": 65,
+    "line": {
+     "lat": 21.274601,
+     "lng": -157.815878
+    }
    },
    {
     "id": "IX-05",
@@ -8165,7 +8649,11 @@
     "lng": -157.816101,
     "geo": "book",
     "page": "p2-68",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.274671,
+     "lng": -157.815897
+    }
    },
    {
     "id": "IX-06",
@@ -8191,7 +8679,11 @@
     "geo": "book",
     "page": "p2-69",
     "radius": 65,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.279077,
+     "lng": -157.813986
+    }
    },
    {
     "id": "IX-07",
@@ -8231,7 +8723,11 @@
     "lng": -157.814837,
     "geo": "book",
     "page": "p2-69",
-    "radius": 67
+    "radius": 67,
+    "line": {
+     "lat": 21.279693,
+     "lng": -157.814606
+    }
    },
    {
     "id": "IX-08",
@@ -8387,7 +8883,11 @@
     "lng": -157.82044,
     "geo": "book",
     "page": "p2-71",
-    "radius": 62
+    "radius": 62,
+    "line": {
+     "lat": 21.288275,
+     "lng": -157.82018
+    }
    },
    {
     "id": "IX-12",
@@ -8420,7 +8920,11 @@
     "geo": "book",
     "page": "p2-72",
     "radius": 64,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.289717,
+     "lng": -157.820535
+    }
    },
    {
     "id": "IX-13",
@@ -8449,7 +8953,11 @@
     "lng": -157.818413,
     "geo": "book",
     "page": "p2-72",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.289905,
+     "lng": -157.818893
+    }
    },
    {
     "id": "IX-14",
@@ -8480,7 +8988,11 @@
     "lng": -157.819322,
     "geo": "book",
     "page": "p2-73",
-    "radius": 75
+    "radius": 75,
+    "line": {
+     "lat": 21.289992,
+     "lng": -157.819093
+    }
    },
    {
     "id": "IX-15",
@@ -8518,7 +9030,11 @@
     "geo": "book",
     "page": "p2-73",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.291419,
+     "lng": -157.820756
+    }
    },
    {
     "id": "IX-16",
@@ -8534,7 +9050,11 @@
     "lat": 21.2918,
     "lng": -157.821637,
     "geo": "book",
-    "page": "p2-74"
+    "page": "p2-74",
+    "line": {
+     "lat": 21.291881,
+     "lng": -157.821561
+    }
    },
    {
     "id": "IX-17",
@@ -8577,7 +9097,11 @@
     "lng": -157.822525,
     "geo": "book",
     "page": "p2-74",
-    "radius": 49
+    "radius": 49,
+    "line": {
+     "lat": 21.292026,
+     "lng": -157.822467
+    }
    },
    {
     "id": "IX-18",
@@ -8637,7 +9161,11 @@
     "lng": -157.824871,
     "geo": "book",
     "page": "p2-74",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.288701,
+     "lng": -157.825058
+    }
    },
    {
     "id": "IX-19",
@@ -8737,7 +9265,11 @@
     "lng": -157.823288,
     "geo": "book",
     "page": "p2-76",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.292618,
+     "lng": -157.8239
+    }
    },
    {
     "id": "IX-21",
@@ -8776,7 +9308,11 @@
     "geo": "book",
     "page": "p2-77",
     "radius": 61,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.293097,
+     "lng": -157.825825
+    }
    },
    {
     "id": "IX-22",
@@ -8813,7 +9349,7 @@
      },
      {
       "kind": "p",
-      "text": "As you leave the parking lot, you will see a bright blue two-story building with a painted rainbow: WAIOLA STORE open every day 12-6. Chances are that there will be a long line for the shave ice."
+      "text": "As you leave the parking lot, you will see a bright blue two-story building with a painted rainbow: WAIOLA STORE (check hours). Chances are that there will be a long line for the shave ice."
      },
      {
       "kind": "p",
@@ -8858,7 +9394,11 @@
     "geo": "book",
     "page": "p2-78",
     "radius": 77,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.294041,
+     "lng": -157.829211
+    }
    },
    {
     "id": "IX-24",
@@ -8876,7 +9416,7 @@
      },
      {
       "kind": "p",
-      "text": "• Hawai‘i Ishizuchi Jinja Shrine (1913), which served the local Japanese who worked in the nearby Mō‘ili‘ili Quarry, reflected in the meaning of its name, ‘Rockhammer.’ (Joel Bradshaw “Midtown Places of Worship”)"
+      "text": "• Hawai‘i Ishizuchi Jinja Shrine served the local Japanese who worked in the nearby Mō‘ili‘ili Quarry from 1963 to 2023. The meaning of its name, Rockhammer, reflects the type of work (Joel Bradshaw “Midtown Places of Worship”)."
      },
      {
       "kind": "direction",
@@ -8888,7 +9428,11 @@
     "lng": -157.828894,
     "geo": "book",
     "page": "p2-78",
-    "radius": 59
+    "radius": 59,
+    "line": {
+     "lat": 21.294501,
+     "lng": -157.829002
+    }
    },
    {
     "id": "IX-25",
@@ -8908,19 +9452,16 @@
       "text": "Continue makai along McCully Street, noticing and admiring the houses and local atmosphere."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-79-254.jpg",
-      "w": 1050,
-      "h": 972,
-      "caption": "This fence tells it all: Mō‘ili‘ili is great!"
-     }
-    ],
+    "photos": [],
     "lat": 21.295213,
     "lng": -157.82997,
     "geo": "book",
     "page": "p2-79",
-    "radius": 70
+    "radius": 70,
+    "line": {
+     "lat": 21.29487,
+     "lng": -157.830101
+    }
    },
    {
     "id": "IX-26",
@@ -8933,16 +9474,47 @@
      },
      {
       "kind": "p",
-      "text": "Even if the mural is no longer up, what was posted is still of great interest."
+      "text": "Even if the mural is no longer up, what was posted is still of great interest:"
+     },
+     {
+      "kind": "p",
+      "text": "The mural sign states:"
+     },
+     {
+      "kind": "p",
+      "text": "The mural is a tribute to much loved Mō‘ili‘ili – the area between ‘Mānoa & Waikīkī’"
+     },
+     {
+      "kind": "p",
+      "text": "The region’s history dates back to ancient times with a legendary battle between Pele’s sister Hi‘iaka, and a lizard mo‘o whom she turned into pebbles ‘ili‘ili."
+     },
+     {
+      "kind": "p",
+      "text": "The area is best known for its underground caverns, kalo cultivation, strong Japanese culture, and once being the center of local sports at Honolulu Stadium."
+     },
+     {
+      "kind": "p",
+      "text": "Thank you FOR YOUR KŌKUA IN KEEPING MŌ‘ILI‘ILI Beautiful."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-79-254.jpg",
+      "w": 1050,
+      "h": 972,
+      "caption": "This fence tells it all: Mō‘ili‘ili is great!"
+     }
+    ],
     "lat": 21.294197,
     "lng": -157.830017,
     "geo": "book",
     "page": "p2-80",
     "radius": 71,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.294335,
+     "lng": -157.830422
+    }
    },
    {
     "id": "IX-27",
@@ -8964,7 +9536,11 @@
     "geo": "book",
     "page": "p2-80",
     "radius": 74,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.294126,
+     "lng": -157.830507
+    }
    },
    {
     "id": "IX-28",
@@ -8977,7 +9553,7 @@
      },
      {
       "kind": "p",
-      "text": "Only 5 more blocks to Kapi‘olani Boulevard, the Ala Wai Canal, and Waikīkī. The street name continue with names of trees and plants: Citron, Date, Fern, and Lime."
+      "text": "Only 5 more blocks to Kapi‘olani Boulevard, the Ala Wai Canal, and Waikīkī. The street names continue with names of trees and plants: Citron, Date, Fern, and Lime."
      }
     ],
     "photos": [],
@@ -8986,7 +9562,11 @@
     "geo": "book",
     "page": "p2-80",
     "radius": 72,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.293305,
+     "lng": -157.830826
+    }
    },
    {
     "id": "IX-29",
@@ -9155,7 +9735,11 @@
     "lng": -157.832782,
     "geo": "book",
     "page": "p3-7",
-    "radius": 71
+    "radius": 71,
+    "line": {
+     "lat": 21.287567,
+     "lng": -157.833149
+    }
    },
    {
     "id": "X-02",
@@ -9172,7 +9756,11 @@
     "lng": -157.832283,
     "geo": "book",
     "page": "p3-7",
-    "radius": 63
+    "radius": 63,
+    "line": {
+     "lat": 21.288983,
+     "lng": -157.832579
+    }
    },
    {
     "id": "X-03",
@@ -9233,7 +9821,11 @@
     "geo": "book",
     "page": "p3-7",
     "radius": 59,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.289497,
+     "lng": -157.832368
+    }
    },
    {
     "id": "X-04",
@@ -9255,7 +9847,11 @@
     "lng": -157.828882,
     "geo": "book",
     "page": "p3-8",
-    "radius": 55
+    "radius": 55,
+    "line": {
+     "lat": 21.292582,
+     "lng": -157.828801
+    }
    },
    {
     "id": "X-05",
@@ -9297,7 +9893,11 @@
     "geo": "book",
     "page": "p3-8",
     "radius": 77,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.294122,
+     "lng": -157.830478
+    }
    },
    {
     "id": "X-06",
@@ -9357,7 +9957,11 @@
     "geo": "book",
     "page": "p3-9",
     "radius": 64,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.296874,
+     "lng": -157.829514
+    }
    },
    {
     "id": "X-07",
@@ -9435,7 +10039,11 @@
     "lng": -157.826945,
     "geo": "book",
     "page": "p3-11",
-    "radius": 63
+    "radius": 63,
+    "line": {
+     "lat": 21.299364,
+     "lng": -157.827174
+    }
    },
    {
     "id": "X-09",
@@ -9457,7 +10065,11 @@
     "geo": "book",
     "page": "p3-11",
     "radius": 64,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.299364,
+     "lng": -157.827174
+    }
    },
    {
     "id": "X-10",
@@ -9475,7 +10087,11 @@
     "geo": "book",
     "page": "p3-11",
     "radius": 62,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.299671,
+     "lng": -157.827644
+    }
    },
    {
     "id": "X-11",
@@ -9493,7 +10109,11 @@
     "geo": "book",
     "page": "p3-11",
     "radius": 66,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.299903,
+     "lng": -157.827996
+    }
    },
    {
     "id": "X-12",
@@ -9519,7 +10139,11 @@
     "geo": "book",
     "page": "p3-11",
     "radius": 64,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.299974,
+     "lng": -157.828103
+    }
    },
    {
     "id": "X-13",
@@ -9537,7 +10161,11 @@
     "geo": "book",
     "page": "p3-12",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.300519,
+     "lng": -157.828916
+    }
    },
    {
     "id": "X-14",
@@ -9563,7 +10191,11 @@
     "geo": "book",
     "page": "p3-11",
     "radius": 71,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.301221,
+     "lng": -157.829949
+    }
    },
    {
     "id": "X-15",
@@ -9589,7 +10221,11 @@
     "geo": "book",
     "page": "p3-12",
     "radius": 73,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.301713,
+     "lng": -157.830671
+    }
    },
    {
     "id": "X-16",
@@ -9607,7 +10243,11 @@
     "geo": "book",
     "page": "p3-12",
     "radius": 71,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.302127,
+     "lng": -157.831296
+    }
    },
    {
     "id": "X-17",
@@ -9625,7 +10265,11 @@
     "geo": "book",
     "page": "p3-12",
     "radius": 75,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.302491,
+     "lng": -157.831869
+    }
    },
    {
     "id": "X-18",
@@ -9662,7 +10306,11 @@
     "lng": -157.833384,
     "geo": "book",
     "page": "p3-12",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.30292,
+     "lng": -157.83268
+    }
    },
    {
     "id": "X-19",
@@ -9718,7 +10366,11 @@
     "lng": -157.832396,
     "geo": "book",
     "page": "p3-13",
-    "radius": 46
+    "radius": 46,
+    "line": {
+     "lat": 21.30306,
+     "lng": -157.832513
+    }
    },
    {
     "id": "X-20",
@@ -9735,7 +10387,11 @@
     "lng": -157.831783,
     "geo": "book",
     "page": "p3-14",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.303572,
+     "lng": -157.831953
+    }
    },
    {
     "id": "X-21",
@@ -9760,7 +10416,11 @@
     "lng": -157.831317,
     "geo": "book",
     "page": "p3-13",
-    "radius": 54
+    "radius": 54,
+    "line": {
+     "lat": 21.303969,
+     "lng": -157.831519
+    }
    },
    {
     "id": "X-22",
@@ -9776,7 +10436,11 @@
     "lat": 21.304271,
     "lng": -157.830946,
     "geo": "book",
-    "page": "p3-13"
+    "page": "p3-13",
+    "line": {
+     "lat": 21.304381,
+     "lng": -157.831057
+    }
    },
    {
     "id": "X-23",
@@ -9805,7 +10469,11 @@
     "lng": -157.830612,
     "geo": "book",
     "page": "p3-13",
-    "radius": 79
+    "radius": 79,
+    "line": {
+     "lat": 21.305001,
+     "lng": -157.8304
+    }
    },
    {
     "id": "X-24",
@@ -9846,7 +10514,11 @@
     "lng": -157.829373,
     "geo": "book",
     "page": "p3-14",
-    "radius": 73
+    "radius": 73,
+    "line": {
+     "lat": 21.305067,
+     "lng": -157.829459
+    }
    },
    {
     "id": "X-25",
@@ -9916,7 +10588,11 @@
     "geo": "book",
     "page": "p3-16",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.305935,
+     "lng": -157.823047
+    }
    },
    {
     "id": "X-27",
@@ -9975,7 +10651,11 @@
     "lng": -157.821277,
     "geo": "book",
     "page": "p3-16",
-    "radius": 77
+    "radius": 77,
+    "line": {
+     "lat": 21.303994,
+     "lng": -157.821677
+    }
    },
    {
     "id": "X-28",
@@ -10053,7 +10733,11 @@
     "lng": -157.819347,
     "geo": "book",
     "page": "p3-17",
-    "radius": 59
+    "radius": 59,
+    "line": {
+     "lat": 21.304912,
+     "lng": -157.819659
+    }
    },
    {
     "id": "X-31",
@@ -10082,7 +10766,11 @@
     "lng": -157.818823,
     "geo": "book",
     "page": "p3-18",
-    "radius": 63
+    "radius": 63,
+    "line": {
+     "lat": 21.305736,
+     "lng": -157.819177
+    }
    },
    {
     "id": "X-32",
@@ -10103,7 +10791,11 @@
     "lng": -157.816841,
     "geo": "book",
     "page": "p3-19",
-    "radius": 62
+    "radius": 62,
+    "line": {
+     "lat": 21.307549,
+     "lng": -157.816613
+    }
    },
    {
     "id": "X-33",
@@ -10151,7 +10843,11 @@
     "lng": -157.815837,
     "geo": "book",
     "page": "p3-19",
-    "radius": 64
+    "radius": 64,
+    "line": {
+     "lat": 21.308837,
+     "lng": -157.815536
+    }
    },
    {
     "id": "X-34",
@@ -10184,7 +10880,11 @@
     "geo": "book",
     "page": "p3-19",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.310147,
+     "lng": -157.814501
+    }
    },
    {
     "id": "X-35",
@@ -10335,12 +11035,7 @@
      },
      {
       "kind": "p",
-      "text": "Mānoa Valley Theater is a half block makai of Mānoa Marketplace on E. Mānoa Road. Mānoa Church was established here – as evidenced by the tombstones, many engraved in Hawaiian –only to be replaced by a theater in 1987. Dating back to 1823, there are only 37 headstones in the cemetery; however, there are over 100 burial plots, some marked with natural features known only to the family. Descendants of the Woolsey family (of Woolsey Poi Factory fame), a local",
-      "aside": true
-     },
-     {
-      "kind": "p",
-      "text": "Hawaiian family, are buried on the makai side of the entrance walkway. The original sign to the factory is still visible on O‘ahu Avenue (Stop 37 ).",
+      "text": "Mānoa Valley Theater is a half block makai of Mānoa Marketplace on E. Mānoa Road. Mānoa Church was established here – as evidenced by the tombstones, many engraved in Hawaiian –only to be replaced by a theater in 1987. Dating back to 1823, there are only 37 headstones in the cemetery; however, there are over 100 burial plots, some marked with natural features known only to the family. Descendants of the Woolsey family (of Woolsey Poi Factory fame), a local Hawaiian family, are buried on the makai side of the entrance walkway. The original sign to the factory is still visible on O‘ahu Avenue (Stop 37 ).",
       "aside": true
      },
      {
@@ -10410,7 +11105,11 @@
     "lng": -157.81413,
     "geo": "book",
     "page": "p3-20",
-    "radius": 74
+    "radius": 74,
+    "line": {
+     "lat": 21.311411,
+     "lng": -157.813686
+    }
    },
    {
     "id": "X-37",
@@ -10463,7 +11162,11 @@
     "geo": "book",
     "page": "p3-23",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.311671,
+     "lng": -157.813581
+    }
    },
    {
     "id": "X-38",
@@ -10473,7 +11176,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "At the ‘Ewa corner of O‘ahu Avenue and Mānoa Road are two interesting small structures long abandoned by a utility company, but recently lovingly restored as housing. These two streets also intersect with Lowrey Avenue, named for Frederick Dwight Lowrey (1885-1970), a local businessman, Director of the Bank of Hawai‘i, Trustee at Punahou School, and Territorial Representative. However, more importantly, this is the area that had an abundance of lo‘i kalo (taro fields)."
+      "text": "At the ‘Ewa corner of O‘ahu Avenue and Mānoa Road are two interesting small structures long abandoned by a utility company, but lovingly restored as housing. These two streets also intersect with Lowrey Avenue, named for Frederick Dwight Lowrey (1885-1970), a local businessman, Director of the Bank of Hawai‘i, Trustee at Punahou School, and Territorial Representative. However, more importantly, this is the area that had an abundance of lo‘i kalo (taro fields)."
      },
      {
       "kind": "p",
@@ -10485,7 +11188,11 @@
     "lng": -157.812941,
     "geo": "book",
     "page": "p3-24",
-    "radius": 56
+    "radius": 56,
+    "line": {
+     "lat": 21.314046,
+     "lng": -157.812645
+    }
    },
    {
     "id": "X-39",
@@ -10503,7 +11210,7 @@
      },
      {
       "kind": "p",
-      "text": "Open Tuesday through Saturday 8 to 1. www.waiolikitchen.com or call 808-744-1619."
+      "text": "Check www.waiolikitchen.com for hours, or call 808-744-1619."
      },
      {
       "kind": "p",
@@ -10575,7 +11282,7 @@
      },
      {
       "kind": "direction",
-      "text": "If you would like to visit Mānoa Falls or Lyon Arboretum (you need a reservation for the Arboretum 808-988-0456 or go to Eventbrite), continue past Mānoa Val-"
+      "text": "If you would like to visit Mānoa Falls or Lyon Arboretum (Arboretum: 808-988-0456), continue past Mānoa Val-"
      },
      {
       "kind": "direction",
@@ -10633,7 +11340,11 @@
     "lng": -157.81262,
     "geo": "book",
     "page": "p3-24",
-    "radius": 63
+    "radius": 63,
+    "line": {
+     "lat": 21.315277,
+     "lng": -157.812844
+    }
    },
    {
     "id": "X-40",
@@ -10742,7 +11453,11 @@
     "geo": "book",
     "page": "p3-28",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.320176,
+     "lng": -157.806103
+    }
    },
    {
     "id": "X-42",
@@ -10751,7 +11466,7 @@
     "blocks": [
      {
       "kind": "direction",
-      "text": "If you would like to visit Mānoa Falls or Lyon Arboretum (you need a reservation for the Arboretum: 808-988-0456 or go to Eventbrite), continue past Mānoa Valley District Park and Mānoa Elementary School for another mile to the street en trance for both Lyon Arboretum and Mānoa Falls."
+      "text": "If you would like to visit Mānoa Falls or Lyon Arboretum (Arboretum: 808-988-0456), continue past Mānoa Valley District Park and Mānoa Elementary School for another mile to the street en trance for both Lyon Arboretum and Mānoa Falls."
      },
      {
       "kind": "p",
@@ -10818,7 +11533,11 @@
     "lng": -157.807121,
     "geo": "book",
     "page": "p3-29",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.320059,
+     "lng": -157.806195
+    }
    },
    {
     "id": "X-43",
@@ -10835,11 +11554,7 @@
      },
      {
       "kind": "p",
-      "text": "It was first established by the Hawaiian Sugar Planters Association as Mānoa Arboretum in 1918. The area was transferred to the University of Hawai‘i in 1953 when it was named for its first director Dr. Harold"
-     },
-     {
-      "kind": "p",
-      "text": "L. Lyon, a plant pathologist who understood and encouraged the importance of history and conservation. The scientists who work there today continue his interests and work to save rare and endangered plants. The average annual rainfall back in this part of the valley is 165 inches – bring a rain poncho!"
+      "text": "It was first established by the Hawaiian Sugar Planters Association as Mānoa Arboretum in 1918. The area was transferred to the University of Hawai‘i in 1953 when it was named for its first director Dr. Harold L. Lyon, a plant pathologist who understood and encouraged the importance of history and conservation. The scientists who work there today continue his interests and work to save rare and endangered plants. The average annual rainfall back in this part of the valley is 165 inches – bring a rain poncho!"
      },
      {
       "kind": "p",
@@ -10951,7 +11666,11 @@
     "geo": "book",
     "page": "p3-30",
     "radius": 60,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.329105,
+     "lng": -157.802405
+    }
    },
    {
     "id": "X-44",
@@ -10965,11 +11684,11 @@
      },
      {
       "kind": "p",
-      "text": "Take a break at our newly renovated Mānoa Marketplace on E. Mānoa Road where you will find stores and restaurants, and a new keiki play structure! Look for our two anchor stores: Longs and Safeway."
+      "text": "Take a break at our Mānoa Marketplace on E. Mānoa Road where you will find stores and restaurants, and a new keiki play structure! Look for our two anchor stores: Longs and Safeway."
      },
      {
       "kind": "p",
-      "text": "Come to our Farmers’ Market of local produce on Tuesdays, Thursdays, and Sundays from 8 to 2."
+      "text": "Come to our Farmers’ Market of local produce on Tuesdays, Thursdays, and Sundays from 7 to 2."
      },
      {
       "kind": "p",
@@ -10994,7 +11713,11 @@
     "geo": "book",
     "page": "p3-32",
     "radius": 88,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.308715,
+     "lng": -157.809806
+    }
    },
    {
     "id": "X-45",
@@ -11011,7 +11734,11 @@
     "lng": -157.810372,
     "geo": "book",
     "page": "p3-33",
-    "radius": 77
+    "radius": 77,
+    "line": {
+     "lat": 21.307231,
+     "lng": -157.810123
+    }
    },
    {
     "id": "X-46",
@@ -11032,7 +11759,11 @@
     "lng": -157.811151,
     "geo": "book",
     "page": "p3-33",
-    "radius": 77
+    "radius": 77,
+    "line": {
+     "lat": 21.306735,
+     "lng": -157.810975
+    }
    },
    {
     "id": "X-47",
@@ -11078,7 +11809,11 @@
     "lng": -157.811522,
     "geo": "book",
     "page": "p3-33",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.306507,
+     "lng": -157.81162
+    }
    },
    {
     "id": "X-48",
@@ -11095,7 +11830,11 @@
     "lng": -157.812212,
     "geo": "book",
     "page": "p3-34",
-    "radius": 69
+    "radius": 69,
+    "line": {
+     "lat": 21.306746,
+     "lng": -157.81237
+    }
    },
    {
     "id": "X-49",
@@ -11128,7 +11867,11 @@
     "lng": -157.813784,
     "geo": "book",
     "page": "p3-34",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.307877,
+     "lng": -157.81395
+    }
    },
    {
     "id": "X-50",
@@ -11161,7 +11904,11 @@
     "lng": -157.816398,
     "geo": "book",
     "page": "p3-34",
-    "radius": 86
+    "radius": 86,
+    "line": {
+     "lat": 21.30715,
+     "lng": -157.816915
+    }
    },
    {
     "id": "X-51",
@@ -11174,7 +11921,7 @@
      },
      {
       "kind": "p",
-      "text": "Kamānele Park is most interesting archeologically: a heiau entwined with the Banyan tree has recently been revealed. It is lovingly cared for by Mālama Mānoa, Outdoor Circle, OASES, and friends."
+      "text": "Kamānele Park is most interesting archeologically: a heiau entwined with the Banyan tree has been revealed. It is lovingly cared for by Mālama Mānoa, Outdoor Circle, OASES, and friends."
      },
      {
       "kind": "direction",
@@ -11187,7 +11934,11 @@
     "geo": "book",
     "page": "p3-34",
     "radius": 79,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.303427,
+     "lng": -157.81915
+    }
    },
    {
     "id": "X-52",
@@ -11227,7 +11978,11 @@
     "lng": -157.819937,
     "geo": "book",
     "page": "p3-35",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.301685,
+     "lng": -157.820091
+    }
    }
   ]
  },
@@ -11335,7 +12090,11 @@
     "lng": -157.83227,
     "geo": "book",
     "page": "p3-40",
-    "radius": 65
+    "radius": 65,
+    "line": {
+     "lat": 21.288649,
+     "lng": -157.8326
+    }
    },
    {
     "id": "XI-03",
@@ -11419,7 +12178,11 @@
     "geo": "book",
     "page": "p3-40",
     "radius": 80,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.294167,
+     "lng": -157.830517
+    }
    },
    {
     "id": "XI-05",
@@ -11511,7 +12274,11 @@
     "lng": -157.828356,
     "geo": "book",
     "page": "p3-41",
-    "radius": 49
+    "radius": 49,
+    "line": {
+     "lat": 21.298552,
+     "lng": -157.828309
+    }
    },
    {
     "id": "XI-07",
@@ -11556,7 +12323,11 @@
     "lng": -157.820971,
     "geo": "book",
     "page": "p3-42",
-    "radius": 59
+    "radius": 59,
+    "line": {
+     "lat": 21.296758,
+     "lng": -157.82082
+    }
    },
    {
     "id": "XI-08",
@@ -11604,7 +12375,11 @@
     "lng": -157.821787,
     "geo": "book",
     "page": "p3-43",
-    "radius": 58
+    "radius": 58,
+    "line": {
+     "lat": 21.297542,
+     "lng": -157.821509
+    }
    },
    {
     "id": "XI-09",
@@ -11638,7 +12413,11 @@
     "lng": -157.821695,
     "geo": "book",
     "page": "p3-44",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.29903,
+     "lng": -157.821436
+    }
    },
    {
     "id": "XI-10",
@@ -11693,7 +12472,11 @@
     "geo": "book",
     "page": "p3-45",
     "radius": 59,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.299166,
+     "lng": -157.820771
+    }
    },
    {
     "id": "XI-11",
@@ -11734,7 +12517,11 @@
     "lng": -157.820789,
     "geo": "book",
     "page": "p3-45",
-    "radius": 59
+    "radius": 59,
+    "line": {
+     "lat": 21.299667,
+     "lng": -157.820501
+    }
    },
    {
     "id": "XI-12",
@@ -11786,7 +12573,11 @@
     "lng": -157.819099,
     "geo": "book",
     "page": "p3-46",
-    "radius": 54
+    "radius": 54,
+    "line": {
+     "lat": 21.299916,
+     "lng": -157.819307
+    }
    },
    {
     "id": "XI-13",
@@ -11811,7 +12602,11 @@
     "lng": -157.819253,
     "geo": "book",
     "page": "p3-47",
-    "radius": 62
+    "radius": 62,
+    "line": {
+     "lat": 21.300288,
+     "lng": -157.819247
+    }
    },
    {
     "id": "XI-14",
@@ -11828,7 +12623,11 @@
     "lng": -157.818447,
     "geo": "book",
     "page": "p3-47",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.299984,
+     "lng": -157.818397
+    }
    },
    {
     "id": "XI-15",
@@ -11868,7 +12667,11 @@
     "lng": -157.818545,
     "geo": "book",
     "page": "p3-47",
-    "radius": 72
+    "radius": 72,
+    "line": {
+     "lat": 21.300276,
+     "lng": -157.818899
+    }
    },
    {
     "id": "XI-16",
@@ -11910,7 +12713,11 @@
     "lng": -157.817654,
     "geo": "book",
     "page": "p3-48",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.299982,
+     "lng": -157.817619
+    }
    },
    {
     "id": "XI-18",
@@ -11956,7 +12763,11 @@
     "lng": -157.817577,
     "geo": "book",
     "page": "p3-48",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.299965,
+     "lng": -157.817581
+    }
    },
    {
     "id": "XI-19",
@@ -11993,7 +12804,11 @@
     "lng": -157.816758,
     "geo": "book",
     "page": "p3-49",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.298757,
+     "lng": -157.816242
+    }
    },
    {
     "id": "XI-20",
@@ -12029,7 +12844,11 @@
     "lng": -157.816288,
     "geo": "book",
     "page": "p3-49",
-    "radius": 64
+    "radius": 64,
+    "line": {
+     "lat": 21.300733,
+     "lng": -157.815954
+    }
    },
    {
     "id": "XI-21",
@@ -12062,7 +12881,11 @@
     "lng": -157.815647,
     "geo": "book",
     "page": "p3-50",
-    "radius": 58
+    "radius": 58,
+    "line": {
+     "lat": 21.300852,
+     "lng": -157.815919
+    }
    },
    {
     "id": "XI-22",
@@ -12138,7 +12961,11 @@
     "geo": "book",
     "page": "p3-50",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.302731,
+     "lng": -157.815655
+    }
    },
    {
     "id": "XI-23",
@@ -12187,7 +13014,11 @@
     "lng": -157.814394,
     "geo": "book",
     "page": "p3-51",
-    "radius": 79
+    "radius": 79,
+    "line": {
+     "lat": 21.30331,
+     "lng": -157.813959
+    }
    },
    {
     "id": "XI-24",
@@ -12208,7 +13039,11 @@
     "lng": -157.815229,
     "geo": "book",
     "page": "p3-52",
-    "radius": 70
+    "radius": 70,
+    "line": {
+     "lat": 21.302155,
+     "lng": -157.815598
+    }
    },
    {
     "id": "XI-25",
@@ -12259,7 +13094,11 @@
     "lng": -157.815212,
     "geo": "book",
     "page": "p3-52",
-    "radius": 87
+    "radius": 87,
+    "line": {
+     "lat": 21.301028,
+     "lng": -157.814657
+    }
    },
    {
     "id": "XI-26",
@@ -12345,7 +13184,11 @@
     "lng": -157.814195,
     "geo": "book",
     "page": "p3-53",
-    "radius": 70
+    "radius": 70,
+    "line": {
+     "lat": 21.299446,
+     "lng": -157.814591
+    }
    },
    {
     "id": "XI-28",
@@ -12362,7 +13205,11 @@
     "lng": -157.815106,
     "geo": "book",
     "page": "p3-54",
-    "radius": 80
+    "radius": 80,
+    "line": {
+     "lat": 21.299355,
+     "lng": -157.814646
+    }
    },
    {
     "id": "XI-29",
@@ -12398,7 +13245,11 @@
     "lng": -157.814979,
     "geo": "book",
     "page": "p3-54",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.298781,
+     "lng": -157.815105
+    }
    },
    {
     "id": "XI-30",
@@ -12415,7 +13266,11 @@
     "lng": -157.815953,
     "geo": "book",
     "page": "p3-56",
-    "radius": 48
+    "radius": 48,
+    "line": {
+     "lat": 21.298569,
+     "lng": -157.815953
+    }
    },
    {
     "id": "XI-31",
@@ -12436,7 +13291,11 @@
     "lng": -157.81642,
     "geo": "book",
     "page": "p3-56",
-    "radius": 82
+    "radius": 82,
+    "line": {
+     "lat": 21.298545,
+     "lng": -157.816237
+    }
    },
    {
     "id": "XI-32",
@@ -12507,7 +13366,11 @@
     "lng": -157.815594,
     "geo": "book",
     "page": "p3-56",
-    "radius": 54
+    "radius": 54,
+    "line": {
+     "lat": 21.296351,
+     "lng": -157.815639
+    }
    },
    {
     "id": "XI-34",
@@ -12528,7 +13391,11 @@
     "lng": -157.817738,
     "geo": "book",
     "page": "p3-56",
-    "radius": 66
+    "radius": 66,
+    "line": {
+     "lat": 21.296673,
+     "lng": -157.817769
+    }
    },
    {
     "id": "XI-35",
@@ -12550,7 +13417,11 @@
     "geo": "book",
     "page": "p3-57",
     "radius": 60,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.296711,
+     "lng": -157.818236
+    }
    },
    {
     "id": "XI-36",
@@ -12584,7 +13455,11 @@
     "lng": -157.81883,
     "geo": "book",
     "page": "p3-57",
-    "radius": 76
+    "radius": 76,
+    "line": {
+     "lat": 21.297329,
+     "lng": -157.818398
+    }
    },
    {
     "id": "XI-38",
@@ -12609,7 +13484,11 @@
     "lng": -157.81774,
     "geo": "book",
     "page": "p3-57",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.297614,
+     "lng": -157.818364
+    }
    },
    {
     "id": "XI-39",
@@ -12645,7 +13524,11 @@
     "lng": -157.819134,
     "geo": "book",
     "page": "p3-57",
-    "radius": 54
+    "radius": 54,
+    "line": {
+     "lat": 21.298647,
+     "lng": -157.818915
+    }
    },
    {
     "id": "XI-40",
@@ -12670,7 +13553,11 @@
     "lng": -157.818747,
     "geo": "book",
     "page": "p3-58",
-    "radius": 59
+    "radius": 59,
+    "line": {
+     "lat": 21.298794,
+     "lng": -157.818942
+    }
    },
    {
     "id": "XI-41",
@@ -12691,7 +13578,11 @@
     "lng": -157.819608,
     "geo": "book",
     "page": "p3-58",
-    "radius": 46
+    "radius": 46,
+    "line": {
+     "lat": 21.299273,
+     "lng": -157.819613
+    }
    },
    {
     "id": "XI-42",
@@ -12712,7 +13603,11 @@
     "lng": -157.819786,
     "geo": "book",
     "page": "p3-58",
-    "radius": 60
+    "radius": 60,
+    "line": {
+     "lat": 21.298698,
+     "lng": -157.820073
+    }
    },
    {
     "id": "XI-43",
@@ -12734,7 +13629,11 @@
     "geo": "book",
     "page": "p3-58",
     "radius": 80,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.298465,
+     "lng": -157.820105
+    }
    },
    {
     "id": "XI-44",
@@ -12779,7 +13678,11 @@
     "lng": -157.820104,
     "geo": "book",
     "page": "p3-58",
-    "radius": 68
+    "radius": 68,
+    "line": {
+     "lat": 21.297577,
+     "lng": -157.820091
+    }
    },
    {
     "id": "XI-45",
@@ -12823,7 +13726,11 @@
     "lng": -157.820787,
     "geo": "book",
     "page": "p3-59",
-    "radius": 53
+    "radius": 53,
+    "line": {
+     "lat": 21.296706,
+     "lng": -157.820726
+    }
    }
   ]
  },
@@ -12955,7 +13862,11 @@
     "geo": "book",
     "page": "p3-64",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.273976,
+     "lng": -157.816375
+    }
    },
    {
     "id": "XII-03",
@@ -12990,7 +13901,11 @@
     "lng": -157.816287,
     "geo": "book",
     "page": "p3-64",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.273902,
+     "lng": -157.816369
+    }
    },
    {
     "id": "XII-04",
@@ -13015,7 +13930,11 @@
     "lng": -157.816887,
     "geo": "book",
     "page": "p3-65",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.274181,
+     "lng": -157.816249
+    }
    },
    {
     "id": "XII-05",
@@ -13032,7 +13951,11 @@
     "lng": -157.815507,
     "geo": "book",
     "page": "p3-65",
-    "radius": 65
+    "radius": 65,
+    "line": {
+     "lat": 21.274774,
+     "lng": -157.81583
+    }
    },
    {
     "id": "XII-06",
@@ -13081,7 +14004,11 @@
     "lng": -157.816037,
     "geo": "book",
     "page": "p3-65",
-    "radius": 61
+    "radius": 61,
+    "line": {
+     "lat": 21.2749,
+     "lng": -157.815812
+    }
    },
    {
     "id": "XII-07",
@@ -13100,7 +14027,11 @@
     "geo": "book",
     "page": "p3-66",
     "radius": 65,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.27908,
+     "lng": -157.814003
+    }
    },
    {
     "id": "XII-08",
@@ -13121,7 +14052,11 @@
     "lng": -157.814152,
     "geo": "book",
     "page": "p3-66",
-    "radius": 41
+    "radius": 41,
+    "line": {
+     "lat": 21.279702,
+     "lng": -157.814055
+    }
    },
    {
     "id": "XII-09",
@@ -13138,7 +14073,11 @@
     "lng": -157.813922,
     "geo": "book",
     "page": "p3-66",
-    "radius": 50
+    "radius": 50,
+    "line": {
+     "lat": 21.281036,
+     "lng": -157.8141
+    }
    },
    {
     "id": "XII-10",
@@ -13159,7 +14098,11 @@
     "lng": -157.814831,
     "geo": "book",
     "page": "p3-66",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.281571,
+     "lng": -157.814198
+    }
    },
    {
     "id": "XII-11",
@@ -13176,7 +14119,11 @@
     "lng": -157.814295,
     "geo": "book",
     "page": "p3-66",
-    "radius": 78
+    "radius": 78,
+    "line": {
+     "lat": 21.283291,
+     "lng": -157.813836
+    }
    },
    {
     "id": "XII-12",
@@ -13199,7 +14146,11 @@
     "geo": "book",
     "page": "p3-66",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.283291,
+     "lng": -157.813836
+    }
    },
    {
     "id": "XII-13",
@@ -13243,7 +14194,11 @@
     "lng": -157.813149,
     "geo": "book",
     "page": "p3-66",
-    "radius": 62
+    "radius": 62,
+    "line": {
+     "lat": 21.284976,
+     "lng": -157.813432
+    }
    },
    {
     "id": "XII-14",
@@ -13308,7 +14263,11 @@
     "geo": "book",
     "page": "p3-67",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.289097,
+     "lng": -157.8113
+    }
    },
    {
     "id": "XII-15",
@@ -13333,7 +14292,11 @@
     "lng": -157.810615,
     "geo": "book",
     "page": "p3-68",
-    "radius": 63
+    "radius": 63,
+    "line": {
+     "lat": 21.289671,
+     "lng": -157.81092
+    }
    },
    {
     "id": "XII-16",
@@ -13379,7 +14342,11 @@
     "lng": -157.810809,
     "geo": "book",
     "page": "p3-68",
-    "radius": 64
+    "radius": 64,
+    "line": {
+     "lat": 21.291677,
+     "lng": -157.810534
+    }
    },
    {
     "id": "XII-18",
@@ -13481,7 +14448,11 @@
     "lng": -157.812259,
     "geo": "book",
     "page": "p3-68",
-    "radius": 71
+    "radius": 71,
+    "line": {
+     "lat": 21.2956,
+     "lng": -157.812123
+    }
    },
    {
     "id": "XII-19",
@@ -13503,7 +14474,11 @@
     "geo": "book",
     "page": "p3-71",
     "radius": 67,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.295891,
+     "lng": -157.812849
+    }
    },
    {
     "id": "XII-20",
@@ -13634,7 +14609,11 @@
     "lng": -157.814295,
     "geo": "book",
     "page": "p3-71",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.296072,
+     "lng": -157.814151
+    }
    },
    {
     "id": "XII-22",
@@ -13658,7 +14637,11 @@
     "lng": -157.816041,
     "geo": "book",
     "page": "p3-73",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.293613,
+     "lng": -157.815569
+    }
    },
    {
     "id": "XII-23",
@@ -13703,12 +14686,16 @@
     "lng": -157.817006,
     "geo": "book",
     "page": "p3-74",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.294719,
+     "lng": -157.816541
+    }
    },
    {
     "id": "XII-24",
     "n": 24,
-    "title": "Stan Sheriff Center/ SimpliFi Arena",
+    "title": "Stan Sheriff Center/ Bankoh Arena",
     "blocks": [
      {
       "kind": "p",
@@ -13716,7 +14703,7 @@
      },
      {
       "kind": "direction",
-      "text": "Continue to walk around and through the ground floor to Lower Campus Road. But before exiting the building, go up the flight of stairs to SimpliFi Arena to see some interesting works of art, especially the sculptures:"
+      "text": "Continue to walk around and through the ground floor to Lower Campus Road. But before exiting the building, go up the flight of stairs to Bankoh Arena to see some interesting works of art, especially the sculptures:"
      },
      {
       "kind": "p",
@@ -13732,7 +14719,11 @@
     "lng": -157.818854,
     "geo": "book",
     "page": "p3-74",
-    "radius": 90
+    "radius": 90,
+    "line": {
+     "lat": 21.293763,
+     "lng": -157.819204
+    }
    },
    {
     "id": "XII-25",
@@ -13783,7 +14774,11 @@
     "lng": -157.817714,
     "geo": "book",
     "page": "p3-74",
-    "radius": 46
+    "radius": 46,
+    "line": {
+     "lat": 21.293298,
+     "lng": -157.817894
+    }
    },
    {
     "id": "XII-26",
@@ -13801,7 +14796,11 @@
     "geo": "book",
     "page": "p3-75",
     "radius": 90,
-    "look": true
+    "look": true,
+    "line": {
+     "lat": 21.295314,
+     "lng": -157.820073
+    }
    },
    {
     "id": "XII-27",
@@ -13833,7 +14832,11 @@
     "lng": -157.819527,
     "geo": "book",
     "page": "p3-75",
-    "radius": 80
+    "radius": 80,
+    "line": {
+     "lat": 21.296366,
+     "lng": -157.820013
+    }
    },
    {
     "id": "XII-28",

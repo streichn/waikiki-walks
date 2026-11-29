@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, FlatList, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alert, FlatList, Linking, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../../components/Flora';
 import { FunFacts } from '../../../components/FunFacts';
@@ -13,10 +13,11 @@ import { Button, Chip, IconButton, Segmented, T, tap } from '../../../components
 import { WalkInfoBox } from '../../../components/WalkInfoBox';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { TRIAL } from '../../../config';
-import { getWalk, photo, walkNo } from '../../../data';
+import { getWalk, onMap, photo, walkNo } from '../../../data';
 import type { Stop } from '../../../data/types';
 import { canOpenStop, canStartWalk, useIsPro } from '../../../lib/access';
 import { beginWalkOrSwitch } from '../../../lib/endWalk';
+import { walkingDirectionsUrl } from '../../../lib/geo';
 import { stop as stopSpeech } from '../../../lib/narration';
 import { useProgress } from '../../../store';
 import { readableOn, useTheme } from '../../../theme';
@@ -73,6 +74,12 @@ export default function WalkOverview() {
   };
   const resuming = prog && !prog.finishedAt && prog.visited.length > 0;
   const isActive = activeId === walk.id;
+  // Like VoiceMap's "Get Directions": hand off to the maps app to reach stop 1. Only when her map prints stop 1.
+  const first = walk.stops[0];
+  const startOnMap = !!first && onMap(first);
+  const directionsToStart = () => {
+    if (startOnMap) Linking.openURL(walkingDirectionsUrl(first, Platform.OS)).catch(() => undefined);
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -101,6 +108,22 @@ export default function WalkOverview() {
               <Chip icon="location" label={`${walk.stops.length} stops`} />
               {walk.id === TRIAL.walkId && !isPro ? <Chip icon="gift" color={t.goldInk} label={`First ${TRIAL.freeStops} free`} /> : null}
             </View>
+            {startOnMap ? (
+              <Pressable
+                onPress={directionsToStart}
+                accessibilityRole="link"
+                accessibilityLabel={`Directions to the start: stop 1, ${first.title}`}
+                accessibilityHint="Opens your maps app with walking directions"
+                style={[styles.startRow, { backgroundColor: t.card, borderColor: t.border }]}
+              >
+                <Ionicons name="navigate-circle" size={28} color={t.primary} />
+                <View style={{ flex: 1 }}>
+                  <T style={{ fontFamily: t.font.bodyBold, fontSize: 16 }}>Directions to the start</T>
+                  <T variant="small" numberOfLines={2}>Stop 1, {first.title}</T>
+                </View>
+                <Ionicons name="open-outline" size={18} color={t.textMuted} />
+              </Pressable>
+            ) : null}
             <StopText blocks={walk.intro} stopId={`${walk.id}-intro`} />
             <WalkInfoBox rows={walk.info} />
             <FunFacts walkId={walk.id} />
@@ -187,7 +210,7 @@ export default function WalkOverview() {
             ]}
           />
         </View>
-        {mode === 'map' ? <IconButton icon="scan-outline" label="Show all stops" onPress={() => mapRef.current?.fitAll()} /> : <IconButton icon="share-outline" label="Share" onPress={() => {}} />}
+        {mode === 'map' ? <IconButton icon="scan-outline" label="Show all stops" onPress={() => mapRef.current?.fitAll()} /> : null}
       </View>
 
       <View style={[styles.cta, { paddingBottom: insets.bottom + 12, backgroundColor: mode === 'read' ? t.bg : 'transparent' }]}>
@@ -222,6 +245,7 @@ const styles = StyleSheet.create({
   roman: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 },
   topBar: { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center' },
   cta: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, },
+  startRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, minHeight: 56 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
   num: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   lock: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth },
