@@ -477,14 +477,10 @@
    "route_offset_m": 74
   },
   "14": {
-   "lat": 21.281621,
-   "lng": -157.836744,
-   "px": [
-    552,
-    581
-   ],
-   "page": "map-II-c.jpg",
-   "route_offset_m": 67
+   "lat": 21.281931,
+   "lng": -157.836923,
+   "route_offset_m": 30,
+   "place": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
   },
   "15": {
    "lat": 21.280097,
@@ -703,24 +699,16 @@
    "route_offset_m": 3
   },
   "3": {
-   "lat": 21.283933,
-   "lng": -157.831288,
-   "px": [
-    142,
-    215
-   ],
-   "page": "map-IV-c.jpg",
-   "route_offset_m": 55
+   "lat": 21.28344,
+   "lng": -157.831633,
+   "route_offset_m": 30,
+   "place": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
   },
   "4": {
-   "lat": 21.283488,
-   "lng": -157.830744,
-   "px": [
-    198,
-    215
-   ],
-   "page": "map-IV-c.jpg",
-   "route_offset_m": 82
+   "lat": 21.283156,
+   "lng": -157.831461,
+   "route_offset_m": 30,
+   "place": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
   },
   "5": {
    "lat": 21.282312,
@@ -923,14 +911,10 @@
    "route_offset_m": 31
   },
   "27": {
-   "lat": 21.2746,
-   "lng": -157.823903,
-   "px": [
-    1086,
-    423
-   ],
-   "page": "map-IV-c.jpg",
-   "route_offset_m": 44
+   "lat": 21.274416,
+   "lng": -157.824284,
+   "route_offset_m": 30,
+   "place": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
   },
   "28": {
    "lat": 21.273179,

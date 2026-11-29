@@ -1461,6 +1461,7 @@
     "geo": "book",
     "page": "p1-44",
     "radius": 90,
+    "look": true,
     "line": {
      "lat": 21.288102,
      "lng": -157.836848
@@ -1964,11 +1965,6 @@
      },
      {
       "kind": "p",
-      "text": "One plant, in particular, the ‘akia, a small leaf ground cover with tiny yellow flowers and reddish fruits is growing beautifully on the corner of the Ali‘i Tower, as well as on Kālia Avenue. The ‘akia plant is unique to Hawai‘i. The root and bark can be used to stun fish, temporarily, long enough to capture a net-full of fish!",
-      "aside": true
-     },
-     {
-      "kind": "p",
       "text": "Walk around the gardens of the Hilton, reading the plaques to learn about the local plants, some unique to Hawai‘i and nowhere else in the world; others, indigenous plants are native to Hawai‘i and elsewhere in the Pacific. A Loulu Palm tree, unique to Hawai‘i, is located makai of Tapa Tower, in the open courtyard.",
       "aside": true
      },
@@ -2036,15 +2032,11 @@
       "caption": "The view from the Hale Koa beach presents the grandeur of Lē‘ahi and condominium row."
      }
     ],
-    "lat": 21.281621,
-    "lng": -157.836744,
+    "lat": 21.281931,
+    "lng": -157.836923,
     "geo": "book",
     "page": "p1-52",
-    "radius": 90,
-    "line": {
-     "lat": 21.281931,
-     "lng": -157.836923
-    }
+    "radius": 60
    },
    {
     "id": "II-15",
@@ -3336,16 +3328,11 @@
       "caption": "Streetcar on Waikīkī Road, today’s Kalākaua Avenue. (Hawai‘i State Archives)"
      }
     ],
-    "lat": 21.283933,
-    "lng": -157.831288,
+    "lat": 21.28344,
+    "lng": -157.831633,
     "geo": "book",
     "page": "p1-75",
-    "radius": 85,
-    "look": true,
-    "line": {
-     "lat": 21.28344,
-     "lng": -157.831633
-    }
+    "radius": 60
    },
    {
     "id": "IV-04",
@@ -3362,15 +3349,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.283488,
-    "lng": -157.830744,
+    "lat": 21.283156,
+    "lng": -157.831461,
     "geo": "book",
     "page": "p1-76",
-    "radius": 90,
-    "line": {
-     "lat": 21.283156,
-     "lng": -157.831461
-    }
+    "radius": 60
    },
    {
     "id": "IV-05",
@@ -3400,6 +3383,7 @@
     "geo": "book",
     "page": "p1-76",
     "radius": 62,
+    "look": true,
     "line": {
      "lat": 21.282461,
      "lng": -157.831096
@@ -4297,15 +4281,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.2746,
-    "lng": -157.823903,
+    "lat": 21.274416,
+    "lng": -157.824284,
     "geo": "book",
     "page": "p1-88",
-    "radius": 74,
-    "line": {
-     "lat": 21.274416,
-     "lng": -157.824284
-    }
+    "radius": 60
    },
    {
     "id": "IV-28",
@@ -5043,7 +5023,7 @@
      },
      {
       "kind": "p",
-      "text": "Upon subdivision of the ‘Āinahau land, the grass thatched houses on the property were to be destroyed. Fortunately, Rachel Payne of the Salvation Army noticed a newspaper advertisement offering the grass houses located on the property for sale. One of the grass houses was purchased by James Bergstrom who donated it to the Salvation Army, and had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day. That grass shack is said to be the “Little Grass Shack” where Stevenson lived, wrote, and worked, and, perhaps, even read to Princess Ka‘iulani. At least, an authentic grass shack has been preserved! The interior posts of the hut are made of ‘Ōhi‘a wood, a unique tree, found only in Hawai‘i and nowhere else. The thatch was originally of native pili grasses but has been replaced by the more available exotic (non-native) broom grass. (If this interests you, be sure to walk in Mānoa Valley, Walk X.)"
+      "text": "Upon subdivision of the ‘Āinahau land, the grass thatched houses on the property were to be destroyed. Fortunately, Rachel Payne of the Salvation Army noticed a newspaper advertisement offering the grass houses located on the property for sale. One of the grass houses was purchased by James Bergstrom who donated it to the Salvation Army, and had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today. That grass shack is said to be the “Little Grass Shack” where Stevenson lived, wrote, and worked, and, perhaps, even read to Princess Ka‘iulani. At least, an authentic grass shack has been preserved! The interior posts of the hut are made of ‘Ōhi‘a wood, a unique tree, found only in Hawai‘i and nowhere else. The thatch was originally of native pili grasses but has been replaced by the more available exotic (non-native) broom grass. (If this interests you, be sure to walk in Mānoa Valley, Walk X.)"
      },
      {
       "kind": "direction",
@@ -9436,7 +9416,7 @@
      },
      {
       "kind": "p",
-      "text": "• Hawai‘i Ishizuchi Jinja Shrine (1913), which served the local Japanese who worked in the nearby Mō‘ili‘ili Quarry, reflected in the meaning of its name, ‘Rockhammer.’ (Joel Bradshaw “Midtown Places of Worship”)"
+      "text": "• Hawai‘i Ishizuchi Jinja Shrine served the local Japanese who worked in the nearby Mō‘ili‘ili Quarry from 1963 to 2023. The meaning of its name, Rockhammer, reflects the type of work (Joel Bradshaw “Midtown Places of Worship”)."
      },
      {
       "kind": "direction",
@@ -9472,14 +9452,7 @@
       "text": "Continue makai along McCully Street, noticing and admiring the houses and local atmosphere."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-79-254.jpg",
-      "w": 1050,
-      "h": 972,
-      "caption": "This fence tells it all: Mō‘ili‘ili is great!"
-     }
-    ],
+    "photos": [],
     "lat": 21.295213,
     "lng": -157.82997,
     "geo": "book",
@@ -9501,10 +9474,37 @@
      },
      {
       "kind": "p",
-      "text": "Even if the mural is no longer up, what was posted is still of great interest."
+      "text": "Even if the mural is no longer up, what was posted is still of great interest:"
+     },
+     {
+      "kind": "p",
+      "text": "The mural sign states:"
+     },
+     {
+      "kind": "p",
+      "text": "The mural is a tribute to much loved Mō‘ili‘ili – the area between ‘Mānoa & Waikīkī’"
+     },
+     {
+      "kind": "p",
+      "text": "The region’s history dates back to ancient times with a legendary battle between Pele’s sister Hi‘iaka, and a lizard mo‘o whom she turned into pebbles ‘ili‘ili."
+     },
+     {
+      "kind": "p",
+      "text": "The area is best known for its underground caverns, kalo cultivation, strong Japanese culture, and once being the center of local sports at Honolulu Stadium."
+     },
+     {
+      "kind": "p",
+      "text": "Thank you FOR YOUR KŌKUA IN KEEPING MŌ‘ILI‘ILI Beautiful."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-79-254.jpg",
+      "w": 1050,
+      "h": 972,
+      "caption": "This fence tells it all: Mō‘ili‘ili is great!"
+     }
+    ],
     "lat": 21.294197,
     "lng": -157.830017,
     "geo": "book",
@@ -9553,7 +9553,7 @@
      },
      {
       "kind": "p",
-      "text": "Only 5 more blocks to Kapi‘olani Boulevard, the Ala Wai Canal, and Waikīkī. The street name continue with names of trees and plants: Citron, Date, Fern, and Lime."
+      "text": "Only 5 more blocks to Kapi‘olani Boulevard, the Ala Wai Canal, and Waikīkī. The street names continue with names of trees and plants: Citron, Date, Fern, and Lime."
      }
     ],
     "photos": [],
