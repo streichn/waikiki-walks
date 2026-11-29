@@ -801,8 +801,9 @@ function blocksHtml(blocks, stopId) {
     if (gmap) { gmap.me(S.me, S.heading); gmap.part(); }
     paintLegPart(w);
     paintBookDot(w);
-    // Arrival check, same rule as the app: within the arrival radius plus a GPS allowance.
-    if (onMap(target) && !target.look && dist(S.me, target) <= S.settings.arrival + (S.gpsAcc ? Math.min(S.gpsAcc, 30) * 0.5 : 0) && !prog.visited.includes(prog.current)) { arrive(prog.current); return; }
+    // Arrival check: within the arrival radius (plus a GPS allowance) of the pin or of the stop's spot on her line,
+    // since a number printed beside her line can sit 40 to 170 m from where the walker actually passes.
+    if (onMap(target) && !target.look && Math.min(dist(S.me, target), dist(S.me, standAt(w, prog.current))) <= S.settings.arrival + (S.gpsAcc ? Math.min(S.gpsAcc, 30) * 0.5 : 0) && !prog.visited.includes(prog.current)) { arrive(prog.current); return; }
     const nav = document.querySelector('.nav .small'); if (nav && !prog.visited.includes(prog.current)) { const dd = dist(S.me, target); nav.textContent = `${fmt(dd)} · about ${Math.max(1, Math.round(dd / 67))} min · head ${hawaiianDir(bearing(S.me, target))}`; }
     const ar = document.querySelector('.nav .arrow'); if (ar) ar.style.transform = `rotate(${S.sim ? 0 : bearing(S.me, target) - S.heading}deg)`;
   }
@@ -1290,6 +1291,8 @@ function blocksHtml(blocks, stopId) {
   });
   drawBar();
 
+  // Test hook for end-to-end checks (only with ?test in the address).
+  if (/[?&]test\b/.test(location.search)) window.__ww = { D, S, walk, onMap, onMain, dist, walkPath, footAt, canOpen, startWalk, startSim, render };
   render();
   // Guest first: no sign-in wall on launch. Sign-in lives in Profile and the purchase sheet.
 })();
