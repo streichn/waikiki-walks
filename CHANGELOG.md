@@ -2,6 +2,7 @@
 
 ## 2026-11-29
 
+- Veneeta's 29 Nov answers: Walk II stop 3 and Walk IV stop 5 are look-at stops, Walk IV stop 3 is not; the pins of II-14, IV-3, IV-4 and IV-27 sit on her line; II-13 'akia paragraph deleted; IX-24 shrine bullet rewritten in her words; IX-26 now shows the mural's words and the fence photo (moved from IX-25); IX-28 'street names'; V-10 the grass house today. Walk numbers show in Roman numerals everywhere, as in the book.
 - Arrival alerts also fire where her dotted line passes a stop, not only at the printed number. End-to-end demo walks of all twelve walks stalled at the first stop whose number sits beside her line (86 stops are 36 to 508 m from it, so a walker on the route never came within the 35 m radius). Each stop now carries that spot (`line` in walks.json, built by scripts/build_data.py); the walking screen counts either point, and the background geofence is centered on the line spot.
 
 ## 2026-11-28

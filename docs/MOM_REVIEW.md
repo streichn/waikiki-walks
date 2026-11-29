@@ -51,7 +51,7 @@ How this file is used:
 ## Walk V
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| V-a | V-10 | "had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day ... At least, an authentic grass shack has been preserved!" | The original grass house was destroyed by high winds in 2003; a replica was built and reopened on the grounds in 2012. The Tea Room reopened in 2018 as Wai‘oli Kitchen and Bake Shop (the name Walk X uses). (https://en.wikipedia.org/wiki/Salvation_Army_Wai%CA%BBoli_Tea_Room) | "had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today." (or her wording) | | new |
+| V-a | V-10 | "had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day ... At least, an authentic grass shack has been preserved!" | The original grass house was destroyed by high winds in 2003; a replica was built and reopened on the grounds in 2012. The Tea Room reopened in 2018 as Wai‘oli Kitchen and Bake Shop (the name Walk X uses). (https://en.wikipedia.org/wiki/Salvation_Army_Wai%CA%BBoli_Tea_Room) | "had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today." (or her wording) | go 29 Nov (this PR): her red Go in 'questions and changes' |
 
 IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 
@@ -123,6 +123,9 @@ Army Museum (II-17), Hau Tree (II-13), Lappert's (II-12), Kani Ka Pila (III-2), 
 
 ## Answers received 28 Nov 2026
 She forwarded her 25 Nov red answers (I-a to I-d, missed then because they came in a separate reply) and answered the 22 Nov and 27 Nov lists in red in 'Go/No-Go'. Applied in the PR for branch mom/2026-11-28-answers. Still waiting: III-d (she will check the mural in person), V-a (new), the look-at stops for Walks II and IV to XII (she will review each walk), Q-1 to Q-3.
+
+## Answers received 29 Nov 2026
+'questions and changes' and 'look/walk' (both 29 Nov). Applied on branch mom/2026-11-29: V-a Go; II-13 'akia paragraph deleted; IX-24 shrine bullet in her words; IX-28 'street names'; IX-25 photo moved to IX-26; IX-26 the mural words (as printed in Walks X and XI); walk numbers in Roman numerals. Look-at: II-3 and IV-5 Look; II-14, IV-3, IV-4, IV-20, IV-27 'on the walk line' (pins moved onto her line; IV-20 already was); IV-4, 17, 18, 22, 25, 26, 28 Walk. Next: look/walk for Walk V.
 
 ## Daily re-check log
 One line per run: date, walk checked, new items added (IDs) or "none".

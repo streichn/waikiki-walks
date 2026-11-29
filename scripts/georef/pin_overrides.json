@@ -75,7 +75,12 @@
    749,
    656,
    "Veneeta 21 Nov 2026: pin 16 should be on the same line, no loop. Placed on her dotted line where it passes closest to the printed 16 (cartographer's map)"
-  ]
+  ],
+  "14": {
+   "lat": 21.281931,
+   "lng": -157.836923,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+  }
  },
  "IV": {
   "19": {
@@ -87,6 +92,21 @@
    "lat": 21.276931,
    "lng": -157.826057,
    "why": "Not printed on the cartographer's Walk IV map; kept where the book's map printed it (19 Nov 2026)"
+  },
+  "3": {
+   "lat": 21.28344,
+   "lng": -157.831633,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+  },
+  "4": {
+   "lat": 21.283156,
+   "lng": -157.831461,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+  },
+  "27": {
+   "lat": 21.274416,
+   "lng": -157.824284,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
   }
  },
  "III": {
