@@ -134,8 +134,9 @@ function regionsFrom(walk: Walk, fromIndex: number): Location.LocationRegion[] {
     .slice(0, MAX_REGIONS)
     .map(({ s, k }) => ({
     identifier: `${walk.id}|${k}`,
-    latitude: s.lat,
-    longitude: s.lng,
+    // Centered where the walker passes the stop on her dotted line, when the number sits beside it.
+    latitude: s.line?.lat ?? s.lat,
+    longitude: s.line?.lng ?? s.lng,
     // OS geofences are unreliable under about 100 m, so the background radius is larger;
     // the foreground watcher uses the walker's chosen radius.
     radius: Math.max(100, s.radius ?? radius),
