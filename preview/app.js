@@ -84,7 +84,7 @@
   const walk = (id) => D.walks.find((w) => w.id === id);
   // The book numbers its walks with Roman numerals; the app shows plain numbers.
   const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
-  const wn = (id) => ROMAN[id] || id;
+  const wn = (id) => id; // Roman numerals, as in the book (Veneeta, 29 Nov 2026)
   const canOpen = (wid, i) => S.isPro || (wid === TRIAL.walkId ? i < TRIAL.freeStops : i < 1);
   // Before unlocking, the maps show only the stops you can open (the trial's first stops, or a locked walk's first stop),
   // and her book maps appear only once unlocked (Nick, 21 Nov 2026).
