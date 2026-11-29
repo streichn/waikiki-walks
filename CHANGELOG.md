@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-29
+
+- Arrival alerts also fire where her dotted line passes a stop, not only at the printed number. End-to-end demo walks of all twelve walks stalled at the first stop whose number sits beside her line (86 stops are 36 to 508 m from it, so a walker on the route never came within the 35 m radius). Each stop now carries that spot (`line` in walks.json, built by scripts/build_data.py); the walking screen counts either point, and the background geofence is centered on the line spot.
+
+## 2026-11-28
+
+- Walk page: a "Directions to the start" row under the walk's chips opens Apple Maps (iPhone) or Google Maps (Android) with walking directions to stop 1, the way VoiceMap's "Get Directions" works. It shows only when Veneeta's map prints stop 1, and screen readers read it as a link with the stop's name.
+- Walk page: the Share button in the top bar did nothing when tapped; it is gone until there is something to share (a store link).
+- The walking screen's "Walking directions" button and the new row share one link builder (src/lib/geo.ts), and a failed hand-off to the maps app no longer throws.
+- Veneeta's answers of 28 Nov applied as text fixes (docs/MOM_REVIEW.md): Walk I 27 and 28; Walk III 9 (over 100-year-old banyan); Walk IV 10, 13, 17, 28, the Ho‘okela lines deleted in IV-23, V-15 and V-19, the IV-22 plaque sentences deleted; Walk VII 1, 2, 5, 6, 7; Walk VIII 20; Walk IX 22; Walk X 38, 39, 42, 44, 51; Walk XII 24 (Bankoh Arena, title and text). Walk I 12 stays as printed (her No-go). A text fix now also reaches a caption already attached to its photo.
+- Review list: one new item from the Walk V re-check (V-a, the grass house at Wai‘oli: the original was lost in 2003 and rebuilt in 2012).
+
+## 2026-11-27
+
+- Three sentences that a page break had cut in two are whole again: Walk III stop 2 (the mural, "Israel ‘Iz’ Kamakawiwo‘ole’s niece"), Walk X stop 36 (the Woolsey family) and Walk X stop 43 (Dr. Harold L. Lyon). Each was checked against the printed page. Before, the second half showed as its own short paragraph and reading aloud paused in the middle.
+- Review list: four new items from the Walk IV re-check (IV-f "newly named" Waikīkī Beach Walk, now "named in 2007"; IV-g the Moana banyan, now "over 100-year-old"; IV-h Federated is now Macy's, Inc.; IV-i Amfac). All sent to Veneeta on 27 Nov with III-d and III-e, at Nick's word; III-e's suggestion also changed to "over 100-year-old".
+
 ## 2026-11-26
 
 - Walk I look-at stops follow Veneeta's answer (25 Nov): only stop 9, the view of the ridges and valleys, is a look-at stop. Stops 3, 5, 13, 16 and 21 are normal stops again, with arrival alerts, and her dotted line is cut at each of them. No pin moved.

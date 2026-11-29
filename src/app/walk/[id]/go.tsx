@@ -14,7 +14,7 @@ import { Button, IconButton, T, tap } from '../../../components/ui';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
 import { canOpenStop, useIsPro } from '../../../lib/access';
-import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkMinutes } from '../../../lib/geo';
+import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkingDirectionsUrl, walkMinutes } from '../../../lib/geo';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
 import { play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
@@ -190,7 +190,9 @@ export default function ActiveWalk() {
       if (!canOpenStop(walk.id, i, isPro)) break;
       if (walk.stops[i].look) break; // a look-at stop: the walker taps Next through it, so don't skip past it
       if (!onMap(walk.stops[i])) continue; // her map doesn't print it: reached with Next
-      if (distanceM(pos, walk.stops[i]) <= radius) {
+      // Her pin, or the spot where her dotted line passes it (a number printed beside the line).
+      const at = walk.stops[i];
+      if (Math.min(distanceM(pos, at), at.line ? distanceM(pos, at.line) : Infinity) <= radius) {
         arrive(i);
         break;
       }
@@ -248,9 +250,7 @@ export default function ActiveWalk() {
 
   const openDirections = () => {
     if (!stop) return;
-    const q = `${stop.lat},${stop.lng}`;
-    const url = Platform.OS === 'ios' ? `http://maps.apple.com/?daddr=${q}&dirflg=w` : `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=walking`;
-    Linking.openURL(url);
+    Linking.openURL(walkingDirectionsUrl(stop, Platform.OS)).catch(() => undefined);
   };
 
   const dist = pos && stop && onMap(stop) ? distanceM(pos, stop) : null; // no distance to a stop her map does not place
