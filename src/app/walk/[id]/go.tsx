@@ -13,13 +13,14 @@ import { StopText } from '../../../components/StopText';
 import { Button, IconButton, T, tap } from '../../../components/ui';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
-import { canOpenStop, useIsPro } from '../../../lib/access';
+import { canOpenStop, ownsWalk, useIsPro } from '../../../lib/access';
+import { TRIAL } from '../../../config';
 import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkingDirectionsUrl, walkMinutes } from '../../../lib/geo';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
-import { play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
+import { hasRecording, listen, play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
 import { advanceBackground, requestPermissions, startBackground, stopBackground, watchForeground } from '../../../lib/tracking';
-import { useProgress, useSettings } from '../../../store';
+import { type AudioMode, audioModeOf, useProgress, useSettings } from '../../../store';
 import { useTheme } from '../../../theme';
 
 /** Resting heights of the stop sheet, as in Apple Maps: a peek over the map, half, or full. */
@@ -32,8 +33,8 @@ export default function ActiveWalk() {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const isPro = useIsPro();
-  // Her book maps appear once the walks are unlocked; before that the street map shows only the stops you can open (Nick, 21 Nov 2026).
-  const bookOk = !!walk?.bookMap && isPro;
+  // Her book map shows for the free walk and any walk that is open: a pass, or the walk bought on its own (Nick, 30 Nov 2026).
+  const bookOk = !!walk?.bookMap && (isPro || ownsWalk(walk.id) || walk.id === TRIAL.walkId);
   const lastOpen = walk ? walk.stops.reduce((k, _s, i) => (canOpenStop(walk.id, i, isPro) ? i : k), -1) : -1;
   const settings = useSettings();
   const margin = settings.sideMargin ?? 20;
@@ -44,6 +45,7 @@ export default function ActiveWalk() {
   const prog = useProgress((s) => s.progress[walk.id]);
   const speakingId = useNarration((s) => s.speakingStopId);
   const paused = useNarration((s) => s.paused);
+  const audioMode = audioModeOf(settings);
 
   const [follow, setFollow] = useState<FollowMode>('follow');
   const [layer] = useState<Layer>('standard'); // street map only; satellite dropped as redundant (Nick, 19 Nov 2026)
@@ -210,13 +212,13 @@ export default function ActiveWalk() {
     if (settings.haptics) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     Animated.sequence([Animated.spring(banner, { toValue: 1, useNativeDriver: true }), Animated.delay(4200), Animated.timing(banner, { toValue: 0, duration: 300, useNativeDriver: true })]).start(() => setJustArrived(null));
     textRef.current?.scrollTo({ y: 0, animated: true });
-    if (settings.autoNarrate) play(walk.stops[i]);
+    if (audioModeOf(useSettings.getState()) !== 'off') play(walk.stops[i]);
   };
 
   const go = (i: number) => {
     if (i < 0) return;
     if (i >= walk.stops.length) return finish();
-    if (!canOpenStop(walk.id, i, isPro)) return router.push('/paywall');
+    if (!canOpenStop(walk.id, i, isPro)) return router.push({ pathname: '/paywall', params: { walk: walk.id } });
     tap();
     stopSpeech();
     goTo(walk.id, i);
@@ -227,6 +229,16 @@ export default function ActiveWalk() {
     setFollow('off');
     mapRef.current?.focusStop(i);
     textRef.current?.scrollTo({ y: 0, animated: false });
+    if (audioModeOf(useSettings.getState()) === 'read') play(walk.stops[i]);
+  };
+
+  // One audio control (Nick, 30 Nov 2026): Read aloud reads each stop as you open it, starting now;
+  // GPS linked reads each stop when you arrive; Off is silent. Pause and Stop show while reading.
+  const setAudio = (m: AudioMode) => {
+    tap();
+    settings.set({ audioMode: m });
+    if (m === 'off') stopSpeech();
+    else if (m === 'read' && stop && speakingId !== stop.id) listen(stop);
   };
 
   // "I'm here" covers weak GPS between tall buildings.
@@ -277,16 +289,15 @@ export default function ActiveWalk() {
       {/* Street-map controls; the book map has its own follow-me button beside its + and - */}
       {detent !== 'full' && !(bookMap && bookOk) ? (
         <View style={[styles.mapBtns, { top: insets.top + 64 }]}>
+          {/* One button, as in Apple Maps: whole walk, then follow me, then turn the map with me (Nick, 30 Nov 2026) */}
           <LocateButton
             mode={follow}
-            disabled={!pos}
             onPress={() => {
-              const m = nextFollow(follow);
+              const m = pos ? nextFollow(follow) : 'off';
               setFollow(m);
-              if (m === 'off' && pos) mapRef.current?.recenter(pos.lat, pos.lng);
+              if (m === 'off') mapRef.current?.fitAll();
             }}
           />
-          <IconButton icon="git-network-outline" label="Show whole walk" onPress={() => { setFollow('off'); mapRef.current?.fitAll(); }} />
         </View>
       ) : null}
 
@@ -336,8 +347,8 @@ export default function ActiveWalk() {
               <View style={[styles.handle, { backgroundColor: t.textMuted, opacity: 0.4 }]} />
             </Pressable>
             <View style={[styles.viewSwitch, { backgroundColor: t.cardAlt }]} accessibilityRole="tablist">
-              {([['peek', 'map', 'Map'], ['half', 'albums', 'Both'], ['full', 'reader', 'Text']] as const).map(([d, icon, label]) => (
-                <Pressable key={d} accessibilityRole="tab" accessibilityLabel={d === 'half' ? 'Map and text' : label} accessibilityState={{ selected: detent === d }} onPress={() => { tap(); snapTo(d); }} style={[styles.viewBtn, detent === d && { backgroundColor: t.card }]}>
+              {([['peek', 'map', 'Map'], ['half', 'albums', 'Split'], ['full', 'reader', 'Text']] as const).map(([d, icon, label]) => (
+                <Pressable key={d} accessibilityRole="tab" accessibilityLabel={d === 'half' ? 'Split: map and text' : label} accessibilityState={{ selected: detent === d }} onPress={() => { tap(); snapTo(d); }} style={[styles.viewBtn, detent === d && { backgroundColor: t.card }]}>
                   <Ionicons name={icon} size={15} color={detent === d ? t.primary : t.textMuted} />
                   <T style={{ fontFamily: t.font.bodyBold, fontSize: 14, color: detent === d ? t.primary : t.textMuted }}>{label}</T>
                 </Pressable>
@@ -394,18 +405,6 @@ export default function ActiveWalk() {
           {/* Map view shows only where you are; the stop text appears at Both and Text. */}
           {detent === 'peek' ? <View style={{ height: 14 }} /> : (
           <ScrollView ref={textRef} style={{ flex: 1, marginTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: 16, paddingBottom: 28, gap: 14 }}>
-            {/* Read, Pause and Resume up by the text (Nick, 21 Nov 2026) */}
-            <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'}
-                onPress={() => { tap(); if (speakingId === stop.id) togglePause(); else play(stop); }}
-                style={[styles.readBtn, { backgroundColor: t.accent }]}
-              >
-                <Ionicons name={speakingId === stop.id ? (paused ? 'play' : 'pause') : 'volume-high'} size={18} color="#fff" />
-                <T style={{ color: '#fff', fontFamily: t.font.bodyBold, fontSize: 14 }}>{speakingId === stop.id ? (paused ? 'Resume' : 'Pause') : 'Read'}</T>
-              </Pressable>
-            </View>
             <PhotoStrip photos={stop.photos} height={170} />
             <StopText blocks={stop.blocks} stopId={stop.id} />
             {stop.geo !== 'verified' && stop.geo !== 'book' ? (
@@ -417,18 +416,35 @@ export default function ActiveWalk() {
           )}
 
           {/* Controls */}
-          <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controls, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
-            {/* Audio mode: each stop is read aloud on arrival, so the phone can stay in a pocket (Nick, 19 Nov 2026) */}
-            <Pressable
-              accessibilityRole="switch"
-              accessibilityState={{ checked: settings.autoNarrate }}
-              accessibilityLabel="Audio mode: read each stop aloud when you arrive"
-              onPress={() => { tap(); if (settings.autoNarrate) stopSpeech(); settings.set({ autoNarrate: !settings.autoNarrate }); }}
-              style={[styles.audioMode, { borderColor: settings.autoNarrate ? t.accent : t.border, backgroundColor: settings.autoNarrate ? t.accent : t.card }]}
-            >
-              <Ionicons name={settings.autoNarrate ? 'volume-high' : 'volume-mute'} size={18} color={settings.autoNarrate ? '#fff' : t.text} />
-              <T style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: settings.autoNarrate ? '#fff' : t.text }}>Audio mode</T>
-            </Pressable>
+          <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controlsWrap, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
+            <View style={[styles.modeSeg, { backgroundColor: t.cardAlt }]} accessibilityRole="radiogroup" accessibilityLabel="Audio">
+              {([['read', 'volume-high', 'Read aloud'], ['gps', 'location', 'GPS linked'], ['off', 'volume-mute', 'Off']] as const).map(([m, icon, label]) => (
+                <Pressable key={m} accessibilityRole="radio" accessibilityState={{ checked: audioMode === m }} accessibilityHint={m === 'read' ? 'Reads each stop as you open it' : m === 'gps' ? 'Reads each stop when you arrive' : 'No reading aloud'} onPress={() => setAudio(m)} style={[styles.modeBtn, audioMode === m && { backgroundColor: m === 'off' ? t.card : t.accent }]}>
+                  <Ionicons name={icon} size={15} color={audioMode === m ? (m === 'off' ? t.text : '#fff') : t.textMuted} />
+                  <T numberOfLines={1} style={{ fontFamily: t.font.bodyBold, fontSize: 13, color: audioMode === m ? (m === 'off' ? t.text : '#fff') : t.textMuted }}>{label}</T>
+                </Pressable>
+              ))}
+            </View>
+            {speakingId ? (
+              <View style={styles.readRow}>
+                <Pressable accessibilityRole="button" accessibilityLabel={paused ? 'Resume reading' : 'Pause reading'} onPress={() => { tap(); togglePause(); }} style={[styles.readBtn, { backgroundColor: t.cardAlt }]}>
+                  <Ionicons name={paused ? 'play' : 'pause'} size={18} color={t.primary} />
+                  <T style={{ color: t.primary, fontFamily: t.font.bodyBold, fontSize: 14 }}>{paused ? 'Resume' : 'Pause'}</T>
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel="Stop reading" onPress={() => { tap(); stopSpeech(); }} style={[styles.readBtn, { backgroundColor: t.cardAlt }]}>
+                  <Ionicons name="stop" size={18} color={t.primary} />
+                  <T style={{ color: t.primary, fontFamily: t.font.bodyBold, fontSize: 14 }}>Stop reading</T>
+                </Pressable>
+              </View>
+            ) : audioMode !== 'read' && hasRecording(stop) ? (
+              <View style={styles.readRow}>
+                <Pressable accessibilityRole="button" accessibilityLabel="Read this stop aloud now" onPress={() => { tap(); listen(stop); }} style={[styles.readBtn, { backgroundColor: t.cardAlt }]}>
+                  <Ionicons name="volume-high" size={18} color={t.primary} />
+                  <T style={{ color: t.primary, fontFamily: t.font.bodyBold, fontSize: 14 }}>Read this stop now</T>
+                </Pressable>
+              </View>
+            ) : null}
+            <View style={styles.controls}>
             {arrivedHere ? (
               <Button
                 label={current + 1 >= walk.stops.length ? 'Finish' : nextLocked ? 'Unlock next stop' : 'Next stop'}
@@ -440,6 +456,7 @@ export default function ActiveWalk() {
             ) : (
               <Button label="I'm here" icon="flag" onPress={manualArrive} style={{ flex: 1 }} />
             )}
+            </View>
           </View>
         </Animated.View>
       ) : null}
@@ -479,8 +496,11 @@ const styles = StyleSheet.create({
   pbtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 14, paddingVertical: 8, minHeight: 44, borderRadius: 14 },
   nav: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, padding: 12, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth },
   dirBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  readBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingHorizontal: 14, borderRadius: 18 },
-  audioMode: { width: 76, height: 52, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  controls: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  readBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 40, paddingHorizontal: 16, borderRadius: 20 },
+  readRow: { flexDirection: 'row', justifyContent: 'center', gap: 10, marginTop: 8 },
+  modeSeg: { flexDirection: 'row', gap: 4, padding: 3, borderRadius: 14 },
+  modeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, minHeight: 40, borderRadius: 11, paddingHorizontal: 4 },
+  controlsWrap: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  controls: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 },
   playBtn: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
 });

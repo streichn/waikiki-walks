@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { lookupWord } from '../data';
 import type { Block, GlossaryEntry } from '../data/types';
-import { speakShort, useNarration } from '../lib/narration';
+import { useNarration } from '../lib/narration';
 import { useSettings } from '../store';
 import { useTheme } from '../theme';
 import { Button, T } from './ui';
@@ -150,7 +150,6 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
             <T variant="title" header>{word?.word}</T>
             <T style={{ marginTop: 8 }}>{word?.meaning}</T>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
-              <Button kind="outline" icon="volume-high" label="Hear it" onPress={() => word && speakShort(word.word)} style={{ flex: 1 }} />
               <Button label="Mahalo" onPress={() => setWord(null)} style={{ flex: 1 }} />
             </View>
             <T variant="small" style={{ marginTop: 10 }}>

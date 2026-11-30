@@ -26,10 +26,10 @@ export function nextFollow(m: FollowMode): FollowMode {
 
 export function LocateButton({ mode, onPress, disabled }: { mode: FollowMode; onPress: () => void; disabled?: boolean }) {
   const t = useTheme();
-  const icon = mode === 'heading' ? 'compass' : mode === 'follow' ? 'navigate' : 'navigate-outline';
+  const icon = mode === 'heading' ? 'compass' : mode === 'follow' ? 'navigate' : 'scan-outline';
   return (
     <Pressable
-      accessibilityLabel={mode === 'off' ? 'Center on my location' : mode === 'follow' ? 'Follow my direction' : 'Stop following'}
+      accessibilityLabel={mode === 'off' ? 'Map view: whole walk. Tap to follow me' : mode === 'follow' ? 'Map view: following you. Tap to turn the map with you' : 'Map view: turns with you. Tap to show the whole walk'}
       onPress={() => {
         tap();
         onPress();

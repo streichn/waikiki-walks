@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 (phone app, TestFlight build 6)
+
+- Read-aloud plays the recorded narration only (105 stops so far); the phone's own voice is gone, including "Hear it" on Hawaiian words until those are recorded.
+- One audio control on the walk screen: Read aloud, GPS linked, Off, with Pause and Stop reading while a stop plays. The separate Read button and Audio mode switch are gone. Settings has the same three choices.
+- Map: one view button (whole walk, follow me, map turns with me); the "Show whole walk" button is gone. Her book map now shows in the free walk too.
+- "Both" is now "Split".
+- Prices: one walk $2.99 (kept for good), 7-day pass $9.99, 1-year pass $39.99; neither pass renews. "Yours forever" is gone.
+- Build: plain internal app name (Waikiki Walks) so signing finds the target; the phone still shows Waikīkī Walks.
+
 ## 2026-11-29
 
 - Veneeta's 29 Nov answers: Walk II stop 3 and Walk IV stop 5 are look-at stops, Walk IV stop 3 is not; the pins of II-14, IV-3, IV-4 and IV-27 sit on her line; II-13 'akia paragraph deleted; IX-24 shrine bullet rewritten in her words; IX-26 now shows the mural's words and the fence photo (moved from IX-25); IX-28 'street names'; V-10 the grass house today. Walk numbers show in Roman numerals everywhere, as in the book.

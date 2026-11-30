@@ -13,7 +13,6 @@ import { canOpenStop, useIsPro } from '../lib/access';
 import { formatDistance, headingDelta } from '../lib/geo';
 import { useOnline } from '../lib/network';
 import { candidatesInView, compassUnsure, identifyPhoto, type LensCandidate, smoothHeading, visionAvailable } from '../lib/lens';
-import { speakShort } from '../lib/narration';
 import { useSettings } from '../store';
 import { useTheme } from '../theme';
 
@@ -128,7 +127,7 @@ export default function Lens() {
 
   const open = (c: LensCandidate) => {
     const idx = c.walk.stops.findIndex((s) => s.id === c.stop.id);
-    if (!canOpenStop(c.walk.id, idx, isPro)) return router.replace('/paywall');
+    if (!canOpenStop(c.walk.id, idx, isPro)) return router.replace({ pathname: '/paywall', params: { walk: c.walk.id } });
     router.replace(`/walk/${c.walk.id}?stop=${idx}`);
   };
 
@@ -186,9 +185,6 @@ export default function Lens() {
                 {confirmed && result?.reason ? ` · ${result.reason}` : ''}
               </T>
             </View>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Read aloud: ${top.stop.title}`} hitSlop={8} onPress={() => speakShort(`${top.stop.title}. ${summary}`)}>
-              <Ionicons name="volume-high" size={24} color={t.primary} />
-            </Pressable>
           </Pressable>
         )}
         {result && !confirmed ? (
