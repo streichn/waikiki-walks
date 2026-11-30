@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-30 (phone app, TestFlight build 7)
+
+- Walk screen in Split has room to read: slimmer Map / Split / Text switch; the stop card is two lines (number and title, then distance or "You're here") with Previous and Next arrows on its sides; the separate pager row is gone.
+- One bottom row: a small audio button (each tap: Read aloud, GPS linked, Off; Stop while a stop plays) beside I'm here or Next stop. "Read this stop now" and the three-way bar are gone.
+- Back arrow points left. The X asks "End this walk?" with two choices, End and save my place or End and start over next time, and a corner X to keep walking.
+- Back buttons say "Back to walk" instead of the screen's internal name.
+- Hawaiian word card: an X in the corner closes it; "Hear it" plays each of the 77 glossary words recorded in the narration voice (scripts/audio/make_words.py).
+
 ## 2026-11-30 (phone app, TestFlight build 6)
 
 - Read-aloud plays the recorded narration only (105 stops so far); the phone's own voice is gone, including "Hear it" on Hawaiian words until those are recorded.

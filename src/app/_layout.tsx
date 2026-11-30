@@ -1,3 +1,4 @@
+import { EndWalkPrompt } from '../components/EndWalkPrompt';
 import { LibreCaslonText_400Regular, LibreCaslonText_400Regular_Italic, LibreCaslonText_700Bold } from '@expo-google-fonts/libre-caslon-text';
 import { Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold, useFonts } from '@expo-google-fonts/nunito';
 import * as Notifications from 'expo-notifications';
@@ -68,10 +69,10 @@ export default function RootLayout() {
             contentStyle: { backgroundColor: t.bg },
           }}
         >
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="walk/[id]/index" options={{ headerShown: false }} />
-          <Stack.Screen name="walk/[id]/stop/[n]" options={{ headerShown: false }} />
-          <Stack.Screen name="walk/[id]/go" options={{ headerShown: false, gestureEnabled: false }} />
+          <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Back' }} />
+          <Stack.Screen name="walk/[id]/index" options={{ headerShown: false, title: 'Back to walk' }} />
+          <Stack.Screen name="walk/[id]/stop/[n]" options={{ headerShown: false, title: 'Back to stop' }} />
+          <Stack.Screen name="walk/[id]/go" options={{ headerShown: false, gestureEnabled: false, title: 'Back to walk' }} />
           <Stack.Screen name="paywall" options={{ presentation: 'modal', headerShown: false }} />
           <Stack.Screen name="auth" options={{ presentation: 'modal', headerShown: false }} />
           <Stack.Screen name="lens" options={{ presentation: 'fullScreenModal', headerShown: false }} />
@@ -80,6 +81,7 @@ export default function RootLayout() {
           <Stack.Screen name="about" options={{ title: 'About the book' }} />
           <Stack.Screen name="credits" options={{ title: 'Credits and copyright' }} />
         </Stack>
+        <EndWalkPrompt />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

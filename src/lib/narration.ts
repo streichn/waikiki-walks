@@ -1,7 +1,7 @@
 import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { Alert } from 'react-native';
 import { create } from 'zustand';
-import { NARRATION } from '../data/narration';
+import { NARRATION, WORDS } from '../data/narration';
 import type { Stop } from '../data/types';
 import { useSettings } from '../store';
 
@@ -23,6 +23,13 @@ let player: AudioPlayer | null = null;
 let starts: number[] = [];
 let modeSet = false;
 
+// Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
+async function ensureMode() {
+  if (modeSet) return;
+  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'duckOthers' }).catch(() => undefined);
+  modeSet = true;
+}
+
 export function hasRecording(stop: Stop | undefined): boolean {
   return !!stop && !!NARRATION[stop.id];
 }
@@ -39,11 +46,7 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   const rec = NARRATION[stop.id];
   clear();
   if (!rec) return false;
-  if (!modeSet) {
-    // Keep reading with the screen locked or the phone in a pocket; lower other audio rather than stop it.
-    await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'duckOthers' }).catch(() => undefined);
-    modeSet = true;
-  }
+  await ensureMode();
   const p = createAudioPlayer(rec.file, { updateInterval: 300 });
   player = p;
   starts = rec.starts;
@@ -79,4 +82,19 @@ export async function togglePause() {
 /** Plays a stop, or says it is not recorded yet. */
 export async function listen(stop: Stop) {
   if (!(await play(stop))) Alert.alert('Not recorded yet', 'Narration for this stop is still being recorded.');
+}
+
+/** A Hawaiian word from the book's glossary, recorded in the narration voice (scripts/audio/make_words.py). */
+export function hasWord(word: string): boolean {
+  return !!WORDS[word];
+}
+
+let wordPlayer: AudioPlayer | null = null;
+export async function playWord(word: string) {
+  const file = WORDS[word];
+  if (!file) return;
+  await ensureMode();
+  wordPlayer?.remove();
+  wordPlayer = createAudioPlayer(file);
+  wordPlayer.play();
 }
