@@ -119,6 +119,13 @@ MOM_29NOV = {
 for _k, _v in MOM_29NOV.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Her answer of 30 Nov 2026 ('VI-14'), in her own words. Her 'oops... walk VI' email the same minute was an empty forward.
+MOM_30NOV = {
+    'VI-14': [('In 1928, the Honolulu Zoo received tortoises from the Galapagos. Some of those tortoises are still here today!', "Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!", "Veneeta by email, 30 Nov 2026 ('VI-14'): 'How about: Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!'")],
+}
+for _k, _v in MOM_30NOV.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),
