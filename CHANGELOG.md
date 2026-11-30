@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30
+
+- Review list: VI-a (the tortoise year at the zoo, Walk VI stop 14) sent to Veneeta. Walk VII re-check found nothing new (Hō‘ailona's return, the La Pietra school and historichawaii.org confirmed). Includes the 29 Nov Walk VI re-check (PR #41). No app text changes.
+
 ## 2026-11-29
 
 - Veneeta's 29 Nov answers: Walk II stop 3 and Walk IV stop 5 are look-at stops, Walk IV stop 3 is not; the pins of II-14, IV-3, IV-4 and IV-27 sit on her line; II-13 'akia paragraph deleted; IX-24 shrine bullet rewritten in her words; IX-26 now shows the mural's words and the fence photo (moved from IX-25); IX-28 'street names'; V-10 the grass house today. Walk numbers show in Roman numerals everywhere, as in the book.
