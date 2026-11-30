@@ -233,9 +233,17 @@ export default function ActiveWalk() {
 
   // One audio control (Nick, 30 Nov 2026): Read aloud reads each stop as you open it, starting now;
   // GPS linked reads each stop when you arrive; Off is silent. Pause and Stop show while reading.
+  const [audioHint, setAudioHint] = useState<string | null>(null);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const setAudio = (m: AudioMode) => {
     tap();
     settings.set({ audioMode: m });
+    // Say what the mode does for a moment, so the button's three states are clear.
+    const hint = m === 'read' ? 'Read aloud: each stop is read as you open it' : m === 'gps' ? 'GPS linked: each stop is read when you arrive' : 'Audio off: nothing is read aloud';
+    setAudioHint(hint);
+    AccessibilityInfo.announceForAccessibility(hint);
+    clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setAudioHint(null), 2600);
     if (m === 'off') stopSpeech();
     else if (m === 'read' && stop && speakingId !== stop.id) listen(stop);
   };
@@ -323,6 +331,12 @@ export default function ActiveWalk() {
           <Ionicons name="flower" size={22} color="#fff" />
           <T style={{ color: '#fff', fontFamily: t.font.bodyBold, flex: 1 }}>You've arrived: {walk.stops[justArrived]?.title}</T>
         </Animated.View>
+      ) : null}
+
+      {audioHint && stop ? (
+        <View pointerEvents="none" style={[styles.hint, { bottom: snaps[detent] + 10, backgroundColor: t.text }]}>
+          <T style={{ color: t.bg, fontFamily: t.font.bodyBold, fontSize: 13, textAlign: 'center' }}>{audioHint}</T>
+        </View>
       ) : null}
 
       {/* Stop sheet: drag the top part, or tap the handle, to resize. The text scrolls on its own. */}
@@ -414,10 +428,11 @@ export default function ActiveWalk() {
               accessibilityLabel={speakingId ? 'Stop reading' : `Audio: ${audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Off'}`}
               accessibilityHint={speakingId ? undefined : 'Changes how stops are read aloud'}
               onPress={() => { if (speakingId) { tap(); stopSpeech(); } else setAudio(audioMode === 'read' ? 'gps' : audioMode === 'gps' ? 'off' : 'read'); }}
-              style={[styles.audioBtn, { borderColor: speakingId || audioMode !== 'off' ? t.accent : t.border, backgroundColor: speakingId || audioMode !== 'off' ? t.accent : t.card }]}
+              style={[styles.audioBtn, speakingId ? { borderColor: t.danger, backgroundColor: t.danger } : { borderColor: audioMode !== 'off' ? t.accent : t.border, backgroundColor: audioMode !== 'off' ? t.accent : t.card }]}
             >
-              <Ionicons name={speakingId ? 'stop' : audioMode === 'read' ? 'volume-high' : audioMode === 'gps' ? 'location' : 'volume-mute'} size={18} color={speakingId || audioMode !== 'off' ? '#fff' : t.text} />
-              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: speakingId || audioMode !== 'off' ? '#fff' : t.text }}>{speakingId ? 'Stop' : audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Audio off'}</T>
+              {/* Red while a stop is playing, so Stop reads as stopping the voice, not as another audio mode */}
+              <Ionicons name={speakingId ? 'stop-circle' : audioMode === 'read' ? 'volume-high' : audioMode === 'gps' ? 'location' : 'volume-mute'} size={20} color={speakingId || audioMode !== 'off' ? '#fff' : t.text} />
+              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: speakingId || audioMode !== 'off' ? '#fff' : t.text }}>{speakingId ? 'Stop voice' : audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Audio off'}</T>
             </Pressable>
             {arrivedHere ? (
               <Button
@@ -457,6 +472,7 @@ const styles = StyleSheet.create({
   viewBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 3, minHeight: 30, borderRadius: 9 },
   nav: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
   arrowBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  hint: { position: 'absolute', alignSelf: 'center', zIndex: 7, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, opacity: 0.92, maxWidth: '86%' },
   audioBtn: { width: 84, height: 52, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4 },
   controlsWrap: { paddingHorizontal: 14, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 10 },

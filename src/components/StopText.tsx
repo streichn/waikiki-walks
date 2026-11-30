@@ -155,18 +155,15 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
             {word && hasWord(word.word) ? (
               <Button kind="outline" icon="volume-high" label="Hear it" onPress={() => playWord(word.word)} style={{ marginTop: 16 }} />
             ) : null}
-            <T variant="small" style={{ marginTop: 10 }}>
-              From the book's Hawaiian glossary.
-            </T>
             <Pressable
               accessibilityRole="link"
               onPress={() => {
                 setWord(null);
                 router.push({ pathname: '/about', params: { section: 'pronunciation' } });
               }}
-              style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+              style={({ pressed }) => ({ minHeight: 44, marginTop: 4, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
             >
-              <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>How to say Hawaiian words</T>
+              <T style={{ color: t.primary, fontFamily: t.font.bodySemi, textAlign: 'center' }}>How to say Hawaiian words</T>
             </Pressable>
           </View>
         </Pressable>

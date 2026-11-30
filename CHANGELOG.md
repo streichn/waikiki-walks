@@ -1,9 +1,11 @@
 # Changelog
 
-## 2026-11-30 (phone app, TestFlight build 8)
+## 2026-11-30 (phone app, TestFlight build 9)
 
 - Street map or book map is one stacked-layers button under the map view button (walk screen and walk page), in place of the switch at the bottom left.
 - Her book map opens zoomed so her stops fill the space between the header and the panel, centered on the current stop, instead of filling the full height from the top left.
+- The audio button turns red with "Stop voice" while a stop plays, and a short note says what each mode does when you tap it.
+- Word card: "How to say Hawaiian words" sits centered under Hear it; the "From the book's Hawaiian glossary" line is gone.
 
 ## 2026-11-30 (phone app, TestFlight build 7)
 
