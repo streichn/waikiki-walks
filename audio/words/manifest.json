@@ -1,0 +1,387 @@
+{
+ "Akāka": {
+  "file": "001.mp3",
+  "hash": "d104276c722f",
+  "seconds": 1.03
+ },
+ "Ala Wai": {
+  "file": "002.mp3",
+  "hash": "4c8ee0cbf796",
+  "seconds": 1.1
+ },
+ "Aikanaka": {
+  "file": "000.mp3",
+  "hash": "1a4cc01accbb",
+  "seconds": 1.46
+ },
+ "Halekula": {
+  "file": "003.mp3",
+  "hash": "fefe516d26c0",
+  "seconds": 1.22
+ },
+ "Hamohamo": {
+  "file": "004.mp3",
+  "hash": "32ba887a9384",
+  "seconds": 1.08
+ },
+ "Haukulu": {
+  "file": "005.mp3",
+  "hash": "0f4995da9de5",
+  "seconds": 1.22
+ },
+ "Helumoa": {
+  "file": "006.mp3",
+  "hash": "84e379f3a7ba",
+  "seconds": 1.18
+ },
+ "Ho‘opulapula": {
+  "file": "007.mp3",
+  "hash": "7a487afa3f31",
+  "seconds": 1.66
+ },
+ "Ilima": {
+  "file": "008.mp3",
+  "hash": "e74407b9f5ed",
+  "seconds": 1.13
+ },
+ "Kahoaloha": {
+  "file": "009.mp3",
+  "hash": "1f66b467c6ee",
+  "seconds": 1.37
+ },
+ "Kaimukī": {
+  "file": "010.mp3",
+  "hash": "3f5256f34309",
+  "seconds": 1.46
+ },
+ "Kainalu": {
+  "file": "011.mp3",
+  "hash": "094f89bd55eb",
+  "seconds": 1.13
+ },
+ "Kaio‘o": {
+  "file": "012.mp3",
+  "hash": "b54bc9f025a1",
+  "seconds": 1.15
+ },
+ "Kalaepōhaku": {
+  "file": "013.mp3",
+  "hash": "d37e3bd97132",
+  "seconds": 1.42
+ },
+ "Kalehuawehe": {
+  "file": "014.mp3",
+  "hash": "95706cd4a6d9",
+  "seconds": 1.56
+ },
+ "Kalākaua": {
+  "file": "015.mp3",
+  "hash": "9519ccdd2d6f",
+  "seconds": 1.32
+ },
+ "Kapahulu": {
+  "file": "016.mp3",
+  "hash": "b8fa6fd88e9f",
+  "seconds": 1.54
+ },
+ "Kapa‘akea": {
+  "file": "017.mp3",
+  "hash": "386a16e099ab",
+  "seconds": 1.13
+ },
+ "Kapuni": {
+  "file": "018.mp3",
+  "hash": "8306f0767f64",
+  "seconds": 0.94
+ },
+ "Kawehewehe": {
+  "file": "019.mp3",
+  "hash": "e9e03b195380",
+  "seconds": 1.34
+ },
+ "Ka‘iulani": {
+  "file": "020.mp3",
+  "hash": "36183c78d733",
+  "seconds": 1.25
+ },
+ "Kealohilani": {
+  "file": "021.mp3",
+  "hash": "41fd168257f5",
+  "seconds": 1.3
+ },
+ "Kuamo‘o": {
+  "file": "022.mp3",
+  "hash": "a423167089d1",
+  "seconds": 1.39
+ },
+ "Kuilei": {
+  "file": "023.mp3",
+  "hash": "340df3fe7ce2",
+  "seconds": 1.32
+ },
+ "Kuli‘ou‘ou": {
+  "file": "024.mp3",
+  "hash": "1c80cc50260d",
+  "seconds": 1.25
+ },
+ "Kālaimoku": {
+  "file": "025.mp3",
+  "hash": "0cc645b15ffa",
+  "seconds": 1.61
+ },
+ "Kānekapōlei": {
+  "file": "026.mp3",
+  "hash": "4d6e48d4e8d7",
+  "seconds": 1.34
+ },
+ "Kāneloa": {
+  "file": "027.mp3",
+  "hash": "6921b99d7856",
+  "seconds": 1.01
+ },
+ "Lanihau": {
+  "file": "028.mp3",
+  "hash": "d2c093b864c7",
+  "seconds": 1.25
+ },
+ "Lanihuli": {
+  "file": "029.mp3",
+  "hash": "9757d5f60f05",
+  "seconds": 1.25
+ },
+ "Lau‘ula": {
+  "file": "030.mp3",
+  "hash": "16c16e781aa6",
+  "seconds": 1.75
+ },
+ "La‘amea": {
+  "file": "031.mp3",
+  "hash": "05b17afff73c",
+  "seconds": 1.1
+ },
+ "Lē‘ahi": {
+  "file": "032.mp3",
+  "hash": "deab00667084",
+  "seconds": 1.06
+ },
+ "Mahi‘ai": {
+  "file": "033.mp3",
+  "hash": "925852638d2c",
+  "seconds": 1.49
+ },
+ "Maile": {
+  "file": "034.mp3",
+  "hash": "40ab0b48bf41",
+  "seconds": 0.89
+ },
+ "Makai": {
+  "file": "035.mp3",
+  "hash": "01a34675e460",
+  "seconds": 0.98
+ },
+ "Makiki": {
+  "file": "036.mp3",
+  "hash": "e1c3f7f79e7c",
+  "seconds": 0.98
+ },
+ "Maluhia": {
+  "file": "037.mp3",
+  "hash": "9ded9d020f83",
+  "seconds": 1.22
+ },
+ "Maoli": {
+  "file": "038.mp3",
+  "hash": "c871e1c7e549",
+  "seconds": 1.01
+ },
+ "Mauka": {
+  "file": "039.mp3",
+  "hash": "8eca569926c8",
+  "seconds": 1.15
+ },
+ "Moana": {
+  "file": "040.mp3",
+  "hash": "53c395af0c81",
+  "seconds": 1.01
+ },
+ "Mo‘oheau": {
+  "file": "041.mp3",
+  "hash": "e7e6a2969bc6",
+  "seconds": 1.3
+ },
+ "Māmala": {
+  "file": "042.mp3",
+  "hash": "621351b09fe1",
+  "seconds": 1.22
+ },
+ "Mō‘ili‘ili": {
+  "file": "043.mp3",
+  "hash": "cb671bc6db4c",
+  "seconds": 1.39
+ },
+ "Nohonani": {
+  "file": "044.mp3",
+  "hash": "e8006f03b80f",
+  "seconds": 1.27
+ },
+ "Nāhua": {
+  "file": "045.mp3",
+  "hash": "f707e9992cdd",
+  "seconds": 1.1
+ },
+ "Nāmāhana": {
+  "file": "046.mp3",
+  "hash": "e830c6d425f7",
+  "seconds": 1.01
+ },
+ "Pakanu": {
+  "file": "047.mp3",
+  "hash": "ba89f9c7b482",
+  "seconds": 0.96
+ },
+ "Paliuli": {
+  "file": "048.mp3",
+  "hash": "b8d467d21add",
+  "seconds": 0.98
+ },
+ "Papa‘ena‘ena": {
+  "file": "049.mp3",
+  "hash": "ad9eea9ff69b",
+  "seconds": 2.06
+ },
+ "Pualeilani": {
+  "file": "050.mp3",
+  "hash": "8a59fb2f80c5",
+  "seconds": 1.39
+ },
+ "Puka‘ōma‘oma‘o": {
+  "file": "051.mp3",
+  "hash": "ea8cb01ba7c3",
+  "seconds": 1.42
+ },
+ "Pukele": {
+  "file": "052.mp3",
+  "hash": "9a1f3e01da71",
+  "seconds": 1.01
+ },
+ "Pu‘uluahine": {
+  "file": "053.mp3",
+  "hash": "e1e211aac988",
+  "seconds": 1.42
+ },
+ "Uluniu": {
+  "file": "054.mp3",
+  "hash": "8b9d1517fe6e",
+  "seconds": 1.32
+ },
+ "Wai Nani": {
+  "file": "055.mp3",
+  "hash": "a3043a97502b",
+  "seconds": 1.22
+ },
+ "Waikolu": {
+  "file": "056.mp3",
+  "hash": "1afa9f75fa97",
+  "seconds": 1.1
+ },
+ "Wailele": {
+  "file": "057.mp3",
+  "hash": "d6e8cc184d41",
+  "seconds": 1.06
+ },
+ "Waiola": {
+  "file": "058.mp3",
+  "hash": "eab9b68fc3e0",
+  "seconds": 1.18
+ },
+ "Wai‘alae": {
+  "file": "059.mp3",
+  "hash": "87e97509c3cd",
+  "seconds": 1.2
+ },
+ "Wai‘oli": {
+  "file": "060.mp3",
+  "hash": "4117a010c0aa",
+  "seconds": 1.03
+ },
+ "Walina": {
+  "file": "061.mp3",
+  "hash": "1792ff98876c",
+  "seconds": 1.18
+ },
+ "heiau": {
+  "file": "062.mp3",
+  "hash": "83ef9df77a7f",
+  "seconds": 0.86
+ },
+ "hālau": {
+  "file": "063.mp3",
+  "hash": "354f95cdf680",
+  "seconds": 0.98
+ },
+ "kalo loko": {
+  "file": "064.mp3",
+  "hash": "788d1bce5965",
+  "seconds": 1.25
+ },
+ "kanaka": {
+  "file": "065.mp3",
+  "hash": "99f1eb835235",
+  "seconds": 0.94
+ },
+ "kauhale": {
+  "file": "066.mp3",
+  "hash": "329950c3a62b",
+  "seconds": 1.03
+ },
+ "konohiki": {
+  "file": "067.mp3",
+  "hash": "4eb2d6cc8d88",
+  "seconds": 1.18
+ },
+ "kuhina nui": {
+  "file": "068.mp3",
+  "hash": "4426e5a2e3ad",
+  "seconds": 1.37
+ },
+ "lo‘i kalo": {
+  "file": "069.mp3",
+  "hash": "6e0ff0650e5f",
+  "seconds": 1.2
+ },
+ "mo‘o": {
+  "file": "070.mp3",
+  "hash": "6c8d739584e2",
+  "seconds": 0.91
+ },
+ "mo‘olelo": {
+  "file": "071.mp3",
+  "hash": "006fbbf9c887",
+  "seconds": 1.13
+ },
+ "paepae": {
+  "file": "072.mp3",
+  "hash": "745b3e204c01",
+  "seconds": 1.25
+ },
+ "pi‘i": {
+  "file": "073.mp3",
+  "hash": "2089b1d9f8e8",
+  "seconds": 0.94
+ },
+ "ukulele": {
+  "file": "074.mp3",
+  "hash": "9ffb1497984e",
+  "seconds": 1.37
+ },
+ "īlio": {
+  "file": "075.mp3",
+  "hash": "4f112d72dd64",
+  "seconds": 0.98
+ },
+ "‘Ewa": {
+  "file": "076.mp3",
+  "hash": "f8703a426312",
+  "seconds": 0.77
+ }
+}
