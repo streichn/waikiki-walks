@@ -3,16 +3,23 @@ import { useAccount } from '../store';
 
 /** Returns true when the walker may open this stop. Index is 0-based. */
 export function canOpenStop(walkId: string, index: number, isPro: boolean): boolean {
-  if (isPro) return true;
+  if (isPro || ownsWalk(walkId)) return true;
   if (walkId === TRIAL.walkId) return index < TRIAL.freeStops;
   return index < BROWSE_PREVIEW_STOPS;
 }
 
 /** Whether the walker can start the guided (GPS) mode for a walk. */
 export function canStartWalk(walkId: string, isPro: boolean): boolean {
-  return isPro || walkId === TRIAL.walkId;
+  return isPro || ownsWalk(walkId) || walkId === TRIAL.walkId;
 }
 
+/** A walk bought on its own ($2.99), kept for good. */
+export function ownsWalk(walkId: string): boolean {
+  return (useAccount.getState().ownedWalks ?? []).includes(walkId);
+}
+
+/** True while a pass is active. Also re-renders when a single walk is bought, so canOpenStop is read afresh. */
 export function useIsPro() {
+  useAccount((s) => (s.ownedWalks ?? []).join());
   return useAccount((s) => s.isPro);
 }

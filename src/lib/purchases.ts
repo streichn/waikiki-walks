@@ -1,17 +1,17 @@
 import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
-import { PLANS, REVENUECAT } from '../config';
+import { PLANS, REVENUECAT, walkOfProduct } from '../config';
 import { useAccount } from '../store';
 
 /**
  * Payments go through Apple In-App Purchase and Google Play Billing (required by both
- * stores for digital content). RevenueCat wraps both, validates receipts, and tells us
- * whether the walker has the "all_walks" entitlement.
+ * stores for digital content). RevenueCat wraps both and validates receipts.
  *
  * Products (create in App Store Connect / Play Console, then add to RevenueCat's current offering):
- *   ww_week_pass  non-renewing subscription, 7 days, all walks. NOT attached to the entitlement:
- *                 Apple sends no expiry date for non-renewing purchases, so we compute it here.
- *   ww_forever    non-consumable, attached to the "all_walks" entitlement.
+ *   ww_walk_i ... ww_walk_xii  non-consumable, one walk, kept for good.
+ *   ww_week_pass               non-renewing subscription, all walks for 7 days.
+ *   ww_year_pass               non-renewing subscription, all walks for 1 year.
+ * Apple sends no expiry date for non-renewing purchases, so pass ends are computed here.
  */
 
 let configured = false;
@@ -21,31 +21,32 @@ export function isConfigured() {
 }
 
 const DAY_MS = 86400000;
+const PASS_DAYS: Record<string, number> = { [PLANS.weekPass.productId]: PLANS.weekPass.days, [PLANS.yearPass.productId]: PLANS.yearPass.days };
 
 /**
- * When a run of week passes ends. Passes stack: a pass bought while another is still active
+ * When a run of passes ends. Passes stack: a pass bought while another is still active
  * starts when the active one ends, so a walker never loses days they paid for.
  */
-export function passEnd(purchaseTimes: number[], days: number = PLANS.weekPass.days): number | null {
-  if (!purchaseTimes.length) return null;
+export function passEnd(purchases: { t: number; days: number }[]): number | null {
+  if (!purchases.length) return null;
   let end = 0;
-  for (const t of [...purchaseTimes].sort((a, b) => a - b)) end = Math.max(end, t) + days * DAY_MS;
+  for (const p of [...purchases].sort((a, b) => a.t - b.t)) end = Math.max(end, p.t) + p.days * DAY_MS;
   return end;
 }
 
-/** When the walker's week pass runs out, or null if they never bought one. */
-export function weekPassExpiry(info: CustomerInfo): Date | null {
-  const times = info.nonSubscriptionTransactions
-    .filter((t) => t.productIdentifier === PLANS.weekPass.productId)
-    .map((t) => Date.parse(t.purchaseDate))
-    .filter((n) => Number.isFinite(n));
-  const end = passEnd(times);
+/** When the walker's pass runs out, or null if they never bought one. */
+export function passExpiry(info: CustomerInfo): Date | null {
+  const list = info.nonSubscriptionTransactions
+    .filter((t) => PASS_DAYS[t.productIdentifier])
+    .map((t) => ({ t: Date.parse(t.purchaseDate), days: PASS_DAYS[t.productIdentifier] }))
+    .filter((x) => Number.isFinite(x.t));
+  const end = passEnd(list);
   return end === null ? null : new Date(end);
 }
 
-/** Whether the walker owns the forever unlock (not just a pass). */
-export function ownsForever(info: CustomerInfo): boolean {
-  return Boolean(info.entitlements.active[REVENUECAT.entitlement]);
+/** Walks bought one at a time. */
+export function ownedWalks(info: CustomerInfo): string[] {
+  return [...new Set(info.nonSubscriptionTransactions.map((t) => walkOfProduct(t.productIdentifier)).filter((x): x is string => !!x))];
 }
 
 /** "Wed, Nov 25, 3:40 PM" in the walker's own locale. */
@@ -53,17 +54,16 @@ export function formatPassEnd(ms: number): string {
   return new Date(ms).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
-function hasAccess(info: CustomerInfo) {
-  if (ownsForever(info)) return true;
-  const exp = weekPassExpiry(info);
+function passActive(info: CustomerInfo) {
+  const exp = passExpiry(info);
   return Boolean(exp && exp.getTime() > Date.now());
 }
 
 function apply(info: CustomerInfo) {
-  useAccount.getState().setPro(hasAccess(info));
-  const exp = weekPassExpiry(info);
-  // A forever owner has no pass end to show, even if they bought a pass first.
-  useAccount.getState().setPassExpiry(!ownsForever(info) && exp && exp.getTime() > Date.now() ? exp.getTime() : undefined);
+  const exp = passExpiry(info);
+  useAccount.getState().setOwnedWalks(ownedWalks(info));
+  useAccount.getState().setPro(passActive(info));
+  useAccount.getState().setPassExpiry(exp && exp.getTime() > Date.now() ? exp.getTime() : undefined);
 }
 
 export async function initPurchases(appUserId?: string) {
@@ -86,14 +86,15 @@ export async function loadPackages(): Promise<PurchasesPackage[]> {
 export async function buy(pkg: PurchasesPackage): Promise<boolean> {
   const { customerInfo } = await Purchases.purchasePackage(pkg);
   apply(customerInfo);
-  return hasAccess(customerInfo);
+  const walk = walkOfProduct(pkg.product.identifier);
+  return walk ? ownedWalks(customerInfo).includes(walk) : passActive(customerInfo);
 }
 
 export async function restore(): Promise<boolean> {
   if (!configured) return false;
   const info = await Purchases.restorePurchases();
   apply(info);
-  return hasAccess(info);
+  return passActive(info) || ownedWalks(info).length > 0;
 }
 
 export async function linkUser(userId: string) {

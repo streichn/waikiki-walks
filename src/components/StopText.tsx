@@ -5,10 +5,10 @@ import { useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { lookupWord } from '../data';
 import type { Block, GlossaryEntry } from '../data/types';
-import { speakShort, useNarration } from '../lib/narration';
+import { hasWord, playWord, useNarration } from '../lib/narration';
 import { useSettings } from '../store';
 import { useTheme } from '../theme';
-import { Button, T } from './ui';
+import { Button, IconButton, T } from './ui';
 import { LinkedText } from './WalkInfoBox';
 
 /**
@@ -147,24 +147,23 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
       <Modal visible={!!word} transparent animationType="fade" onRequestClose={() => setWord(null)}>
         <Pressable style={styles.backdrop} onPress={() => setWord(null)} accessible={false}>
           <View style={[styles.wordCard, { backgroundColor: t.card }]} accessibilityViewIsModal>
-            <T variant="title" header>{word?.word}</T>
-            <T style={{ marginTop: 8 }}>{word?.meaning}</T>
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
-              <Button kind="outline" icon="volume-high" label="Hear it" onPress={() => word && speakShort(word.word)} style={{ flex: 1 }} />
-              <Button label="Mahalo" onPress={() => setWord(null)} style={{ flex: 1 }} />
+            <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+              <T variant="title" header style={{ flex: 1 }}>{word?.word}</T>
+              <IconButton icon="close" label="Close" onPress={() => setWord(null)} size={18} style={{ width: 36, height: 36, borderRadius: 18 }} />
             </View>
-            <T variant="small" style={{ marginTop: 10 }}>
-              From the book's Hawaiian glossary.
-            </T>
+            <T style={{ marginTop: 8 }}>{word?.meaning}</T>
+            {word && hasWord(word.word) ? (
+              <Button kind="outline" icon="volume-high" label="Hear it" onPress={() => playWord(word.word)} style={{ marginTop: 16 }} />
+            ) : null}
             <Pressable
               accessibilityRole="link"
               onPress={() => {
                 setWord(null);
                 router.push({ pathname: '/about', params: { section: 'pronunciation' } });
               }}
-              style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+              style={({ pressed }) => ({ minHeight: 44, marginTop: 4, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
             >
-              <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>How to say Hawaiian words</T>
+              <T style={{ color: t.primary, fontFamily: t.font.bodySemi, textAlign: 'center' }}>How to say Hawaiian words</T>
             </Pressable>
           </View>
         </Pressable>

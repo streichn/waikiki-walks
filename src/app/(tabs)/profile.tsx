@@ -84,7 +84,7 @@ export default function Profile() {
         </T>
         {/* Nothing here renews, so there is no subscription to manage. Pass holders can extend or keep the walks for good. */}
         {isPro && !passExpiry ? null : (
-          <Button kind="accent" icon="sparkles" label={passExpiry ? 'Add days or keep forever' : 'Unlock all walks'} onPress={() => router.push('/paywall')} />
+          <Button kind="accent" icon="sparkles" label={passExpiry ? 'Add days to your pass' : 'Unlock all walks'} onPress={() => router.push('/paywall')} />
         )}
       </Card>
 
