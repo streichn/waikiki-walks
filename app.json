@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Waikīkī Walks",
+    "name": "Waikiki Walks",
     "slug": "waikiki-walks",
     "scheme": "waikikiwalks",
     "version": "0.1.0",
@@ -17,7 +17,8 @@
           "audio"
         ],
         "NSSupportsLiveActivities": true,
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "Waikīkī Walks"
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,
