@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../../components/Flora';
 import { FunFacts } from '../../../components/FunFacts';
 import { StopText } from '../../../components/StopText';
-import { BookMapPane, type Layer, MapStyleSwitch, ZoomButtons } from '../../../components/MapControls';
+import { BookMapPane, type Layer, MapLayerButton, ZoomButtons } from '../../../components/MapControls';
 import { Button, Chip, IconButton, Segmented, T, tap } from '../../../components/ui';
 import { WalkInfoBox } from '../../../components/WalkInfoBox';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
@@ -157,8 +157,8 @@ export default function WalkOverview() {
             <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={focus} visited={prog?.visited} finished={!!prog?.finishedAt} isLocked={locked} onSelect={(i) => { setFocus(i); cards.current?.scrollToIndex({ index: i, animated: true }); }} bottomInset={230} mapType={layer} />
           )}
           {bookOk ? (
-            <View style={{ position: 'absolute', left: 14, bottom: 242 }}>
-              <MapStyleSwitch book={bookMap} onChange={setBookMap} />
+            <View style={{ position: 'absolute', right: 14, top: insets.top + 64 }}>
+              <MapLayerButton book={bookMap} onChange={setBookMap} />
             </View>
           ) : null}
           {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={242} /> : null}

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, AppState, Linking, PanResponder, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OfflineNote } from '../../../components/OfflineNote';
-import { BookMapPane, type FollowMode, type Layer, LocateButton, MapStyleSwitch, nextFollow, ZoomButtons } from '../../../components/MapControls';
+import { BookMapPane, type FollowMode, type Layer, LocateButton, MapLayerButton, nextFollow, ZoomButtons } from '../../../components/MapControls';
 import { LocationPrimer } from '../../../components/LocationPrimer';
 import { PhotoStrip } from '../../../components/Photos';
 import { StopText } from '../../../components/StopText';
@@ -279,15 +279,11 @@ export default function ActiveWalk() {
         )}
       </View>
       {/* Map style at the bottom left and zoom at the bottom right, so the top stays clear for the arrival banner */}
-      {detent !== 'full' && bookOk ? (
-        <View style={{ position: 'absolute', left: 14, bottom: snaps[detent] + 12 }}>
-          <MapStyleSwitch book={bookMap} onChange={setBookMap} />
-        </View>
-      ) : null}
       {detent !== 'full' && !(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={snaps[detent] + 12} /> : null}
       {/* Street-map controls; the book map has its own follow-me button beside its + and - */}
-      {detent !== 'full' && !(bookMap && bookOk) ? (
+      {detent !== 'full' ? (
         <View style={[styles.mapBtns, { top: insets.top + 64 }]}>
+          {!(bookMap && bookOk) ? (<>
           {/* One button, as in Apple Maps: whole walk, then follow me, then turn the map with me (Nick, 30 Nov 2026) */}
           <LocateButton
             mode={follow}
@@ -297,6 +293,9 @@ export default function ActiveWalk() {
               if (m === 'off') mapRef.current?.fitAll();
             }}
           />
+          </>) : null}
+          {/* Street map or her book map, stacked under the map view button */}
+          {bookOk ? <MapLayerButton book={bookMap} onChange={setBookMap} /> : null}
         </View>
       ) : null}
 
