@@ -18,7 +18,7 @@ export function ownsWalk(walkId: string): boolean {
   return (useAccount.getState().ownedWalks ?? []).includes(walkId);
 }
 
-/** True while a pass is active. Also re-renders when a single walk is bought, so canOpenStop is read afresh. */
+/** True when all twelve walks are bought. Also re-renders when a single walk is bought, so canOpenStop is read afresh. */
 export function useIsPro() {
   useAccount((s) => (s.ownedWalks ?? []).join());
   const isPro = useAccount((s) => s.isPro);
