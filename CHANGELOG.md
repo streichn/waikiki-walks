@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 13)
+
+- While a stop is reading, the Read aloud button is Pause and Resume, keeping the place. Tapping a paragraph starts from there; that is also how to start over.
+- A Hawaiian word's Hear it, a phone call, or leaving the walk screen pauses the voice; Resume carries on. Going to another stop ends it, and that stop starts from the top.
+
 ## 2026-12-01 (pricing)
 
 - Prices (Nick, 1 Dec 2026): one walk $3.99 or all 12 walks $19.99, both bought once and kept for good. The 7-day and 1-year passes are gone. Products: ww_walk_i ... ww_walk_xii and ww_all_walks, all non-consumable.

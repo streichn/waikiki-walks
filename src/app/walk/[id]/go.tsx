@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import * as Location from 'expo-location';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, AppState, Linking, PanResponder, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OfflineNote } from '../../../components/OfflineNote';
@@ -18,7 +18,7 @@ import { TRIAL } from '../../../config';
 import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkingDirectionsUrl, walkMinutes } from '../../../lib/geo';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
-import { listen, play, stop as stopSpeech, useNarration } from '../../../lib/narration';
+import { listen, pause as pauseSpeech, play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
 import { advanceBackground, requestPermissions, startBackground, stopBackground, watchForeground } from '../../../lib/tracking';
 import { audioModeOf, useProgress, useSettings } from '../../../store';
 import { useTheme } from '../../../theme';
@@ -45,6 +45,9 @@ export default function ActiveWalk() {
   const prog = useProgress((s) => s.progress[walk.id]);
   const speakingId = useNarration((s) => s.speakingStopId);
   const gpsAudio = audioModeOf(settings) === 'gps';
+  const paused = useNarration((s) => s.paused);
+  // Leaving the walk screen pauses the voice; coming back, Resume carries on.
+  useFocusEffect(useCallback(() => () => pauseSpeech(), []));
 
   const [follow, setFollow] = useState<FollowMode>('follow');
   const [layer] = useState<Layer>('standard'); // street map only; satellite dropped as redundant (Nick, 19 Nov 2026)
@@ -384,8 +387,9 @@ export default function ActiveWalk() {
                 <Ionicons name="chevron-back" size={20} color={t.primary} />
               </Pressable>
               {/* Read aloud this stop, or stop whatever is playing */}
-              <Pressable accessibilityRole="button" accessibilityLabel={speakingId ? 'Stop reading' : 'Read this stop aloud'} onPress={() => (speakingId ? (tap(), stopSpeech()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId ? t.text : t.accent }]}>
-                <Ionicons name={speakingId ? 'stop' : 'volume-high'} size={speakingId ? 18 : 17} color={speakingId ? t.bg : '#fff'} />
+              {/* Read aloud; while this stop is loaded it is Pause and Resume (Nick, 1 Dec 2026). Tap a paragraph to start from there. */}
+              <Pressable accessibilityRole="button" accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'} onPress={() => (speakingId === stop.id ? (tap(), togglePause()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId === stop.id ? t.text : t.accent }]}>
+                <Ionicons name={speakingId === stop.id ? (paused ? 'play' : 'pause') : 'volume-high'} size={18} color={speakingId === stop.id ? t.bg : '#fff'} />
               </Pressable>
               <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={`Stop ${stop.n} of ${walk.stops.length}: ${stop.title}`}>
                 <T numberOfLines={1} style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: t.text }}>
