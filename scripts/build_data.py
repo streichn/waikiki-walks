@@ -121,6 +121,7 @@ for _k, _v in MOM_29NOV.items():
 
 # Her answer of 30 Nov 2026 ('VI-14'), in her own words. Her 'oops... walk VI' email the same minute was an empty forward.
 MOM_30NOV = {
+    'XI-20': [("If the library is open to the public, please admire the artwork, Nana i ke Kumu (Look to the Source) at the entrance by Yvonne Cheng (who also has a large piece at the Kālia tower in the Hilton Hawaiian Village.)", "On the lobby wall is the mural Makahiki Ho‘okupu, ‘New Year Offerings’ by one of Hawai‘i’s best-known artists, Juliette May Fraser. Executed in charcoal and crayon in 1938, it was commissioned by the Hawaii Exposition Committee of the Hawaii Tourist Bureau for the lobby of the Territory of Hawaii Building at the 1939 Golden Gate International Exposition in San Francisco.", "Veneeta by email, 30 Nov 2026 ('XI stop 20'): 'Delete ... Replace with:' her paragraph; her straight apostrophes set as the book's ‘okina and quotes (Ho‘okupu, Hawai‘i’s, ‘New Year Offerings’); proper names Hawaii Exposition Committee, Hawaii Tourist Bureau, Territory of Hawaii Building kept as she wrote them")],
     'VI-14': [('In 1928, the Honolulu Zoo received tortoises from the Galapagos. Some of those tortoises are still here today!', "Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!", "Veneeta by email, 30 Nov 2026 ('VI-14'): 'How about: Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!'")],
 }
 for _k, _v in MOM_30NOV.items():

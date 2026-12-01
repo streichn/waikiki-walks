@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 (Veneeta's answers, evening)
+
+- XI-20: her new paragraph on the Juliette May Fraser mural replaces the Yvonne Cheng sentence.
+- Walk V look-at stops are now 4 and 19 (were 4, 6, 16), from her red answers.
+- VI-14: her tortoise wording (earlier today).
+
 ## 2026-11-30 (phone app, TestFlight build 9)
 
 - Street map or book map is one stacked-layers button under the map view button (walk screen and walk page), in place of the switch at the bottom left.

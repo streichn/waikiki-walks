@@ -4850,7 +4850,6 @@
     "geo": "book",
     "page": "p2-7",
     "radius": 63,
-    "look": true,
     "line": {
      "lat": 21.278565,
      "lng": -157.823742
@@ -5256,7 +5255,6 @@
     "geo": "book",
     "page": "p2-13",
     "radius": 59,
-    "look": true,
     "line": {
      "lat": 21.272537,
      "lng": -157.822617
@@ -5359,6 +5357,7 @@
     "geo": "book",
     "page": "p2-15",
     "radius": 69,
+    "look": true,
     "line": {
      "lat": 21.273829,
      "lng": -157.823916
@@ -12821,7 +12820,7 @@
      },
      {
       "kind": "p",
-      "text": "Hamilton Library sits atop a short flight of steps. Thomas Hale Hamilton was the 7th president of the university from 1963-68. If the library is open to the public, please admire the artwork, Nana i ke Kumu (Look to the Source) at the entrance by Yvonne Cheng (who also has a large piece at the Kālia tower in the Hilton Hawaiian Village.)"
+      "text": "Hamilton Library sits atop a short flight of steps. Thomas Hale Hamilton was the 7th president of the university from 1963-68. On the lobby wall is the mural Makahiki Ho‘okupu, ‘New Year Offerings’ by one of Hawai‘i’s best-known artists, Juliette May Fraser. Executed in charcoal and crayon in 1938, it was commissioned by the Hawaii Exposition Committee of the Hawaii Tourist Bureau for the lobby of the Territory of Hawaii Building at the 1939 Golden Gate International Exposition in San Francisco."
      },
      {
       "kind": "p",
