@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 (TestFlight unlock)
+
+- TestFlight builds open every walk (EXPO_PUBLIC_UNLOCK_ALL, set only by the new "testflight" profile in eas.json) so Veneeta can test before purchases work. App Store builds use "production" and keep the locks.
+
 ## 2026-11-30 (Veneeta's answers, evening)
 
 - XI-20: her new paragraph on the Juliette May Fraser mural replaces the Yvonne Cheng sentence.

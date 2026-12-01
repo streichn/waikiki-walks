@@ -51,3 +51,9 @@ export const LENS_ENDPOINT = process.env.EXPO_PUBLIC_LENS_ENDPOINT ?? '';
 export const LENS_LIVE = Boolean(LENS_ENDPOINT);
 
 export const DEFAULT_ARRIVAL_RADIUS_M = 35;
+
+/**
+ * TestFlight builds open every walk so Veneeta and Nick can test before purchases work (Nick, 1 Dec 2026).
+ * Set only by the "testflight" build profile in eas.json; App Store builds use "production", which leaves it off.
+ */
+export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === '1';
