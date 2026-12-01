@@ -85,7 +85,7 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     recenter: (lat, lng) => map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 17, heading: 0 }, { duration: 500 }),
     // Follow mode keeps the blue dot centered; with a heading the map rotates to face where you face.
     follow: (lat, lng, heading) =>
-      map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 18, ...(heading !== undefined ? { heading, pitch: 35 } : { heading: 0, pitch: 0 }) }, { duration: 400 }),
+      map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 16.5, ...(heading !== undefined ? { heading, pitch: 35 } : { heading: 0, pitch: 0 }) }, { duration: 400 }),
   }));
 
   return (

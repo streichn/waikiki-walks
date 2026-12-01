@@ -20,7 +20,7 @@ import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
 import { listen, play, stop as stopSpeech, useNarration } from '../../../lib/narration';
 import { advanceBackground, requestPermissions, startBackground, stopBackground, watchForeground } from '../../../lib/tracking';
-import { type AudioMode, audioModeOf, useProgress, useSettings } from '../../../store';
+import { audioModeOf, useProgress, useSettings } from '../../../store';
 import { useTheme } from '../../../theme';
 
 /** Resting heights of the stop sheet, as in Apple Maps: a peek over the map, half, or full. */
@@ -44,7 +44,7 @@ export default function ActiveWalk() {
   const endWalk = useProgress((s) => s.endWalk);
   const prog = useProgress((s) => s.progress[walk.id]);
   const speakingId = useNarration((s) => s.speakingStopId);
-  const audioMode = audioModeOf(settings);
+  const gpsAudio = audioModeOf(settings) === 'gps';
 
   const [follow, setFollow] = useState<FollowMode>('follow');
   const [layer] = useState<Layer>('standard'); // street map only; satellite dropped as redundant (Nick, 19 Nov 2026)
@@ -211,7 +211,7 @@ export default function ActiveWalk() {
     if (settings.haptics) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     Animated.sequence([Animated.spring(banner, { toValue: 1, useNativeDriver: true }), Animated.delay(4200), Animated.timing(banner, { toValue: 0, duration: 300, useNativeDriver: true })]).start(() => setJustArrived(null));
     textRef.current?.scrollTo({ y: 0, animated: true });
-    if (audioModeOf(useSettings.getState()) !== 'off') play(walk.stops[i]);
+    if (audioModeOf(useSettings.getState()) === 'gps') play(walk.stops[i]);
   };
 
   const go = (i: number) => {
@@ -228,24 +228,37 @@ export default function ActiveWalk() {
     setFollow('off');
     mapRef.current?.focusStop(i);
     textRef.current?.scrollTo({ y: 0, animated: false });
-    if (audioModeOf(useSettings.getState()) === 'read') play(walk.stops[i]);
   };
 
-  // One audio control (Nick, 30 Nov 2026): Read aloud reads each stop as you open it, starting now;
-  // GPS linked reads each stop when you arrive; Off is silent. Pause and Stop show while reading.
+  // Audio (Nick, 1 Dec 2026): two pink buttons that are never both on.
+  // Read aloud (on the stop card) reads this stop now; tapping a paragraph reads from there; it turns GPS linked audio off.
+  // GPS linked audio (bottom row) reads each stop as you arrive, starting with the next arrival, and stops any reading.
+  // While anything plays, the Read aloud button is the one stop for all of it.
   const [audioHint, setAudioHint] = useState<string | null>(null);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const setAudio = (m: AudioMode) => {
-    tap();
-    settings.set({ audioMode: m });
-    // Say what the mode does for a moment, so the button's three states are clear.
-    const hint = m === 'read' ? 'Read aloud: each stop is read as you open it' : m === 'gps' ? 'GPS linked: each stop is read when you arrive' : 'Audio off: nothing is read aloud';
+  const say = (hint: string) => {
     setAudioHint(hint);
     AccessibilityInfo.announceForAccessibility(hint);
     clearTimeout(hintTimer.current);
     hintTimer.current = setTimeout(() => setAudioHint(null), 2600);
-    if (m === 'off') stopSpeech();
-    else if (m === 'read' && stop && speakingId !== stop.id) listen(stop);
+  };
+  const readFrom = (n: number) => {
+    if (!stop) return;
+    tap();
+    if (gpsAudio) { settings.set({ audioMode: 'off' }); say('Reading aloud. GPS linked audio is off'); }
+    if (n <= 0) listen(stop);
+    else play(stop, n);
+  };
+  const toggleGps = () => {
+    tap();
+    if (gpsAudio) {
+      settings.set({ audioMode: 'off' });
+      say('GPS linked audio off');
+    } else {
+      stopSpeech();
+      settings.set({ audioMode: 'gps' });
+      say(arrivedHere ? 'GPS linked audio on: it starts at the next stop' : 'GPS linked audio on: each stop is read when you arrive');
+    }
   };
 
   // "I'm here" covers weak GPS between tall buildings.
@@ -281,27 +294,25 @@ export default function ActiveWalk() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <View style={StyleSheet.absoluteFill}>
         {bookMap && bookOk ? (
-          <BookMapPane walk={walk} current={current} visited={visited} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} me={pos} heading={heading} onSelect={(i) => go(i)} topInset={insets.top + 110} bottomInset={snaps[detent]} />
+          <BookMapPane walk={walk} current={current} visited={visited} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} me={pos} heading={heading} onSelect={(i) => go(i)} topInset={insets.top + 110} bottomInset={snaps[detent]} follow={follow} />
         ) : (
         <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={snaps[detent]} mapType={layer} onUserPan={() => setFollow('off')} />
         )}
       </View>
       {/* Map style at the bottom left and zoom at the bottom right, so the top stays clear for the arrival banner */}
       {detent !== 'full' && !(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={snaps[detent] + 12} /> : null}
-      {/* Street-map controls; the book map has its own follow-me button beside its + and - */}
+      {/* Map view and map layers: the same two buttons, in the same place, on the street map and her book map */}
       {detent !== 'full' ? (
         <View style={[styles.mapBtns, { top: insets.top + 64 }]}>
-          {!(bookMap && bookOk) ? (<>
-          {/* One button, as in Apple Maps: whole walk, then follow me, then turn the map with me (Nick, 30 Nov 2026) */}
+          {/* One button on both maps, in the same place, as in Apple Maps: whole walk, then follow me, then turn with me (Nick, 30 Nov and 1 Dec 2026) */}
           <LocateButton
             mode={follow}
             onPress={() => {
               const m = pos ? nextFollow(follow) : 'off';
               setFollow(m);
-              if (m === 'off') mapRef.current?.fitAll();
+              if (m === 'off' && !(bookMap && bookOk)) mapRef.current?.fitAll();
             }}
           />
-          </>) : null}
           {/* Street map or her book map, stacked under the map view button */}
           {bookOk ? <MapLayerButton book={bookMap} onChange={setBookMap} /> : null}
         </View>
@@ -372,6 +383,10 @@ export default function ActiveWalk() {
               <Pressable accessibilityRole="button" accessibilityLabel="Previous stop" disabled={current === 0} onPress={() => go(current - 1)} hitSlop={6} style={[styles.arrowBtn, { backgroundColor: t.cardAlt, opacity: current === 0 ? 0.35 : 1 }]}>
                 <Ionicons name="chevron-back" size={20} color={t.primary} />
               </Pressable>
+              {/* Read aloud this stop, or stop whatever is playing */}
+              <Pressable accessibilityRole="button" accessibilityLabel={speakingId ? 'Stop reading' : 'Read this stop aloud'} onPress={() => (speakingId ? (tap(), stopSpeech()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId ? t.text : t.accent }]}>
+                <Ionicons name={speakingId ? 'stop' : 'volume-high'} size={speakingId ? 18 : 17} color={speakingId ? t.bg : '#fff'} />
+              </Pressable>
               <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={`Stop ${stop.n} of ${walk.stops.length}: ${stop.title}`}>
                 <T numberOfLines={1} style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: t.text }}>
                   {stop.n} · {stop.title}
@@ -410,7 +425,7 @@ export default function ActiveWalk() {
           {detent === 'peek' ? <View style={{ height: 14 }} /> : (
           <ScrollView ref={textRef} style={{ flex: 1, marginTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
             <PhotoStrip photos={stop.photos} height={170} />
-            <StopText blocks={stop.blocks} stopId={stop.id} />
+            <StopText blocks={stop.blocks} stopId={stop.id} onReadFrom={(n) => readFrom(n + 1)} />
             {stop.geo !== 'verified' && stop.geo !== 'book' ? (
               <T variant="small" style={{ fontStyle: 'italic' }}>
                 Pin location is a draft ({stop.geo}). Use "I'm here" if the alert doesn't fire.
@@ -422,17 +437,17 @@ export default function ActiveWalk() {
           {/* Controls */}
           <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controlsWrap, { paddingBottom: insets.bottom + 8, backgroundColor: t.bg, borderTopColor: t.border }]}>
             <View style={styles.controls}>
-            {/* One audio button beside Next (Nick, 30 Nov 2026): each tap goes Read aloud, GPS linked, Off; while a stop plays it is Stop. */}
+            {/* GPS linked audio: on or off; reads each stop when you arrive */}
             <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={speakingId ? 'Stop reading' : `Audio: ${audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Off'}`}
-              accessibilityHint={speakingId ? undefined : 'Changes how stops are read aloud'}
-              onPress={() => { if (speakingId) { tap(); stopSpeech(); } else setAudio(audioMode === 'read' ? 'gps' : audioMode === 'gps' ? 'off' : 'read'); }}
-              style={[styles.audioBtn, speakingId ? { borderColor: t.danger, backgroundColor: t.danger } : { borderColor: audioMode !== 'off' ? t.accent : t.border, backgroundColor: audioMode !== 'off' ? t.accent : t.card }]}
+              accessibilityRole="switch"
+              accessibilityState={{ checked: gpsAudio }}
+              accessibilityLabel="GPS linked audio"
+              accessibilityHint="Reads each stop aloud when you arrive"
+              onPress={toggleGps}
+              style={[styles.audioBtn, { borderColor: gpsAudio ? t.accent : t.border, backgroundColor: gpsAudio ? t.accent : t.card }]}
             >
-              {/* Red while a stop is playing, so Stop reads as stopping the voice, not as another audio mode */}
-              <Ionicons name={speakingId ? 'stop-circle' : audioMode === 'read' ? 'volume-high' : audioMode === 'gps' ? 'location' : 'volume-mute'} size={20} color={speakingId || audioMode !== 'off' ? '#fff' : t.text} />
-              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: speakingId || audioMode !== 'off' ? '#fff' : t.text }}>{speakingId ? 'Stop voice' : audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Audio off'}</T>
+              <Ionicons name={gpsAudio ? 'location' : 'location-outline'} size={20} color={gpsAudio ? '#fff' : t.text} />
+              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: gpsAudio ? '#fff' : t.text }}>{gpsAudio ? 'GPS audio on' : 'GPS audio off'}</T>
             </Pressable>
             {arrivedHere ? (
               <Button

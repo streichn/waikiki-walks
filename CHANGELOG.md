@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 12)
+
+- Audio is two pink buttons, never both on: Read aloud on the stop card (reads this stop now; tap a paragraph to read from there; turns GPS linked audio off) and GPS linked audio on or off in the bottom row (reads each stop on arrival, starting with the next one; stops any reading). While anything plays, the Read aloud button is a stop square for all of it.
+- One voice at a time: a new stop, word or paragraph stops whatever is playing.
+- Map view and layers buttons stay in the same place on the street map and her book map; the book map's own follow button is gone. The whole-walk icon is an arrow outline again. Follow zooms in about halfway, on both maps.
+- The "First 5 free" chip on the walk page is gone.
+
 ## 2026-12-01 (TestFlight unlock)
 
 - TestFlight builds open every walk (EXPO_PUBLIC_UNLOCK_ALL, set only by the new "testflight" profile in eas.json) so Veneeta can test before purchases work. App Store builds use "production" and keep the locks.

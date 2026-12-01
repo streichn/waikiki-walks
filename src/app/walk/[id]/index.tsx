@@ -106,7 +106,6 @@ export default function WalkOverview() {
               {walk.facts.distance ? <Chip icon="footsteps" label={walk.facts.distance} /> : null}
               {walk.facts.duration ? <Chip icon="time" label={walk.facts.duration} /> : null}
               <Chip icon="location" label={`${walk.stops.length} stops`} />
-              {walk.id === TRIAL.walkId && !isPro ? <Chip icon="gift" color={t.goldInk} label={`First ${TRIAL.freeStops} free`} /> : null}
             </View>
             {startOnMap ? (
               <Pressable

@@ -16,7 +16,8 @@ import { LinkedText } from './WalkInfoBox';
  * the paragraph being read aloud is highlighted, and Hawaiian words that appear in the
  * book's glossary are tappable for their meaning.
  */
-export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }) {
+/** onReadFrom: tapping a paragraph reads aloud from there (Nick, 1 Dec 2026); n counts the readable paragraphs from 0. */
+export function StopText({ blocks, stopId, onReadFrom }: { blocks: Block[]; stopId: string; onReadFrom?: (n: number) => void }) {
   const t = useTheme();
   const scale = useSettings((s) => s.textScale);
   const ls = useSettings((s) => s.lineSpacing ?? 1);
@@ -29,8 +30,17 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
   const one = (b: Block, i: number) => {
         if (b.kind === 'p' || b.kind === 'direction' || b.kind === 'tagline') readable += 1;
         const active = (b.kind === 'p' || b.kind === 'direction' || b.kind === 'tagline') && readable === speaking;
+        const r = readable;
+        const tapToRead = (node: React.ReactElement) =>
+          onReadFrom ? (
+            <Pressable key={i} onPress={() => onReadFrom(r)} accessibilityHint="Double tap to read aloud from here" style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
+              {node}
+            </Pressable>
+          ) : (
+            node
+          );
         if (b.kind === 'direction') {
-          return (
+          return tapToRead(
             <View key={i} accessible accessibilityLabel={`Walking direction. ${b.text}`} style={[styles.direction, { backgroundColor: t.dark ? '#103A3E' : '#E3F3F1', borderColor: active ? t.gold : 'transparent' }]}>
               <Ionicons name="walk" size={20} color={t.primary} style={{ marginTop: 2 }} />
               <Rich text={b.text} hits={firsts[i]} onWord={setWord} style={{ flex: 1, fontFamily: t.font.bodySemi, fontSize: 16 * scale, lineHeight: 23 * scale * ls, color: t.text }} />
@@ -61,7 +71,7 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
             </T>
           );
         }
-        return (
+        return tapToRead(
           <View key={i} style={[active && { backgroundColor: t.dark ? '#3A2A10' : '#FFF0D6', borderRadius: 10, borderLeftWidth: 4, borderLeftColor: t.gold, marginHorizontal: -8, paddingHorizontal: 8 }]}>
             <Rich text={b.text} hits={firsts[i]} onWord={setWord} style={{ fontFamily: t.font.body, fontSize: 17 * scale, lineHeight: 27 * scale * ls, color: t.text }} />
           </View>
