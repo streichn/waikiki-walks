@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 14)
+
+- The only hand-off to the phone's maps app is Directions to the start, on the walk page and now on the Map tab's walk card; it no longer forces walking, since people may drive or take the bus. The per-stop directions button on the stop card is gone.
+- New Help screen (Profile, Help: how the app works): getting to the start, following the walk, Read aloud and GPS linked audio, pauses, map buttons, Map / Split / Text, Hawaiian words, ending a walk, offline use, what is free.
+
 ## 2026-12-01 (TestFlight build 13)
 
 - While a stop is reading, the Read aloud button is Pause and Resume, keeping the place. Tapping a paragraph starts from there; that is also how to start over.

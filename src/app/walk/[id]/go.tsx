@@ -15,7 +15,7 @@ import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
 import { canOpenStop, ownsWalk, useIsPro } from '../../../lib/access';
 import { TRIAL } from '../../../config';
-import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkingDirectionsUrl, walkMinutes } from '../../../lib/geo';
+import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkMinutes } from '../../../lib/geo';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
 import { listen, pause as pauseSpeech, play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
@@ -283,11 +283,6 @@ export default function ActiveWalk() {
   // Ending asks whether to keep the walker's place or start fresh next time.
   const confirmEnd = () => confirmEndWalk(walk, () => router.back());
 
-  const openDirections = () => {
-    if (!stop) return;
-    Linking.openURL(walkingDirectionsUrl(stop, Platform.OS)).catch(() => undefined);
-  };
-
   const dist = pos && stop && onMap(stop) ? distanceM(pos, stop) : null; // no distance to a stop her map does not place
   const brg = pos && stop ? bearingDeg(pos, stop) : null;
   const rel = brg !== null && heading !== null ? headingDelta(heading, brg) : null;
@@ -414,11 +409,6 @@ export default function ActiveWalk() {
                   </View>
                 )}
               </View>
-              {!arrivedHere && !stop.look && dist !== null ? (
-                <Pressable onPress={openDirections} accessibilityRole="button" accessibilityLabel="Walking directions" accessibilityHint="Opens your maps app" hitSlop={4} style={[styles.arrowBtn, { backgroundColor: t.primary }]}>
-                  <Ionicons name="arrow-redo" size={16} color={t.primaryText} />
-                </Pressable>
-              ) : null}
               <Pressable accessibilityRole="button" accessibilityLabel="Next stop" disabled={current >= walk.stops.length - 1} onPress={() => go(current + 1)} hitSlop={6} style={[styles.arrowBtn, { backgroundColor: t.cardAlt, opacity: current >= walk.stops.length - 1 ? 0.35 : 1 }]}>
                 <Ionicons name="chevron-forward" size={20} color={t.primary} />
               </Pressable>
