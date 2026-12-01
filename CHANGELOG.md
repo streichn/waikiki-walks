@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 17)
+
+- Walk I's cover was blank in the app: its hand-picked cover (p1-26-65) is a picture no stop uses, so it was never copied in. build_data.py now always includes the cover.
+
 ## 2026-12-01 (TestFlight build 16)
 
 - Walk I: two book pictures were missing. Stop 1 gets the full-page Ala Wai Canal photo from p. 24 (the hau flower caption sits on it); stop 2 gets the green Lei of Parks sign from p. 25. Added through PHOTO_ADD in scripts/build_data.py.
