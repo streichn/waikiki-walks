@@ -190,7 +190,9 @@ export default function ActiveWalk() {
       if (!canOpenStop(walk.id, i, isPro)) break;
       if (walk.stops[i].look) break; // a look-at stop: the walker taps Next through it, so don't skip past it
       if (!onMap(walk.stops[i])) continue; // her map doesn't print it: reached with Next
-      if (distanceM(pos, walk.stops[i]) <= radius) {
+      // Her pin, or the spot where her dotted line passes it (a number printed beside the line).
+      const at = walk.stops[i];
+      if (Math.min(distanceM(pos, at), at.line ? distanceM(pos, at.line) : Infinity) <= radius) {
         arrive(i);
         break;
       }

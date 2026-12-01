@@ -17,15 +17,16 @@
  },
  "II": {
   "stops": [
+   3,
    4,
    6,
    17
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 4 Makiki Stream (far); 6 Līpe‘epe‘e Street (street); 17 Fort DeRussy and Battery Randolph (text:look for)"
+  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 4 Makiki Stream (far); 6 Līpe‘epe‘e Street (street); 17 Fort DeRussy and Battery Randolph (text:look for); Veneeta 29 Nov 2026 ('look/walk'): stop 3 Look, stop 14 Walk"
  },
  "IV": {
   "stops": [
-   3,
+   5,
    7,
    9,
    10,
@@ -38,7 +39,7 @@
    23,
    24
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Nāmāhana Street (street); 7 Kālaimoku Street (street); 9 Gump Building (text:across,diagonally); 10 Lewers Street (street); 11 Helumoa (far); 13 Princess Bernice Pauahi Bishop sta (text:look for,was once); 14 Seaside Avenue (street); 15 Former Waikīkī Theater (text:closed in,demolished); 16 Duke’s Lane/ Duke’s Marketplace (street); 21 Outrigger Hotel (text:across,former); 23 Hyatt Regency Waikīkī Hotel (text:across); 24 Honolulu Police Department Waikīkī (text:once owned,was located)"
+  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Nāmāhana Street (street); 7 Kālaimoku Street (street); 9 Gump Building (text:across,diagonally); 10 Lewers Street (street); 11 Helumoa (far); 13 Princess Bernice Pauahi Bishop sta (text:look for,was once); 14 Seaside Avenue (street); 15 Former Waikīkī Theater (text:closed in,demolished); 16 Duke’s Lane/ Duke’s Marketplace (street); 21 Outrigger Hotel (text:across,former); 23 Hyatt Regency Waikīkī Hotel (text:across); 24 Honolulu Police Department Waikīkī (text:once owned,was located); Veneeta 29 Nov 2026 ('look/walk'): stop 5 Look; stops 3, 4, 17, 18, 20, 22, 25, 26, 27, 28 Walk (3 removed from this list)"
  },
  "V": {
   "stops": [
