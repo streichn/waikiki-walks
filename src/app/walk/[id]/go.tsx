@@ -6,20 +6,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, AppState, Linking, PanResponder, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OfflineNote } from '../../../components/OfflineNote';
-import { BookMapPane, type FollowMode, type Layer, LocateButton, MapStyleSwitch, nextFollow, ZoomButtons } from '../../../components/MapControls';
+import { BookMapPane, type FollowMode, type Layer, LocateButton, MapLayerButton, nextFollow, ZoomButtons } from '../../../components/MapControls';
 import { LocationPrimer } from '../../../components/LocationPrimer';
 import { PhotoStrip } from '../../../components/Photos';
 import { StopText } from '../../../components/StopText';
 import { Button, IconButton, T, tap } from '../../../components/ui';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
-import { canOpenStop, useIsPro } from '../../../lib/access';
+import { canOpenStop, ownsWalk, useIsPro } from '../../../lib/access';
+import { TRIAL } from '../../../config';
 import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkingDirectionsUrl, walkMinutes } from '../../../lib/geo';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
-import { play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
+import { listen, play, stop as stopSpeech, useNarration } from '../../../lib/narration';
 import { advanceBackground, requestPermissions, startBackground, stopBackground, watchForeground } from '../../../lib/tracking';
-import { useProgress, useSettings } from '../../../store';
+import { type AudioMode, audioModeOf, useProgress, useSettings } from '../../../store';
 import { useTheme } from '../../../theme';
 
 /** Resting heights of the stop sheet, as in Apple Maps: a peek over the map, half, or full. */
@@ -32,8 +33,8 @@ export default function ActiveWalk() {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const isPro = useIsPro();
-  // Her book maps appear once the walks are unlocked; before that the street map shows only the stops you can open (Nick, 21 Nov 2026).
-  const bookOk = !!walk?.bookMap && isPro;
+  // Her book map shows for the free walk and any walk that is open: a pass, or the walk bought on its own (Nick, 30 Nov 2026).
+  const bookOk = !!walk?.bookMap && (isPro || ownsWalk(walk.id) || walk.id === TRIAL.walkId);
   const lastOpen = walk ? walk.stops.reduce((k, _s, i) => (canOpenStop(walk.id, i, isPro) ? i : k), -1) : -1;
   const settings = useSettings();
   const margin = settings.sideMargin ?? 20;
@@ -43,7 +44,7 @@ export default function ActiveWalk() {
   const endWalk = useProgress((s) => s.endWalk);
   const prog = useProgress((s) => s.progress[walk.id]);
   const speakingId = useNarration((s) => s.speakingStopId);
-  const paused = useNarration((s) => s.paused);
+  const audioMode = audioModeOf(settings);
 
   const [follow, setFollow] = useState<FollowMode>('follow');
   const [layer] = useState<Layer>('standard'); // street map only; satellite dropped as redundant (Nick, 19 Nov 2026)
@@ -210,13 +211,13 @@ export default function ActiveWalk() {
     if (settings.haptics) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     Animated.sequence([Animated.spring(banner, { toValue: 1, useNativeDriver: true }), Animated.delay(4200), Animated.timing(banner, { toValue: 0, duration: 300, useNativeDriver: true })]).start(() => setJustArrived(null));
     textRef.current?.scrollTo({ y: 0, animated: true });
-    if (settings.autoNarrate) play(walk.stops[i]);
+    if (audioModeOf(useSettings.getState()) !== 'off') play(walk.stops[i]);
   };
 
   const go = (i: number) => {
     if (i < 0) return;
     if (i >= walk.stops.length) return finish();
-    if (!canOpenStop(walk.id, i, isPro)) return router.push('/paywall');
+    if (!canOpenStop(walk.id, i, isPro)) return router.push({ pathname: '/paywall', params: { walk: walk.id } });
     tap();
     stopSpeech();
     goTo(walk.id, i);
@@ -227,6 +228,24 @@ export default function ActiveWalk() {
     setFollow('off');
     mapRef.current?.focusStop(i);
     textRef.current?.scrollTo({ y: 0, animated: false });
+    if (audioModeOf(useSettings.getState()) === 'read') play(walk.stops[i]);
+  };
+
+  // One audio control (Nick, 30 Nov 2026): Read aloud reads each stop as you open it, starting now;
+  // GPS linked reads each stop when you arrive; Off is silent. Pause and Stop show while reading.
+  const [audioHint, setAudioHint] = useState<string | null>(null);
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const setAudio = (m: AudioMode) => {
+    tap();
+    settings.set({ audioMode: m });
+    // Say what the mode does for a moment, so the button's three states are clear.
+    const hint = m === 'read' ? 'Read aloud: each stop is read as you open it' : m === 'gps' ? 'GPS linked: each stop is read when you arrive' : 'Audio off: nothing is read aloud';
+    setAudioHint(hint);
+    AccessibilityInfo.announceForAccessibility(hint);
+    clearTimeout(hintTimer.current);
+    hintTimer.current = setTimeout(() => setAudioHint(null), 2600);
+    if (m === 'off') stopSpeech();
+    else if (m === 'read' && stop && speakingId !== stop.id) listen(stop);
   };
 
   // "I'm here" covers weak GPS between tall buildings.
@@ -268,31 +287,30 @@ export default function ActiveWalk() {
         )}
       </View>
       {/* Map style at the bottom left and zoom at the bottom right, so the top stays clear for the arrival banner */}
-      {detent !== 'full' && bookOk ? (
-        <View style={{ position: 'absolute', left: 14, bottom: snaps[detent] + 12 }}>
-          <MapStyleSwitch book={bookMap} onChange={setBookMap} />
-        </View>
-      ) : null}
       {detent !== 'full' && !(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={snaps[detent] + 12} /> : null}
       {/* Street-map controls; the book map has its own follow-me button beside its + and - */}
-      {detent !== 'full' && !(bookMap && bookOk) ? (
+      {detent !== 'full' ? (
         <View style={[styles.mapBtns, { top: insets.top + 64 }]}>
+          {!(bookMap && bookOk) ? (<>
+          {/* One button, as in Apple Maps: whole walk, then follow me, then turn the map with me (Nick, 30 Nov 2026) */}
           <LocateButton
             mode={follow}
-            disabled={!pos}
             onPress={() => {
-              const m = nextFollow(follow);
+              const m = pos ? nextFollow(follow) : 'off';
               setFollow(m);
-              if (m === 'off' && pos) mapRef.current?.recenter(pos.lat, pos.lng);
+              if (m === 'off') mapRef.current?.fitAll();
             }}
           />
-          <IconButton icon="git-network-outline" label="Show whole walk" onPress={() => { setFollow('off'); mapRef.current?.fitAll(); }} />
+          </>) : null}
+          {/* Street map or her book map, stacked under the map view button */}
+          {bookOk ? <MapLayerButton book={bookMap} onChange={setBookMap} /> : null}
         </View>
       ) : null}
 
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 6 }]}>
-        <IconButton icon="chevron-down" label="Minimize walk" onPress={() => router.back()} />
+        {/* Back to the walks while this one keeps going: alerts stay on and the bar at the bottom shows the stop */}
+        <IconButton icon="chevron-back" label="Back, the walk keeps going" onPress={() => router.back()} />
         <View style={[styles.headerPill, { backgroundColor: t.card }]}>
           <T variant="label" numberOfLines={1}>
             Walk {walkNo(walk.id)} · {visited.length}/{walk.stops.length}
@@ -313,6 +331,12 @@ export default function ActiveWalk() {
           <Ionicons name="flower" size={22} color="#fff" />
           <T style={{ color: '#fff', fontFamily: t.font.bodyBold, flex: 1 }}>You've arrived: {walk.stops[justArrived]?.title}</T>
         </Animated.View>
+      ) : null}
+
+      {audioHint && stop ? (
+        <View pointerEvents="none" style={[styles.hint, { bottom: snaps[detent] + 10, backgroundColor: t.text }]}>
+          <T style={{ color: t.bg, fontFamily: t.font.bodyBold, fontSize: 13, textAlign: 'center' }}>{audioHint}</T>
+        </View>
       ) : null}
 
       {/* Stop sheet: drag the top part, or tap the handle, to resize. The text scrolls on its own. */}
@@ -336,76 +360,55 @@ export default function ActiveWalk() {
               <View style={[styles.handle, { backgroundColor: t.textMuted, opacity: 0.4 }]} />
             </Pressable>
             <View style={[styles.viewSwitch, { backgroundColor: t.cardAlt }]} accessibilityRole="tablist">
-              {([['peek', 'map', 'Map'], ['half', 'albums', 'Both'], ['full', 'reader', 'Text']] as const).map(([d, icon, label]) => (
-                <Pressable key={d} accessibilityRole="tab" accessibilityLabel={d === 'half' ? 'Map and text' : label} accessibilityState={{ selected: detent === d }} onPress={() => { tap(); snapTo(d); }} style={[styles.viewBtn, detent === d && { backgroundColor: t.card }]}>
-                  <Ionicons name={icon} size={15} color={detent === d ? t.primary : t.textMuted} />
-                  <T style={{ fontFamily: t.font.bodyBold, fontSize: 14, color: detent === d ? t.primary : t.textMuted }}>{label}</T>
+              {([['peek', 'map', 'Map'], ['half', 'albums', 'Split'], ['full', 'reader', 'Text']] as const).map(([d, icon, label]) => (
+                <Pressable key={d} accessibilityRole="tab" accessibilityLabel={d === 'half' ? 'Split: map and text' : label} accessibilityState={{ selected: detent === d }} onPress={() => { tap(); snapTo(d); }} style={[styles.viewBtn, detent === d && { backgroundColor: t.card }]}>
+                  <Ionicons name={icon} size={13} color={detent === d ? t.primary : t.textMuted} />
+                  <T style={{ fontFamily: t.font.bodyBold, fontSize: 13, color: detent === d ? t.primary : t.textMuted }}>{label}</T>
                 </Pressable>
               ))}
             </View>
-            <View style={styles.pagerRow}>
-              <PagerButton label="Previous" icon="chevron-back" disabled={current === 0} onPress={() => go(current - 1)} />
-              <T style={{ fontFamily: t.font.bodyBold, color: t.textMuted, fontSize: 14 }}>
-                Stop {stop.n} of {walk.stops.length}
-              </T>
-              <PagerButton label="Next" icon="chevron-forward" iconRight disabled={current >= walk.stops.length - 1} onPress={() => go(current + 1)} />
-            </View>
-
-            {/* Heading to / at the stop */}
+            {/* The stop on one card: previous and next on either side, the stop and where it is in two lines (Nick, 30 Nov 2026) */}
             <View style={[styles.nav, { backgroundColor: arrivedHere ? (t.dark ? '#163D27' : '#E6F4E8') : t.card, borderColor: t.border }]}>
-              {arrivedHere ? (
-                <Ionicons name="checkmark-circle" size={34} color={t.leaf} />
-              ) : (
-                <View style={{ transform: [{ rotate: `${rel ?? 0}deg` }] }}>
-                  <Ionicons name="navigate" size={30} color={rel === null ? t.textMuted : t.accent} />
-                </View>
-              )}
-              <View style={{ flex: 1 }}>
-                <T variant="label">{stop.look ? `Look from here: stop ${stop.n}` : arrivedHere ? `You're at stop ${stop.n}` : `Heading to stop ${stop.n}`}</T>
-                <T variant="h2" numberOfLines={2}>
-                  {stop.title}
+              <Pressable accessibilityRole="button" accessibilityLabel="Previous stop" disabled={current === 0} onPress={() => go(current - 1)} hitSlop={6} style={[styles.arrowBtn, { backgroundColor: t.cardAlt, opacity: current === 0 ? 0.35 : 1 }]}>
+                <Ionicons name="chevron-back" size={20} color={t.primary} />
+              </Pressable>
+              <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={`Stop ${stop.n} of ${walk.stops.length}: ${stop.title}`}>
+                <T numberOfLines={1} style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: t.text }}>
+                  {stop.n} · {stop.title}
                 </T>
-                {gps === 'off' ? (
+                {gps === 'off' && !stop.look && !arrivedHere ? (
                   <Pressable onPress={turnOnLocation} accessibilityRole="button" accessibilityHint="Turns on location so the walk can follow you" hitSlop={6}>
-                    <T variant="small">
-                      Location is off. Use Next at each stop, or <T variant="small" style={{ color: t.primary, fontFamily: t.font.bodyBold, textDecorationLine: 'underline' }}>turn on location</T>.
+                    <T variant="small" numberOfLines={1}>
+                      Location off. <T variant="small" style={{ color: t.primary, fontFamily: t.font.bodyBold, textDecorationLine: 'underline' }}>Turn on</T>
                     </T>
                   </Pressable>
                 ) : (
-                <T variant="small">
-                  {stop.look
-                      ? 'Look around as you walk on. Tap Next when you are ready.'
-                      : arrivedHere
-                      ? 'Read or listen below, then tap Next.'
-                      : dist !== null
-                        ? `${formatDistance(dist, settings.units)} · about ${walkMinutes(dist)} min${brg !== null ? ` · head ${hawaiianDirection(brg)}` : ''}`
-                        : 'Finding your location…'}
-                </T>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                    {arrivedHere ? <Ionicons name="checkmark-circle" size={14} color={t.leaf} /> : stop.look ? <Ionicons name="eye-outline" size={14} color={t.textMuted} /> : rel !== null ? (
+                      <View style={{ transform: [{ rotate: `${rel}deg` }] }}>
+                        <Ionicons name="navigate" size={13} color={t.accent} />
+                      </View>
+                    ) : null}
+                    <T variant="small" numberOfLines={1} style={{ flexShrink: 1 }}>
+                      {stop.look ? 'Look from here' : arrivedHere ? "You're here" : dist !== null ? `${formatDistance(dist, settings.units)} · ${walkMinutes(dist)} min${brg !== null ? ` · ${hawaiianDirection(brg)}` : ''}` : 'Finding you…'}
+                    </T>
+                  </View>
                 )}
               </View>
-              {!arrivedHere ? (
-                <Pressable onPress={openDirections} accessibilityRole="button" accessibilityLabel="Walking directions" accessibilityHint="Opens your maps app" hitSlop={4} style={[styles.dirBtn, { backgroundColor: t.primary }]}>
-                  <Ionicons name="arrow-redo" size={18} color={t.primaryText} />
+              {!arrivedHere && !stop.look && dist !== null ? (
+                <Pressable onPress={openDirections} accessibilityRole="button" accessibilityLabel="Walking directions" accessibilityHint="Opens your maps app" hitSlop={4} style={[styles.arrowBtn, { backgroundColor: t.primary }]}>
+                  <Ionicons name="arrow-redo" size={16} color={t.primaryText} />
                 </Pressable>
               ) : null}
+              <Pressable accessibilityRole="button" accessibilityLabel="Next stop" disabled={current >= walk.stops.length - 1} onPress={() => go(current + 1)} hitSlop={6} style={[styles.arrowBtn, { backgroundColor: t.cardAlt, opacity: current >= walk.stops.length - 1 ? 0.35 : 1 }]}>
+                <Ionicons name="chevron-forward" size={20} color={t.primary} />
+              </Pressable>
             </View>
           </View>
 
           {/* Map view shows only where you are; the stop text appears at Both and Text. */}
           {detent === 'peek' ? <View style={{ height: 14 }} /> : (
-          <ScrollView ref={textRef} style={{ flex: 1, marginTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: 16, paddingBottom: 28, gap: 14 }}>
-            {/* Read, Pause and Resume up by the text (Nick, 21 Nov 2026) */}
-            <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'}
-                onPress={() => { tap(); if (speakingId === stop.id) togglePause(); else play(stop); }}
-                style={[styles.readBtn, { backgroundColor: t.accent }]}
-              >
-                <Ionicons name={speakingId === stop.id ? (paused ? 'play' : 'pause') : 'volume-high'} size={18} color="#fff" />
-                <T style={{ color: '#fff', fontFamily: t.font.bodyBold, fontSize: 14 }}>{speakingId === stop.id ? (paused ? 'Resume' : 'Pause') : 'Read'}</T>
-              </Pressable>
-            </View>
+          <ScrollView ref={textRef} style={{ flex: 1, marginTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
             <PhotoStrip photos={stop.photos} height={170} />
             <StopText blocks={stop.blocks} stopId={stop.id} />
             {stop.geo !== 'verified' && stop.geo !== 'book' ? (
@@ -417,17 +420,19 @@ export default function ActiveWalk() {
           )}
 
           {/* Controls */}
-          <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controls, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
-            {/* Audio mode: each stop is read aloud on arrival, so the phone can stay in a pocket (Nick, 19 Nov 2026) */}
+          <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controlsWrap, { paddingBottom: insets.bottom + 8, backgroundColor: t.bg, borderTopColor: t.border }]}>
+            <View style={styles.controls}>
+            {/* One audio button beside Next (Nick, 30 Nov 2026): each tap goes Read aloud, GPS linked, Off; while a stop plays it is Stop. */}
             <Pressable
-              accessibilityRole="switch"
-              accessibilityState={{ checked: settings.autoNarrate }}
-              accessibilityLabel="Audio mode: read each stop aloud when you arrive"
-              onPress={() => { tap(); if (settings.autoNarrate) stopSpeech(); settings.set({ autoNarrate: !settings.autoNarrate }); }}
-              style={[styles.audioMode, { borderColor: settings.autoNarrate ? t.accent : t.border, backgroundColor: settings.autoNarrate ? t.accent : t.card }]}
+              accessibilityRole="button"
+              accessibilityLabel={speakingId ? 'Stop reading' : `Audio: ${audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Off'}`}
+              accessibilityHint={speakingId ? undefined : 'Changes how stops are read aloud'}
+              onPress={() => { if (speakingId) { tap(); stopSpeech(); } else setAudio(audioMode === 'read' ? 'gps' : audioMode === 'gps' ? 'off' : 'read'); }}
+              style={[styles.audioBtn, speakingId ? { borderColor: t.danger, backgroundColor: t.danger } : { borderColor: audioMode !== 'off' ? t.accent : t.border, backgroundColor: audioMode !== 'off' ? t.accent : t.card }]}
             >
-              <Ionicons name={settings.autoNarrate ? 'volume-high' : 'volume-mute'} size={18} color={settings.autoNarrate ? '#fff' : t.text} />
-              <T style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: settings.autoNarrate ? '#fff' : t.text }}>Audio mode</T>
+              {/* Red while a stop is playing, so Stop reads as stopping the voice, not as another audio mode */}
+              <Ionicons name={speakingId ? 'stop-circle' : audioMode === 'read' ? 'volume-high' : audioMode === 'gps' ? 'location' : 'volume-mute'} size={20} color={speakingId || audioMode !== 'off' ? '#fff' : t.text} />
+              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: speakingId || audioMode !== 'off' ? '#fff' : t.text }}>{speakingId ? 'Stop voice' : audioMode === 'read' ? 'Read aloud' : audioMode === 'gps' ? 'GPS linked' : 'Audio off'}</T>
             </Pressable>
             {arrivedHere ? (
               <Button
@@ -440,6 +445,7 @@ export default function ActiveWalk() {
             ) : (
               <Button label="I'm here" icon="flag" onPress={manualArrive} style={{ flex: 1 }} />
             )}
+            </View>
           </View>
         </Animated.View>
       ) : null}
@@ -454,33 +460,20 @@ export default function ActiveWalk() {
   );
 }
 
-function PagerButton({ label, icon, iconRight, disabled, onPress }: { label: string; icon: 'chevron-back' | 'chevron-forward'; iconRight?: boolean; disabled?: boolean; onPress: () => void }) {
-  const t = useTheme();
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${label} stop`} disabled={disabled} onPress={onPress} hitSlop={6} style={[styles.pbtn, { backgroundColor: t.cardAlt, opacity: disabled ? 0.35 : 1 }]}>
-      {!iconRight ? <Ionicons name={icon} size={18} color={t.primary} /> : null}
-      <T style={{ fontFamily: t.font.bodyBold, color: t.primary, fontSize: 15 }}>{label}</T>
-      {iconRight ? <Ionicons name={icon} size={18} color={t.primary} /> : null}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   header: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 6, zIndex: 5 },
   headerPill: { flex: 1, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 18, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 6, elevation: 3 },
   mapBtns: { position: 'absolute', right: 14, gap: 10 },
   arrived: { position: 'absolute', left: 14, right: 14, zIndex: 6, flexDirection: 'row', gap: 10, alignItems: 'center', padding: 14, borderRadius: 18 },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 24, borderTopRightRadius: 24, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: -4 }, elevation: 10, overflow: 'hidden', zIndex: 4 },
-  grab: { alignItems: 'center', paddingTop: 9, paddingBottom: 7 },
+  grab: { alignItems: 'center', paddingTop: 6, paddingBottom: 5 },
   handle: { width: 40, height: 5, borderRadius: 3 },
-  viewSwitch: { flexDirection: 'row', gap: 4, marginHorizontal: 14, marginBottom: 10, padding: 3, borderRadius: 14 },
-  viewBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 7, minHeight: 36, borderRadius: 11 },
-  pagerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingBottom: 8 },
-  pbtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 14, paddingVertical: 8, minHeight: 44, borderRadius: 14 },
-  nav: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, padding: 12, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth },
-  dirBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  readBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingHorizontal: 14, borderRadius: 18 },
-  audioMode: { width: 76, height: 52, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  controls: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
-  playBtn: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  viewSwitch: { flexDirection: 'row', gap: 3, marginHorizontal: 14, marginBottom: 8, padding: 2, borderRadius: 11 },
+  viewBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 3, minHeight: 30, borderRadius: 9 },
+  nav: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
+  arrowBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  hint: { position: 'absolute', alignSelf: 'center', zIndex: 7, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, opacity: 0.92, maxWidth: '86%' },
+  audioBtn: { width: 84, height: 52, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4 },
+  controlsWrap: { paddingHorizontal: 14, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth },
+  controls: { flexDirection: 'row', alignItems: 'center', gap: 10 },
 });

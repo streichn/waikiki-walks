@@ -50,7 +50,7 @@ II,10,Ala Wai Harbor,21.283946,-157.839146,book,placed from the book map,"https:
 II,11,Kahanamoku Street,21.283921,-157.838769,book,placed from the book map,"https://www.google.com/maps?q=21.283921,-157.838769",p1-49
 II,12,Duke Paoa Kahanamoku,21.283754,-157.837953,book,placed from the book map,"https://www.google.com/maps?q=21.283754,-157.837953",p1-49
 II,13,"Walk along the beach toward Lē‘ahi, reading the history of the Hilton Hawaiian Village.",21.283365,-157.837041,book,placed from the book map,"https://www.google.com/maps?q=21.283365,-157.837041",p1-50
-II,14,Paoa Place,21.281621,-157.836744,book,placed from the book map,"https://www.google.com/maps?q=21.281621,-157.836744",p1-52
+II,14,Paoa Place,21.281931,-157.836923,book,placed from the book map,"https://www.google.com/maps?q=21.281931,-157.836923",p1-52
 II,15,Hale Koa Hotel,21.280097,-157.836376,book,placed from the book map,"https://www.google.com/maps?q=21.280097,-157.836376",p1-53
 II,16,Fort DeRussy Beach,21.279063,-157.835334,book,placed from the book map,"https://www.google.com/maps?q=21.279063,-157.835334",p1-53
 II,17,Fort DeRussy and Battery Randolph,21.278894,-157.833887,book,placed from the book map,"https://www.google.com/maps?q=21.278894,-157.833887",p1-55
@@ -73,8 +73,8 @@ III,13,Kalehuawehe,21.275356,-157.825625,book,placed from the book map,"https://
 III,14,Uluniu Street,21.275579,-157.825158,book,placed from the book map,"https://www.google.com/maps?q=21.275579,-157.825158",p1-71
 IV,1,King Kalākaua Park,21.284097,-157.831896,book,placed from the book map,"https://www.google.com/maps?q=21.284097,-157.831896",p1-73
 IV,2,Kalakaua Avenue – one of America’s Great Streets,21.283436,-157.83165,book,placed from the book map,"https://www.google.com/maps?q=21.283436,-157.83165",p1-75
-IV,3,Nāmāhana Street,21.283933,-157.831288,book,placed from the book map,"https://www.google.com/maps?q=21.283933,-157.831288",p1-75
-IV,4,‘Olohana Street,21.283488,-157.830744,book,placed from the book map,"https://www.google.com/maps?q=21.283488,-157.830744",p1-76
+IV,3,Nāmāhana Street,21.28344,-157.831633,book,placed from the book map,"https://www.google.com/maps?q=21.28344,-157.831633",p1-75
+IV,4,‘Olohana Street,21.283156,-157.831461,book,placed from the book map,"https://www.google.com/maps?q=21.283156,-157.831461",p1-76
 IV,5,“Brothers in Valor” Memorial Park,21.282312,-157.831418,book,placed from the book map,"https://www.google.com/maps?q=21.282312,-157.831418",p1-76
 IV,6,Storyteller,21.282253,-157.830707,book,placed from the book map,"https://www.google.com/maps?q=21.282253,-157.830707",p1-76
 IV,7,Kālaimoku Street,21.282592,-157.830656,book,placed from the book map,"https://www.google.com/maps?q=21.282592,-157.830656",p1-76
@@ -97,7 +97,7 @@ IV,23,Hyatt Regency Waikīkī Hotel,21.275785,-157.824983,book,placed from the b
 IV,24,Honolulu Police Department Waikīkī Substation,21.275823,-157.825923,book,placed from the book map,"https://www.google.com/maps?q=21.275823,-157.825923",p1-87
 IV,25,Nā Pōhaku Ola Kapaemāhū ā Kapuni,21.275439,-157.82553,book,placed from the book map,"https://www.google.com/maps?q=21.275439,-157.82553",p1-87
 IV,26,Duke Kahanamoku Statue,21.275045,-157.825145,book,placed from the book map,"https://www.google.com/maps?q=21.275045,-157.825145",p1-88
-IV,27,Queen Lili‘uokalani,21.2746,-157.823903,book,placed from the book map,"https://www.google.com/maps?q=21.2746,-157.823903",p1-88
+IV,27,Queen Lili‘uokalani,21.274416,-157.824284,book,placed from the book map,"https://www.google.com/maps?q=21.274416,-157.824284",p1-88
 IV,28,Prince Kūhiō Statue,21.273179,-157.824083,book,placed from the book map,"https://www.google.com/maps?q=21.273179,-157.824083",p1-89
 IV,29,St. Augustine Catholic Church,21.273631,-157.823416,book,placed from the book map,"https://www.google.com/maps?q=21.273631,-157.823416",p1-90
 V,1,Princess Ka‘iulani Shops,21.277072,-157.826065,book,placed from the book map,"https://www.google.com/maps?q=21.277072,-157.826065",p2-4
@@ -338,7 +338,7 @@ XII,20,Stairwell to lower campus/Mō‘ili‘ili Quarry,21.296013,-157.815258,bo
 XII,21,Lower Campus,21.295381,-157.814295,book,placed from the book map,"https://www.google.com/maps?q=21.295381,-157.814295",p3-71
 XII,22,Les Murakami Baseball Stadium,21.293169,-157.816041,book,placed from the book map,"https://www.google.com/maps?q=21.293169,-157.816041",p3-73
 XII,23,Clarence T. C. Ching Athletics Complex,21.294176,-157.817006,book,placed from the book map,"https://www.google.com/maps?q=21.294176,-157.817006",p3-74
-XII,24,Stan Sheriff Center/ SimpliFi Arena,21.294283,-157.818854,book,placed from the book map,"https://www.google.com/maps?q=21.294283,-157.818854",p3-74
+XII,24,Stan Sheriff Center/ Bankoh Arena,21.294283,-157.818854,book,placed from the book map,"https://www.google.com/maps?q=21.294283,-157.818854",p3-74
 XII,25,Duke Kahanamoku Aquatic Complex,21.293276,-157.817714,book,placed from the book map,"https://www.google.com/maps?q=21.293276,-157.817714",p3-74
 XII,26,Klum Gym,21.295316,-157.819096,book,placed from the book map,"https://www.google.com/maps?q=21.295316,-157.819096",p3-75
 XII,27,William S. Richardson School of Law,21.296361,-157.819527,book,placed from the book map,"https://www.google.com/maps?q=21.296361,-157.819527",p3-75

@@ -8,14 +8,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../../components/Flora';
 import { FunFacts } from '../../../components/FunFacts';
 import { StopText } from '../../../components/StopText';
-import { BookMapPane, type Layer, MapStyleSwitch, ZoomButtons } from '../../../components/MapControls';
+import { BookMapPane, type Layer, MapLayerButton, ZoomButtons } from '../../../components/MapControls';
 import { Button, Chip, IconButton, Segmented, T, tap } from '../../../components/ui';
 import { WalkInfoBox } from '../../../components/WalkInfoBox';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { TRIAL } from '../../../config';
 import { getWalk, onMap, photo, walkNo } from '../../../data';
 import type { Stop } from '../../../data/types';
-import { canOpenStop, canStartWalk, useIsPro } from '../../../lib/access';
+import { canOpenStop, canStartWalk, ownsWalk, useIsPro } from '../../../lib/access';
 import { beginWalkOrSwitch } from '../../../lib/endWalk';
 import { walkingDirectionsUrl } from '../../../lib/geo';
 import { stop as stopSpeech } from '../../../lib/narration';
@@ -31,8 +31,8 @@ export default function WalkOverview() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isPro = useIsPro();
-  // Her book maps appear once the walks are unlocked; before that the street map shows only the stops you can open (Nick, 21 Nov 2026).
-  const bookOk = !!walk?.bookMap && isPro;
+  // Her book map shows for the free walk and any walk that is open: a pass, or the walk bought on its own (Nick, 30 Nov 2026).
+  const bookOk = !!walk?.bookMap && (isPro || ownsWalk(walk.id) || walk.id === TRIAL.walkId);
   const lastOpen = walk ? walk.stops.reduce((k, _s, i) => (canOpenStop(walk.id, i, isPro) ? i : k), -1) : -1;
   const prog = useProgress((s) => s.progress[walk.id]);
   const activeId = useProgress((s) => s.activeWalkId);
@@ -69,7 +69,7 @@ export default function WalkOverview() {
   };
 
   const begin = () => {
-    if (!canStartWalk(walk.id, isPro)) return router.push('/paywall');
+    if (!canStartWalk(walk.id, isPro)) return router.push({ pathname: '/paywall', params: { walk: walk.id } });
     beginWalkOrSwitch(walk.id, () => router.push(`/walk/${walk.id}/go`));
   };
   const resuming = prog && !prog.finishedAt && prog.visited.length > 0;
@@ -157,8 +157,8 @@ export default function WalkOverview() {
             <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={focus} visited={prog?.visited} finished={!!prog?.finishedAt} isLocked={locked} onSelect={(i) => { setFocus(i); cards.current?.scrollToIndex({ index: i, animated: true }); }} bottomInset={230} mapType={layer} />
           )}
           {bookOk ? (
-            <View style={{ position: 'absolute', left: 14, bottom: 242 }}>
-              <MapStyleSwitch book={bookMap} onChange={setBookMap} />
+            <View style={{ position: 'absolute', right: 14, top: insets.top + 64 }}>
+              <MapLayerButton book={bookMap} onChange={setBookMap} />
             </View>
           ) : null}
           {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={242} /> : null}
@@ -181,7 +181,7 @@ export default function WalkOverview() {
             }}
             keyExtractor={(s) => s.id}
             renderItem={({ item, index }) => (
-              <Pressable onPress={() => (locked(index) ? router.push('/paywall') : readStop(index))} style={[styles.mapCard, { width: width * 0.78, backgroundColor: t.card, borderColor: index === focus ? t.accent : t.border }]}>
+              <Pressable onPress={() => (locked(index) ? router.push({ pathname: '/paywall', params: { walk: walk.id } }) : readStop(index))} style={[styles.mapCard, { width: width * 0.78, backgroundColor: t.card, borderColor: index === focus ? t.accent : t.border }]}>
                 {item.photos[0] && !locked(index) ? <Image accessibilityIgnoresInvertColors source={photo(item.photos[0].file)} style={styles.mapCardImg} contentFit="cover" /> : <View style={[styles.mapCardImg, { backgroundColor: walk.color, alignItems: 'center', justifyContent: 'center' }]}>{locked(index) ? <Ionicons name="lock-closed" size={22} color="#fff" /> : <Hibiscus size={40} color="#fff" opacity={0.7} />}</View>}
                 <View style={{ flex: 1 }}>
                   <T variant="label">Stop {item.n}</T>

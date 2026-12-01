@@ -65,6 +65,7 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 | VII-e | VII-18 | "www.kuileicliffs.org" | could not confirm site works | remove link | 22 Nov | done (go 25 Nov: her "Remove the entire line") |
 | VII-f | VII-1 | "recently renamed ... Queen’s Promenade" | time word | drop "recently" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VII-g | VII-7 | "Enjoy the newly installed beach showers!" | time word | "Enjoy the beach showers!" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| VI-a | VI-14 | "In 1928, the Honolulu Zoo received tortoises from the Galapagos. Some of those tortoises are still here today!" | sources say July 1929 (Star-Advertiser 2018; zoo list 7-23-1929) | 1929, or keep 1928 | 30 Nov | her wording 30 Nov (mom/2026-11-30): "Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!" |
 
 ## Walk VIII
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |

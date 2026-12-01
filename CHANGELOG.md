@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-11-30 (phone app, TestFlight build 9)
+
+- Street map or book map is one stacked-layers button under the map view button (walk screen and walk page), in place of the switch at the bottom left.
+- Her book map opens zoomed so her stops fill the space between the header and the panel, centered on the current stop, instead of filling the full height from the top left.
+- The audio button turns red with "Stop voice" while a stop plays, and a short note says what each mode does when you tap it.
+- Word card: "How to say Hawaiian words" sits centered under Hear it; the "From the book's Hawaiian glossary" line is gone.
+
+## 2026-11-30 (phone app, TestFlight build 7)
+
+- Walk screen in Split has room to read: slimmer Map / Split / Text switch; the stop card is two lines (number and title, then distance or "You're here") with Previous and Next arrows on its sides; the separate pager row is gone.
+- One bottom row: a small audio button (each tap: Read aloud, GPS linked, Off; Stop while a stop plays) beside I'm here or Next stop. "Read this stop now" and the three-way bar are gone.
+- Back arrow points left. The X asks "End this walk?" with two choices, End and save my place or End and start over next time, and a corner X to keep walking.
+- Back buttons say "Back to walk" instead of the screen's internal name.
+- Hawaiian word card: an X in the corner closes it; "Hear it" plays each of the 77 glossary words recorded in the narration voice (scripts/audio/make_words.py).
+
+## 2026-11-30 (phone app, TestFlight build 6)
+
+- Read-aloud plays the recorded narration only (105 stops so far); the phone's own voice is gone, including "Hear it" on Hawaiian words until those are recorded.
+- One audio control on the walk screen: Read aloud, GPS linked, Off, with Pause and Stop reading while a stop plays. The separate Read button and Audio mode switch are gone. Settings has the same three choices.
+- Map: one view button (whole walk, follow me, map turns with me); the "Show whole walk" button is gone. Her book map now shows in the free walk too.
+- "Both" is now "Split".
+- Prices: one walk $2.99 (kept for good), 7-day pass $9.99, 1-year pass $39.99; neither pass renews. "Yours forever" is gone.
+- Build: plain internal app name (Waikiki Walks) so signing finds the target; the phone still shows Waikīkī Walks.
+
 ## 2026-11-29
 
 - Veneeta's 29 Nov answers: Walk II stop 3 and Walk IV stop 5 are look-at stops, Walk IV stop 3 is not; the pins of II-14, IV-3, IV-4 and IV-27 sit on her line; II-13 'akia paragraph deleted; IX-24 shrine bullet rewritten in her words; IX-26 now shows the mural's words and the fence photo (moved from IX-25); IX-28 'street names'; V-10 the grass house today. Walk numbers show in Roman numerals everywhere, as in the book.

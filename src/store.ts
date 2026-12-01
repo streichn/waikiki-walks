@@ -3,10 +3,13 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
+/** Read aloud: each stop is read as you open it. GPS linked: read when you arrive. Off: silent. */
+export type AudioMode = 'read' | 'gps' | 'off';
 
 type SettingsState = {
   themeMode: ThemeMode;
-  autoNarrate: boolean; // read each stop aloud on arrival
+  autoNarrate: boolean; // older setting: read on arrival. Superseded by audioMode.
+  audioMode?: AudioMode;
   arrivalAlerts: boolean; // GPS arrival detection
   arrivalRadius: number; // meters
   speechRate: number; // 0.7 to 1.3
@@ -40,6 +43,11 @@ export const useSettings = create<SettingsState>()(
     { name: 'settings', storage: createJSONStorage(() => AsyncStorage) },
   ),
 );
+
+/** The audio mode, from older installs' on-arrival switch until one is chosen. */
+export function audioModeOf(s: { audioMode?: AudioMode; autoNarrate: boolean }): AudioMode {
+  return s.audioMode ?? (s.autoNarrate ? 'gps' : 'off');
+}
 
 export type WalkProgress = {
   current: number; // index into stops
@@ -130,7 +138,9 @@ export type Profile = {
 type AccountState = {
   profile?: Profile;
   isPro: boolean; // mirrors the RevenueCat entitlement; RevenueCat stays the source of truth
-  passExpiry?: number; // week pass end time (ms), if a pass is active
+  passExpiry?: number; // pass end time (ms), if a 7-day or 1-year pass is active
+  ownedWalks: string[]; // walks bought one at a time, kept for good
+  setOwnedWalks: (ids: string[]) => void;
   setProfile: (p?: Profile) => void;
   setPro: (v: boolean) => void;
   setPassExpiry: (t?: number) => void;
@@ -144,6 +154,8 @@ export const useAccount = create<AccountState>()(
       setProfile: (profile) => set({ profile }),
       setPro: (isPro) => set({ isPro }),
       passExpiry: undefined,
+      ownedWalks: [],
+      setOwnedWalks: (ownedWalks) => set({ ownedWalks }),
       setPassExpiry: (passExpiry) => set({ passExpiry }),
     }),
     { name: 'account', storage: createJSONStorage(() => AsyncStorage) },

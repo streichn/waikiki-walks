@@ -1,102 +1,100 @@
-import * as Speech from 'expo-speech';
+import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
+import { Alert } from 'react-native';
 import { create } from 'zustand';
+import { NARRATION, WORDS } from '../data/narration';
 import type { Stop } from '../data/types';
 import { useSettings } from '../store';
 
 /**
- * Read-aloud uses the phone's own voice (Siri voices on iPhone, Google voices on Android).
- * Swapping in recorded audio later only changes `play()`: keep a per-stop audio file
- * and fall back to speech when none exists.
+ * Read-aloud plays the recorded narration only; there is no phone voice (Nick, 28 Nov 2026).
+ * Each stop is one file (scripts/audio/bundle_native.py) with the start time of the title line and
+ * each paragraph, so the text being read can be highlighted. A stop not yet recorded says so instead.
  */
 
 type NarrationState = {
   speakingStopId?: string;
-  paragraph: number; // which paragraph is being read, for highlighting
+  paragraph: number; // which paragraph is being read, for highlighting (-1: the title line)
   paused: boolean;
 };
 
 export const useNarration = create<NarrationState>(() => ({ speakingStopId: undefined, paragraph: -1, paused: false }));
 
-let queue: string[] = [];
-let token = 0;
+let player: AudioPlayer | null = null;
+let starts: number[] = [];
+let modeSet = false;
 
-// Expand directionals and abbreviations so the voice reads them naturally.
-function prepare(text: string): string {
-  return text
-    .replace(/\bSt\./g, 'Street')
-    .replace(/\bAve\./g, 'Avenue')
-    .replace(/\bBlvd\./g, 'Boulevard')
-    .replace(/\bRd\./g, 'Road')
-    .replace(/\bft\b/g, 'feet')
-    .replace(/[*•]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+// Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
+async function ensureMode() {
+  if (modeSet) return;
+  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'duckOthers' }).catch(() => undefined);
+  modeSet = true;
 }
 
-export function stopScript(stop: Stop): string[] {
-  const parts = [`Stop ${stop.n}. ${stop.title}.`];
-  for (const b of stop.blocks) {
-    if (b.kind === 'p' || b.kind === 'direction' || b.kind === 'tagline') parts.push(prepare(b.text));
-  }
-  return parts;
+export function hasRecording(stop: Stop | undefined): boolean {
+  return !!stop && !!NARRATION[stop.id];
 }
 
-function speakNext(stopId: string, myToken: number, index: number) {
-  if (myToken !== token) return;
-  const text = queue[index];
-  if (text === undefined) {
-    useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
-    return;
-  }
-  const { speechRate, voiceId } = useSettings.getState();
-  useNarration.setState({ speakingStopId: stopId, paragraph: index - 1 });
-  Speech.speak(text, {
-    rate: speechRate,
-    voice: voiceId,
-    language: 'en-US',
-    useApplicationAudioSession: false, // let the system duck music and handle interruptions
-    onDone: () => speakNext(stopId, myToken, index + 1),
-    onError: () => speakNext(stopId, myToken, index + 1),
+function clear() {
+  player?.remove();
+  player = null;
+  starts = [];
+  useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
+}
+
+/** Plays a stop's narration from the start, or from a paragraph. Returns false when it is not recorded yet. */
+export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
+  const rec = NARRATION[stop.id];
+  clear();
+  if (!rec) return false;
+  await ensureMode();
+  const p = createAudioPlayer(rec.file, { updateInterval: 300 });
+  player = p;
+  starts = rec.starts;
+  p.addListener('playbackStatusUpdate', (s) => {
+    if (player !== p) return;
+    if (s.didJustFinish) return clear();
+    let k = 0;
+    while (k + 1 < starts.length && s.currentTime >= starts[k + 1]) k++;
+    if (useNarration.getState().paragraph !== k - 1) useNarration.setState({ paragraph: k - 1 });
   });
-}
-
-export async function play(stop: Stop, fromParagraph = 0) {
-  await Speech.stop();
-  token += 1;
-  queue = stopScript(stop);
-  speakNext(stop.id, token, fromParagraph);
+  const rate = useSettings.getState().speechRate ?? 1;
+  if (rate !== 1) p.setPlaybackRate(rate, 'medium');
+  const from = starts[Math.min(fromParagraph, starts.length - 1)] ?? 0;
+  if (from > 0) await p.seekTo(from).catch(() => undefined);
+  p.play();
+  useNarration.setState({ speakingStopId: stop.id, paragraph: fromParagraph - 1, paused: false });
+  return true;
 }
 
 export async function stop() {
-  token += 1;
-  queue = [];
-  await Speech.stop();
-  useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
+  player?.pause();
+  clear();
 }
 
 export async function togglePause() {
   const s = useNarration.getState();
-  if (!s.speakingStopId) return;
-  // pause/resume exist on iOS; on Android we stop instead.
-  try {
-    if (s.paused) {
-      await Speech.resume();
-      useNarration.setState({ paused: false });
-    } else {
-      await Speech.pause();
-      useNarration.setState({ paused: true });
-    }
-  } catch {
-    await stop();
-  }
+  if (!s.speakingStopId || !player) return;
+  if (s.paused) player.play();
+  else player.pause();
+  useNarration.setState({ paused: !s.paused });
 }
 
-export async function speakShort(text: string) {
-  const { speechRate, voiceId } = useSettings.getState();
-  Speech.speak(prepare(text), { rate: speechRate, voice: voiceId, language: 'en-US', useApplicationAudioSession: false });
+/** Plays a stop, or says it is not recorded yet. */
+export async function listen(stop: Stop) {
+  if (!(await play(stop))) Alert.alert('Not recorded yet', 'Narration for this stop is still being recorded.');
 }
 
-export async function englishVoices() {
-  const v = await Speech.getAvailableVoicesAsync();
-  return v.filter((x) => x.language.startsWith('en')).sort((a, b) => (a.quality === b.quality ? a.name.localeCompare(b.name) : a.quality === 'Enhanced' ? -1 : 1));
+/** A Hawaiian word from the book's glossary, recorded in the narration voice (scripts/audio/make_words.py). */
+export function hasWord(word: string): boolean {
+  return !!WORDS[word];
+}
+
+let wordPlayer: AudioPlayer | null = null;
+export async function playWord(word: string) {
+  const file = WORDS[word];
+  if (!file) return;
+  await ensureMode();
+  wordPlayer?.remove();
+  wordPlayer = createAudioPlayer(file);
+  wordPlayer.play();
 }
