@@ -10,14 +10,14 @@ export const TRIAL = {
 export const BROWSE_PREVIEW_STOPS = 1;
 
 /**
- * Pricing (Nick, 30 Nov 2026): one walk $2.99, kept for good; all walks for 7 days $9.99; all walks for a year $39.99.
- * No credits between them. Neither pass renews. No free trial: the free part of Walk IV is the trial.
+ * Pricing (Nick, 1 Dec 2026), as Waikīkī tour apps sell (Shaka Guide, GuideAlong): buy once, keep for good.
+ * One walk $3.99; all 12 walks $19.99. No passes, no subscriptions, no credits.
+ * No free trial: the free part of Walk IV is the trial.
  * These are display fallbacks only; real prices come from the App Store / Google Play.
  */
 export const PLANS = {
-  walk: { productPrefix: 'ww_walk_', fallbackPrice: '$2.99' }, // non-consumable, one per walk: ww_walk_i ... ww_walk_xii
-  weekPass: { productId: 'ww_week_pass', days: 7, fallbackPrice: '$9.99' }, // non-renewing: never charges again
-  yearPass: { productId: 'ww_year_pass', days: 365, fallbackPrice: '$39.99' }, // non-renewing: never charges again
+  walk: { productPrefix: 'ww_walk_', fallbackPrice: '$3.99' }, // non-consumable, one per walk: ww_walk_i ... ww_walk_xii
+  allWalks: { productId: 'ww_all_walks', fallbackPrice: '$19.99' }, // non-consumable: all twelve walks for good
 };
 
 /** The store product for one walk, e.g. ww_walk_iv. */
@@ -51,3 +51,9 @@ export const LENS_ENDPOINT = process.env.EXPO_PUBLIC_LENS_ENDPOINT ?? '';
 export const LENS_LIVE = Boolean(LENS_ENDPOINT);
 
 export const DEFAULT_ARRIVAL_RADIUS_M = 35;
+
+/**
+ * TestFlight builds open every walk so Veneeta and Nick can test before purchases work (Nick, 1 Dec 2026).
+ * Set only by the "testflight" build profile in eas.json; App Store builds use "production", which leaves it off.
+ */
+export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === '1';

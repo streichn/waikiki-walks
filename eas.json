@@ -16,6 +16,12 @@
     },
     "production": {
       "autoIncrement": true
+    },
+    "testflight": {
+      "extends": "production",
+      "env": {
+        "EXPO_PUBLIC_UNLOCK_ALL": "1"
+      }
     }
   },
   "submit": {

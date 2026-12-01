@@ -26,7 +26,7 @@ export function nextFollow(m: FollowMode): FollowMode {
 
 export function LocateButton({ mode, onPress, disabled }: { mode: FollowMode; onPress: () => void; disabled?: boolean }) {
   const t = useTheme();
-  const icon = mode === 'heading' ? 'compass' : mode === 'follow' ? 'navigate' : 'scan-outline';
+  const icon = mode === 'heading' ? 'compass' : mode === 'follow' ? 'navigate' : 'navigate-outline';
   return (
     <Pressable
       accessibilityLabel={mode === 'off' ? 'Map view: whole walk. Tap to follow me' : mode === 'follow' ? 'Map view: following you. Tap to turn the map with you' : 'Map view: turns with you. Tap to show the whole walk'}
@@ -143,9 +143,11 @@ export function ZoomButtons({ onZoom, bottom, children }: { onZoom: (dir: 1 | -1
  * Veneeta's walk map filling the map area, with the stops and the walker's position drawn on it.
  * Pinch or the + and - buttons to zoom; drag to pan.
  */
-export function BookMapPane({ walk, current, visited, finished, isLocked, me, heading, onSelect, topInset = 0, bottomInset = 0 }: {
+export function BookMapPane({ walk, current, visited, finished, isLocked, me, heading, onSelect, topInset = 0, bottomInset = 0, follow: followMode }: {
   walk: Walk; current?: number; visited?: number[]; finished?: boolean; isLocked?: (i: number) => boolean; me?: { lat: number; lng: number } | null; heading?: number | null;
   onSelect?: (i: number) => void; topInset?: number; bottomInset?: number;
+  /** Set by the walk screen's map view button; when given, the pane has no follow button of its own. */
+  follow?: FollowMode;
 }) {
   const t = useTheme();
   const { width, height: screenH } = useWindowDimensions();
@@ -211,6 +213,25 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
     const cx = (v.x + v.w / 2) / v.zoom, cy = (v.y + v.h / 2) / v.zoom;
     scroll.current?.scrollResponderZoomTo({ x: cx - v.w / (2 * z), y: cy - v.h / (2 * z), width: v.w / z, height: v.h / z, animated: true });
   };
+  // The map view button (walk screen): follow zooms in about halfway and keeps the walker's dot in view;
+  // whole walk goes back to the opening view of her stops (Nick, 1 Dec 2026).
+  const zoomOn = (z: number, px: number, py: number) => {
+    const v = view.current, visible = screenH - topInset - bottomInset;
+    view.current.zoom = z;
+    scroll.current?.scrollResponderZoomTo({ x: Math.max(0, px * width - v.w / (2 * z)), y: Math.max(0, py * height - visible / (2 * z)), width: v.w / z, height: v.h / z, animated: true });
+  };
+  useEffect(() => {
+    if (followMode === undefined) return;
+    if (followMode === 'off') {
+      setFollow(false);
+      const xs = labels.map((l) => l.x), ys = labels.map((l) => l.y);
+      if (labels.length) zoomOn(start, (Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
+    } else if (dot) {
+      setFollow(true);
+      zoomOn(Math.min(4, (start + Math.min(4, fill * 1.6)) / 2), dot.x, dot.y);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [followMode]);
   // Keep the walker's dot in the middle of the visible map, like follow mode on a street map.
   const centerOnMe = () => {
     if (!dot) return;
@@ -284,7 +305,7 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
       </View>
     ) : null}
     <ZoomButtons onZoom={zoomBy} bottom={bottomInset + 12}>
-      {dot ? (
+      {dot && followMode === undefined ? (
         <Pressable accessibilityLabel="Go to my position" onPress={() => { tap(); setFollow(true); centerOnMe(); }} style={[styles.btn, styles.meBtn]}>
           <Ionicons name={follow ? 'navigate' : 'navigate-outline'} size={22} color="#1A73E8" />
         </Pressable>

@@ -8,7 +8,7 @@ import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, 
 import { Card, Segmented, T } from '../components/ui';
 import { APPLE_MANUAL_REVOKE_URL, deleteAccount } from '../lib/auth';
 import { restore } from '../lib/purchases';
-import { type AudioMode, audioModeOf, type ThemeMode, useAccount, useProgress, useSettings } from '../store';
+import { audioModeOf, type ThemeMode, useAccount, useProgress, useSettings } from '../store';
 import { APP_COPYRIGHT, LINKS } from '../legal';
 import { useTheme } from '../theme';
 
@@ -77,18 +77,7 @@ export default function Settings() {
       </Section>
 
       <Section title="Read aloud">
-        <Segmented<AudioMode>
-          value={audioModeOf(s)}
-          onChange={(v) => s.set({ audioMode: v })}
-          options={[
-            { value: 'read', label: 'Read aloud' },
-            { value: 'gps', label: 'GPS linked' },
-            { value: 'off', label: 'Off' },
-          ]}
-        />
-        <T variant="small" style={{ marginTop: 8 }}>
-          {audioModeOf(s) === 'read' ? 'Each stop is read as you open it.' : audioModeOf(s) === 'gps' ? 'Each stop is read when you arrive. Great with headphones.' : 'Stops are not read aloud. Tap Read on a stop to hear it.'}
-        </T>
+        <Toggle label="GPS linked audio" hint="Reads each stop aloud when you arrive. Tap Read aloud on a stop to hear it any time." value={audioModeOf(s) === 'gps'} onChange={(v) => s.set({ audioMode: v ? 'gps' : 'off' })} />
         <T variant="small" style={{ marginTop: 8 }}>
           Speed: {s.speechRate.toFixed(2)}×
         </T>

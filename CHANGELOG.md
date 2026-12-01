@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 16)
+
+- Walk I: two book pictures were missing. Stop 1 gets the full-page Ala Wai Canal photo from p. 24 (the hau flower caption sits on it); stop 2 gets the green Lei of Parks sign from p. 25. Added through PHOTO_ADD in scripts/build_data.py.
+- "You've arrived" now covers the header row (back arrow to X) instead of the map; tap or swipe to dismiss.
+
+## 2026-12-01 (TestFlight build 14)
+
+- The only hand-off to the phone's maps app is Directions to the start, on the walk page and now on the Map tab's walk card; it no longer forces walking, since people may drive or take the bus. The per-stop directions button on the stop card is gone.
+- New Help screen (Profile, Help: how the app works): getting to the start, following the walk, Read aloud and GPS linked audio, pauses, map buttons, Map / Split / Text, Hawaiian words, ending a walk, offline use, what is free.
+
+## 2026-12-01 (TestFlight build 13)
+
+- While a stop is reading, the Read aloud button is Pause and Resume, keeping the place. Tapping a paragraph starts from there; that is also how to start over.
+- A Hawaiian word's Hear it, a phone call, or leaving the walk screen pauses the voice; Resume carries on. Going to another stop ends it, and that stop starts from the top.
+
+## 2026-12-01 (pricing)
+
+- Prices (Nick, 1 Dec 2026): one walk $3.99 or all 12 walks $19.99, both bought once and kept for good. The 7-day and 1-year passes are gone. Products: ww_walk_i ... ww_walk_xii and ww_all_walks, all non-consumable.
+
+## 2026-12-01 (TestFlight build 12)
+
+- Audio is two pink buttons, never both on: Read aloud on the stop card (reads this stop now; tap a paragraph to read from there; turns GPS linked audio off) and GPS linked audio on or off in the bottom row (reads each stop on arrival, starting with the next one; stops any reading). While anything plays, the Read aloud button is a stop square for all of it.
+- One voice at a time: a new stop, word or paragraph stops whatever is playing.
+- Map view and layers buttons stay in the same place on the street map and her book map; the book map's own follow button is gone. The whole-walk icon is an arrow outline again. Follow zooms in about halfway, on both maps.
+- The "First 5 free" chip on the walk page is gone.
+
+## 2026-12-01 (TestFlight unlock)
+
+- TestFlight builds open every walk (EXPO_PUBLIC_UNLOCK_ALL, set only by the new "testflight" profile in eas.json) so Veneeta can test before purchases work. App Store builds use "production" and keep the locks.
+
 ## 2026-11-30 (Veneeta's answers, evening)
 
 - XI-20: her new paragraph on the Juliette May Fraser mural replaces the Yvonne Cheng sentence.

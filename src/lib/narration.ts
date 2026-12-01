@@ -21,6 +21,7 @@ export const useNarration = create<NarrationState>(() => ({ speakingStopId: unde
 
 let player: AudioPlayer | null = null;
 let starts: number[] = [];
+let wordPlayer: AudioPlayer | null = null;
 let modeSet = false;
 
 // Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
@@ -41,18 +42,32 @@ function clear() {
   useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
 }
 
+// One voice at a time (Nick, 1 Dec 2026): every new play, word or stop stops whatever is playing.
+// Each call takes a ticket; a call whose ticket is stale after its await gives way to the newer one.
+let ticket = 0;
+function stopAll() {
+  ticket++;
+  wordPlayer?.remove();
+  wordPlayer = null;
+  clear();
+}
+
 /** Plays a stop's narration from the start, or from a paragraph. Returns false when it is not recorded yet. */
 export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   const rec = NARRATION[stop.id];
-  clear();
+  stopAll();
+  const mine = ticket;
   if (!rec) return false;
   await ensureMode();
+  if (mine !== ticket) return true;
   const p = createAudioPlayer(rec.file, { updateInterval: 300 });
   player = p;
   starts = rec.starts;
   p.addListener('playbackStatusUpdate', (s) => {
     if (player !== p) return;
     if (s.didJustFinish) return clear();
+    // A phone call or another app can pause the voice; show it as paused so Resume picks up where it stopped.
+    if (!s.playing && !useNarration.getState().paused && s.currentTime > 0.5) useNarration.setState({ paused: true });
     let k = 0;
     while (k + 1 < starts.length && s.currentTime >= starts[k + 1]) k++;
     if (useNarration.getState().paragraph !== k - 1) useNarration.setState({ paragraph: k - 1 });
@@ -68,7 +83,14 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
 
 export async function stop() {
   player?.pause();
-  clear();
+  stopAll();
+}
+
+/** Pause, keeping the place (Nick, 1 Dec 2026): leaving the walk screen, a call, or a Hawaiian word pauses; Resume carries on. */
+export function pause() {
+  if (!player || useNarration.getState().paused) return;
+  player.pause();
+  useNarration.setState({ paused: true });
 }
 
 export async function togglePause() {
@@ -89,12 +111,14 @@ export function hasWord(word: string): boolean {
   return !!WORDS[word];
 }
 
-let wordPlayer: AudioPlayer | null = null;
 export async function playWord(word: string) {
   const file = WORDS[word];
   if (!file) return;
-  await ensureMode();
+  // The word pauses the stop's narration rather than ending it, so Resume picks up where it was.
+  pause();
   wordPlayer?.remove();
+  wordPlayer = null;
+  await ensureMode();
   wordPlayer = createAudioPlayer(file);
   wordPlayer.play();
 }

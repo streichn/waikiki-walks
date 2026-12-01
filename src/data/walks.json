@@ -80,10 +80,6 @@
       "text": "After the bridge, just before Kapi‘olani Boulevard, at the first opening in the lava stone wall, turn Diamond Head and walk into Ala Wai Community Park."
      },
      {
-      "kind": "caption",
-      "text": "The Hau flower, which is related to the Hibiscus, lives for only one day, changing from yellow to reddish brown when it drops."
-     },
-     {
       "kind": "p",
       "text": "Kapi‘olani Boulevard is named for King Kalākaua’s wife, Queen Kapi‘olani. More about the Queen on the Kāneloa Walk VI."
      },
@@ -108,7 +104,14 @@
       "text": "Continue walking Diamond Head toward the canoes along the mauka side of the canal."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-24-ala-wai.jpg",
+      "w": 703,
+      "h": 1003,
+      "caption": "The Hau flower, which is related to the Hibiscus, lives for only one day, changing from yellow to reddish brown when it drops."
+     }
+    ],
     "lat": 21.288282,
     "lng": -157.83281,
     "geo": "book",
@@ -149,10 +152,6 @@
       "text": "Original topography of the area included three streams running down from the mountains into the valleys and through Waikīkī, each emptying directly into the Pacific Ocean. Waikolu Way, a small street between Royal Hawaiian and Seaside avenues, is reminiscent of those three streams: Waikolu means ‘three waters.’"
      },
      {
-      "kind": "caption",
-      "text": "You will see these lovely green signs along the way. The intent is for people to walk from park to park around the island, like a lei. We will follow a Waikīkī lei of parks."
-     },
-     {
       "kind": "p",
       "text": "Those three rivers, beginning from the ‘Ewa side of Waikīkī and superimposed on the accompanying map are: Pi‘inaio Stream, ‘Āpuakehau Stream, and Kuekaunahi Stream."
      },
@@ -185,7 +184,14 @@
       "text": "Originally, the canal was to empty into the Pacific Ocean at both ends. By the late 1920s, however, when the canal had reached its present configuration, funds for the project were exhausted."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-25-64.jpg",
+      "w": 255,
+      "h": 333,
+      "caption": "You will see these lovely green signs along the way. The intent is for people to walk from park to park around the island, like a lei. We will follow a Waikīkī lei of parks."
+     }
+    ],
     "lat": 21.287902,
     "lng": -157.83222,
     "geo": "book",

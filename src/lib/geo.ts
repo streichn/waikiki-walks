@@ -60,6 +60,12 @@ export function hawaiianDirection(bearing: number): string {
  * iOS: Apple Maps (daddr + dirflg=w). Android: Google Maps URLs (api=1, travelmode=walking),
  * which open the Google Maps app when it is installed and the browser otherwise.
  */
+/** Directions to a walk's start, by whatever way the walker is coming (car, bus or on foot): the maps app asks. */
+export function directionsUrl(p: LatLng, os: string): string {
+  const q = `${p.lat},${p.lng}`;
+  return os === 'ios' ? `http://maps.apple.com/?daddr=${q}` : `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+}
+
 export function walkingDirectionsUrl(p: LatLng, os: string): string {
   const q = `${p.lat},${p.lng}`;
   return os === 'ios' ? `http://maps.apple.com/?daddr=${q}&dirflg=w` : `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=walking`;

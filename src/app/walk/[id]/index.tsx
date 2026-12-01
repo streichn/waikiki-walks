@@ -17,7 +17,7 @@ import { getWalk, onMap, photo, walkNo } from '../../../data';
 import type { Stop } from '../../../data/types';
 import { canOpenStop, canStartWalk, ownsWalk, useIsPro } from '../../../lib/access';
 import { beginWalkOrSwitch } from '../../../lib/endWalk';
-import { walkingDirectionsUrl } from '../../../lib/geo';
+import { directionsUrl } from '../../../lib/geo';
 import { stop as stopSpeech } from '../../../lib/narration';
 import { useProgress } from '../../../store';
 import { readableOn, useTheme } from '../../../theme';
@@ -78,7 +78,7 @@ export default function WalkOverview() {
   const first = walk.stops[0];
   const startOnMap = !!first && onMap(first);
   const directionsToStart = () => {
-    if (startOnMap) Linking.openURL(walkingDirectionsUrl(first, Platform.OS)).catch(() => undefined);
+    if (startOnMap) Linking.openURL(directionsUrl(first, Platform.OS)).catch(() => undefined);
   };
 
   return (
@@ -106,14 +106,13 @@ export default function WalkOverview() {
               {walk.facts.distance ? <Chip icon="footsteps" label={walk.facts.distance} /> : null}
               {walk.facts.duration ? <Chip icon="time" label={walk.facts.duration} /> : null}
               <Chip icon="location" label={`${walk.stops.length} stops`} />
-              {walk.id === TRIAL.walkId && !isPro ? <Chip icon="gift" color={t.goldInk} label={`First ${TRIAL.freeStops} free`} /> : null}
             </View>
             {startOnMap ? (
               <Pressable
                 onPress={directionsToStart}
                 accessibilityRole="link"
                 accessibilityLabel={`Directions to the start: stop 1, ${first.title}`}
-                accessibilityHint="Opens your maps app with walking directions"
+                accessibilityHint="Opens your maps app with directions"
                 style={[styles.startRow, { backgroundColor: t.card, borderColor: t.border }]}
               >
                 <Ionicons name="navigate-circle" size={28} color={t.primary} />

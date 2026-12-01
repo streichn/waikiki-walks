@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus, Plumeria } from '../components/Flora';
 import { Button, IconButton, T, tap } from '../components/ui';
 import { photo, walks } from '../data';
-import { buy, formatPassEnd, isConfigured, loadPackages, passEnd, restore } from '../lib/purchases';
+import { buy, isConfigured, loadPackages, restore } from '../lib/purchases';
 import { LINKS } from '../legal';
 import { BROWSE_PREVIEW_STOPS, LENS_LIVE, PLANS, TRIAL, walkOfProduct, walkProductId } from '../config';
 import { useAccount } from '../store';
@@ -17,8 +17,7 @@ import { useTheme } from '../theme';
 
 // Plan wording: say what you get, for how long, and that nothing renews (App Store guideline 3.1.2:
 // "clearly describe what the user will get for the price"). Badges must be literally true.
-const WEEK = { title: '7-day pass', note: 'All 12 walks for 7 days from purchase. Never renews.', badge: null };
-const YEAR = { title: '1-year pass', note: 'All 12 walks for a year from purchase. Never renews.', badge: null };
+const ALL = { title: 'All 12 walks', note: 'Every walk and every stop, yours to keep. One charge.', badge: 'Best value' };
 const walkPlan = (id: string) => {
   const w = walks.find((x) => x.id === id);
   return { title: `Walk ${id} only`, note: `${w?.title ?? 'This walk'}, every stop. Yours to keep.`, badge: null };
@@ -26,8 +25,7 @@ const walkPlan = (id: string) => {
 
 function describe(p: PurchasesPackage) {
   const id = p.product.identifier;
-  if (id === PLANS.weekPass.productId) return WEEK;
-  if (id === PLANS.yearPass.productId) return YEAR;
+  if (id === PLANS.allWalks.productId) return ALL;
   const w = walkOfProduct(id);
   if (w) return walkPlan(w);
   return { title: p.product.title, note: p.product.description, badge: null };
@@ -56,9 +54,8 @@ export default function Paywall() {
   const { walk: walkParam } = useLocalSearchParams<{ walk?: string }>();
   const ownedWalks = useAccount((s) => s.ownedWalks ?? []);
   const offerWalk = walkParam && walks.some((w) => w.id === walkParam) && !ownedWalks.includes(walkParam) ? walkParam : undefined;
-  const [sel, setSel] = useState<string>(offerWalk ? walkProductId(offerWalk) : PLANS.weekPass.productId);
+  const [sel, setSel] = useState<string>(PLANS.allWalks.productId);
   const [busy, setBusy] = useState(false);
-  const passExpiry = useAccount((s) => s.passExpiry);
   const cover = walks.find((w) => w.id === 'V')?.cover;
 
   useEffect(() => {
@@ -67,7 +64,7 @@ export default function Paywall() {
         // Single walks show only for the walk the paywall was opened from.
         const shown = p.filter((x) => !walkOfProduct(x.product.identifier) || walkOfProduct(x.product.identifier) === offerWalk);
         setPkgs(shown);
-        const first = shown.find((x) => x.product.identifier === (offerWalk ? walkProductId(offerWalk) : PLANS.weekPass.productId)) ?? shown[0];
+        const first = shown.find((x) => x.product.identifier === PLANS.allWalks.productId) ?? shown[0];
         if (first) setSel(first.identifier);
       })
       .catch(() => undefined);
@@ -103,23 +100,13 @@ export default function Paywall() {
       }))
     : [
         ...(offerWalk ? [{ id: walkProductId(offerWalk), productId: walkProductId(offerWalk), price: PLANS.walk.fallbackPrice, ...walkPlan(offerWalk) }] : []),
-        { id: PLANS.weekPass.productId, productId: PLANS.weekPass.productId, price: PLANS.weekPass.fallbackPrice, ...WEEK },
-        { id: PLANS.yearPass.productId, productId: PLANS.yearPass.productId, price: PLANS.yearPass.fallbackPrice, ...YEAR },
+        { id: PLANS.allWalks.productId, productId: PLANS.allWalks.productId, price: PLANS.allWalks.fallbackPrice, ...ALL },
       ];
   const chosen = plans.find((x) => x.id === sel);
 
   // The fine print under the button changes with the plan, so the walker knows exactly
   // what one tap does: one charge, when a pass ends, and that nothing renews.
-  const finePrint = (() => {
-    if (!chosen) return 'One-time purchases. Nothing renews or charges you again.';
-    const days = chosen.productId === PLANS.weekPass.productId ? PLANS.weekPass.days : chosen.productId === PLANS.yearPass.productId ? PLANS.yearPass.days : 0;
-    if (days) {
-      // Passes stack (see passEnd): a new pass starts when the current one ends.
-      const end = (passExpiry ?? Date.now()) + days * 86400000;
-      return `One charge of ${chosen.price}. ${passExpiry ? `Adds ${days === 7 ? '7 days' : 'a year'}: your pass would run` : 'Your pass would run'} until ${formatPassEnd(end)}. It never renews.`;
-    }
-    return `One charge of ${chosen.price}. This walk stays open for good. Nothing renews.`;
-  })();
+  const finePrint = chosen ? `One charge of ${chosen.price}. ${walkOfProduct(chosen.productId) ? 'This walk stays' : 'Every walk stays'} open for good. Nothing renews.` : 'One-time purchases. Nothing renews.';
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -139,16 +126,7 @@ export default function Paywall() {
           <T variant="italic" style={{ color: t.leaf }}>
             Twelve walks through a thousand years, in Veneeta's own words.
           </T>
-          {passExpiry ? (
-            <View style={[styles.note, { backgroundColor: t.accentSoft }]} accessibilityRole="text">
-              <Ionicons name="time-outline" size={18} color={t.accent} />
-              <T style={{ flex: 1, fontSize: 15 }}>
-                Your pass runs until {formatPassEnd(passExpiry)}. Another pass adds its days after that.
-              </T>
-            </View>
-          ) : (
-            <T variant="small">{FREE_LINE}</T>
-          )}
+          <T variant="small">{FREE_LINE}</T>
           <View style={{ gap: 10, marginVertical: 6 }}>
             {PERKS.map((p) => (
               <View key={p.text} style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
@@ -194,7 +172,7 @@ export default function Paywall() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
-        <Button kind="accent" label={`${passExpiry && chosen && !walkOfProduct(chosen.productId) ? 'Add days' : 'Unlock'} for ${chosen?.price ?? ''}`} icon="sparkles" onPress={purchase} loading={busy} />
+        <Button kind="accent" label={`Unlock for ${chosen?.price ?? ''}`} icon="sparkles" onPress={purchase} loading={busy} />
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 18 }}>
           <Pressable
             onPress={async () => {
