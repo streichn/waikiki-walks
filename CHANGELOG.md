@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 16)
+
+- Walk I: two book pictures were missing. Stop 1 gets the full-page Ala Wai Canal photo from p. 24 (the hau flower caption sits on it); stop 2 gets the green Lei of Parks sign from p. 25. Added through PHOTO_ADD in scripts/build_data.py.
+- "You've arrived" now covers the header row (back arrow to X) instead of the map; tap or swipe to dismiss.
+
 ## 2026-12-01 (TestFlight build 14)
 
 - The only hand-off to the phone's maps app is Directions to the start, on the walk page and now on the Map tab's walk card; it no longer forces walking, since people may drive or take the bus. The per-stop directions button on the stop card is gone.

@@ -529,6 +529,13 @@ def apply_walk_ends(src):
 apply_walk_ends(SRC)
 
 images_used = set()
+
+# Pictures on the book's pages that the image extraction missed or dropped as too small (Nick, 1 Dec 2026).
+# The files sit in assets/book; each goes first in its stop, so the stop's caption pairs with it.
+PHOTO_ADD = {
+    'I-01': [('p1-24-ala-wai.jpg', "Part 1 p. 24: full-page photo of the Ala Wai Canal under the hau caption; pdfimages -f 24 -l 24, not in the original extraction")],
+    'I-02': [('p1-25-64.jpg', "Part 1 p. 25: the green 'Lei of Parks' sign beside its caption; 255 px wide, under the 260 px photo minimum")],
+}
 walks = []
 review = []
 for k, w in enumerate(SRC['walks']):
@@ -628,12 +635,14 @@ for k, w in enumerate(SRC['walks']):
     cover = None
     for s in stops_src:
         photos = []
-        for im in s.get('images', []):
+        # Pictures the extraction missed (PHOTO_ADD): kept whatever their size.
+        added = [{'file': f, 'w': 0, 'h': 0, 'force': True} for f, _why in PHOTO_ADD.get(f"{wid}-{s['n']:02d}", [])]
+        for im in added + s.get('images', []):
             if im['file'] in PHOTO_DROP:
                 continue
             if os.path.exists(f'{ASSETS}/{im["file"]}'):  # crops change the size
                 im['w'], im['h'] = Image.open(f'{ASSETS}/{im["file"]}').size
-            if im['w'] < 260 or im['h'] < 180:
+            if (im['w'] < 260 or im['h'] < 180) and not im.get('force'):
                 continue
             im['overlay'] = OVERLAY.get(im['file'], 0)
             photos.append({'file': im['file'], 'w': im['w'], 'h': im['h']})

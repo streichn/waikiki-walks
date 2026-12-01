@@ -59,6 +59,13 @@ export default function ActiveWalk() {
   const mapRef = useRef<WalkMapHandle>(null);
   const textRef = useRef<ScrollViewInstance>(null);
   const banner = useRef(new Animated.Value(0)).current;
+  const dismissBanner = () => {
+    banner.stopAnimation();
+    Animated.timing(banner, { toValue: 0, duration: 200, useNativeDriver: true }).start(() => setJustArrived(null));
+  };
+  const bannerSwipe = useRef(PanResponder.create({ onMoveShouldSetPanResponder: (_e, g) => Math.abs(g.dy) > 8 || Math.abs(g.dx) > 8, onPanResponderRelease: () => dismissBannerRef.current() })).current;
+  const dismissBannerRef = useRef(dismissBanner);
+  dismissBannerRef.current = dismissBanner;
 
   // Bottom sheet: the map always fills the screen and the stop text slides up over it.
   const headerBottom = insets.top + 62;
@@ -334,11 +341,13 @@ export default function ActiveWalk() {
       {/* No-signal notice sits under the header, left of the map buttons */}
       {detent !== 'full' ? <OfflineNote hasBookMap={bookOk} style={{ position: 'absolute', top: insets.top + 64, left: 14, right: 72, zIndex: 4 }} /> : null}
 
-      {/* Arrival banner */}
+      {/* Arrival banner: covers the header row (back arrow to X) for a few seconds rather than the map; tap or swipe up to dismiss (Nick, 1 Dec 2026) */}
       {justArrived !== null ? (
-        <Animated.View style={[styles.arrived, { top: insets.top + 64, backgroundColor: t.leaf, opacity: banner, transform: [{ translateY: banner.interpolate({ inputRange: [0, 1], outputRange: [-30, 0] }) }] }]}>
-          <Ionicons name="flower" size={22} color="#fff" />
-          <T style={{ color: '#fff', fontFamily: t.font.bodyBold, flex: 1 }}>You've arrived: {walk.stops[justArrived]?.title}</T>
+        <Animated.View {...bannerSwipe.panHandlers} style={[styles.arrived, { top: insets.top + 6, backgroundColor: t.leaf, opacity: banner, transform: [{ translateY: banner.interpolate({ inputRange: [0, 1], outputRange: [-30, 0] }) }] }]}>
+          <Pressable onPress={dismissBanner} accessibilityRole="button" accessibilityHint="Dismisses this message" style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Ionicons name="flower" size={22} color="#fff" />
+            <T numberOfLines={2} style={{ color: '#fff', fontFamily: t.font.bodyBold, flex: 1 }}>You've arrived: {walk.stops[justArrived]?.title}</T>
+          </Pressable>
         </Animated.View>
       ) : null}
 
@@ -473,7 +482,7 @@ const styles = StyleSheet.create({
   header: { position: 'absolute', top: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingBottom: 6, zIndex: 5 },
   headerPill: { flex: 1, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 18, alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 6, elevation: 3 },
   mapBtns: { position: 'absolute', right: 14, gap: 10 },
-  arrived: { position: 'absolute', left: 14, right: 14, zIndex: 6, flexDirection: 'row', gap: 10, alignItems: 'center', padding: 14, borderRadius: 18 },
+  arrived: { position: 'absolute', left: 14, right: 14, zIndex: 6, flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18 },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 24, borderTopRightRadius: 24, shadowColor: '#000', shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: -4 }, elevation: 10, overflow: 'hidden', zIndex: 4 },
   grab: { alignItems: 'center', paddingTop: 6, paddingBottom: 5 },
   handle: { width: 40, height: 5, borderRadius: 3 },
