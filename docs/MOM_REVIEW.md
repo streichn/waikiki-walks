@@ -58,7 +58,6 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 ## Walks VI and VII
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| VI-a | VI-14 | "In 1928, the Honolulu Zoo received tortoises from the Galapagos. Some of those tortoises are still here today!" | A date question, not a change of the times. The Star-Advertiser (2018) says Jaws, Charlotte and Kim "were collected from the wild by Charles Townsend of the New York Zoological Society, who donated them to Honolulu Zoo as juveniles in July 1929" (https://www.staradvertiser.com/2018/04/19/features/honolulu-zoo-celebrates-tortoises-100th-birthdays/). The zoo's own page says "in 1932" and lists Jaws and Charlotte with the date 07-23-1929 (https://www.honoluluzoo.org/galapagos-tortoise/). "Still here today" is still true (Jaws and Charlotte are on the zoo's list). | Ask her which year is right (1928, 1929 or 1932); change only with her word | 30 Nov | waiting (sent 30 Nov on the review email) |
 | VII-a | VII-2 | "www.artonthezoofencehi.com" | site is artonthezoofence.com | fix address | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VII-b | VII-5 | "open every day except Christmas Day" | also closed Honolulu Marathon day | add Marathon day | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VII-c | VII-5 | "In 2021-2023 Hō‘ailona lived in California" | returned Sept 2025 | add "He returned to the aquarium in 2025." | 22 Nov | done (go 25 Nov: her rewrite) |
@@ -73,6 +72,8 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 |---|---|---|---|---|---|---|
 | VIII-a | VIII-20 | "Queen Theater - with optimistic renovation plans afoot" | for sale June 2026; city reluctant to buy | "whose future is uncertain" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VIII-b | VIII-10, XII-11 | "7-foot telescope on its roof" | not confirmed | ask her | 22 Nov | done (go 25 Nov: she says the telescope is gone: both paragraphs deleted, with the web address) |
+| VIII-c | VIII-3 | "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal beeps." | The library's own page names it "The Hawai‘i State Library for the Blind and Print Disabled (LBPD)", at 402 Kapahulu Avenue; "Physically Handicapped" is no longer used (https://www.librarieshawaii.org/branch/library-for-the-blind-and-print-disabled/) | "... the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal beeps." | | new |
+| VIII-d | VIII-6, VIII-7 | "Da ‘Ono Hawaiian food on the ‘Ewa side of Kapahulu, 1/2 block past Date Street." and "Haili’s Hawaiian food is located at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues." | A question, not a finding: MapQuest marks Haili's (760 Palani Ave) "Permanently closed", with a 2024 review saying it would close June 30 after 70 years, and marks Da Ono (726 Kapahulu Ave) "Closed" with no date. No news report found to confirm either (https://startpage.mapquest.com/us/hawaii/hailis-hawaiian-foods-264919535 ; https://www.mapquest.com/us/hawaii/da-ono-526496251) | Ask her whether both are still open; change only with her word | | new |
 
 ## Walk IX
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
@@ -102,8 +103,8 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 | I | 9 only (was 3, 5, 13, 16, 21) | 22 Nov | done (#36): her reply 25 Nov 21:23Z: "Walk I, Stop 9 is the only 'look at' stop in that walk." |
 | II | 4, 6, 17 | 22 Nov | waiting |
 | IV | 3, 7, 9, 10, 11, 13, 14, 15, 16, 21, 23, 24 | 22 Nov | waiting |
-| V | 4, 6, 16 | 22 Nov | waiting |
-| VI | 11 | 22 Nov | waiting |
+| V | 4, 19 (was 4, 6, 16) | 22 Nov; walk list 29 Nov | done (mom/2026-11-30b, PR #44): her email 'Walk V', 30 Nov: Look 4 ("just like stop 3") and 19; Walk 6 ("on the line") and 16 |
+| VI | 11 | 22 Nov; walk list 1 Dec | waiting (Look or Walk asked 1 Dec on the review email) |
 | VII | 8 | 22 Nov | waiting |
 | VIII | 9, 13, 15, 20, 21, 22, 29, 32 | 22 Nov | waiting |
 | IX | 6, 12, 15, 21, 23, 26, 27, 28 | 22 Nov | waiting |
@@ -138,6 +139,7 @@ One line per run: date, walk checked, new items added (IDs) or "none".
 - 2026-11-28: Walk V. New: V-a (the grass house at Wai‘oli). Checked and fine: the Princess Ka‘iulani Hotel is still open; Kyo-ya plans to demolish and rebuild it, with construction "tentatively targeted to begin ... as early as 2029" (https://www.kyoyahotelsandresorts.com/princess-kaiulani/), so V-2 stays for now and is worth a look each year; the Waikīkī Beach Marriott towers are still named Paoakalani and Kealohilani (https://www.marriott.com/stay/fact-sheet/HNLMC); the Stone of Līloa sits outside the Archives Building on the ‘Iolani Palace grounds (https://imagesofoldhawaii.com/liloa/). Already listed: IV-a (Ho‘okela, V-15 and V-19). Not checked: the ‘Āinahau Vista plaque, the lobby portrait at the Princess Ka‘iulani.
 - 2026-11-29: Walk VI. New: VI-a (the year the Galapagos tortoises came, a date question for her). Checked and fine: Mari and Vaigai are still at the zoo, "Mari, now 51, has lived in Honolulu since 1982, while Vaigai, 40, arrived in 1992" (zoo director, Civil Beat commentary, 28 Sept 2026, https://www.civilbeat.org/2026/09/honolulu-zoo-elephants-are-healthy-active-and-loved/), matching VI-14; the 1929 tortoises Jaws and Charlotte are still on the zoo's list. Not checked: the Kapi‘olani Park time capsule stone, the Jogger's Rest water fountain, Bishop Museum hula shows, the zoo's "over 1200" animals. V-a sent to her 29 Nov.
 - 2026-11-30: Walk VII. New: none. VI-a sent to her 30 Nov. Checked and fine: Hō‘ailona is back at the aquarium (SOEST, 17 Mar 2026: "the successful return of Hōʻailona ... to his refurbished enclosure", https://www.soest.hawaii.edu/soestwp/announce/news/waq-new-leadership-122-bday/), matching her VII-5 rewrite; the girls' school at La Pietra is still operating (its site now redirects to hawaiischoolforgirls.org, and its news headline calls it "Hawaii School for Girls at La Pietra"; the book's own wording is close enough, no item); historichawaii.org loads. Already listed: VII-a to VII-g. Not checked: the aquarium's "over 2,500 organisms and over 420 species" (no current count found), whether historichawaii.org still offers a tour map of the Kalākaua Avenue homes (its home page shows none; worth a look by hand).
+- 2026-12-01: Walk VIII. New: VIII-c (the library for the blind's current name), VIII-d (are Da Ono and Haili's still open? a question). Already listed: VIII-a (Queen Theater), VIII-b (telescope). Checked and fine earlier: Good Guys, Waiola Kapahulu, City Mill, South Shore Grill and Diamond Head Market. Not checked: Leonard's Bakery, the Kaimukī Shopping Center stores, the Christmas tree on Pu‘u o Kaimukī, Lē‘ahi Hospital's services. Walk VI Look or Walk sent to her 1 Dec.
 
 ## Her answers of 30 Nov 2026 (evening)
 

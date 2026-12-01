@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 (scheduled run)
+
+- Review list: Walk VIII re-check found two new items for Veneeta: VIII-c (the Library for the Blind is now the Hawai‘i State Library for the Blind and Print Disabled) and VIII-d (a question: are Da ‘Ono and Haili’s still open?). Walk V look-at stops marked done (4 and 19); Walk VI Look or Walk sent to her. Includes the 29 and 30 Nov re-checks (PR #43). No app text changes.
+
 ## 2026-12-01 (TestFlight build 16)
 
 - Walk I: two book pictures were missing. Stop 1 gets the full-page Ala Wai Canal photo from p. 24 (the hau flower caption sits on it); stop 2 gets the green Lei of Parks sign from p. 25. Added through PHOTO_ADD in scripts/build_data.py.

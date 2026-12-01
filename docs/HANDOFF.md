@@ -29,6 +29,12 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Some numbers sit off her line (Walk III: 2, 5, 6, 8, from Veneeta). The walker looks at them from the line; there is no arrival alert, and the walker taps Next. At Nick's request, Claude applied the same rule to every walk (75 stops in scripts/georef/look_stops.json, each with its reason); they are going to Veneeta to confirm. Change that list only with Nick's or Veneeta's word.
 - The book text's bold "Walk ..." directions say where to go; when the line and the text disagree, ask Veneeta.
 
+## 2026-12-01 · Scheduled run
+- Built on build/testflight-1 (PR #44, which already holds #37 to #42 and the 30 Nov mom branches) and merged #43 into it, so this PR replaces #43 (closed). Merge #44 first, then this one.
+- Her 30 Nov answers (VI-14, Walk V look or walk, XI-20) were already applied by the live session; nothing new to fix. Walk VI Look or Walk sent to her on the review email.
+- Re-check: Walk VIII. New: VIII-c, VIII-d (go out in tomorrow's review email). Next re-check: Walk IX.
+- No feature work: five of the run's own pull requests were open (#31, #33, #37, #38, #43), over the limit of three, so this run tidied instead.
+
 ## 2026-11-30 · Scheduled run
 - Veneeta's 29 Nov emails ('questions and changes', 'look/walk') were already answered and applied live (PR #42). Nothing new from her since. VI-a sent to her today. Re-check: Walk VII, nothing new.
 - Nine PRs were open, so no new feature this run: this branch is #42 plus #41 (merged in), with docs only. #41 closed as included here.
