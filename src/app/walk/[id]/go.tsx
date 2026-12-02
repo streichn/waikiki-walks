@@ -15,7 +15,7 @@ import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
 import { canOpenStop, ownsWalk, useIsPro } from '../../../lib/access';
 import { TRIAL } from '../../../config';
-import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, walkMinutes } from '../../../lib/geo';
+import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, makeSmoother, walkMinutes } from '../../../lib/geo';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
 import { listen, pause as pauseSpeech, play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
@@ -143,7 +143,11 @@ export default function ActiveWalk() {
     const idx = useProgress.getState().progress[walk.id]?.current ?? 0;
     await startBackground(walk, idx).catch(() => undefined);
     LiveActivity.start(walk, idx);
-    const watch = await watchForeground((p) => setPos({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy ?? 50 }));
+    const smooth = makeSmoother();
+    const watch = await watchForeground((p) => {
+      const q = smooth(p.coords.latitude, p.coords.longitude, p.coords.accuracy ?? 50, p.timestamp || Date.now());
+      if (q) setPos(q);
+    });
     const head = await Location.watchHeadingAsync((h) => setHeading(h.trueHeading >= 0 ? h.trueHeading : h.magHeading));
     if (live.current.unmounted) {
       watch.remove();

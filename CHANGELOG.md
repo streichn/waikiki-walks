@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 (TestFlight build 18)
+
+- Steadier blue dot (Veneeta: the GPS jumps around): readings are weighed by their accuracy and the estimate moves at walking pace; a reading worse than 60 m is skipped while good ones are arriving (makeSmoother in src/lib/geo.ts). In a simulated walk, average error fell from about 12 m to 8 m.
+
 ## 2026-12-01 (TestFlight build 17)
 
 - Walk I's cover was blank in the app: its hand-picked cover (p1-26-65) is a picture no stop uses, so it was never copied in. build_data.py now always includes the cover.
