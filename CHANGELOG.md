@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02 (TestFlight build 20)
+
+- Hawaiian words are no longer spoken aloud (Veneeta did not like the synthetic pronunciation). Tapping an underlined word shows its meaning from the glossary and the link to the book's pronunciation guide. The "Hawaiian words on this stop" list under each stop is gone, and the word recordings are no longer bundled.
+- Narration bundled for 195 stops (Walks I to VIII and IX stops 1 to 5).
+
 ## 2026-12-02 (TestFlight build 19)
 
 - The street map no longer lurches under the blue dot. In follow mode the camera moved with the app's own GPS feed while Apple drew the dot from its feed, so the two disagreed. The camera now follows Apple's feed (onUserLocationChange in WalkMap), skips moves under 2 m, and glides.

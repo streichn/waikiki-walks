@@ -1,7 +1,7 @@
 import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { Alert } from 'react-native';
 import { create } from 'zustand';
-import { NARRATION, WORDS } from '../data/narration';
+import { NARRATION } from '../data/narration';
 import type { Stop } from '../data/types';
 import { useSettings } from '../store';
 
@@ -21,7 +21,6 @@ export const useNarration = create<NarrationState>(() => ({ speakingStopId: unde
 
 let player: AudioPlayer | null = null;
 let starts: number[] = [];
-let wordPlayer: AudioPlayer | null = null;
 let modeSet = false;
 
 // Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
@@ -42,13 +41,11 @@ function clear() {
   useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
 }
 
-// One voice at a time (Nick, 1 Dec 2026): every new play, word or stop stops whatever is playing.
+// One voice at a time (Nick, 1 Dec 2026): every new play stops whatever is playing.
 // Each call takes a ticket; a call whose ticket is stale after its await gives way to the newer one.
 let ticket = 0;
 function stopAll() {
   ticket++;
-  wordPlayer?.remove();
-  wordPlayer = null;
   clear();
 }
 
@@ -104,21 +101,4 @@ export async function togglePause() {
 /** Plays a stop, or says it is not recorded yet. */
 export async function listen(stop: Stop) {
   if (!(await play(stop))) Alert.alert('Not recorded yet', 'Narration for this stop is still being recorded.');
-}
-
-/** A Hawaiian word from the book's glossary, recorded in the narration voice (scripts/audio/make_words.py). */
-export function hasWord(word: string): boolean {
-  return !!WORDS[word];
-}
-
-export async function playWord(word: string) {
-  const file = WORDS[word];
-  if (!file) return;
-  // The word pauses the stop's narration rather than ending it, so Resume picks up where it was.
-  pause();
-  wordPlayer?.remove();
-  wordPlayer = null;
-  await ensureMode();
-  wordPlayer = createAudioPlayer(file);
-  wordPlayer.play();
 }

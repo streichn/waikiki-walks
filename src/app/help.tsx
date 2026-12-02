@@ -16,7 +16,7 @@ const QAS: QA[] = [
   { icon: 'pause-circle', q: 'Why did the reading pause?', a: 'Hearing a Hawaiian word, a phone call, or leaving the walk screen pauses the reading. Tap the button on the stop card to carry on. Going to another stop ends the reading; that stop starts from the top.' },
   { icon: 'navigate', q: 'What do the map buttons do?', a: 'The arrow on the right changes the view: first the whole walk, then following you, then the map turning as you turn. The stacked squares under it switch between the street map and the book\'s map. Plus and minus zoom.' },
   { icon: 'albums', q: 'Map, Split, Text?', a: 'Choose how much of the screen is map and how much is the stop\'s text. You can also drag the panel up and down.' },
-  { icon: 'chatbubble-ellipses', q: 'What are the underlined words?', a: 'Hawaiian words from the book\'s glossary. Tap one to see its meaning and hear it said. How to say Hawaiian words has the book\'s pronunciation guide.' },
+  { icon: 'chatbubble-ellipses', q: 'What are the underlined words?', a: 'Hawaiian words from the book\'s glossary. Tap one to see its meaning. How to say Hawaiian words has the book\'s pronunciation guide.' },
   { icon: 'close-circle', q: 'How do I stop a walk?', a: 'The back arrow takes you to the other screens while the walk keeps going. The X ends it: keep your place for next time, or start over next time.' },
   { icon: 'cloud-offline', q: 'Does it work without signal?', a: 'Yes. The text, photographs, narration and the book\'s maps are on your phone.' },
   { icon: 'gift', q: 'What is free?', a: `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, and the overview of every walk.` },
