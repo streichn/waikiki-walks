@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02 (TestFlight build 21)
+
+- New welcome, four slides (Nick): welcome and the book, how a walk works, getting to the start (Map tab, Directions to the start), and an optional sign-in with Sign in and Not now. Profile has Show the introduction to see it again.
+- Sign-in screen hides Continue with Google until Google sign-in is configured.
+- Help no longer mentions hearing a Hawaiian word.
+
 ## 2026-12-02 (TestFlight build 20)
 
 - Hawaiian words are no longer spoken aloud (Veneeta did not like the synthetic pronunciation). Tapping an underlined word shows its meaning from the glossary and the link to the book's pronunciation guide. The "Hawaiian words on this stop" list under each stop is gone, and the word recordings are no longer bundled.

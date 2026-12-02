@@ -86,6 +86,7 @@ export default function Profile() {
         <Row icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />
         <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
         <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
+        <Row icon="images-outline" label="Show the introduction" onPress={() => router.push('/welcome')} />
         <Row icon="book-outline" label="About the book" onPress={() => router.push('/about')} />
         <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} />
         <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL('mailto:?subject=Waik%C4%AB%C4%AB%20Walks%20feedback')} last={!signedIn} />
