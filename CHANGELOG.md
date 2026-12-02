@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02 (scheduled run)
+
+- Text cleanup against the book: seven places where our PDF extraction joined words wrongly are fixed to read as printed: "on-the-spot" (Walk I stop 11, Walk IX stop 7), "dedicated" (IX-11), "Kāhala - a type of fish - on the other side" (IX-17), "4- to 8-foot walls" (III-8), and in Walk II's introduction "12- to 30-foot" and "600- to 800-year-old". The cause: a hyphen followed by a space in the middle of a line was treated like a line-end hyphen. Text fixes can now also target a walk's introduction (key "II-intro" in scripts/extract/text_fixes.json).
+- Review list: VIII-c and VIII-d sent to Veneeta. The Walk IX re-check found IX-b (the People's Open Market at Old Stadium Park is no longer on the city's schedule) and IX-c (the book's "100th/422 regiment", likely 442nd). Q-4: a list of spaces missing in the printed book, for one Go.
+
 ## 2026-12-02 (TestFlight build 20)
 
 - Hawaiian words are no longer spoken aloud (Veneeta did not like the synthetic pronunciation). Tapping an underlined word shows its meaning from the glossary and the link to the book's pronunciation guide. The "Hawaiian words on this stop" list under each stop is gone, and the word recordings are no longer bundled.

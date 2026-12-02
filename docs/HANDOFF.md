@@ -52,6 +52,9 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Open PRs: #32 and #34 closed at Nick's word (27 Nov). #31 and #33 brought up to date with main (merge, no rebase).
 - The published preview's app.js is newer than main (a live session, likely narration-audio), so this run did not republish it.
 
+## 2026-12-02 · Scheduled run
+- No new email from Veneeta since 30 Nov (her mural photos of 1 Dec came outside email and were answered in the live session). VIII-c and VIII-d sent to her today. Branch improve/2026-12-02-1420 builds on build/testflight-1 (#44) and includes #45. Text cleanup: seven extraction slips fixed; Walk IX re-check (IX-b, IX-c, Q-4 new).
+
 ## 2026-11-26 · Scheduled run
 - Her 25 Nov 21:23Z reply did answer the look-at list (the live session read it as blank): Walk I has only stop 9; the other walks she will review herself. Walk I is applied in PR improve/2026-11-26-1430. Re-check: Walk III, new III-d and III-e.
 

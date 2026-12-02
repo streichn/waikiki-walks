@@ -763,6 +763,11 @@ for k, w in enumerate(SRC['walks']):
             st['blocks'] = [b for b in st['blocks'] if not (b['kind'] == 'info' and sum(norm(t) in norm(b['text']) for t in texts) >= 2)]
     else:
         info = [{'kind': 'note', 'text': x} for x in info]
+    # Text fixes for a walk's introduction use the key '<walk>-intro' (text_fixes.json), and stop the build if they no longer match.
+    for a, b, _why in TEXT_FIXES.get(f"{wid}-intro", []):
+        if not any(a in (x.get('text') or '') for x in intro):
+            raise SystemExit(f"text fix {wid}-intro: '{a}' not found")
+        intro = [{**x, 'text': x['text'].replace(a, b)} if x.get('text') else x for x in intro]
     walks.append({'id': wid, 'num': k + 1, 'title': title, 'theme': theme, 'facts': FACTS.get(wid, {}), 'intro': intro, 'info': info,
                   **({'cover': cover} if cover else {}), **({'bookMap': book_map} if book_map else {}), 'color': COLORS[k % len(COLORS)], 'stops': stops})
 

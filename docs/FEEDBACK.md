@@ -84,3 +84,6 @@
 
 ## 2026-12-01 · Scheduled run
 - Her mail since the last run (30 Nov): "VI-14" (her tortoise sentence), "Walk V" (look or walk), "XI stop 20" (the Juliette May Fraser mural paragraph): all already applied by the live session on mom/2026-11-30 and mom/2026-11-30b (in PR #44). "oops... walk VI..." is a blank forward of the VI-14 email. "So beautiful." on The City in the Stars is not about the app. Status: nothing new to fix.
+
+## 2026-12-02 · Scheduled run
+- No new email from Veneeta since 30 Nov (all already handled). Her photos of the Walk III mural (1 Dec) were answered in a live session; the niece or grand-niece question is waiting (III-d).
