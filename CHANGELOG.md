@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02
+
+- GitHub Action that queries Supabase every 3 days so the Free plan project is not paused for inactivity.
+
 ## 2026-11-14 · First build
 - Extracted 12 walks and 308 stops from the book PDFs, with photos, fun facts and a glossary.
 - Geocoded stops with OpenStreetMap (named places, street corners, estimates); see review/stops_review.csv.
