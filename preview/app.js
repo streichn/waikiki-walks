@@ -237,7 +237,6 @@ function blocksHtml(blocks, stopId) {
       html += `<div class="aside"><div class="aside-h" role="heading" aria-level="3" aria-label="Side trip">${ic('route', 'width="15" height="15"')}SIDE TRIP</div>${inner}</div>`;
     }
     // The stop's Hawaiian words as plain buttons: easier to reach with a screen reader than words inside a paragraph.
-    if (richSeen.size) html += `<div class="gwords"><div class="label" role="heading" aria-level="3">Hawaiian words on this stop</div><div class="gwrow">${[...richSeen].map((w) => `<button class="gwchip gw" data-word="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
     richSeen = null;
     return html;
   }
@@ -1046,8 +1045,8 @@ function blocksHtml(blocks, stopId) {
   }
   function openGloss(word) {
     const g = D.glossary.find((x) => x.word === word); if (!g) return;
-    const m = modal(`<div class="stack"><h1 style="font-size:30px">${esc(g.word)}</h1><p class="p">${esc(g.meaning)}</p><div class="row"><button class="btn outline" style="flex:1" data-say>${ic('volume')} Hear it</button><button class="btn" style="flex:1" data-close>Mahalo</button></div><p class="small">As defined in the book.</p><button class="btn ghost" data-howtosay style="color:var(--primary);background:none;min-height:44px">How to say Hawaiian words</button></div>`, true);
-    m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } if (e.target.closest('[data-say]') && synth) { synth.cancel(); const u = new SpeechSynthesisUtterance(g.word); u.rate = 0.85; synth.speak(u); } });
+    const m = modal(`<div class="stack"><h1 style="font-size:30px">${esc(g.word)}</h1><p class="p">${esc(g.meaning)}</p><div class="row"><button class="btn" style="flex:1" data-close>Mahalo</button></div><p class="small">As defined in the book.</p><button class="btn ghost" data-howtosay style="color:var(--primary);background:none;min-height:44px">How to say Hawaiian words</button></div>`, true);
+    m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } });
   }
   function openPhotos(stop, idx) {
     const p = stop.photos[idx]; if (!p) return;
