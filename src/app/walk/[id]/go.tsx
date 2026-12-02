@@ -16,6 +16,7 @@ import { getWalk, walkNo, onMap } from '../../../data';
 import { canOpenStop, ownsWalk, useIsPro } from '../../../lib/access';
 import { TRIAL } from '../../../config';
 import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, makeSmoother, walkMinutes } from '../../../lib/geo';
+import { smoothHeading } from '../../../lib/lens';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
 import { listen, pause as pauseSpeech, play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
@@ -54,6 +55,16 @@ export default function ActiveWalk() {
   const [bookMap, setBookMap] = useState(false);
   const [pos, setPos] = useState<{ lat: number; lng: number; acc: number } | null>(null);
   const [heading, setHeading] = useState<number | null>(null);
+  // Which way the walker is going: the GPS course while walking, a steadied compass when standing,
+  // and the map only turns for changes of 4 degrees or more, so it does not swing.
+  const headRef = useRef<{ shown: number | null; compass: number | null; movingUntil: number }>({ shown: null, compass: null, movingUntil: 0 });
+  const showHeading = (h: number) => {
+    const r = headRef.current;
+    if (r.shown === null || Math.abs(headingDelta(r.shown, h)) >= 4) {
+      r.shown = h;
+      setHeading(h);
+    }
+  };
   const [gps, setGps] = useState<'pending' | 'on' | 'off'>('pending');
   const [justArrived, setJustArrived] = useState<number | null>(null);
   const mapRef = useRef<WalkMapHandle>(null);
@@ -147,8 +158,17 @@ export default function ActiveWalk() {
     const watch = await watchForeground((p) => {
       const q = smooth(p.coords.latitude, p.coords.longitude, p.coords.accuracy ?? 50, p.timestamp || Date.now());
       if (q) setPos(q);
+      const course = p.coords.heading ?? -1;
+      if ((p.coords.speed ?? 0) >= 0.7 && course >= 0) {
+        headRef.current.movingUntil = Date.now() + 4000;
+        showHeading(course);
+      }
     });
-    const head = await Location.watchHeadingAsync((h) => setHeading(h.trueHeading >= 0 ? h.trueHeading : h.magHeading));
+    const head = await Location.watchHeadingAsync((h) => {
+      const r = headRef.current;
+      r.compass = smoothHeading(r.compass, h.trueHeading >= 0 ? h.trueHeading : h.magHeading);
+      if (Date.now() >= r.movingUntil) showHeading(r.compass);
+    });
     if (live.current.unmounted) {
       watch.remove();
       head.remove();
@@ -189,11 +209,14 @@ export default function ActiveWalk() {
     else Linking.openSettings();
   };
 
-  // Follow mode, as in Apple Maps: keep the walker centered (and turn the map with them).
+  // Follow mode, as in Apple Maps: the street map follows Apple's own location feed (see WalkMap);
+  // this only centers it when following starts.
+  const hasPos = pos !== null;
   useEffect(() => {
     if (!pos || follow === 'off') return;
-    mapRef.current?.follow(pos.lat, pos.lng, follow === 'heading' && heading !== null ? heading : undefined);
-  }, [pos, heading, follow]);
+    mapRef.current?.follow(pos.lat, pos.lng);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [follow, hasPos]);
 
   // Arrival detection in the foreground.
   useEffect(() => {
@@ -305,7 +328,7 @@ export default function ActiveWalk() {
         {bookMap && bookOk ? (
           <BookMapPane walk={walk} current={current} visited={visited} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} me={pos} heading={heading} onSelect={(i) => go(i)} topInset={insets.top + 110} bottomInset={snaps[detent]} follow={follow} />
         ) : (
-        <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={snaps[detent]} mapType={layer} onUserPan={() => setFollow('off')} />
+        <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={snaps[detent]} mapType={layer} onUserPan={() => setFollow('off')} followMode={follow} heading={heading} />
         )}
       </View>
       {/* Map style at the bottom left and zoom at the bottom right, so the top stays clear for the arrival banner */}

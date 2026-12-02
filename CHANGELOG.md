@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02 (TestFlight build 19)
+
+- The street map no longer lurches under the blue dot. In follow mode the camera moved with the app's own GPS feed while Apple drew the dot from its feed, so the two disagreed. The camera now follows Apple's feed (onUserLocationChange in WalkMap), skips moves under 2 m, and glides.
+- The map turns with the direction of walking (GPS course when moving), and with a steadied compass only when standing; turns under 4 degrees are ignored. The book map's heading wedge uses the same steadier heading.
+
 ## 2026-12-01 (TestFlight build 18)
 
 - Steadier blue dot (Veneeta: the GPS jumps around): readings are weighed by their accuracy and the estimate moves at walking pace; a reading worse than 60 m is skipped while good ones are arriving (makeSmoother in src/lib/geo.ts). In a simulated walk, average error fell from about 12 m to 8 m.
