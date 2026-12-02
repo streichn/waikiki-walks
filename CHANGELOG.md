@@ -17,6 +17,9 @@
 ## 2026-12-01 (TestFlight build 17)
 
 - Walk I's cover was blank in the app: its hand-picked cover (p1-26-65) is a picture no stop uses, so it was never copied in. build_data.py now always includes the cover.
+## 2026-12-01 (scheduled run)
+
+- Review list: Walk VIII re-check found two new items for Veneeta: VIII-c (the Library for the Blind is now the Hawai‘i State Library for the Blind and Print Disabled) and VIII-d (a question: are Da ‘Ono and Haili’s still open?). Walk V look-at stops marked done (4 and 19); Walk VI Look or Walk sent to her. Includes the 29 and 30 Nov re-checks (PR #43). No app text changes.
 
 ## 2026-12-01 (TestFlight build 16)
 
@@ -78,9 +81,14 @@
 - Prices: one walk $2.99 (kept for good), 7-day pass $9.99, 1-year pass $39.99; neither pass renews. "Yours forever" is gone.
 - Build: plain internal app name (Waikiki Walks) so signing finds the target; the phone still shows Waikīkī Walks.
 
+## 2026-11-30
+
+- Review list: VI-a (the tortoise year at the zoo, Walk VI stop 14) sent to Veneeta. Walk VII re-check found nothing new (Hō‘ailona's return, the La Pietra school and historichawaii.org confirmed). Includes the 29 Nov Walk VI re-check (PR #41). No app text changes.
+
 ## 2026-11-29
 
 - Veneeta's 29 Nov answers: Walk II stop 3 and Walk IV stop 5 are look-at stops, Walk IV stop 3 is not; the pins of II-14, IV-3, IV-4 and IV-27 sit on her line; II-13 'akia paragraph deleted; IX-24 shrine bullet rewritten in her words; IX-26 now shows the mural's words and the fence photo (moved from IX-25); IX-28 'street names'; V-10 the grass house today. Walk numbers show in Roman numerals everywhere, as in the book.
+- Review list: V-a (the Wai‘oli grass house) sent to Veneeta. One new item from the Walk VI re-check: VI-a, the year the Galapagos tortoises came to the zoo (the book says 1928; the Star-Advertiser and the zoo give 1929 and 1932). No app text changes.
 - Arrival alerts also fire where her dotted line passes a stop, not only at the printed number. End-to-end demo walks of all twelve walks stalled at the first stop whose number sits beside her line (86 stops are 36 to 508 m from it, so a walker on the route never came within the 35 m radius). Each stop now carries that spot (`line` in walks.json, built by scripts/build_data.py); the walking screen counts either point, and the background geofence is centered on the line spot.
 
 ## 2026-11-28

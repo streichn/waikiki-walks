@@ -81,3 +81,6 @@
 
 ## 2026-11-28 · Scheduled run
 - No new app comments. Her mail since the last run (27 Nov): Linda Legrande's eight Mānoa house pages to proofread, and her redone Pu‘u Pueo intro ("My one change in red was 'gods' to 'deities'"). Already answered from Nick's account the same day (27 Nov 21:16Z) with corrected red copies and four questions. Also a note on Nick's children's book ("Hank was a little chubbier than in your depictions"). None is about the app.
+
+## 2026-12-01 · Scheduled run
+- Her mail since the last run (30 Nov): "VI-14" (her tortoise sentence), "Walk V" (look or walk), "XI stop 20" (the Juliette May Fraser mural paragraph): all already applied by the live session on mom/2026-11-30 and mom/2026-11-30b (in PR #44). "oops... walk VI..." is a blank forward of the VI-14 email. "So beautiful." on The City in the Stars is not about the app. Status: nothing new to fix.

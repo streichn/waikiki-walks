@@ -328,3 +328,9 @@ Sources:
 - Also: the walk page's Share button had no action. A button that does nothing confuses walkers and screen-reader users, so it is removed until there is a store link to share; Nick decides what sharing should say.
 - Why: the first question at a walk is "where do I begin?". A hand-off to the maps app is the standard answer, needs no new permission, and does not draw a route of our own on her map.
 
+
+## Review answers by email: read every reply (29 Nov 2026, scheduled run)
+- Usual practice: when an author marks up a change list by replying to it, each reply is a separate round, and the tracker counts an item as open only after every reply has been read (the same way a pull request review counts all review comments, not just the newest).
+- What happened: Veneeta answered the 22 Nov list in red in two replies on 25 Nov; only the second was read, so her first answers stayed "waiting" for three days and the morning reminders asked her again.
+- What we chose: before the morning reminder counts open items, read every message from her in the review thread, newest and older, and read the HTML body for red text (her answers are color, which the plain text drops). Keep the reminder to what is truly still open.
+- Source: her email of 28 Nov 2026 ("I'm confused: why, in your last email did you ask me about these go/no-goes? I answered them in red.").
