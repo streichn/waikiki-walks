@@ -3,20 +3,21 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, FlatList, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alert, FlatList, Linking, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../../components/Flora';
 import { FunFacts } from '../../../components/FunFacts';
 import { StopText } from '../../../components/StopText';
-import { BookMapPane, type Layer, MapStyleSwitch, ZoomButtons } from '../../../components/MapControls';
+import { BookMapPane, type Layer, MapLayerButton, ZoomButtons } from '../../../components/MapControls';
 import { Button, Chip, IconButton, Segmented, T, tap } from '../../../components/ui';
 import { WalkInfoBox } from '../../../components/WalkInfoBox';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { TRIAL } from '../../../config';
-import { getWalk, photo, walkNo } from '../../../data';
+import { getWalk, onMap, photo, walkNo } from '../../../data';
 import type { Stop } from '../../../data/types';
-import { canOpenStop, canStartWalk, useIsPro } from '../../../lib/access';
+import { canOpenStop, canStartWalk, ownsWalk, useIsPro } from '../../../lib/access';
 import { beginWalkOrSwitch } from '../../../lib/endWalk';
+import { directionsUrl } from '../../../lib/geo';
 import { stop as stopSpeech } from '../../../lib/narration';
 import { useProgress } from '../../../store';
 import { readableOn, useTheme } from '../../../theme';
@@ -30,8 +31,8 @@ export default function WalkOverview() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isPro = useIsPro();
-  // Her book maps appear once the walks are unlocked; before that the street map shows only the stops you can open (Nick, 21 Nov 2026).
-  const bookOk = !!walk?.bookMap && isPro;
+  // Her book map shows for the free walk and any walk that is open: a pass, or the walk bought on its own (Nick, 30 Nov 2026).
+  const bookOk = !!walk?.bookMap && (isPro || ownsWalk(walk.id) || walk.id === TRIAL.walkId);
   const lastOpen = walk ? walk.stops.reduce((k, _s, i) => (canOpenStop(walk.id, i, isPro) ? i : k), -1) : -1;
   const prog = useProgress((s) => s.progress[walk.id]);
   const activeId = useProgress((s) => s.activeWalkId);
@@ -68,11 +69,17 @@ export default function WalkOverview() {
   };
 
   const begin = () => {
-    if (!canStartWalk(walk.id, isPro)) return router.push('/paywall');
+    if (!canStartWalk(walk.id, isPro)) return router.push({ pathname: '/paywall', params: { walk: walk.id } });
     beginWalkOrSwitch(walk.id, () => router.push(`/walk/${walk.id}/go`));
   };
   const resuming = prog && !prog.finishedAt && prog.visited.length > 0;
   const isActive = activeId === walk.id;
+  // Like VoiceMap's "Get Directions": hand off to the maps app to reach stop 1. Only when her map prints stop 1.
+  const first = walk.stops[0];
+  const startOnMap = !!first && onMap(first);
+  const directionsToStart = () => {
+    if (startOnMap) Linking.openURL(directionsUrl(first, Platform.OS)).catch(() => undefined);
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -99,8 +106,23 @@ export default function WalkOverview() {
               {walk.facts.distance ? <Chip icon="footsteps" label={walk.facts.distance} /> : null}
               {walk.facts.duration ? <Chip icon="time" label={walk.facts.duration} /> : null}
               <Chip icon="location" label={`${walk.stops.length} stops`} />
-              {walk.id === TRIAL.walkId && !isPro ? <Chip icon="gift" color={t.goldInk} label={`First ${TRIAL.freeStops} free`} /> : null}
             </View>
+            {startOnMap ? (
+              <Pressable
+                onPress={directionsToStart}
+                accessibilityRole="link"
+                accessibilityLabel={`Directions to the start: stop 1, ${first.title}`}
+                accessibilityHint="Opens your maps app with directions"
+                style={[styles.startRow, { backgroundColor: t.card, borderColor: t.border }]}
+              >
+                <Ionicons name="navigate-circle" size={28} color={t.primary} />
+                <View style={{ flex: 1 }}>
+                  <T style={{ fontFamily: t.font.bodyBold, fontSize: 16 }}>Directions to the start</T>
+                  <T variant="small" numberOfLines={2}>Stop 1, {first.title}</T>
+                </View>
+                <Ionicons name="open-outline" size={18} color={t.textMuted} />
+              </Pressable>
+            ) : null}
             <StopText blocks={walk.intro} stopId={`${walk.id}-intro`} />
             <WalkInfoBox rows={walk.info} />
             <FunFacts walkId={walk.id} />
@@ -134,8 +156,8 @@ export default function WalkOverview() {
             <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={focus} visited={prog?.visited} finished={!!prog?.finishedAt} isLocked={locked} onSelect={(i) => { setFocus(i); cards.current?.scrollToIndex({ index: i, animated: true }); }} bottomInset={230} mapType={layer} />
           )}
           {bookOk ? (
-            <View style={{ position: 'absolute', left: 14, bottom: 242 }}>
-              <MapStyleSwitch book={bookMap} onChange={setBookMap} />
+            <View style={{ position: 'absolute', right: 14, top: insets.top + 64 }}>
+              <MapLayerButton book={bookMap} onChange={setBookMap} />
             </View>
           ) : null}
           {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={242} /> : null}
@@ -158,7 +180,7 @@ export default function WalkOverview() {
             }}
             keyExtractor={(s) => s.id}
             renderItem={({ item, index }) => (
-              <Pressable onPress={() => (locked(index) ? router.push('/paywall') : readStop(index))} style={[styles.mapCard, { width: width * 0.78, backgroundColor: t.card, borderColor: index === focus ? t.accent : t.border }]}>
+              <Pressable onPress={() => (locked(index) ? router.push({ pathname: '/paywall', params: { walk: walk.id } }) : readStop(index))} style={[styles.mapCard, { width: width * 0.78, backgroundColor: t.card, borderColor: index === focus ? t.accent : t.border }]}>
                 {item.photos[0] && !locked(index) ? <Image accessibilityIgnoresInvertColors source={photo(item.photos[0].file)} style={styles.mapCardImg} contentFit="cover" /> : <View style={[styles.mapCardImg, { backgroundColor: walk.color, alignItems: 'center', justifyContent: 'center' }]}>{locked(index) ? <Ionicons name="lock-closed" size={22} color="#fff" /> : <Hibiscus size={40} color="#fff" opacity={0.7} />}</View>}
                 <View style={{ flex: 1 }}>
                   <T variant="label">Stop {item.n}</T>
@@ -187,7 +209,7 @@ export default function WalkOverview() {
             ]}
           />
         </View>
-        {mode === 'map' ? <IconButton icon="scan-outline" label="Show all stops" onPress={() => mapRef.current?.fitAll()} /> : <IconButton icon="share-outline" label="Share" onPress={() => {}} />}
+        {mode === 'map' ? <IconButton icon="scan-outline" label="Show all stops" onPress={() => mapRef.current?.fitAll()} /> : null}
       </View>
 
       <View style={[styles.cta, { paddingBottom: insets.bottom + 12, backgroundColor: mode === 'read' ? t.bg : 'transparent' }]}>
@@ -222,6 +244,7 @@ const styles = StyleSheet.create({
   roman: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 },
   topBar: { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center' },
   cta: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, },
+  startRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, minHeight: 56 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
   num: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   lock: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth },

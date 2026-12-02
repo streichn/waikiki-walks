@@ -31,6 +31,11 @@
    "from": "Ala WaiCanal",
    "to": "Ala Wai Canal",
    "why": "The book breaks 'Ala Wai-' / 'Canal' across a line (p2-74)."
+  },
+  {
+   "from": "Kāhala -a type of fishon the other side",
+   "to": "Kāhala - a type of fish - on the other side",
+   "why": "The book prints 'Kāhala -a type' / 'of fish- on the other side' (p2-74); joining 'fish- on' as a line-end hyphen lost the dash. Spaced like the IV-01 fix."
   }
  ],
  "X-21": [
@@ -45,6 +50,46 @@
    "from": "avenues..",
    "to": "avenues.",
    "why": "Book typo: double period (p3-66)."
+  }
+ ],
+ "I-11": [
+  {
+   "from": "on-thespot",
+   "to": "on-the-spot",
+   "why": "The book breaks 'on-the-' / 'spot' across a line (p1-30); the hyphen belongs to the word."
+  }
+ ],
+ "IX-07": [
+  {
+   "from": "on-thespot",
+   "to": "on-the-spot",
+   "why": "The book breaks 'on-the-' / 'spot' across a line (p2-69); the hyphen belongs to the word."
+  }
+ ],
+ "IX-11": [
+  {
+   "from": "dedi cated",
+   "to": "dedicated",
+   "why": "The book breaks 'dedi-' / 'cated' across a line (p2-71)."
+  }
+ ],
+ "III-08": [
+  {
+   "from": "4 to 8foot walls",
+   "to": "4- to 8-foot walls",
+   "why": "The book prints '4- to 8- foot walls' mid-line (p1-67); 'to' and 'foot' were joined as if the hyphens were at a line end."
+  }
+ ],
+ "II-intro": [
+  {
+   "from": "12 to 30foot black-bodied",
+   "to": "12- to 30-foot black-bodied",
+   "why": "The book prints '12- to' / '30- foot' (p1-42); the hyphens were dropped as line-end hyphens."
+  },
+  {
+   "from": "A revitalized 600 to 800-year-old",
+   "to": "A revitalized 600- to 800-year-old",
+   "why": "The book prints '600- to 800-year-old' mid-line (p1-43)."
   }
  ]
 }

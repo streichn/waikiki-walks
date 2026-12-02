@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { legPath, onMap, PIN, PIN_HERE, ROUTE_DOTS, SIDE_TRIP, sidePaths, TRAIL, walkPath } from '../data';
 import { alongLine, lineUpTo } from '../lib/polyline';
+import { distanceM, headingDelta } from '../lib/geo';
 import MapView, { Marker, Polyline, type Region } from 'react-native-maps';
 import type { Walk } from '../data/types';
 import { readableOn, useTheme } from '../theme';
@@ -23,10 +24,12 @@ type Props = {
   onUserPan?: () => void;
   me?: { lat: number; lng: number } | null; // the walker, for filling in the leg being walked
   limitTo?: number; // last stop index to show (before unlocking, only the stops you can open)
+  followMode?: 'off' | 'follow' | 'heading'; // keep the walker centered, as Apple Maps does
+  heading?: number | null; // the way the walker is going, for turning the map
 };
 
 /** Numbered pins in walking order with the route drawn between them. */
-export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk, current = -1, visited = [], finished = false, isLocked, onSelect, showsUser = true, style, bottomInset = 0, mapType = 'standard', onUserPan, me, limitTo }, ref) {
+export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk, current = -1, visited = [], finished = false, isLocked, onSelect, showsUser = true, style, bottomInset = 0, mapType = 'standard', onUserPan, me, limitTo, followMode = 'off', heading = null }, ref) {
   const t = useTheme();
   const map = useRef<MapView>(null);
   const coords = useMemo(() => walk.stops.map((s) => ({ latitude: s.lat, longitude: s.lng })), [walk]);
@@ -68,6 +71,28 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     return { latitude: lat, longitude: lng, latitudeDelta: Math.max(0.006, (Math.max(...lats) - Math.min(...lats)) * 1.5), longitudeDelta: Math.max(0.006, (Math.max(...lngs) - Math.min(...lngs)) * 1.5) };
   }, [mapCoords]);
 
+  // Follow mode moves the camera with the same location feed that draws Apple's blue dot,
+  // so the dot and the map never disagree (Mom saw the dot jump, 1 Dec 2026). Small moves are
+  // skipped and each move glides, as in Apple Maps.
+  const cam = useRef<{ lat: number; lng: number; head: number | null } | null>(null);
+  const followRef = useRef({ mode: followMode, heading });
+  followRef.current = { mode: followMode, heading };
+  const glide = (lat: number, lng: number, force = false) => {
+    const { mode, heading: h } = followRef.current;
+    if (mode === 'off') return;
+    const head = mode === 'heading' && h !== null ? h : null;
+    const last = cam.current;
+    if (!force && last && distanceM(last, { lat, lng }) < 2 && (head === null || last.head === null || Math.abs(headingDelta(last.head, head)) < 6)) return;
+    cam.current = { lat, lng, head };
+    map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 16.5, ...(head !== null ? { heading: head, pitch: 35 } : { heading: 0, pitch: 0 }) }, { duration: 900 });
+  };
+  const userAt = useRef<{ lat: number; lng: number } | null>(null);
+  // Turning in place: rotate the map without waiting for a new position.
+  useEffect(() => {
+    if (followMode === 'heading' && userAt.current) glide(userAt.current.lat, userAt.current.lng);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [heading, followMode]);
+
   const padding = { top: 80, right: 50, bottom: 60 + bottomInset, left: 50 };
   useImperativeHandle(ref, () => ({
     focusStop: (i) => {
@@ -83,9 +108,11 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     },
     fitAll: () => map.current?.fitToCoordinates(mapCoords, { edgePadding: padding, animated: true }),
     recenter: (lat, lng) => map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 17, heading: 0 }, { duration: 500 }),
-    // Follow mode keeps the blue dot centered; with a heading the map rotates to face where you face.
-    follow: (lat, lng, heading) =>
-      map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 18, ...(heading !== undefined ? { heading, pitch: 35 } : { heading: 0, pitch: 0 }) }, { duration: 400 }),
+    // Start following: center on Apple's own reading of the walker if it has one yet.
+    follow: (lat, lng) => {
+      const at = userAt.current ?? { lat, lng };
+      glide(at.lat, at.lng, true);
+    },
   }));
 
   return (
@@ -96,6 +123,12 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
       showsUserLocation={showsUser}
       mapType={mapType}
       onPanDrag={onUserPan}
+      onUserLocationChange={(e) => {
+        const c = e.nativeEvent.coordinate;
+        if (!c) return;
+        userAt.current = { lat: c.latitude, lng: c.longitude };
+        glide(c.latitude, c.longitude);
+      }}
       showsMyLocationButton={false}
       showsCompass
       showsPointsOfInterests={false}
