@@ -86,8 +86,8 @@ export default function Profile() {
               ? openWalks.map((w) => `Walk ${w} is open until ${endDate(walkUntil[w])}.`).join(' ')
               : `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, is free. Open a walk for a week, or every walk for a week, a month or a year. One charge, nothing renews.`}
         </T>
-        {/* Passes are bought once and end on their date; nothing renews. Upgrades show on the same screen. */}
-        {passKind === '1y' && isPro ? null : <Button kind="accent" icon="sparkles" label={isPro || openWalks.length ? 'Upgrade or add walks' : 'Unlock walks'} onPress={() => router.push('/paywall')} />}
+        {/* Passes are bought once and end on their date; nothing renews. */}
+        {passKind === '1y' && isPro ? null : <Button kind="accent" icon="sparkles" label={isPro ? 'Add more time' : openWalks.length ? 'Add walks' : 'Unlock walks'} onPress={() => router.push('/paywall')} />}
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>

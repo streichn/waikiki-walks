@@ -10,9 +10,9 @@ import { Hibiscus, Plumeria } from '../components/Flora';
 import { Button, IconButton, T, tap } from '../components/ui';
 import { photo, walks } from '../data';
 import { buy, isConfigured, loadPackages, redeemCode, restore } from '../lib/purchases';
-import { liveWalks, upgradesFor, type Holdings } from '../lib/passes';
+import { walksTowardAll, type Holdings } from '../lib/passes';
 import { LINKS } from '../legal';
-import { BROWSE_PREVIEW_STOPS, LENS_LIVE, MS_PER_DAY, PLANS, TRIAL, passDays, walkOfProduct, walkProductId } from '../config';
+import { BROWSE_PREVIEW_STOPS, LENS_LIVE, MS_PER_DAY, PLANS, TRIAL, walkOfProduct, walkProductId } from '../config';
 import { useAccount } from '../store';
 import { useTheme } from '../theme';
 
@@ -21,8 +21,8 @@ import { useTheme } from '../theme';
 const until = (ms: number) => new Date(ms).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
 type Plan = { id: string; title: string; note: string; badge: string | null; ends: number };
 
-/** What a product gives this walker, and until when, given what they hold now (Nick's pricing, 3 Dec 2026). */
-function describe(id: string, h: Holdings, now: number): Plan | null {
+/** What a product gives, and until when (Nick's pricing, 3 Dec 2026). */
+function describe(id: string, now: number): Plan | null {
   const w = walkOfProduct(id);
   if (w) {
     const t = walks.find((x) => x.id === w);
@@ -34,14 +34,6 @@ function describe(id: string, h: Holdings, now: number): Plan | null {
     const ends = now + pass.days * MS_PER_DAY;
     const title = pass.kind === '7d' ? 'All 12 walks for 7 days' : pass.kind === '30d' ? 'All 12 walks for 30 days' : 'All 12 walks for a year';
     return { id, title, note: `Every walk and every stop, until ${until(ends)}.`, badge: pass.kind === '1y' ? 'Best value' : null, ends };
-  }
-  const up = PLANS.upgrades.find((u) => u.productId === id);
-  if (up) {
-    // The bigger pass counts from the day the first purchase was made, so the total matches buying it at the start.
-    const from = up.from === 'walk' ? Math.min(...liveWalks(h, now).map((k) => h.walkUntil[k] - PLANS.walk.days * MS_PER_DAY)) : h.allStart;
-    const ends = from + passDays(up.to) * MS_PER_DAY;
-    const title = up.to === '7d' ? 'Upgrade: all 12 walks this week' : up.to === '30d' ? 'Upgrade to 30 days' : 'Upgrade to a year';
-    return { id, title, note: `Every walk and every stop, until ${until(ends)}. You pay only the difference.`, badge: 'Upgrade', ends };
   }
   return null;
 }
@@ -71,21 +63,13 @@ export default function Paywall() {
   const passExpiry = useAccount((s) => s.passExpiry ?? 0);
   const passKind = useAccount((s) => s.passKind ?? null);
   const now = Date.now();
-  // What the walker holds now, as lib/passes.ts reads it (allStart: the running pass's first day).
-  const h: Holdings = { allUntil: passExpiry, allKind: passExpiry > now ? passKind : null, allStart: passExpiry && passKind ? passExpiry - passDays(passKind) * MS_PER_DAY : 0, walkUntil };
+  const h: Holdings = { allUntil: passExpiry, allKind: passExpiry > now ? passKind : null, allStart: 0, walkUntil };
   const passRunning = passExpiry > now;
   const offerWalk = walkParam && walks.some((w) => w.id === walkParam) && !((walkUntil[walkParam] ?? 0) > now) ? walkParam : undefined;
-  const ups = upgradesFor(h, now);
-  // The list: upgrades first for someone holding something; otherwise this walk and the three passes.
-  // At a third single walk the week upgrade comes before a third walk, which would cost more.
-  const ids: string[] = passRunning
-    ? ups
-    : [
-        ...(liveWalks(h, now).length >= 2 ? ups : []),
-        ...(offerWalk ? [walkProductId(offerWalk)] : []),
-        ...(liveWalks(h, now).length === 1 ? ups : []),
-        ...PLANS.passes.map((p) => p.productId),
-      ];
+  // This walk first, then the three passes. A walker with a pass running can add more time.
+  const ids: string[] = [...(offerWalk && !passRunning ? [walkProductId(offerWalk)] : []), ...PLANS.passes.map((p) => p.productId)];
+  // Toward the third walk, which opens every walk for the week.
+  const toward = walksTowardAll(h, now);
   const [sel, setSel] = useState<string>(ids[0] ?? '');
   const [busy, setBusy] = useState(false);
   const cover = walks.find((w) => w.id === 'V')?.cover;
@@ -95,10 +79,10 @@ export default function Paywall() {
   }, []);
 
   const fallback = (id: string) =>
-    walkOfProduct(id) ? PLANS.walk.fallbackPrice : (PLANS.passes.find((p) => p.productId === id) ?? PLANS.upgrades.find((u) => u.productId === id))?.fallbackPrice ?? '';
+    walkOfProduct(id) ? PLANS.walk.fallbackPrice : PLANS.passes.find((p) => p.productId === id)?.fallbackPrice ?? '';
   const plans = ids
     .map((id) => {
-      const d = describe(id, h, now);
+      const d = describe(id, now);
       const pkg = pkgs.find((p) => p.product.identifier === id);
       // Once the store is connected, offer only what it actually sells.
       if (!d || (pkgs.length && !pkg)) return null;
@@ -116,7 +100,7 @@ export default function Paywall() {
     setBusy(true);
     try {
       if (await buy(pkg)) {
-        Alert.alert('Mahalo nui loa!', `${chosen.title.replace(/^Upgrade: |^Upgrade to /, '')}: open until ${until(chosen.ends)}. Enjoy Waikīkī.`);
+        Alert.alert('Mahalo nui loa!', `${chosen.title}: open until ${until(chosen.ends)}. Enjoy Waikīkī.`);
         router.back();
       }
     } catch (e: unknown) {
@@ -160,9 +144,15 @@ export default function Paywall() {
             ))}
           </View>
           <View accessibilityRole="radiogroup" accessibilityLabel="Choose a plan" style={{ gap: 14 }}>
-          {passRunning && !plans.length ? (
-            <T style={{ textAlign: 'center' }}>Every walk is open until {until(passExpiry)}. Mahalo for supporting the book.</T>
-          ) : null}
+          {passRunning ? (
+            <T style={{ textAlign: 'center' }}>Every walk is open until {until(passExpiry)}. A pass bought now starts when this one ends.</T>
+          ) : (
+            <T variant="small" style={{ textAlign: 'center' }}>
+              {toward === 0
+                ? `Buy ${PLANS.walksForAll} walks within a week and every walk opens for 7 days.`
+                : `You have ${toward} of ${PLANS.walksForAll} walks this week. ${PLANS.walksForAll - toward === 1 ? 'One more' : `${PLANS.walksForAll - toward} more`} and every walk opens for 7 days.`}
+            </T>
+          )}
           {plans.map((p) => {
             const on = p.id === chosen?.id;
             return (

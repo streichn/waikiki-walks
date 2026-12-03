@@ -2,9 +2,9 @@
 
 ## 2026-12-03 (pricing, in code only: not built, not pushed as an update)
 
-- New pricing (Nick): one walk for 7 days $3.99; every walk for 7 days $9.99, 30 days $19.99, a year $29.99. All one charge, nothing renews (non-renewing subscription products). Upgrades at the difference (walk to week $5.99, week to 30 days $9.99, week to a year $19.99, 30 days to a year $9.99); the bigger pass runs from the first purchase's day. At a third single walk the paywall puts the week upgrade first. Back-to-back passes stack. "Redeem a code" on the paywall for App Store offer codes (free walk weeks). Launch sale: a real, time-limited price change in App Store Connect, not a raised "was" price.
-- Rules in src/lib/passes.ts, tested by scripts/sim/passes_test.ts (12 checks). Access reads end times, so a pass closes when it runs out without restarting the app. Profile shows what is open and until when.
-- Still to do before it can sell: create the products in App Store Connect (ww_walk_i_7d ... ww_walk_xii_7d, ww_all_7d, ww_all_30d, ww_all_1y, ww_up_walk_7d, ww_up_7d_30d, ww_up_7d_1y, ww_up_30d_1y) and add them to RevenueCat's current offering with the RevenueCat keys in .env; test a sandbox offer code before printing any.
+- New pricing (Nick, simplified the same day): one walk for 7 days $3.99; every walk for 7 days $9.99, 30 days $19.99, a year $29.99. All one charge, nothing renews (non-renewing subscription products). A third walk bought while two are still open opens every walk for 7 days, with no extra product; the paywall counts toward it ("You have 2 of 3 walks this week"). Back-to-back passes stack. "Redeem a code" on the paywall for App Store offer codes (free walk weeks). Launch sale: a real, time-limited price change in App Store Connect, not a raised "was" price.
+- Rules in src/lib/passes.ts, tested by scripts/sim/passes_test.ts (14 checks). Access reads end times, so a pass closes when it runs out without restarting the app. Profile shows what is open and until when.
+- Still to do before it can sell: create the products in App Store Connect (ww_walk_i_7d ... ww_walk_xii_7d, ww_all_7d, ww_all_30d, ww_all_1y; 15 in all) and add them to RevenueCat's current offering with the RevenueCat keys in .env; test a sandbox offer code before printing any.
 
 ## 2026-12-03 (TestFlight build 24, first with over-the-air updates)
 
