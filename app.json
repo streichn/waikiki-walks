@@ -188,6 +188,14 @@
         "projectId": "bbb82f5e-8c66-4fc2-adaa-da0f418e2aca"
       }
     },
-    "owner": "streichn"
+    "owner": "streichn",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/bbb82f5e-8c66-4fc2-adaa-da0f418e2aca",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

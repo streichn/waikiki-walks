@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 (set up, not yet built)
+
+- Over-the-air updates (expo-updates): runtimeVersion by fingerprint, channels per build profile (TestFlight builds use channel "testflight"). After the next build, text, layout and narration changes go out without a build: `EXPO_PUBLIC_UNLOCK_ALL=1 npx eas-cli update --channel testflight --message "..."` (the unlock flag must be set, since it is fixed when the update is bundled). A change to native modules or app.json changes the fingerprint and needs a new build. Phones download an update when the app opens and use it from the next launch.
+
 ## 2026-12-03 (TestFlight build 23)
 
 - Start this walk over and Start the walk from here are rounded buttons (bubbles) instead of underlined links (Nick).
