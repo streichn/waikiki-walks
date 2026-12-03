@@ -15,6 +15,7 @@ type SettingsState = {
   speechRate: number; // 0.7 to 1.3
   voiceId?: string;
   haptics: boolean;
+  keepScreenOn?: boolean; // keep the screen awake on the walk screen (opt-in; uses more battery)
   textScale: number; // 0.85 to 1.6
   sideMargin: number; // reading text side margin in points, 6 to 28
   lineSpacing: number; // multiplier on line height, 0.9 to 1.4
@@ -33,6 +34,7 @@ export const useSettings = create<SettingsState>()(
       speechRate: 1.0,
       voiceId: undefined,
       haptics: true,
+      keepScreenOn: false,
       textScale: 1,
       sideMargin: 20,
       lineSpacing: 1,

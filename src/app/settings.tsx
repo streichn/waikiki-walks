@@ -66,6 +66,7 @@ export default function Settings() {
         </T>
         <Slider value={s.arrivalRadius} min={15} max={80} step={5} onChange={(v) => s.set({ arrivalRadius: v })} />
         <Toggle label="Haptics" hint="A gentle buzz on arrival" value={s.haptics} onChange={(v) => s.set({ haptics: v })} />
+        <Toggle label="Keep screen on during a walk" hint="The walk screen stays lit. Uses more battery. With location set to Always, arrival alerts also come with the screen off." value={!!s.keepScreenOn} onChange={(v) => s.set({ keepScreenOn: v })} />
         <Segmented<'imperial' | 'metric'>
           value={s.units}
           onChange={(v) => s.set({ units: v })}

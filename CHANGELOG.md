@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 (scheduled run)
+
+- New setting, off by default: Settings, Walking, "Keep screen on during a walk". The walk screen stays lit while it is in front (expo-keep-awake, released when you leave the screen). Help has a short entry on it and on battery use.
+- Review list: IX-b, IX-c and Q-4 sent to Veneeta 3 Dec. The Walk X re-check found X-g (Lyon Arboretum "open by appointment"; its page says no reservations, Monday to Friday 9 to 3) and X-h ("a new keiki play structure"). No book text changes.
+- This branch also merges build/testflight-1 (builds 21 and 22) into the review chain (#46), so the two can be merged as one.
+
 ## 2026-12-02 (TestFlight build 22)
 
 - One button at the bottom of the walk screen sets what happens at each stop (Nick): Manual (tap I'm here), Auto (the stop opens), Auto + voice ("You've arrived" in the narration voice, then the stop is read). Changing it never stops a reading; the speaker on the stop card does. With Auto + voice the speaker is pink.

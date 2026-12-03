@@ -18,6 +18,7 @@ const QAS: QA[] = [
   { icon: 'albums', q: 'Map, Split, Text?', a: 'Choose how much of the screen is map and how much is the stop\'s text. You can also drag the panel up and down.' },
   { icon: 'chatbubble-ellipses', q: 'What are the underlined words?', a: 'Hawaiian words from the book\'s glossary. Tap one to see its meaning. How to say Hawaiian words has the book\'s pronunciation guide.' },
   { icon: 'close-circle', q: 'How do I stop a walk?', a: 'The back arrow takes you to the other screens while the walk keeps going. The X ends it: keep your place for next time, or start over next time.' },
+  { icon: 'phone-portrait', q: 'Can the screen stay on?', a: 'Yes. Settings, Walking, Keep screen on during a walk. It uses more battery. If you allowed location Always, arrival alerts also come with the screen locked.' },
   { icon: 'cloud-offline', q: 'Does it work without signal?', a: 'Yes. The text, photographs, narration and the book\'s maps are on your phone.' },
   { icon: 'gift', q: 'What is free?', a: `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, and the overview of every walk.` },
 ];

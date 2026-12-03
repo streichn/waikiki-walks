@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import * as Location from 'expo-location';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -25,6 +26,8 @@ import { advanceBackground, requestPermissions, startBackground, stopBackground,
 import { navModeOf, navModeSettings, type NavMode, useProgress, useSettings } from '../../../store';
 import { useTheme } from '../../../theme';
 
+const KEEP_AWAKE_TAG = 'walk-screen';
+
 /** Resting heights of the stop sheet, as in Apple Maps: a peek over the map, half, or full. */
 type Detent = 'peek' | 'half' | 'full';
 
@@ -39,6 +42,16 @@ export default function ActiveWalk() {
   const bookOk = !!walk?.bookMap && (isPro || ownsWalk(walk.id) || walk.id === TRIAL.walkId);
   const lastOpen = walk ? walk.stops.reduce((k, _s, i) => (canOpenStop(walk.id, i, isPro) ? i : k), -1) : -1;
   const settings = useSettings();
+  // Keep screen on during a walk (Settings, opt-in): only while this screen is in front.
+  useFocusEffect(
+    useCallback(() => {
+      if (!settings.keepScreenOn) return undefined;
+      activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => undefined);
+      return () => {
+        deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => undefined);
+      };
+    }, [settings.keepScreenOn]),
+  );
   const margin = settings.sideMargin ?? 20;
   const startWalk = useProgress((s) => s.startWalk);
   const goTo = useProgress((s) => s.goTo);

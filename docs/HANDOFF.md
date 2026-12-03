@@ -29,6 +29,9 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Some numbers sit off her line (Walk III: 2, 5, 6, 8, from Veneeta). The walker looks at them from the line; there is no arrival alert, and the walker taps Next. At Nick's request, Claude applied the same rule to every walk (75 stops in scripts/georef/look_stops.json, each with its reason); they are going to Veneeta to confirm. Change that list only with Nick's or Veneeta's word.
 - The book text's bold "Walk ..." directions say where to go; when the line and the text disagree, ask Veneeta.
 
+## 2026-12-03 · Scheduled run
+- Veneeta wrote only that she was dressed up for her first walk with the app on 2 Dec, about 11 to 11:30 after class; no review answers. IX-b, IX-c and Q-4 sent. Walk X re-check: X-g, X-h (new, for tomorrow's review email). Branch improve/2026-12-03-1500 = #46 + build/testflight-1 + a keep-screen-on setting. Closed #37 and #38 (both already inside #46).
+
 ## 2026-12-01 · Scheduled run
 - Built on build/testflight-1 (PR #44, which already holds #37 to #42 and the 30 Nov mom branches) and merged #43 into it, so this PR replaces #43 (closed). Merge #44 first, then this one.
 - Her 30 Nov answers (VI-14, Walk V look or walk, XI-20) were already applied by the live session; nothing new to fix. Walk VI Look or Walk sent to her on the review email.
