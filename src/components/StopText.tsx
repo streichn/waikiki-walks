@@ -194,7 +194,8 @@ function Rich({ text, style, hits, onWord }: { text: string; style: object; hits
               </Text>
             );
         }
-        return p;
+        // The book runs some lists inline ("• Milo…; • Kou…"); show each item on its own line (Veneeta, 3 Dec 2026).
+        return p.replace(/\s+•\s*/g, '\n• ');
       })}
     </Text>
   );

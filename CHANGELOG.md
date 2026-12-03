@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (TestFlight build 24, first with over-the-air updates)
+
+- The page no longer jumps while she reads (Veneeta: "GPS keeps moving the stop"). For a minute after a stop opens, and while a stop is read aloud, reaching the next stop shows "Stop N is here" with Open; it opens by itself after that. An arrival needs two readings in a row inside the stop's circle, so a stray GPS fix cannot open a stop. Simulated walks still reach every stop in order.
+- Inline book lists ("• Milo…; • Kou…") show one item per line, in the app and the preview (Veneeta, Walk I stops 1 and 2).
+
 ## 2026-12-03 (set up, not yet built)
 
 - Over-the-air updates (expo-updates): runtimeVersion by fingerprint, channels per build profile (TestFlight builds use channel "testflight"). After the next build, text, layout and narration changes go out without a build: `EXPO_PUBLIC_UNLOCK_ALL=1 npx eas-cli update --channel testflight --message "..."` (the unlock flag must be set, since it is fixed when the update is bundled). A change to native modules or app.json changes the fingerprint and needs a new build. Phones download an update when the app opens and use it from the next launch.
