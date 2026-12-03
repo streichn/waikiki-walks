@@ -122,7 +122,7 @@
   const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’ʻ'`]/g, '').replace(/[^a-z]/g, '');
   const gloss = new Map(D.glossary.map((g) => [norm(g.word), g]));
   let richSeen = null; // when set, glossary words are underlined only on first appearance
-  const rich = (t) => esc(t).replace(/([A-Za-zĀāĒēĪīŌōŪū‘ʻ’']{3,})/g, (m) => { const g = gloss.get(norm(m)); if (g && richSeen) { if (richSeen.has(g.word)) return m; richSeen.add(g.word); } return g ? `<span class="gw" role="button" tabindex="0" data-word="${esc(g.word)}">${m}</span>` : m; });
+  const rich = (t) => esc(t).replace(/([A-Za-zĀāĒēĪīŌōŪū‘ʻ’']{3,})/g, (m) => { const g = gloss.get(norm(m)); if (g && richSeen) { if (richSeen.has(g.word)) return m; richSeen.add(g.word); } return g ? `<span class="gw" role="button" tabindex="0" data-word="${esc(g.word)}">${m}</span>` : m;  }).replace(/\s+•\s*/g, '<br>• ');
 
   // ---------- speech ----------
   const synth = window.speechSynthesis;
