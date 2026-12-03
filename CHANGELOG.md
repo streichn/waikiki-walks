@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02 (TestFlight build 22)
+
+- One button at the bottom of the walk screen sets what happens at each stop (Nick): Manual (tap I'm here), Auto (the stop opens), Auto + voice ("You've arrived" in the narration voice, then the stop is read). Changing it never stops a reading; the speaker on the stop card does. With Auto + voice the speaker is pink.
+- Getting to the start: opening a walk always shows it for reading. If location is allowed and you are more than 200 m from stop 1, the main button is "Get to the start": the map shows you and stop 1 with your distance and a Directions hand-off to Apple or Google Maps; at the start it says so and offers Begin walk. "Start the walk from here" skips it.
+- Arrival fixes found by simulated walks (scripts/sim/walk_sim.ts, all 12 walks, noisy GPS): each stop uses its own arrival radius when looking ahead (a park's 90 m radius had made the next stop fire early and skip one); where two stops share a spot the earlier fires first; and progress along her dotted line (src/lib/route.ts) stops routes that double back from jumping to a later stop or firing a stop on an earlier pass. Before: one to five stops missed on most walks. After: every stop, in order, on ten random runs.
+- Welcome, Help and Settings wording updated to match.
+
 ## 2026-12-02 (TestFlight build 21)
 
 - New welcome, four slides (Nick): welcome and the book, how a walk works, getting to the start (Map tab, Directions to the start), and an optional sign-in with Sign in and Not now. Profile has Show the introduction to see it again.

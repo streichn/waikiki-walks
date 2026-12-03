@@ -13,15 +13,16 @@ import { StopText } from '../../../components/StopText';
 import { Button, IconButton, T, tap } from '../../../components/ui';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
+import { advance, buildRoute } from '../../../lib/route';
 import { canOpenStop, ownsWalk, useIsPro } from '../../../lib/access';
 import { TRIAL } from '../../../config';
 import { bearingDeg, distanceM, formatDistance, hawaiianDirection, headingDelta, makeSmoother, walkMinutes } from '../../../lib/geo';
 import { smoothHeading } from '../../../lib/lens';
 import { confirmEndWalk, endWalkNow } from '../../../lib/endWalk';
 import * as LiveActivity from '../../../lib/liveActivity';
-import { listen, pause as pauseSpeech, play, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
+import { listen, pause as pauseSpeech, play, playArrival, stop as stopSpeech, togglePause, useNarration } from '../../../lib/narration';
 import { advanceBackground, requestPermissions, startBackground, stopBackground, watchForeground } from '../../../lib/tracking';
-import { audioModeOf, useProgress, useSettings } from '../../../store';
+import { navModeOf, navModeSettings, type NavMode, useProgress, useSettings } from '../../../store';
 import { useTheme } from '../../../theme';
 
 /** Resting heights of the stop sheet, as in Apple Maps: a peek over the map, half, or full. */
@@ -45,7 +46,8 @@ export default function ActiveWalk() {
   const endWalk = useProgress((s) => s.endWalk);
   const prog = useProgress((s) => s.progress[walk.id]);
   const speakingId = useNarration((s) => s.speakingStopId);
-  const gpsAudio = audioModeOf(settings) === 'gps';
+  const navMode = navModeOf(settings);
+  const voiceOn = navMode === 'voice';
   const paused = useNarration((s) => s.paused);
   // Leaving the walk screen pauses the voice; coming back, Resume carries on.
   useFocusEffect(useCallback(() => () => pauseSpeech(), []));
@@ -218,12 +220,23 @@ export default function ActiveWalk() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [follow, hasPos]);
 
+  // Where the walker is along her line, so a route that doubles back does not jump to a later stop (see lib/route.ts).
+  const route = useMemo(() => buildRoute(walk), [walk]);
+  const progress = useRef(-1);
   // Arrival detection in the foreground.
   useEffect(() => {
-    if (!pos || !settings.arrivalAlerts) return;
-    const radius = (stop?.radius ?? settings.arrivalRadius) + Math.min(pos.acc, 30) * 0.5;
+    if (!pos) return;
+    if (progress.current < 0) progress.current = Math.max(0, route.stopAt[current] - 300);
+    progress.current = advance(route, progress.current, pos);
+    if (!settings.arrivalAlerts) return;
+    // Each stop's own radius: one stop's wide radius (a park, a building set back) must not make the next one fire early.
+    const slack = Math.min(pos.acc, 30) * 0.5;
     // Check the target stop first, then the next few, in case the walker skipped ahead.
     for (let i = current; i < Math.min(walk.stops.length, current + 4); i++) {
+      const radius = (walk.stops[i].radius ?? settings.arrivalRadius) + slack;
+      // Only a stop the walker has come to along her line: a later stop by a little slack, the current one by 300 m
+      // (her line can pass the same corner more than once, kilometers apart).
+      if (progress.current < route.stopAt[i] - radius - (i > current ? 30 : 300)) continue;
       if (visited.includes(i)) continue;
       if (!canOpenStop(walk.id, i, isPro)) break;
       if (walk.stops[i].look) break; // a look-at stop: the walker taps Next through it, so don't skip past it
@@ -231,7 +244,15 @@ export default function ActiveWalk() {
       // Her pin, or the spot where her dotted line passes it (a number printed beside the line).
       const at = walk.stops[i];
       if (Math.min(distanceM(pos, at), at.line ? distanceM(pos, at.line) : Infinity) <= radius) {
-        arrive(i);
+        // Two stops at nearly the same spot on her line: a later one's circle can catch the walker first. If an
+        // earlier stop is within 40 m of its own circle, it comes first, so the order holds and nothing is skipped.
+        let k = current;
+        for (; k < i; k++) {
+          const e = walk.stops[k];
+          if (visited.includes(k) || e.look || !onMap(e)) continue;
+          if (Math.min(distanceM(pos, e), e.line ? distanceM(pos, e.line) : Infinity) <= (e.radius ?? settings.arrivalRadius) + slack + 40) break;
+        }
+        arrive(k);
         break;
       }
     }
@@ -239,6 +260,7 @@ export default function ActiveWalk() {
   }, [pos]);
 
   const arrive = (i: number) => {
+    progress.current = Math.max(progress.current, route.stopAt[i]);
     markVisited(walk.id, i);
     goTo(walk.id, i);
     setJustArrived(i);
@@ -248,7 +270,7 @@ export default function ActiveWalk() {
     if (settings.haptics) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     Animated.sequence([Animated.spring(banner, { toValue: 1, useNativeDriver: true }), Animated.delay(4200), Animated.timing(banner, { toValue: 0, duration: 300, useNativeDriver: true })]).start(() => setJustArrived(null));
     textRef.current?.scrollTo({ y: 0, animated: true });
-    if (audioModeOf(useSettings.getState()) === 'gps') play(walk.stops[i]);
+    if (navModeOf(useSettings.getState()) === 'voice') playArrival(walk.stops[i]);
   };
 
   const go = (i: number) => {
@@ -258,6 +280,7 @@ export default function ActiveWalk() {
     tap();
     stopSpeech();
     goTo(walk.id, i);
+    if (!walk.stops[i].look) progress.current = Math.max(progress.current, route.stopAt[i] - 300);
     if (walk.stops[i].look) markVisited(walk.id, i); // looked at from her line: nothing to walk to
     LiveActivity.update(walk, i);
     advanceBackground(walk, i).catch(() => undefined);
@@ -267,10 +290,10 @@ export default function ActiveWalk() {
     textRef.current?.scrollTo({ y: 0, animated: false });
   };
 
-  // Audio (Nick, 1 Dec 2026): two pink buttons that are never both on.
-  // Read aloud (on the stop card) reads this stop now; tapping a paragraph reads from there; it turns GPS linked audio off.
-  // GPS linked audio (bottom row) reads each stop as you arrive, starting with the next arrival, and stops any reading.
-  // While anything plays, the Read aloud button is the one stop for all of it.
+  // Audio and arrival (Nick, 2 Dec 2026). The speaker on the stop card reads this stop, pauses and resumes; tapping a
+  // paragraph reads from there. The button at the bottom only sets what happens when you reach a stop, and never
+  // stops a reading: Manual (tap I'm here), Auto (the stop opens), Auto + voice ("You've arrived", then the stop is read).
+  // With Auto + voice the speaker is pink, since it is the same voice.
   const [audioHint, setAudioHint] = useState<string | null>(null);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const say = (hint: string) => {
@@ -282,20 +305,20 @@ export default function ActiveWalk() {
   const readFrom = (n: number) => {
     if (!stop) return;
     tap();
-    if (gpsAudio) { settings.set({ audioMode: 'off' }); say('Reading aloud. GPS linked audio is off'); }
     if (n <= 0) listen(stop);
     else play(stop, n);
   };
-  const toggleGps = () => {
+  const NEXT_MODE: Record<NavMode, NavMode> = { manual: 'auto', auto: 'voice', voice: 'manual' };
+  const MODE_HINT: Record<NavMode, string> = {
+    manual: "Manual: tap I'm here at each stop",
+    auto: 'Auto: each stop opens when you arrive',
+    voice: "Auto + voice: each stop opens and is read when you arrive",
+  };
+  const cycleMode = () => {
     tap();
-    if (gpsAudio) {
-      settings.set({ audioMode: 'off' });
-      say('GPS linked audio off');
-    } else {
-      stopSpeech();
-      settings.set({ audioMode: 'gps' });
-      say(arrivedHere ? 'GPS linked audio on: it starts at the next stop' : 'GPS linked audio on: each stop is read when you arrive');
-    }
+    const m = NEXT_MODE[navMode];
+    settings.set(navModeSettings(m));
+    say(MODE_HINT[m]);
   };
 
   // "I'm here" covers weak GPS between tall buildings.
@@ -419,8 +442,8 @@ export default function ActiveWalk() {
               </Pressable>
               {/* Read aloud this stop, or stop whatever is playing */}
               {/* Read aloud; while this stop is loaded it is Pause and Resume (Nick, 1 Dec 2026). Tap a paragraph to start from there. */}
-              <Pressable accessibilityRole="button" accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'} onPress={() => (speakingId === stop.id ? (tap(), togglePause()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId === stop.id ? t.text : t.accent }]}>
-                <Ionicons name={speakingId === stop.id ? (paused ? 'play' : 'pause') : 'volume-high'} size={18} color={speakingId === stop.id ? t.bg : '#fff'} />
+              <Pressable accessibilityRole="button" accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'} onPress={() => (speakingId === stop.id ? (tap(), togglePause()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId === stop.id ? t.text : voiceOn ? t.accent : t.cardAlt }]}>
+                <Ionicons name={speakingId === stop.id ? (paused ? 'play' : 'pause') : 'volume-high'} size={18} color={speakingId === stop.id ? t.bg : voiceOn ? '#fff' : t.accent} />
               </Pressable>
               <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={`Stop ${stop.n} of ${walk.stops.length}: ${stop.title}`}>
                 <T numberOfLines={1} style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: t.text }}>
@@ -467,17 +490,16 @@ export default function ActiveWalk() {
           {/* Controls */}
           <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controlsWrap, { paddingBottom: insets.bottom + 8, backgroundColor: t.bg, borderTopColor: t.border }]}>
             <View style={styles.controls}>
-            {/* GPS linked audio: on or off; reads each stop when you arrive */}
+            {/* What happens on arrival: Manual, Auto, Auto + voice (Nick, 2 Dec 2026) */}
             <Pressable
-              accessibilityRole="switch"
-              accessibilityState={{ checked: gpsAudio }}
-              accessibilityLabel="GPS linked audio"
-              accessibilityHint="Reads each stop aloud when you arrive"
-              onPress={toggleGps}
-              style={[styles.audioBtn, { borderColor: gpsAudio ? t.accent : t.border, backgroundColor: gpsAudio ? t.accent : t.card }]}
+              accessibilityRole="button"
+              accessibilityLabel={`Arrival: ${navMode === 'manual' ? 'manual' : navMode === 'auto' ? 'auto' : 'auto with voice'}`}
+              accessibilityHint="Changes what happens when you reach a stop"
+              onPress={cycleMode}
+              style={[styles.audioBtn, { borderColor: navMode === 'voice' ? t.accent : navMode === 'auto' ? t.primary : t.border, backgroundColor: navMode === 'voice' ? t.accent : navMode === 'auto' ? t.primary : t.card }]}
             >
-              <Ionicons name={gpsAudio ? 'location' : 'location-outline'} size={20} color={gpsAudio ? '#fff' : t.text} />
-              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: gpsAudio ? '#fff' : t.text }}>{gpsAudio ? 'GPS audio on' : 'GPS audio off'}</T>
+              <Ionicons name={navMode === 'voice' ? 'volume-high' : navMode === 'auto' ? 'location' : 'hand-left-outline'} size={20} color={navMode === 'manual' ? t.text : '#fff'} />
+              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: navMode === 'manual' ? t.text : '#fff' }}>{navMode === 'voice' ? 'Auto + voice' : navMode === 'auto' ? 'Auto' : 'Manual'}</T>
             </Pressable>
             {arrivedHere ? (
               <Button

@@ -78,6 +78,26 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   return true;
 }
 
+/** Arriving with voice on (Nick, 2 Dec 2026): "You've arrived." in the narration voice, then the stop from its title. */
+const ARRIVED = require('../../assets/cues/arrived.mp3');
+export async function playArrival(stop: Stop): Promise<boolean> {
+  if (!NARRATION[stop.id]) return false;
+  stopAll();
+  const mine = ticket;
+  await ensureMode();
+  if (mine !== ticket) return true;
+  const cue = createAudioPlayer(ARRIVED);
+  player = cue;
+  starts = [];
+  cue.addListener('playbackStatusUpdate', (s) => {
+    if (player !== cue || mine !== ticket) return;
+    if (s.didJustFinish) play(stop);
+  });
+  cue.play();
+  useNarration.setState({ speakingStopId: stop.id, paragraph: -1, paused: false });
+  return true;
+}
+
 export async function stop() {
   player?.pause();
   stopAll();

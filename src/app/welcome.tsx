@@ -18,8 +18,8 @@ import { authReady } from '../lib/auth';
 // Four slides (Nick, 2 Dec 2026): welcome and the book, how a walk works, getting to the start, signing in.
 const SLIDES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: string; walk: string }[] = [
   { icon: 'flower', title: 'Welcome to Waikīkī Walks', body: `Twelve walks through Waikīkī’s past, from the book Waikīkī: Twelve Walks Through Time by ${AUTHOR} Her stories, photographs and maps go with you.`, walk: 'III' },
-  { icon: 'walk', title: 'How a walk works', body: 'Tap Start walk and follow the dotted line from the book’s map. Your phone tells you when you reach a stop and opens its story. Tap Read aloud to hear it, or turn on GPS audio to hear each stop as you arrive.', walk: 'IV' },
-  { icon: 'navigate', title: 'Getting to the start', body: 'Open the Map tab and tap a walk, then Directions to the start. Your maps app takes you there on foot, by bus or by car.', walk: 'VI' },
+  { icon: 'walk', title: 'How a walk works', body: 'Tap Begin walk and follow the dotted line from the book’s map. Your phone tells you when you reach a stop and opens its story. Tap the speaker to hear it read, or set the button at the bottom to Auto + voice to hear each stop as you arrive.', walk: 'IV' },
+  { icon: 'navigate', title: 'Getting to the start', body: 'Open a walk and tap Get to the start. The map shows you and stop 1, and Directions hands off to your maps app. When you get there, tap Begin walk.', walk: 'VI' },
   { icon: 'person-circle', title: 'Keep your walks', body: 'Sign in to keep your place, saved stops and purchases on every phone. It is optional: you can sign in later from Profile.', walk: 'I' },
 ];
 
