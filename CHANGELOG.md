@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (TestFlight build 23)
+
+- Start this walk over and Start the walk from here are rounded buttons (bubbles) instead of underlined links (Nick).
+- Narration bundled for 222 stops (Walks I to VIII, IX except stop 26, X stops 1 to 4).
+
 ## 2026-12-02 (TestFlight build 22)
 
 - One button at the bottom of the walk screen sets what happens at each stop (Nick): Manual (tap I'm here), Auto (the stop opens), Auto + voice ("You've arrived" in the narration voice, then the stop is read). Changing it never stops a reading; the speaker on the stop card does. With Auto + voice the speaker is pink.

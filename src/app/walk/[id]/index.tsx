@@ -265,8 +265,9 @@ export default function WalkOverview() {
         {farFromStart && !(approaching && mode === 'map') ? (
           <>
             <Button kind="primary" icon="flag" label={`Get to the start · ${formatDistance(toStart!, units)}`} onPress={approach} />
-            <Pressable accessibilityRole="button" onPress={begin} style={{ alignSelf: 'center', paddingVertical: 8 }}>
-              <T style={{ fontFamily: t.font.bodyBold, color: t.textMuted, textDecorationLine: 'underline' }}>Start the walk from here</T>
+            <Pressable accessibilityRole="button" onPress={begin} style={[styles.pill, { borderColor: t.border, backgroundColor: t.card }]}>
+              <Ionicons name="play" size={16} color={t.text} />
+              <T style={{ fontFamily: t.font.bodyBold, color: t.text }}>Start the walk from here</T>
             </Pressable>
           </>
         ) : (
@@ -286,9 +287,10 @@ export default function WalkOverview() {
                 { text: 'Start over', style: 'destructive', onPress: () => { if (isActive) stopSpeech(); useProgress.getState().resetWalk(walk.id); } },
               ])
             }
-            style={{ alignSelf: 'center', paddingVertical: 8 }}
+            style={[styles.pill, { borderColor: t.border, backgroundColor: t.card }]}
           >
-            <T style={{ fontFamily: t.font.bodyBold, color: t.textMuted, textDecorationLine: 'underline' }}>Start this walk over</T>
+            <Ionicons name="refresh" size={16} color={t.text} />
+            <T style={{ fontFamily: t.font.bodyBold, color: t.text }}>Start this walk over</T>
           </Pressable>
         ) : null}
       </View>
@@ -297,6 +299,8 @@ export default function WalkOverview() {
 }
 
 const styles = StyleSheet.create({
+  // Small rounded secondary buttons under the main one (Nick, 3 Dec 2026).
+  pill: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 16, marginTop: 8, borderRadius: 22, borderWidth: 1 },
   approach: { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 18, borderWidth: 1 },
   hero: { height: 330 },
   heroFlower: { position: 'absolute', right: -24, bottom: 40 },
