@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 (over-the-air update to TestFlight build 25)
+
+- Veneeta's answers of 3 Dec: Walk IX stop 22 ends at "a comfort station."; stop 23 "100th/442nd regiment"; stop 17 "nā ‘io"; missing spaces fixed in V-01, VIII-03, IX-17, IX-19, IX-20. See docs/MOM_REVIEW.md.
+
 ## 2026-12-03 (pricing, in code only: not built, not pushed as an update)
 
 - New pricing (Nick, simplified the same day): one walk for 7 days $3.99; every walk for 7 days $9.99, 30 days $19.99, a year $29.99. All one charge, nothing renews (non-renewing subscription products). A third walk bought while two are still open opens every walk for 7 days, with no extra product; the paywall counts toward it ("You have 2 of 3 walks this week"). Back-to-back passes stack. "Redeem a code" on the paywall for App Store offer codes (free walk weeks). Launch sale: a real, time-limited price change in App Store Connect, not a raised "was" price.

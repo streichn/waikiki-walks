@@ -106,3 +106,9 @@ Each was checked against the book PDF, so these are in the book itself, not from
 - Walk XII stop 23: "Stan Sherriff Center"; the arena is the Stan Sheriff Center.
 - McAllister's 1933 book is spelled "Archeology of O‘ahu" three times and "Archaeology" once; the published title is Archaeology of Oahu (Bishop Museum Bulletin 104).
 Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood" from the book's line-break hyphen "Sandale- wood".
+
+## Changes Veneeta approved on 3 Dec 2026
+- Walk IX stop 22: the Wednesday People's Open Market sentence is removed; the sentence ends at "a comfort station."
+- Walk IX stop 23: "100th/422 regiment" corrected to "100th/442nd regiment".
+- Walk IX stop 17: "na‘io" set as "nā ‘io".
+- Missing spaces in the printed book: Walk V stop 1 "Ka‘iulani Avenue", Walk VIII stop 3 "Golf Course", Walk IX stops 17, 19 and 20.
