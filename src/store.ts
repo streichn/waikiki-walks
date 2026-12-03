@@ -45,6 +45,20 @@ export const useSettings = create<SettingsState>()(
 );
 
 /** The audio mode, from older installs' on-arrival switch until one is chosen. */
+/**
+ * How the walk moves along (Nick, 2 Dec 2026), one button tapped through three:
+ * manual (tap I'm here), auto (the stop opens when you arrive), voice (it opens and is read, after "You've arrived").
+ * Kept in the two older settings so Settings and background alerts keep working.
+ */
+export type NavMode = 'manual' | 'auto' | 'voice';
+export function navModeOf(s: { arrivalAlerts: boolean; audioMode?: AudioMode; autoNarrate: boolean }): NavMode {
+  if (!s.arrivalAlerts) return 'manual';
+  return audioModeOf(s) === 'gps' ? 'voice' : 'auto';
+}
+export function navModeSettings(m: NavMode): { arrivalAlerts: boolean; audioMode: AudioMode } {
+  return m === 'manual' ? { arrivalAlerts: false, audioMode: 'off' } : m === 'auto' ? { arrivalAlerts: true, audioMode: 'off' } : { arrivalAlerts: true, audioMode: 'gps' };
+}
+
 export function audioModeOf(s: { audioMode?: AudioMode; autoNarrate: boolean }): AudioMode {
   return s.audioMode ?? (s.autoNarrate ? 'gps' : 'off');
 }

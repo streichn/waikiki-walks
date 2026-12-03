@@ -77,7 +77,7 @@ export default function Settings() {
       </Section>
 
       <Section title="Read aloud">
-        <Toggle label="GPS linked audio" hint="Reads each stop aloud when you arrive. Tap Read aloud on a stop to hear it any time." value={audioModeOf(s) === 'gps'} onChange={(v) => s.set({ audioMode: v ? 'gps' : 'off' })} />
+        <Toggle label="Read each stop when I arrive" hint="Auto + voice on the walk screen. The speaker on a stop reads it any time." value={audioModeOf(s) === 'gps'} onChange={(v) => s.set({ audioMode: v ? 'gps' : 'off' })} />
         <T variant="small" style={{ marginTop: 8 }}>
           Speed: {s.speechRate.toFixed(2)}×
         </T>

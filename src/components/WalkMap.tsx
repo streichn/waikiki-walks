@@ -8,7 +8,7 @@ import MapView, { Marker, Polyline, type Region } from 'react-native-maps';
 import type { Walk } from '../data/types';
 import { readableOn, useTheme } from '../theme';
 
-export type WalkMapHandle = { focusStop: (i: number) => void; fitAll: () => void; recenter: (lat: number, lng: number) => void; follow: (lat: number, lng: number, heading?: number) => void; zoomBy: (dir: 1 | -1) => void };
+export type WalkMapHandle = { focusStop: (i: number) => void; fitAll: () => void; recenter: (lat: number, lng: number) => void; follow: (lat: number, lng: number, heading?: number) => void; zoomBy: (dir: 1 | -1) => void; showWith: (i: number, lat: number, lng: number) => void };
 
 type Props = {
   walk: Walk;
@@ -106,6 +106,8 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
       if (c.altitude) map.current?.animateCamera({ altitude: c.altitude * (dir > 0 ? 0.5 : 2) }, { duration: 250 });
       else if (c.zoom !== undefined) map.current?.animateCamera({ zoom: c.zoom + dir }, { duration: 250 });
     },
+    // The walker and one stop on screen together, for getting to the start.
+    showWith: (i, lat, lng) => coords[i] && map.current?.fitToCoordinates([coords[i], { latitude: lat, longitude: lng }], { edgePadding: padding, animated: true }),
     fitAll: () => map.current?.fitToCoordinates(mapCoords, { edgePadding: padding, animated: true }),
     recenter: (lat, lng) => map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 17, heading: 0 }, { duration: 500 }),
     // Start following: center on Apple's own reading of the walker if it has one yet.
