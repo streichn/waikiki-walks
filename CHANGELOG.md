@@ -7,7 +7,7 @@
 
 ## 2026-12-03 (set up, not yet built)
 
-- Over-the-air updates (expo-updates): runtimeVersion by fingerprint, channels per build profile (TestFlight builds use channel "testflight"). After the next build, text, layout and narration changes go out without a build: `EXPO_PUBLIC_UNLOCK_ALL=1 npx eas-cli update --channel testflight --message "..."` (the unlock flag must be set, since it is fixed when the update is bundled). A change to native modules or app.json changes the fingerprint and needs a new build. Phones download an update when the app opens and use it from the next launch.
+- Over-the-air updates (expo-updates): runtimeVersion by app version (0.1.0; the fingerprint policy differed between this machine and EAS and failed build 24), so bump "version" in app.json whenever native code or app.json changes, channels per build profile (TestFlight builds use channel "testflight"). After the next build, text, layout and narration changes go out without a build: `EXPO_PUBLIC_UNLOCK_ALL=1 npx eas-cli update --channel testflight --message "..."` (the unlock flag must be set, since it is fixed when the update is bundled). A change to native modules or app.json needs a version bump and a new build. Phones download an update when the app opens and use it from the next launch.
 
 ## 2026-12-03 (TestFlight build 23)
 
