@@ -1,15 +1,19 @@
 import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
-import { PLANS, REVENUECAT, walkOfProduct } from '../config';
+import { REVENUECAT } from '../config';
 import { useAccount } from '../store';
+import { holdings, liveWalks } from './passes';
 
 /**
  * Payments go through Apple In-App Purchase and Google Play Billing (required by both
  * stores for digital content). RevenueCat wraps both and validates receipts.
  *
- * Products (create in App Store Connect / Play Console, then add to RevenueCat's current offering), all non-consumable:
- *   ww_walk_i ... ww_walk_xii  one walk, kept for good ($3.99).
- *   ww_all_walks               all twelve walks, kept for good ($19.99).
+ * Products (App Store Connect type "non-renewing subscription", each added to RevenueCat's current offering);
+ * the list and prices live in PLANS in config.ts, and the rules for what they open in lib/passes.ts:
+ *   ww_walk_i_7d ... ww_walk_xii_7d   one walk for 7 days ($3.99)
+ *   ww_all_7d / ww_all_30d / ww_all_1y  every walk for 7 days, 30 days, a year ($9.99 / $19.99 / $29.99)
+ *   ww_up_walk_7d, ww_up_7d_30d, ww_up_7d_1y, ww_up_30d_1y  upgrades at the difference
+ * Refunds are Apple's (reportaproblem.apple.com); a refunded purchase drops out of the transactions and its access with it.
  */
 
 let configured = false;
@@ -18,21 +22,17 @@ export function isConfigured() {
   return configured;
 }
 
-/** True when the walker bought all twelve walks. */
-export function ownsAll(info: CustomerInfo): boolean {
-  return info.nonSubscriptionTransactions.some((t) => t.productIdentifier === PLANS.allWalks.productId);
-}
-
-/** Walks bought one at a time. */
-export function ownedWalks(info: CustomerInfo): string[] {
-  return [...new Set(info.nonSubscriptionTransactions.map((t) => walkOfProduct(t.productIdentifier)).filter((x): x is string => !!x))];
-}
-
+/** Reads every purchase into what is open now: the all-walks pass and single walks, with their end times. */
 function apply(info: CustomerInfo) {
-  useAccount.getState().setOwnedWalks(ownedWalks(info));
-  useAccount.getState().setPro(ownsAll(info));
-  useAccount.getState().setPassExpiry(undefined);
+  const h = holdings(info.nonSubscriptionTransactions);
+  useAccount.getState().setHoldings({ passExpiry: h.allUntil || undefined, passKind: h.allKind ?? undefined, walkUntil: h.walkUntil });
+  return h;
 }
+
+const anythingOpen = (info: CustomerInfo) => {
+  const h = holdings(info.nonSubscriptionTransactions);
+  return h.allUntil > Date.now() || liveWalks(h, Date.now()).length > 0;
+};
 
 export async function initPurchases(appUserId?: string) {
   const apiKey = Platform.OS === 'ios' ? REVENUECAT.iosKey : REVENUECAT.androidKey;
@@ -54,15 +54,19 @@ export async function loadPackages(): Promise<PurchasesPackage[]> {
 export async function buy(pkg: PurchasesPackage): Promise<boolean> {
   const { customerInfo } = await Purchases.purchasePackage(pkg);
   apply(customerInfo);
-  const walk = walkOfProduct(pkg.product.identifier);
-  return walk ? ownedWalks(customerInfo).includes(walk) : ownsAll(customerInfo);
+  return anythingOpen(customerInfo);
 }
 
 export async function restore(): Promise<boolean> {
   if (!configured) return false;
   const info = await Purchases.restorePurchases();
   apply(info);
-  return ownsAll(info) || ownedWalks(info).length > 0;
+  return anythingOpen(info);
+}
+
+/** App Store offer codes (a free week of a walk, a launch code): Apple's own redeem sheet. iOS only. */
+export async function redeemCode() {
+  if (configured && Platform.OS === 'ios') await Purchases.presentCodeRedemptionSheet();
 }
 
 export async function linkUser(userId: string) {

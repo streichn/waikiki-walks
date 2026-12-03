@@ -10,13 +10,19 @@ import { walks } from '../../data';
 import { signOut, updateDisplayName } from '../../lib/auth';
 import { LENS_LIVE, TRIAL } from '../../config';
 import { useAccount, useProgress } from '../../store';
+import { useIsPro } from '../../lib/access';
 import { useTheme } from '../../theme';
 
 export default function Profile() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const profile = useAccount((s) => s.profile);
-  const isPro = useAccount((s) => s.isPro);
+  const isPro = useIsPro();
+  const passExpiry = useAccount((s) => s.passExpiry ?? 0);
+  const passKind = useAccount((s) => s.passKind);
+  const walkUntil = useAccount((s) => s.walkUntil ?? {});
+  const openWalks = Object.keys(walkUntil).filter((w) => walkUntil[w] > Date.now());
+  const endDate = (ms: number) => new Date(ms).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
   const progress = useProgress((s) => s.progress);
   const finished = Object.values(progress).filter((p) => p.finishedAt).length;
   const visited = Object.values(progress).reduce((a, p) => a + p.visited.length, 0);
@@ -71,15 +77,17 @@ export default function Profile() {
       <Card style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Ionicons name={isPro ? 'ribbon' : 'lock-open'} size={20} color={isPro ? t.goldInk : t.primary} />
-          <T variant="h2">{isPro ? 'All twelve walks unlocked' : 'Free preview'}</T>
+          <T variant="h2">{isPro ? 'All twelve walks open' : openWalks.length ? `Walk ${openWalks.join(', ')} open` : 'Free preview'}</T>
         </View>
         <T variant="small">
           {isPro
-            ? 'All twelve walks are yours for good. Mahalo for supporting the book.'
-            : `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, is free. Unlock every walk and every stop with a one-time purchase.`}
+            ? `Every walk is open until ${endDate(passExpiry)}. Mahalo for supporting the book.`
+            : openWalks.length
+              ? openWalks.map((w) => `Walk ${w} is open until ${endDate(walkUntil[w])}.`).join(' ')
+              : `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, is free. Open a walk for a week, or every walk for a week, a month or a year. One charge, nothing renews.`}
         </T>
-        {/* Everything is bought once and kept; nothing renews. */}
-        {isPro ? null : <Button kind="accent" icon="sparkles" label="Unlock all walks" onPress={() => router.push('/paywall')} />}
+        {/* Passes are bought once and end on their date; nothing renews. Upgrades show on the same screen. */}
+        {passKind === '1y' && isPro ? null : <Button kind="accent" icon="sparkles" label={isPro || openWalks.length ? 'Upgrade or add walks' : 'Unlock walks'} onPress={() => router.push('/paywall')} />}
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>

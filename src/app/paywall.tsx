@@ -3,32 +3,47 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus, Plumeria } from '../components/Flora';
 import { Button, IconButton, T, tap } from '../components/ui';
 import { photo, walks } from '../data';
-import { buy, isConfigured, loadPackages, restore } from '../lib/purchases';
+import { buy, isConfigured, loadPackages, redeemCode, restore } from '../lib/purchases';
+import { liveWalks, upgradesFor, type Holdings } from '../lib/passes';
 import { LINKS } from '../legal';
-import { BROWSE_PREVIEW_STOPS, LENS_LIVE, PLANS, TRIAL, walkOfProduct, walkProductId } from '../config';
+import { BROWSE_PREVIEW_STOPS, LENS_LIVE, MS_PER_DAY, PLANS, TRIAL, passDays, walkOfProduct, walkProductId } from '../config';
 import { useAccount } from '../store';
 import { useTheme } from '../theme';
 
 // Plan wording: say what you get, for how long, and that nothing renews (App Store guideline 3.1.2:
 // "clearly describe what the user will get for the price"). Badges must be literally true.
-const ALL = { title: 'All 12 walks', note: 'Every walk and every stop, yours to keep. One charge.', badge: 'Best value' };
-const walkPlan = (id: string) => {
-  const w = walks.find((x) => x.id === id);
-  return { title: `Walk ${id} only`, note: `${w?.title ?? 'This walk'}, every stop. Yours to keep.`, badge: null };
-};
+const until = (ms: number) => new Date(ms).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+type Plan = { id: string; title: string; note: string; badge: string | null; ends: number };
 
-function describe(p: PurchasesPackage) {
-  const id = p.product.identifier;
-  if (id === PLANS.allWalks.productId) return ALL;
+/** What a product gives this walker, and until when, given what they hold now (Nick's pricing, 3 Dec 2026). */
+function describe(id: string, h: Holdings, now: number): Plan | null {
   const w = walkOfProduct(id);
-  if (w) return walkPlan(w);
-  return { title: p.product.title, note: p.product.description, badge: null };
+  if (w) {
+    const t = walks.find((x) => x.id === w);
+    const ends = now + PLANS.walk.days * MS_PER_DAY;
+    return { id, title: `Walk ${w} for 7 days`, note: `${t?.title ?? 'This walk'}, every stop, until ${until(ends)}.`, badge: null, ends };
+  }
+  const pass = PLANS.passes.find((p) => p.productId === id);
+  if (pass) {
+    const ends = now + pass.days * MS_PER_DAY;
+    const title = pass.kind === '7d' ? 'All 12 walks for 7 days' : pass.kind === '30d' ? 'All 12 walks for 30 days' : 'All 12 walks for a year';
+    return { id, title, note: `Every walk and every stop, until ${until(ends)}.`, badge: pass.kind === '1y' ? 'Best value' : null, ends };
+  }
+  const up = PLANS.upgrades.find((u) => u.productId === id);
+  if (up) {
+    // The bigger pass counts from the day the first purchase was made, so the total matches buying it at the start.
+    const from = up.from === 'walk' ? Math.min(...liveWalks(h, now).map((k) => h.walkUntil[k] - PLANS.walk.days * MS_PER_DAY)) : h.allStart;
+    const ends = from + passDays(up.to) * MS_PER_DAY;
+    const title = up.to === '7d' ? 'Upgrade: all 12 walks this week' : up.to === '30d' ? 'Upgrade to 30 days' : 'Upgrade to a year';
+    return { id, title, note: `Every walk and every stop, until ${until(ends)}. You pay only the difference.`, badge: 'Upgrade', ends };
+  }
+  return null;
 }
 
 /** What stays free without paying, worded from the product rules in config.ts. */
@@ -50,28 +65,50 @@ export default function Paywall() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const [pkgs, setPkgs] = useState<PurchasesPackage[]>([]);
-  // Opened from a walk: that walk alone is offered first, beside the two passes.
+  // Opened from a walk: that walk alone is offered beside the passes.
   const { walk: walkParam } = useLocalSearchParams<{ walk?: string }>();
-  const ownedWalks = useAccount((s) => s.ownedWalks ?? []);
-  const offerWalk = walkParam && walks.some((w) => w.id === walkParam) && !ownedWalks.includes(walkParam) ? walkParam : undefined;
-  const [sel, setSel] = useState<string>(PLANS.allWalks.productId);
+  const walkUntil = useAccount((s) => s.walkUntil ?? {});
+  const passExpiry = useAccount((s) => s.passExpiry ?? 0);
+  const passKind = useAccount((s) => s.passKind ?? null);
+  const now = Date.now();
+  // What the walker holds now, as lib/passes.ts reads it (allStart: the running pass's first day).
+  const h: Holdings = { allUntil: passExpiry, allKind: passExpiry > now ? passKind : null, allStart: passExpiry && passKind ? passExpiry - passDays(passKind) * MS_PER_DAY : 0, walkUntil };
+  const passRunning = passExpiry > now;
+  const offerWalk = walkParam && walks.some((w) => w.id === walkParam) && !((walkUntil[walkParam] ?? 0) > now) ? walkParam : undefined;
+  const ups = upgradesFor(h, now);
+  // The list: upgrades first for someone holding something; otherwise this walk and the three passes.
+  // At a third single walk the week upgrade comes before a third walk, which would cost more.
+  const ids: string[] = passRunning
+    ? ups
+    : [
+        ...(liveWalks(h, now).length >= 2 ? ups : []),
+        ...(offerWalk ? [walkProductId(offerWalk)] : []),
+        ...(liveWalks(h, now).length === 1 ? ups : []),
+        ...PLANS.passes.map((p) => p.productId),
+      ];
+  const [sel, setSel] = useState<string>(ids[0] ?? '');
   const [busy, setBusy] = useState(false);
   const cover = walks.find((w) => w.id === 'V')?.cover;
 
   useEffect(() => {
-    loadPackages()
-      .then((p) => {
-        // Single walks show only for the walk the paywall was opened from.
-        const shown = p.filter((x) => !walkOfProduct(x.product.identifier) || walkOfProduct(x.product.identifier) === offerWalk);
-        setPkgs(shown);
-        const first = shown.find((x) => x.product.identifier === PLANS.allWalks.productId) ?? shown[0];
-        if (first) setSel(first.identifier);
-      })
-      .catch(() => undefined);
+    loadPackages().then(setPkgs).catch(() => undefined);
   }, []);
 
+  const fallback = (id: string) =>
+    walkOfProduct(id) ? PLANS.walk.fallbackPrice : (PLANS.passes.find((p) => p.productId === id) ?? PLANS.upgrades.find((u) => u.productId === id))?.fallbackPrice ?? '';
+  const plans = ids
+    .map((id) => {
+      const d = describe(id, h, now);
+      const pkg = pkgs.find((p) => p.product.identifier === id);
+      // Once the store is connected, offer only what it actually sells.
+      if (!d || (pkgs.length && !pkg)) return null;
+      return { ...d, price: pkg?.product.priceString ?? fallback(id), pkg };
+    })
+    .filter((x): x is Plan & { price: string; pkg: PurchasesPackage | undefined } => !!x);
+  const chosen = plans.find((x) => x.id === sel) ?? plans[0];
+
   const purchase = async () => {
-    const pkg = pkgs.find((p) => p.identifier === sel);
+    const pkg = chosen?.pkg;
     if (!pkg) {
       Alert.alert('Store not connected yet', 'Purchases will work once the App Store and Google Play products are set up.');
       return;
@@ -79,8 +116,7 @@ export default function Paywall() {
     setBusy(true);
     try {
       if (await buy(pkg)) {
-        const w = walkOfProduct(pkg.product.identifier);
-        Alert.alert('Mahalo nui loa!', w ? `Walk ${w} is yours. Enjoy Waikīkī.` : 'All twelve walks are open. Enjoy Waikīkī.');
+        Alert.alert('Mahalo nui loa!', `${chosen.title.replace(/^Upgrade: |^Upgrade to /, '')}: open until ${until(chosen.ends)}. Enjoy Waikīkī.`);
         router.back();
       }
     } catch (e: unknown) {
@@ -91,22 +127,8 @@ export default function Paywall() {
     }
   };
 
-  const plans = pkgs.length
-    ? pkgs.map((p) => ({
-        id: p.identifier,
-        productId: p.product.identifier,
-        price: p.product.priceString,
-        ...describe(p),
-      }))
-    : [
-        ...(offerWalk ? [{ id: walkProductId(offerWalk), productId: walkProductId(offerWalk), price: PLANS.walk.fallbackPrice, ...walkPlan(offerWalk) }] : []),
-        { id: PLANS.allWalks.productId, productId: PLANS.allWalks.productId, price: PLANS.allWalks.fallbackPrice, ...ALL },
-      ];
-  const chosen = plans.find((x) => x.id === sel);
-
-  // The fine print under the button changes with the plan, so the walker knows exactly
-  // what one tap does: one charge, when a pass ends, and that nothing renews.
-  const finePrint = chosen ? `One charge of ${chosen.price}. ${walkOfProduct(chosen.productId) ? 'This walk stays' : 'Every walk stays'} open for good. Nothing renews.` : 'One-time purchases. Nothing renews.';
+  // The fine print under the button changes with the plan, so the walker knows exactly what one tap does.
+  const finePrint = chosen ? `One charge of ${chosen.price}. Open until ${until(chosen.ends)}. Nothing renews.` : 'One-time purchases. Nothing renews.';
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -138,8 +160,11 @@ export default function Paywall() {
             ))}
           </View>
           <View accessibilityRole="radiogroup" accessibilityLabel="Choose a plan" style={{ gap: 14 }}>
+          {passRunning && !plans.length ? (
+            <T style={{ textAlign: 'center' }}>Every walk is open until {until(passExpiry)}. Mahalo for supporting the book.</T>
+          ) : null}
           {plans.map((p) => {
-            const on = p.id === sel;
+            const on = p.id === chosen?.id;
             return (
               <Pressable
                 key={p.id}
@@ -172,7 +197,7 @@ export default function Paywall() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
-        <Button kind="accent" label={`Unlock for ${chosen?.price ?? ''}`} icon="sparkles" onPress={purchase} loading={busy} />
+        {chosen ? <Button kind="accent" label={`Unlock for ${chosen.price}`} icon="sparkles" onPress={purchase} loading={busy} /> : null}
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 18 }}>
           <Pressable
             onPress={async () => {
@@ -185,6 +210,13 @@ export default function Paywall() {
               Restore purchases
             </T>
           </Pressable>
+          {Platform.OS === 'ios' ? (
+            <Pressable onPress={() => redeemCode().catch(() => undefined)}>
+              <T variant="small" style={{ textDecorationLine: 'underline' }}>
+                Redeem a code
+              </T>
+            </Pressable>
+          ) : null}
           <Pressable onPress={() => Linking.openURL(LINKS.terms)}>
             <T variant="small" style={{ textDecorationLine: 'underline' }}>
               Terms
