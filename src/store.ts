@@ -3,15 +3,19 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
+/** Read aloud: each stop is read as you open it. GPS linked: read when you arrive. Off: silent. */
+export type AudioMode = 'read' | 'gps' | 'off';
 
 type SettingsState = {
   themeMode: ThemeMode;
-  autoNarrate: boolean; // read each stop aloud on arrival
+  autoNarrate: boolean; // older setting: read on arrival. Superseded by audioMode.
+  audioMode?: AudioMode;
   arrivalAlerts: boolean; // GPS arrival detection
   arrivalRadius: number; // meters
   speechRate: number; // 0.7 to 1.3
   voiceId?: string;
   haptics: boolean;
+  keepScreenOn?: boolean; // keep the screen awake on the walk screen (opt-in; uses more battery)
   textScale: number; // 0.85 to 1.6
   sideMargin: number; // reading text side margin in points, 6 to 28
   lineSpacing: number; // multiplier on line height, 0.9 to 1.4
@@ -30,6 +34,7 @@ export const useSettings = create<SettingsState>()(
       speechRate: 1.0,
       voiceId: undefined,
       haptics: true,
+      keepScreenOn: false,
       textScale: 1,
       sideMargin: 20,
       lineSpacing: 1,
@@ -40,6 +45,25 @@ export const useSettings = create<SettingsState>()(
     { name: 'settings', storage: createJSONStorage(() => AsyncStorage) },
   ),
 );
+
+/** The audio mode, from older installs' on-arrival switch until one is chosen. */
+/**
+ * How the walk moves along (Nick, 2 Dec 2026), one button tapped through three:
+ * manual (tap I'm here), auto (the stop opens when you arrive), voice (it opens and is read, after "You've arrived").
+ * Kept in the two older settings so Settings and background alerts keep working.
+ */
+export type NavMode = 'manual' | 'auto' | 'voice';
+export function navModeOf(s: { arrivalAlerts: boolean; audioMode?: AudioMode; autoNarrate: boolean }): NavMode {
+  if (!s.arrivalAlerts) return 'manual';
+  return audioModeOf(s) === 'gps' ? 'voice' : 'auto';
+}
+export function navModeSettings(m: NavMode): { arrivalAlerts: boolean; audioMode: AudioMode } {
+  return m === 'manual' ? { arrivalAlerts: false, audioMode: 'off' } : m === 'auto' ? { arrivalAlerts: true, audioMode: 'off' } : { arrivalAlerts: true, audioMode: 'gps' };
+}
+
+export function audioModeOf(s: { audioMode?: AudioMode; autoNarrate: boolean }): AudioMode {
+  return s.audioMode ?? (s.autoNarrate ? 'gps' : 'off');
+}
 
 export type WalkProgress = {
   current: number; // index into stops
@@ -130,7 +154,9 @@ export type Profile = {
 type AccountState = {
   profile?: Profile;
   isPro: boolean; // mirrors the RevenueCat entitlement; RevenueCat stays the source of truth
-  passExpiry?: number; // week pass end time (ms), if a pass is active
+  passExpiry?: number; // pass end time (ms), if a 7-day or 1-year pass is active
+  ownedWalks: string[]; // walks bought one at a time, kept for good
+  setOwnedWalks: (ids: string[]) => void;
   setProfile: (p?: Profile) => void;
   setPro: (v: boolean) => void;
   setPassExpiry: (t?: number) => void;
@@ -144,6 +170,8 @@ export const useAccount = create<AccountState>()(
       setProfile: (profile) => set({ profile }),
       setPro: (isPro) => set({ isPro }),
       passExpiry: undefined,
+      ownedWalks: [],
+      setOwnedWalks: (ownedWalks) => set({ ownedWalks }),
       setPassExpiry: (passExpiry) => set({ passExpiry }),
     }),
     { name: 'account', storage: createJSONStorage(() => AsyncStorage) },

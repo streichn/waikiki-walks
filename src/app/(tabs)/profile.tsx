@@ -8,7 +8,6 @@ import { Hibiscus } from '../../components/Flora';
 import { Button, Card, T } from '../../components/ui';
 import { walks } from '../../data';
 import { signOut, updateDisplayName } from '../../lib/auth';
-import { formatPassEnd } from '../../lib/purchases';
 import { LENS_LIVE, TRIAL } from '../../config';
 import { useAccount, useProgress } from '../../store';
 import { useTheme } from '../../theme';
@@ -18,7 +17,6 @@ export default function Profile() {
   const insets = useSafeAreaInsets();
   const profile = useAccount((s) => s.profile);
   const isPro = useAccount((s) => s.isPro);
-  const passExpiry = useAccount((s) => s.passExpiry);
   const progress = useProgress((s) => s.progress);
   const finished = Object.values(progress).filter((p) => p.finishedAt).length;
   const visited = Object.values(progress).reduce((a, p) => a + p.visited.length, 0);
@@ -77,20 +75,18 @@ export default function Profile() {
         </View>
         <T variant="small">
           {isPro
-            ? passExpiry
-              ? `Your 7-day pass runs until ${formatPassEnd(passExpiry)}. It never renews. Mahalo for supporting the book.`
-              : 'All twelve walks are yours for good. Mahalo for supporting the book.'
+            ? 'All twelve walks are yours for good. Mahalo for supporting the book.'
             : `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, is free. Unlock every walk and every stop with a one-time purchase.`}
         </T>
-        {/* Nothing here renews, so there is no subscription to manage. Pass holders can extend or keep the walks for good. */}
-        {isPro && !passExpiry ? null : (
-          <Button kind="accent" icon="sparkles" label={passExpiry ? 'Add days or keep forever' : 'Unlock all walks'} onPress={() => router.push('/paywall')} />
-        )}
+        {/* Everything is bought once and kept; nothing renews. */}
+        {isPro ? null : <Button kind="accent" icon="sparkles" label="Unlock all walks" onPress={() => router.push('/paywall')} />}
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>
         <Row icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />
         <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
+        <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
+        <Row icon="images-outline" label="Show the introduction" onPress={() => router.push('/welcome')} />
         <Row icon="book-outline" label="About the book" onPress={() => router.push('/about')} />
         <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} />
         <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL('mailto:?subject=Waik%C4%AB%C4%AB%20Walks%20feedback')} last={!signedIn} />

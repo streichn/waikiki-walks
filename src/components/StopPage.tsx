@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { photo } from '../data';
 import type { Stop } from '../data/types';
-import { play, stop as stopSpeech, useNarration } from '../lib/narration';
+import { listen, stop as stopSpeech, useNarration } from '../lib/narration';
 import { useProgress } from '../store';
 import { readableOn, useTheme } from '../theme';
 import { WaveRule } from './Flora';
@@ -42,7 +42,7 @@ export function StopSection({ stop, index, locked, walkColor, onMap, width }: { 
       ) : (
         <>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Pressable hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel={speaking ? 'Stop reading' : 'Listen to this stop'} onPress={() => { tap(); speaking ? stopSpeech() : play(stop); }} style={[styles.action, { backgroundColor: t.cardAlt }]}>
+            <Pressable hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel={speaking ? 'Stop reading' : 'Listen to this stop'} onPress={() => { tap(); speaking ? stopSpeech() : listen(stop); }} style={[styles.action, { backgroundColor: t.cardAlt }]}>
               <Ionicons name={speaking ? 'stop-circle' : 'volume-high'} size={18} color={t.primary} />
               <T style={{ fontFamily: t.font.bodySemi, fontSize: 14 }}>{speaking ? 'Stop' : 'Listen'}</T>
             </Pressable>
@@ -71,7 +71,7 @@ export function LockedTeaser({ stop }: { stop: Stop }) {
   const first = stop.photos[0];
   const teaser = (stop.blocks.find((b) => b.kind === 'p')?.text ?? '').split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
   return (
-    <Pressable onPress={() => router.push('/paywall')} accessibilityRole="button" accessibilityLabel={`Unlock ${stop.title}`} style={{ gap: 10 }}>
+    <Pressable onPress={() => router.push({ pathname: '/paywall', params: { walk: stop.id.split('-')[0] } })} accessibilityRole="button" accessibilityLabel={`Unlock ${stop.title}`} style={{ gap: 10 }}>
       {first ? (
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Image accessibilityIgnoresInvertColors source={photo(first.file)} style={{ height: 170, flex: 2, borderRadius: 16 }} contentFit="cover" />

@@ -10,15 +10,20 @@ export const TRIAL = {
 export const BROWSE_PREVIEW_STOPS = 1;
 
 /**
- * Pricing, matched to Waikīkī tour apps in Nov 2026: single walking tours sell for $4.99 to $9.99
- * (VoiceMap, Shaka Guide), multi-tour passes $24.99 to $34.99, a whole-island bundle $29.99.
+ * Pricing (Nick, 1 Dec 2026), as Waikīkī tour apps sell (Shaka Guide, GuideAlong): buy once, keep for good.
+ * One walk $3.99; all 12 walks $19.99. No passes, no subscriptions, no credits.
  * No free trial: the free part of Walk IV is the trial.
  * These are display fallbacks only; real prices come from the App Store / Google Play.
  */
 export const PLANS = {
-  weekPass: { productId: 'ww_week_pass', days: 7, fallbackPrice: '$9.99' }, // non-renewing: never charges again
-  forever: { productId: 'ww_forever', fallbackPrice: '$34.99' }, // one-time, all walks for good
+  walk: { productPrefix: 'ww_walk_', fallbackPrice: '$3.99' }, // non-consumable, one per walk: ww_walk_i ... ww_walk_xii
+  allWalks: { productId: 'ww_all_walks', fallbackPrice: '$19.99' }, // non-consumable: all twelve walks for good
 };
+
+/** The store product for one walk, e.g. ww_walk_iv. */
+export const walkProductId = (walkId: string) => PLANS.walk.productPrefix + walkId.toLowerCase();
+/** The walk a single-walk product opens, or null. */
+export const walkOfProduct = (productId: string) => (productId.startsWith(PLANS.walk.productPrefix) ? productId.slice(PLANS.walk.productPrefix.length).toUpperCase() : null);
 
 /** RevenueCat: create these in the RevenueCat dashboard, then paste the public SDK keys into .env */
 export const REVENUECAT = {
@@ -46,3 +51,9 @@ export const LENS_ENDPOINT = process.env.EXPO_PUBLIC_LENS_ENDPOINT ?? '';
 export const LENS_LIVE = Boolean(LENS_ENDPOINT);
 
 export const DEFAULT_ARRIVAL_RADIUS_M = 35;
+
+/**
+ * TestFlight builds open every walk so Veneeta and Nick can test before purchases work (Nick, 1 Dec 2026).
+ * Set only by the "testflight" build profile in eas.json; App Store builds use "production", which leaves it off.
+ */
+export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === '1';
