@@ -75,3 +75,6 @@ export const DEFAULT_ARRIVAL_RADIUS_M = 35;
  * Set only by the "testflight" build profile in eas.json; App Store builds use "production", which leaves it off.
  */
 export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === '1';
+
+/** The welcome slides' version: bump it to show them once more to everyone who saw an older version. */
+export const INTRO_VERSION = 2;

@@ -13,6 +13,7 @@ import { TRIAL } from '../config';
 import { useSettings } from '../store';
 import { AUTHOR, DEDICATION } from '../legal';
 import { useTheme } from '../theme';
+import { INTRO_VERSION } from '../config';
 import { authReady } from '../lib/auth';
 
 // Four slides (Nick, 2 Dec 2026): welcome and the book, how a walk works, getting to the start, signing in.
@@ -20,6 +21,7 @@ const SLIDES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: strin
   { icon: 'flower', title: 'Welcome to Waikīkī Walks', body: `Twelve walks through Waikīkī’s past, from the book Waikīkī: Twelve Walks Through Time by ${AUTHOR} Her stories, photographs and maps go with you.`, walk: 'III' },
   { icon: 'walk', title: 'How a walk works', body: 'Tap Begin walk and follow the dotted line from the book’s map. Your phone tells you when you reach a stop and opens its story. Tap the speaker to hear it read, or set the button at the bottom to Auto + voice to hear each stop as you arrive.', walk: 'IV' },
   { icon: 'navigate', title: 'Getting to the start', body: 'Open a walk and tap Get to the start. The map shows you and stop 1, and Directions hands off to your maps app. When you get there, tap Begin walk.', walk: 'VI' },
+  { icon: 'options', title: 'Make it yours', body: 'Profile, then Settings: text size, arrival alerts and reading aloud. Profile also has Help, which explains every button, and Show the introduction to see these pages again.', walk: 'VII' },
   { icon: 'person-circle', title: 'Keep your walks', body: 'Sign in to keep your place, saved stops and purchases on every phone. It is optional: you can sign in later from Profile.', walk: 'I' },
 ];
 
@@ -37,7 +39,7 @@ export default function Welcome() {
   const set = useSettings((s) => s.set);
 
   const done = (signIn = false) => {
-    set({ onboarded: true });
+    set({ onboarded: true, introVersion: INTRO_VERSION });
     // Guest first: people explore freely; sign-in is offered here, from Profile, and when buying.
     router.replace('/');
     if (signIn) setTimeout(() => router.push('/auth'), 50);

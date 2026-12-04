@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (over-the-air update to TestFlight build 25)
+
+- The welcome slides show once more to anyone who saw an older version or none (INTRO_VERSION in config.ts), since testers installed before they existed. New slide "Make it yours": where Settings, text size, Help and Show the introduction are.
+- Narration for 256 stops (Walks I to IX, X stops 1 to 38 except 36).
+
 ## 2026-12-03 (over-the-air update to TestFlight build 25)
 
 - Veneeta's answers of 3 Dec: Walk IX stop 22 ends at "a comfort station."; stop 23 "100th/442nd regiment"; stop 17 "nā ‘io"; missing spaces fixed in V-01, VIII-03, IX-17, IX-19, IX-20. See docs/MOM_REVIEW.md.

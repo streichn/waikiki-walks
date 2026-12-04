@@ -20,6 +20,7 @@ type SettingsState = {
   lineSpacing: number; // multiplier on line height, 0.9 to 1.4
   units: 'imperial' | 'metric';
   onboarded: boolean;
+  introVersion: number; // the welcome slides last seen; a new INTRO_VERSION shows them once more
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 };
 
@@ -38,6 +39,7 @@ export const useSettings = create<SettingsState>()(
       lineSpacing: 1,
       units: 'imperial',
       onboarded: false,
+      introVersion: 0,
       set: (patch) => set(patch),
     }),
     { name: 'settings', storage: createJSONStorage(() => AsyncStorage) },
