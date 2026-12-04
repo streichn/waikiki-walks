@@ -13,11 +13,16 @@ import { TRIAL } from '../config';
 import { useSettings } from '../store';
 import { AUTHOR, DEDICATION } from '../legal';
 import { useTheme } from '../theme';
+import { INTRO_VERSION } from '../config';
+import { authReady } from '../lib/auth';
 
+// Four slides (Nick, 2 Dec 2026): welcome and the book, how a walk works, getting to the start, signing in.
 const SLIDES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: string; walk: string }[] = [
-  { icon: 'flower', title: 'Twelve walks through time', body: 'From the taro fields of Kālia to the royal coconut groves of Helumoa, walk Waikīkī with the historian who wrote the book.', walk: 'III' },
-  { icon: 'navigate', title: 'The walk finds you', body: 'Follow the pins on the book’s maps. If you allow location when you start a walk, your phone tells you when you reach a stop and opens its story. Or just tap Next.', walk: 'IV' },
-  { icon: 'headset', title: 'Listen as you go', body: 'Put in your headphones and have each stop read to you, hands free, with photographs to look at when you stop.', walk: 'VI' },
+  { icon: 'flower', title: 'Welcome to Waikīkī Walks', body: `Twelve walks through Waikīkī’s past, from the book Waikīkī: Twelve Walks Through Time by ${AUTHOR} Her stories, photographs and maps go with you.`, walk: 'III' },
+  { icon: 'walk', title: 'How a walk works', body: 'Tap Begin walk and follow the dotted line from the book’s map. Your phone tells you when you reach a stop and opens its story. Tap the speaker to hear it read, or set the button at the bottom to Auto + voice to hear each stop as you arrive.', walk: 'IV' },
+  { icon: 'navigate', title: 'Getting to the start', body: 'Open a walk and tap Get to the start. The map shows you and stop 1, and Directions hands off to your maps app. When you get there, tap Begin walk.', walk: 'VI' },
+  { icon: 'options', title: 'Make it yours', body: 'Profile, then Settings: text size, arrival alerts and reading aloud. Profile also has Help, which explains every button, and Show the introduction to see these pages again.', walk: 'VII' },
+  { icon: 'person-circle', title: 'Keep your walks', body: 'Sign in to keep your place, saved stops and purchases on every phone. It is optional: you can sign in later from Profile.', walk: 'I' },
 ];
 
 const trialWalk = walks.find((w) => w.id === TRIAL.walkId);
@@ -33,10 +38,11 @@ export default function Welcome() {
   const list = useRef<FlatList>(null);
   const set = useSettings((s) => s.set);
 
-  const done = () => {
-    set({ onboarded: true });
-    // Guest first: people explore freely; sign-in is offered from Profile and when buying.
+  const done = (signIn = false) => {
+    set({ onboarded: true, introVersion: INTRO_VERSION });
+    // Guest first: people explore freely; sign-in is offered here, from Profile, and when buying.
     router.replace('/');
+    if (signIn) setTimeout(() => router.push('/auth'), 50);
   };
 
   const last = i === SLIDES.length - 1;
@@ -55,7 +61,7 @@ export default function Welcome() {
           accessibilityLabel="Skip"
           accessibilityHint="Skips the introduction and opens the walks"
           hitSlop={12}
-          onPress={done}
+          onPress={() => done()}
           style={[styles.skip, { top: insets.top + 8, backgroundColor: t.card, borderColor: t.border }]}
         >
           <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 16 }}>Skip</T>
@@ -95,7 +101,7 @@ export default function Welcome() {
                 ) : null}
                 {item.walk === 'III' ? (
                   <T variant="italic" style={{ color: t.leaf, marginTop: 4 }}>
-                    by {AUTHOR} · {DEDICATION}
+                    {DEDICATION}
                   </T>
                 ) : null}
               </View>
@@ -109,10 +115,14 @@ export default function Welcome() {
             <View key={k} importantForAccessibility="no" style={[styles.dot, { backgroundColor: k === i ? t.accent : t.border, width: k === i ? 22 : 8 }]} />
           ))}
         </View>
-        <Button
-          label={last ? 'E hele kākou! Let’s go' : 'Next'}
-          onPress={last ? done : next}
-        />
+        {last && authReady ? (
+          <View style={{ gap: 10 }}>
+            <Button label="Sign in" onPress={() => done(true)} />
+            <Button kind="outline" label="Not now. E hele kākou!" onPress={() => done()} />
+          </View>
+        ) : (
+          <Button label={last ? 'E hele kākou! Let’s go' : 'Next'} onPress={last ? () => done() : next} />
+        )}
       </View>
     </View>
   );

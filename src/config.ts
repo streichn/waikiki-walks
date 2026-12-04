@@ -10,15 +10,38 @@ export const TRIAL = {
 export const BROWSE_PREVIEW_STOPS = 1;
 
 /**
- * Pricing, matched to Waikīkī tour apps in Nov 2026: single walking tours sell for $4.99 to $9.99
- * (VoiceMap, Shaka Guide), multi-tour passes $24.99 to $34.99, a whole-island bundle $29.99.
+ * Pricing (Nick, 1 Dec 2026), as Waikīkī tour apps sell (Shaka Guide, GuideAlong): buy once, keep for good.
+ * One walk $3.99; all 12 walks $19.99. No passes, no subscriptions, no credits.
  * No free trial: the free part of Walk IV is the trial.
  * These are display fallbacks only; real prices come from the App Store / Google Play.
  */
+// Pricing (Nick, 3 Dec 2026, kept simple): walks are bought one at a time, and a third walk bought within a week
+// opens every walk for 7 days. Passes are for anyone who wants them outright. Every purchase is one charge that
+// never renews (Apple "non-renewing subscription" products), because visitors fly home and should never be billed
+// again. 15 products: 12 walks and 3 passes; no upgrade products. A launch sale is a real, time-limited price change in App Store
+// Connect, never a raised "was" price. Free one-week walks are App Store offer codes on the walk products.
+const DAY = 24 * 60 * 60 * 1000;
 export const PLANS = {
-  weekPass: { productId: 'ww_week_pass', days: 7, fallbackPrice: '$9.99' }, // non-renewing: never charges again
-  forever: { productId: 'ww_forever', fallbackPrice: '$34.99' }, // one-time, all walks for good
-};
+  walk: { productPrefix: 'ww_walk_', suffix: '_7d', days: 7, fallbackPrice: '$3.99' }, // ww_walk_i_7d ... ww_walk_xii_7d
+  passes: [
+    { productId: 'ww_all_7d', kind: '7d', days: 7, fallbackPrice: '$9.99' },
+    { productId: 'ww_all_30d', kind: '30d', days: 30, fallbackPrice: '$19.99' },
+    { productId: 'ww_all_1y', kind: '1y', days: 365, fallbackPrice: '$29.99' },
+  ],
+  // Three walks bought within 7 days open every walk for 7 days from the third.
+  walksForAll: 3,
+} as const;
+export type PassKind = '7d' | '30d' | '1y';
+export const passDays = (k: PassKind) => PLANS.passes.find((p) => p.kind === k)!.days;
+export const MS_PER_DAY = DAY;
+
+/** The product that opens one walk for 7 days. */
+export const walkProductId = (walkId: string) => PLANS.walk.productPrefix + walkId.toLowerCase() + PLANS.walk.suffix;
+/** The walk a single-walk product opens, or null. */
+export const walkOfProduct = (productId: string) =>
+  productId.startsWith(PLANS.walk.productPrefix) && productId.endsWith(PLANS.walk.suffix)
+    ? productId.slice(PLANS.walk.productPrefix.length, -PLANS.walk.suffix.length).toUpperCase()
+    : null;
 
 /** RevenueCat: create these in the RevenueCat dashboard, then paste the public SDK keys into .env */
 export const REVENUECAT = {
@@ -46,3 +69,12 @@ export const LENS_ENDPOINT = process.env.EXPO_PUBLIC_LENS_ENDPOINT ?? '';
 export const LENS_LIVE = Boolean(LENS_ENDPOINT);
 
 export const DEFAULT_ARRIVAL_RADIUS_M = 35;
+
+/**
+ * TestFlight builds open every walk so Veneeta and Nick can test before purchases work (Nick, 1 Dec 2026).
+ * Set only by the "testflight" build profile in eas.json; App Store builds use "production", which leaves it off.
+ */
+export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === '1';
+
+/** The welcome slides' version: bump it to show them once more to everyone who saw an older version. */
+export const INTRO_VERSION = 2;

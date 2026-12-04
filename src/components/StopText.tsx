@@ -5,10 +5,10 @@ import { useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { lookupWord } from '../data';
 import type { Block, GlossaryEntry } from '../data/types';
-import { speakShort, useNarration } from '../lib/narration';
+import { useNarration } from '../lib/narration';
 import { useSettings } from '../store';
 import { useTheme } from '../theme';
-import { Button, T } from './ui';
+import { IconButton, T } from './ui';
 import { LinkedText } from './WalkInfoBox';
 
 /**
@@ -16,21 +16,30 @@ import { LinkedText } from './WalkInfoBox';
  * the paragraph being read aloud is highlighted, and Hawaiian words that appear in the
  * book's glossary are tappable for their meaning.
  */
-export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }) {
+/** onReadFrom: tapping a paragraph reads aloud from there (Nick, 1 Dec 2026); n counts the readable paragraphs from 0. */
+export function StopText({ blocks, stopId, onReadFrom }: { blocks: Block[]; stopId: string; onReadFrom?: (n: number) => void }) {
   const t = useTheme();
   const scale = useSettings((s) => s.textScale);
   const ls = useSettings((s) => s.lineSpacing ?? 1);
   const speaking = useNarration((s) => (s.speakingStopId === stopId ? s.paragraph : -2));
   const [word, setWord] = useState<GlossaryEntry | null>(null);
   const firsts = useMemo(() => firstGlossaryHits(blocks), [blocks]);
-  const words = useMemo(() => glossaryWords(blocks), [blocks]);
   let readable = -1;
 
   const one = (b: Block, i: number) => {
         if (b.kind === 'p' || b.kind === 'direction' || b.kind === 'tagline') readable += 1;
         const active = (b.kind === 'p' || b.kind === 'direction' || b.kind === 'tagline') && readable === speaking;
+        const r = readable;
+        const tapToRead = (node: React.ReactElement) =>
+          onReadFrom ? (
+            <Pressable key={i} onPress={() => onReadFrom(r)} accessibilityHint="Double tap to read aloud from here" style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
+              {node}
+            </Pressable>
+          ) : (
+            node
+          );
         if (b.kind === 'direction') {
-          return (
+          return tapToRead(
             <View key={i} accessible accessibilityLabel={`Walking direction. ${b.text}`} style={[styles.direction, { backgroundColor: t.dark ? '#103A3E' : '#E3F3F1', borderColor: active ? t.gold : 'transparent' }]}>
               <Ionicons name="walk" size={20} color={t.primary} style={{ marginTop: 2 }} />
               <Rich text={b.text} hits={firsts[i]} onWord={setWord} style={{ flex: 1, fontFamily: t.font.bodySemi, fontSize: 16 * scale, lineHeight: 23 * scale * ls, color: t.text }} />
@@ -61,7 +70,7 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
             </T>
           );
         }
-        return (
+        return tapToRead(
           <View key={i} style={[active && { backgroundColor: t.dark ? '#3A2A10' : '#FFF0D6', borderRadius: 10, borderLeftWidth: 4, borderLeftColor: t.gold, marginHorizontal: -8, paddingHorizontal: 8 }]}>
             <Rich text={b.text} hits={firsts[i]} onWord={setWord} style={{ fontFamily: t.font.body, fontSize: 17 * scale, lineHeight: 27 * scale * ls, color: t.text }} />
           </View>
@@ -124,47 +133,23 @@ export function StopText({ blocks, stopId }: { blocks: Block[]; stopId: string }
   return (
     <View style={{ gap: 14 }}>
       {items}
-      {words.length ? (
-        <View style={{ gap: 8, marginTop: 4 }}>
-          <T variant="label" header>
-            Hawaiian words on this stop
-          </T>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {words.map((g) => (
-              <Pressable
-                key={g.word}
-                accessibilityRole="button"
-                accessibilityHint="Shows its meaning from the book's glossary"
-                onPress={() => setWord(g)}
-                style={({ pressed }) => [styles.wordChip, { backgroundColor: t.cardAlt, borderColor: t.border, opacity: pressed ? 0.7 : 1 }]}
-              >
-                <Text style={{ fontFamily: t.font.bodySemi, fontSize: 15 * scale, color: t.primary }}>{g.word}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      ) : null}
       <Modal visible={!!word} transparent animationType="fade" onRequestClose={() => setWord(null)}>
         <Pressable style={styles.backdrop} onPress={() => setWord(null)} accessible={false}>
           <View style={[styles.wordCard, { backgroundColor: t.card }]} accessibilityViewIsModal>
-            <T variant="title" header>{word?.word}</T>
-            <T style={{ marginTop: 8 }}>{word?.meaning}</T>
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
-              <Button kind="outline" icon="volume-high" label="Hear it" onPress={() => word && speakShort(word.word)} style={{ flex: 1 }} />
-              <Button label="Mahalo" onPress={() => setWord(null)} style={{ flex: 1 }} />
+            <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+              <T variant="title" header style={{ flex: 1 }}>{word?.word}</T>
+              <IconButton icon="close" label="Close" onPress={() => setWord(null)} size={18} style={{ width: 36, height: 36, borderRadius: 18 }} />
             </View>
-            <T variant="small" style={{ marginTop: 10 }}>
-              From the book's Hawaiian glossary.
-            </T>
+            <T style={{ marginTop: 8 }}>{word?.meaning}</T>
             <Pressable
               accessibilityRole="link"
               onPress={() => {
                 setWord(null);
                 router.push({ pathname: '/about', params: { section: 'pronunciation' } });
               }}
-              style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+              style={({ pressed }) => ({ minHeight: 44, marginTop: 4, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
             >
-              <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>How to say Hawaiian words</T>
+              <T style={{ color: t.primary, fontFamily: t.font.bodySemi, textAlign: 'center' }}>How to say Hawaiian words</T>
             </Pressable>
           </View>
         </Pressable>
@@ -194,21 +179,6 @@ function firstGlossaryHits(blocks: Block[]): Set<number>[] {
   });
 }
 
-/** The glossary words on a stop, in order, once each. A plain list of buttons is easier to reach with VoiceOver and TalkBack than words inside a paragraph. */
-function glossaryWords(blocks: Block[]): GlossaryEntry[] {
-  const seen = new Map<string, GlossaryEntry>();
-  for (const b of blocks) {
-    if (b.kind !== 'p' && b.kind !== 'direction') continue;
-    b.text.split(WORD).forEach((p, i) => {
-      if (i % 2 === 1 && p.length > 2) {
-        const g = lookupWord(p);
-        if (g && !seen.has(g.word)) seen.set(g.word, g);
-      }
-    });
-  }
-  return [...seen.values()];
-}
-
 function Rich({ text, style, hits, onWord }: { text: string; style: object; hits: Set<number>; onWord: (g: GlossaryEntry) => void }) {
   const t = useTheme();
   const parts = text.split(WORD);
@@ -224,7 +194,8 @@ function Rich({ text, style, hits, onWord }: { text: string; style: object; hits
               </Text>
             );
         }
-        return p;
+        // The book runs some lists inline ("• Milo…; • Kou…"); show each item on its own line (Veneeta, 3 Dec 2026).
+        return p.replace(/\s+•\s*/g, '\n• ');
       })}
     </Text>
   );
@@ -237,5 +208,4 @@ const styles = StyleSheet.create({
   info: { flexDirection: 'row', gap: 8, padding: 12, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 28 },
   wordCard: { borderRadius: 22, padding: 22 },
-  wordChip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth },
 });
