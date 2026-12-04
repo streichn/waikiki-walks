@@ -61,6 +61,7 @@ function walkThrough(walk: Walk) {
   const smooth = makeSmoother();
   const route = buildRoute(walk);
   let prog = 0;
+  let dwell = { k: -1, n: 0 };
   const visited = new Set<number>();
   const order: number[] = [];
   let current = 0, t = 0;
@@ -95,6 +96,7 @@ function walkThrough(walk: Walk) {
     prog = advance(route, prog, pos);
     if (process.env.TRACE === walk.id && process.env.DBG) console.log('tick cur', walk.stops[current]?.n, 'prog', Math.round(prog), 'd2cur', Math.round(distanceM(pos, walk.stops[current].line ?? walk.stops[current])), 'd2next', Math.round(distanceM(pos, walk.stops[current+1]?.line ?? walk.stops[current+1] ?? pos)), 'acc', Math.round(q.acc));
     const slack = Math.min(q.acc, 30) * 0.5;
+    let hit = false;
     for (let i = current; i < Math.min(walk.stops.length, current + 4); i++) {
       const radius = (walk.stops[i].radius ?? ARRIVAL_RADIUS) + slack;
       if (prog < route.stopAt[i] - radius - (i > current ? 30 : 300)) continue;
@@ -109,11 +111,14 @@ function walkThrough(walk: Walk) {
           if (visited.has(k) || e.look || !onMap(e)) continue;
           if (Math.min(distanceM(pos, e), e.line ? distanceM(pos, e.line) : Infinity) <= (e.radius ?? ARRIVAL_RADIUS) + slack + 40) break;
         }
-        const ek = walk.stops[k];
-        arrive(k, Math.min(distanceM(p, ek), ek.line ? distanceM(p, ek.line) : Infinity));
+        // Two readings in a row inside the same circle (go.tsx).
+        dwell = dwell.k === k ? { k, n: dwell.n + 1 } : { k, n: 1 };
+        if (dwell.n >= 2) { const ek = walk.stops[k]; arrive(k, Math.min(distanceM(p, ek), ek.line ? distanceM(p, ek.line) : Infinity)); dwell = { k: -1, n: 0 }; }
+        hit = true;
         break;
       }
     }
+    if (!hit) dwell = { k: -1, n: 0 };
   }
   const main = walk.stops.map((s, i) => (!s.side ? i : -1)).filter((i) => i >= 0);
   const missed = main.filter((i) => !visited.has(i)).map((i) => walk.stops[i].n);

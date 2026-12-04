@@ -21,6 +21,7 @@ type SettingsState = {
   lineSpacing: number; // multiplier on line height, 0.9 to 1.4
   units: 'imperial' | 'metric';
   onboarded: boolean;
+  introVersion: number; // the welcome slides last seen; a new INTRO_VERSION shows them once more
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 };
 
@@ -40,6 +41,7 @@ export const useSettings = create<SettingsState>()(
       lineSpacing: 1,
       units: 'imperial',
       onboarded: false,
+      introVersion: 0,
       set: (patch) => set(patch),
     }),
     { name: 'settings', storage: createJSONStorage(() => AsyncStorage) },
@@ -153,13 +155,12 @@ export type Profile = {
 
 type AccountState = {
   profile?: Profile;
-  isPro: boolean; // mirrors the RevenueCat entitlement; RevenueCat stays the source of truth
-  passExpiry?: number; // pass end time (ms), if a 7-day or 1-year pass is active
-  ownedWalks: string[]; // walks bought one at a time, kept for good
-  setOwnedWalks: (ids: string[]) => void;
+  isPro: boolean; // an all-walks pass was running when purchases were last read; check passOpen() for now
+  passExpiry?: number; // all-walks pass end time (ms)
+  passKind?: '7d' | '30d' | '1y';
+  walkUntil: Record<string, number>; // single walks: walk id -> end time (ms)
+  setHoldings: (h: { passExpiry?: number; passKind?: '7d' | '30d' | '1y'; walkUntil: Record<string, number> }) => void;
   setProfile: (p?: Profile) => void;
-  setPro: (v: boolean) => void;
-  setPassExpiry: (t?: number) => void;
 };
 
 export const useAccount = create<AccountState>()(
@@ -168,11 +169,10 @@ export const useAccount = create<AccountState>()(
       profile: undefined,
       isPro: false,
       setProfile: (profile) => set({ profile }),
-      setPro: (isPro) => set({ isPro }),
       passExpiry: undefined,
-      ownedWalks: [],
-      setOwnedWalks: (ownedWalks) => set({ ownedWalks }),
-      setPassExpiry: (passExpiry) => set({ passExpiry }),
+      passKind: undefined,
+      walkUntil: {},
+      setHoldings: (h) => set({ ...h, isPro: (h.passExpiry ?? 0) > Date.now() }),
     }),
     { name: 'account', storage: createJSONStorage(() => AsyncStorage) },
   ),

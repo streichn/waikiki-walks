@@ -127,6 +127,22 @@ MOM_30NOV = {
 for _k, _v in MOM_30NOV.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta's answers by email, 3 Dec 2026: Go in red on the Walk IX review ("Go"), and "IX" (stop 17).
+_GO = "Veneeta by email, 3 Dec 2026 ('Go', in red)"
+_SPACES = _GO + ": missing spaces in the printed book, one Go for all"
+MOM_3DEC = {
+    'IX-22': [(', a comfort station, and a People’s Open Market (POM), a local farmers’ market on Wednesday mornings from 8:15 to 9:15.', ', and a comfort station.', _GO + ': end the sentence at "a comfort station."')],
+    'IX-23': [('100th/422 regiment', '100th/442nd regiment', _GO + ': "the 100th/442nd regiment"')],
+    'IX-17': [('stream,Ala Naio', 'stream, Ala Naio', _SPACES), ('meanings:‘left over taro,’ ‘a type of seaweed,’false Sandalwood', 'meanings: ‘left over taro,’ ‘a type of seaweed,’ false Sandalwood', _SPACES),
+              ("‘the Hawks ’ - na‘io)", "‘the Hawks ’ - nā ‘io)", "Veneeta by email, 3 Dec 2026 ('IX', stop 17): 'The last Hawaiian word in this paragraph should be nā 'io (space between the 2 words)'")],
+    'V-01': [('Ka‘iulaniAvenue', 'Ka‘iulani Avenue', _SPACES)],
+    'VIII-03': [('GolfCourse', 'Golf Course', _SPACES)],
+    'IX-19': [('Spring.These', 'Spring. These', _SPACES)],
+    'IX-20': [('HIROSHIMATO HONOLULU', 'HIROSHIMA TO HONOLULU', _SPACES), ('Japanese:“Peace', 'Japanese: “Peace', _SPACES)],
+}
+for _k, _v in MOM_3DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),

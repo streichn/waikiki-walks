@@ -152,3 +152,12 @@ One line per run: date, walk checked, new items added (IDs) or "none".
 
 - XI-20 (Hamilton Library), her email 'XI stop 20': the Yvonne Cheng / Nana i ke Kumu sentence is replaced by her paragraph on Juliette May Fraser's mural Makahiki Ho‘okupu (1938). Her straight apostrophes are set as the book's ‘okina and quotes.
 - Walk V look or walk, her email 'Walk V': Look 4 ("just like stop 3") and 19 (Kūhiō Beach Park); Walk 6 ("on the line") and 16. scripts/georef/look_stops.json now lists V: 4, 19.
+
+## Her answers of 3 Dec 2026
+
+All done in the app (TEXT_FIXES via MOM_3DEC in scripts/build_data.py), sent by over-the-air update.
+- IX-22 (Old Stadium Park), her red Go on 'Go': the sentence ends at "a comfort station."; the Wednesday People's Open Market is gone (not on the city's current schedule).
+- IX-23 (933 Wiliwili Street), her red Go and her red "the 100th/442nd regiment": "100th/422" is now "100th/442nd".
+- Missing spaces in the printed book, one red Go for all: V-01 "Ka‘iulani Avenue", VIII-03 "Golf Course", IX-17 "stream, Ala Naio" and "meanings: ‘left over taro,’ ‘a type of seaweed,’ false Sandalwood", IX-19 "Spring. These", IX-20 "HIROSHIMA TO HONOLULU" and "Japanese: “Peace".
+- IX-17, her email 'IX': the last Hawaiian word is "nā ‘io" (space between the two words), was "na‘io".
+- I-01, I-02 and I-12, her emails 'Walk I': the bulleted lists show one item per line (display only; the text is unchanged).

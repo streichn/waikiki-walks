@@ -1,10 +1,40 @@
 # Changelog
 
+## 2026-12-04 (over-the-air update to TestFlight build 25)
+
+- The welcome slides show once more to anyone who saw an older version or none (INTRO_VERSION in config.ts), since testers installed before they existed. New slide "Make it yours": where Settings, text size, Help and Show the introduction are.
+- Narration for 256 stops (Walks I to IX, X stops 1 to 38 except 36).
+
+## 2026-12-03 (over-the-air update to TestFlight build 25)
+
+- Veneeta's answers of 3 Dec: Walk IX stop 22 ends at "a comfort station."; stop 23 "100th/442nd regiment"; stop 17 "nā ‘io"; missing spaces fixed in V-01, VIII-03, IX-17, IX-19, IX-20. See docs/MOM_REVIEW.md.
+
+## 2026-12-03 (pricing, in code only: not built, not pushed as an update)
+
+- New pricing (Nick, simplified the same day): one walk for 7 days $3.99; every walk for 7 days $9.99, 30 days $19.99, a year $29.99. All one charge, nothing renews (non-renewing subscription products). A third walk bought while two are still open opens every walk for 7 days, with no extra product; the paywall counts toward it ("You have 2 of 3 walks this week"). Back-to-back passes stack. "Redeem a code" on the paywall for App Store offer codes (free walk weeks). Launch sale: a real, time-limited price change in App Store Connect, not a raised "was" price.
+- Rules in src/lib/passes.ts, tested by scripts/sim/passes_test.ts (14 checks). Access reads end times, so a pass closes when it runs out without restarting the app. Profile shows what is open and until when.
+- Still to do before it can sell: create the products in App Store Connect (ww_walk_i_7d ... ww_walk_xii_7d, ww_all_7d, ww_all_30d, ww_all_1y; 15 in all) and add them to RevenueCat's current offering with the RevenueCat keys in .env; test a sandbox offer code before printing any.
+
+## 2026-12-03 (TestFlight build 24, first with over-the-air updates)
+
+- The page no longer jumps while she reads (Veneeta: "GPS keeps moving the stop"). For a minute after a stop opens, and while a stop is read aloud, reaching the next stop shows "Stop N is here" with Open; it opens by itself after that. An arrival needs two readings in a row inside the stop's circle, so a stray GPS fix cannot open a stop. Simulated walks still reach every stop in order.
+- Inline book lists ("• Milo…; • Kou…") show one item per line, in the app and the preview (Veneeta, Walk I stops 1 and 2).
+
+## 2026-12-03 (set up, not yet built)
+
+- Over-the-air updates (expo-updates): runtimeVersion by app version (0.1.0; the fingerprint policy differed between this machine and EAS and failed build 24), so bump "version" in app.json whenever native code or app.json changes, channels per build profile (TestFlight builds use channel "testflight"). After the next build, text, layout and narration changes go out without a build: `EXPO_PUBLIC_UNLOCK_ALL=1 npx eas-cli update --channel testflight --message "..."` (the unlock flag must be set, since it is fixed when the update is bundled). A change to native modules or app.json needs a version bump and a new build. Phones download an update when the app opens and use it from the next launch.
+
+## 2026-12-03 (TestFlight build 23)
+
+- Start this walk over and Start the walk from here are rounded buttons (bubbles) instead of underlined links (Nick).
+- Narration bundled for 222 stops (Walks I to VIII, IX except stop 26, X stops 1 to 4).
+
 ## 2026-12-03 (scheduled run)
 
 - New setting, off by default: Settings, Walking, "Keep screen on during a walk". The walk screen stays lit while it is in front (expo-keep-awake, released when you leave the screen). Help has a short entry on it and on battery use.
 - Review list: IX-b, IX-c and Q-4 sent to Veneeta 3 Dec. The Walk X re-check found X-g (Lyon Arboretum "open by appointment"; its page says no reservations, Monday to Friday 9 to 3) and X-h ("a new keiki play structure"). No book text changes.
 - This branch also merges build/testflight-1 (builds 21 and 22) into the review chain (#46), so the two can be merged as one.
+
 
 ## 2026-12-02 (TestFlight build 22)
 
