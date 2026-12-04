@@ -346,3 +346,9 @@ Sources:
 - **What we chose:** an opt-in switch, off by default: Settings, Walking, "Keep screen on during a walk". It holds the screen awake only while the walk screen is in front (useFocusEffect with activateKeepAwakeAsync / deactivateKeepAwake and the tag "walk-screen"), and lets go when the walker leaves it or ends the walk. A Help entry says it uses more battery and that arrival alerts still come with the screen locked when location is allowed Always.
 - **Why:** reading the book's text while standing at a stop, the phone tends to lock mid-paragraph, and Split view is most useful when the map stays visible. Keeping it optional leaves the battery-friendly default for walkers who listen with the phone in a pocket.
 - **Open:** expo-keep-awake is a native module, so it needs a new TestFlight build (it is already in the Expo SDK, no config plugin needed).
+
+## 2026-12-04 · Author corrections after a field walk
+- How it is normally done: content fixes ship separately from the app binary, so a text correction reaches phones without a store release (Expo's EAS Update sends JavaScript and asset changes to installed builds; we set it up on 3 Dec).
+- What we chose: each of her notes is a stop-scoped TEXT_FIXES entry (MOM_4DEC) quoting her email, so the build stops if the book text it targets ever changes. Where her note left a small gap, we kept the book's words and said so in the entry: "a private school" becomes "an independent school" (article), and the I-14 beeping-signal clause stays because her "Change" quote stopped before it. Her straight apostrophes are set as the book's ‘okina and quotes, as on 30 Nov.
+- Why: her text is the source of truth; anything we infer is listed for her or Nick, not decided silently.
+- Sources: Expo, EAS Update introduction (https://docs.expo.dev/eas-update/introduction/); our CHANGELOG, 3 Dec.

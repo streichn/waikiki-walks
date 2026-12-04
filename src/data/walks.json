@@ -209,7 +209,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Just past the second ballfield, at the opening in the chain-link fence, walk diagonally across toward the S-shaped blue and white building, the Marco-Polo, for a close-up view of the stream, a remnant of an earlier stream that still flows from the Mānoa mountains and courses though the neighborhood of Mō‘ili‘ili. This is most likely one of the branches of the historic ‘Āpuakēhau Stream (Stop 21 for more information). Notice the red Japanese-Monet-style bridge."
+      "text": "Just past the second ballfield, at the opening in the chain-link fence, walk diagonally across toward the S-shaped blue and white building, the Marco-Polo, for a close-up view of the stream, a remnant of an earlier stream that still flows from the Mānoa mountains and courses through the neighborhood of Mō‘ili‘ili. This is most likely one of the branches of the historic ‘Āpuakēhau Stream (Stop 21 for more information). Notice the red Japanese-Monet-style bridge."
      },
      {
       "kind": "p",
@@ -217,7 +217,7 @@
      },
      {
       "kind": "p",
-      "text": "After you cross the bridge walk diagonally makai across the next field to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal. Walk along the canal, stopping at a bench to read about the canal at Stop 8."
+      "text": "Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8."
      },
      {
       "kind": "direction",
@@ -342,7 +342,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "‘Iolani School, a private school, sits adjacent to Ala Wai Elementary. ‘Iolani, ‘heavenly hawk,’ is one of the largest private schools in the United States. ‘Iolani is affiliated with the Episcopal church and was founded as a mission school for boys, but today accepts students of all beliefs and backgrounds."
+      "text": "‘Iolani School, an independent school, sits adjacent to Ala Wai Elementary. ‘Iolani, ‘heavenly hawk,’ is one of the largest independent schools in the United States. ‘Iolani is affiliated with the Episcopal church and was founded as a mission school for boys, but today accepts students of all beliefs and backgrounds."
      },
      {
       "kind": "p",
@@ -441,7 +441,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "This is the original confluence of the Mānoa and Pālolo streams. The joining of the two streams was moved mauka during the building of the Ala Wai Canal in the 1920s."
+      "text": "This area is the original confluence of the Mānoa and Pālolo streams. The joining of the two streams was moved mauka during the building of the Ala Wai Canal in the 1920s."
      },
      {
       "kind": "p",
@@ -614,7 +614,11 @@
      },
      {
       "kind": "p",
-      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal across Kapahulu Avenue beeps."
+      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal across Kapahulu Avenue beeps."
+     },
+     {
+      "kind": "p",
+      "text": "The large Pōhaku just makai of this library is a burial stone for all the iwi (bones) uncovered when excavating the area around Queen Lili‘uokalani’s former residences along this area."
      },
      {
       "kind": "p",
@@ -863,6 +867,10 @@
      {
       "kind": "p",
       "text": "Kānekapōlei means ‘man of the thick flower lei.’ This street was named for Marion Kānekapōlei Guerrero Diamond, resident of this area in the 1930s, who was named for an uncle of a wife of King Kamehameha I."
+     },
+     {
+      "kind": "p",
+      "text": "The name Kānekapōlei can also be broken down into Kāne, ‘man,’ (of) Kapōlei, a place name on the southwest coast of O‘ahu; furthermore, Kapō was sister to Pele, and Kapōlei means ‘beloved Kapō.’"
      }
     ],
     "photos": [],
@@ -931,7 +939,7 @@
      },
      {
       "kind": "p",
-      "text": "The Mānoa-Pālolo Drainable Canal empties across the way. Ironically, the streets here are the only 3 with English names: Seaside, Royal Hawaiian (a block away), and Lewers. All the other street names along the canal are in ‘Ōlelo Hawai‘i (Hawaiian)."
+      "text": "The Mānoa-Pālolo Drainage Canal empties across the way. Ironically, the streets here are the only 3 with English names: Seaside, Royal Hawaiian (a block away), and Lewers. All the other street names along the canal are in ‘Ōlelo Hawai‘i (Hawaiian)."
      },
      {
       "kind": "p",

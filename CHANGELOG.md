@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (scheduled run)
+
+- Veneeta's notes from her first walk with the app (3 Dec), Walk I: stop 3 "courses through" and her shorter direction to the Ala Wai Park canoe hale; stop 7 "independent school" (twice); stop 10 "This area is"; stop 14 the library's current name, Hawai‘i State Library for the Blind and Print Disabled, and her new paragraph on the Pōhaku burial stone; stop 23 her second paragraph on the name Kānekapōlei; stop 27 "Drainage Canal". The glossary picks up Kapōlei, ‘beloved Kapō’, from her paragraph.
+- Review list: X-g and X-h sent to her 4 Dec. Walk XI re-check: nothing new.
+
 ## 2026-12-04 (over-the-air update to TestFlight build 25)
 
 - The welcome slides show once more to anyone who saw an older version or none (INTRO_VERSION in config.ts), since testers installed before they existed. New slide "Make it yours": where Settings, text size, Help and Show the introduction are.

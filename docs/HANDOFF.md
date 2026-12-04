@@ -9,6 +9,11 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Questions for Nick go in "Questions for Nick" below and in the push notification, first sentence.
 - Never run SQL against the live database or deploy functions; list what Nick must run in the pull request.
 
+## 2026-12-04 · Scheduled run
+- Her 3 Dec Walk I notes from her first walk (stops 2, 7, 10, 14, 23, 27) were not yet applied; now in MOM_4DEC (build_data.py) on improve/2026-12-04-1428, which builds on #48 plus build/testflight-1 up to acf910b. The live session had done the list layout, her Walk IX answers and nā ‘io.
+- Narration mp3s for I-03, I-07, I-10, I-14, I-23 and I-27 now read the old text; regenerate them in the next narration batch.
+- X-g and X-h sent to her 4 Dec. Walk XI re-check: nothing new.
+
 ## Current state (21 Nov 2026, live session)
 - Maps: every walk uses the cartographer's vector maps (book/cartographer/, scripts/georef/carto_maps.py). Pins sit on his printed numbers, with author moves in pin_overrides.json. The route is her dotted line (yellow dots on both maps); the walked part fills in see-through blue, live along the current leg. Stop pins on the street map: blue, red for the current stop, purple for side trips.
 - Before unlocking: no book maps; the street map shows only the stops you can open (Walk IV stops 1 to 5, or a locked walk's first stop).

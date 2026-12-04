@@ -143,6 +143,27 @@ MOM_3DEC = {
 for _k, _v in MOM_3DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta's notes from her first walk with the app, by email 3 Dec 2026 ('Walk I', 18:28Z and 18:58Z).
+# Her straight apostrophes are set as the book's ‘okina and quotes.
+_W1 = "Veneeta by email, 3 Dec 2026 ('Walk I')"
+MOM_4DEC = {
+    'I-03': [('courses though the neighborhood', 'courses through the neighborhood', _W1 + ": 'Correct to through'"),
+             ('After you cross the bridge walk diagonally makai across the next field to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal. Walk along the canal, stopping at a bench to read about the canal at Stop 8.',
+              'Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8.', _W1 + ": 'Change this ... To' her sentence")],
+    'I-07': [('‘Iolani School, a private school,', '‘Iolani School, an independent school,', _W1 + ": \"Change 'private' to 'independent'\" ('a' becomes 'an')"),
+             ('one of the largest private schools', 'one of the largest independent schools', _W1 + ": \"Change 'private' to 'independent'\" (her sentence reads 'one of the largest independent schools')")],
+    'I-10': [('This is the original confluence of the Mānoa and Pālolo streams.', 'This area is the original confluence of the Mānoa and Pālolo streams.', _W1 + ": \"Add the word 'area'\"")],
+    'I-14': [('the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal across Kapahulu Avenue beeps.',
+              'the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal across Kapahulu Avenue beeps.\n\nThe large Pōhaku just makai of this library is a burial stone for all the iwi (bones) uncovered when excavating the area around Queen Lili‘uokalani’s former residences along this area.',
+              _W1 + ": 'Change ... To: ... the Blind and Print Disabled.' and 'Add:' her Pōhaku sentence (she wrote Li'liuokalani; set as the book's Lili‘uokalani). The beeping-signal clause is kept: her 'Change' quote stopped before it")],
+    'I-23': [('who was named for an uncle of a wife of King Kamehameha I.',
+              'who was named for an uncle of a wife of King Kamehameha I.\n\nThe name Kānekapōlei can also be broken down into Kāne, ‘man,’ (of) Kapōlei, a place name on the southwest coast of O‘ahu; furthermore, Kapō was sister to Pele, and Kapōlei means ‘beloved Kapō.’',
+              _W1 + ": '2nd paragraph here' (her closing quote set as ’)")],
+    'I-27': [('Mānoa-Pālolo Drainable Canal', 'Mānoa-Pālolo Drainage Canal', _W1 + ": 'reword ... As The Mānoa-Pālolo Drainage Canal'")],
+}
+for _k, _v in MOM_4DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),

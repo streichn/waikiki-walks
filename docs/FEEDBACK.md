@@ -87,3 +87,10 @@
 
 ## 2026-12-02 · Scheduled run
 - No new email from Veneeta since 30 Nov (all already handled). Her photos of the Walk III mural (1 Dec) were answered in a live session; the niece or grand-niece question is waiting (III-d).
+
+## 2026-12-04 · Scheduled run: her notes of 3 Dec
+- 'Walk I' (18:19Z, 18:28Z bullets at stops 1, 2, 12): "Please bullet these one under another". Status: fixed by the live session (c9effa5), answered 3 Dec 21:11Z.
+- 'Walk I' (18:28Z): stop 2 (app I-03) "Correct to through"; the bridge direction "Change this ... To: Continue to the Ala Wai Park and canoe hale 'house,' ... at Stop 8." Status: fixed in improve/2026-12-04-1428.
+- 'Walk I' (18:58Z): stop 7 "Change 'private' to 'independent'"; stop 10 "Add the word 'area'"; stop 14 the library's new name and her Pōhaku burial stone sentence; stop 23 "2nd paragraph here" (Kāne, Kapōlei); stop 27 "Drainable" to "Drainage". Status: fixed in improve/2026-12-04-1428, waiting for Nick.
+- 'IX' (19:22Z): stop 17 "nā 'io (space between the 2 words)". Status: fixed by the live session (a8907ed).
+- 'Go' (19:16Z): red Go on IX-b, IX-c ("the 100th/442nd regiment") and Q-4. Status: fixed by the live session (a8907ed).
