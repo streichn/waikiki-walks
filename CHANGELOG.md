@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05, night (over-the-air update to TestFlight build 25)
+
+- Home: no "Walk in progress" card while a walk is active; the green walk bar above the tabs is the one place for it (Nick saw two).
+
 ## 2026-12-05, later still (over-the-air update to TestFlight build 25)
 
 - Welcome: a tick box at the bottom, "Show this each time the app opens", on by default and the same switch as in Settings (Nick). Untick it and the welcome stops opening by itself.
