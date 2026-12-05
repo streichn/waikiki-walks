@@ -207,12 +207,12 @@ export default function Paywall() {
               </T>
             </Pressable>
           ) : null}
-          <Pressable onPress={() => Linking.openURL(LINKS.terms)}>
+          <Pressable onPress={() => router.push('/legal?doc=terms')}>
             <T variant="small" style={{ textDecorationLine: 'underline' }}>
               Terms
             </T>
           </Pressable>
-          <Pressable onPress={() => Linking.openURL(LINKS.privacy)}>
+          <Pressable onPress={() => router.push('/legal?doc=privacy')}>
             <T variant="small" style={{ textDecorationLine: 'underline' }}>
               Privacy
             </T>

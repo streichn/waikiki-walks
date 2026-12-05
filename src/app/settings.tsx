@@ -102,8 +102,8 @@ export default function Settings() {
 
       <Section title="About">
         <Row label="Credits and copyright" onPress={() => router.push('/credits')} />
-        <Row label="Privacy policy" onPress={() => Linking.openURL(LINKS.privacy)} />
-        <Row label="Terms of use" onPress={() => Linking.openURL(LINKS.terms)} />
+        <Row label="Privacy policy" onPress={() => router.push('/legal?doc=privacy')} />
+        <Row label="Terms of use" onPress={() => router.push('/legal?doc=terms')} />
       </Section>
 
       <Section title="Privacy and data">

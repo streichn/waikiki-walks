@@ -49,6 +49,13 @@ export const CREDITS: { title: string; lines: string[] }[] = [
   },
 ];
 
+/** Who publishes the app and where people write for their data (Privacy Policy, Terms, deletion). Nick to fill in. */
+export const PUBLISHER = '[publisher name]';
+export const CONTACT_EMAIL = '[contact email]';
+/** Raise when either text changes in a way that matters: signed-in people are asked to agree again. */
+export const LEGAL_VERSION = 1;
+export const LEGAL_DATE = 'December 2026';
+
 export const LINKS = {
   privacy: 'https://example.com/waikiki-walks/privacy', // TODO: publish legal/PRIVACY.md and replace
   terms: 'https://example.com/waikiki-walks/terms', // TODO: publish legal/TERMS.md and replace

@@ -17,6 +17,7 @@ Have a lawyer review before launch. Status: [ ] open, [x] done.
 - [x] Fonts: Libre Caslon Text and Nunito (SIL Open Font License)
 
 ## App Store and Google Play
+- [ ] Fill in PUBLISHER and CONTACT_EMAIL in src/legal.ts (the in-app policy and terms show them). Have a lawyer read legal/PRIVACY.md and legal/TERMS.md.
 - [ ] Privacy policy at a public URL, linked in App Store Connect and inside the app (draft: PRIVACY.md). Replace the placeholder links in src/legal.ts.
 - [ ] Terms of use (draft: TERMS.md), or rely on Apple's standard EULA.
 - [x] In-app account deletion (Settings > Delete my account), with Sign in with Apple token revocation (Apple TN3194) and Google access revoked on the device.

@@ -2,6 +2,9 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Sign-in now has an unticked box, "I agree to the Terms of Use and Privacy Policy", with both names as links (Nick). No account can be created until it is ticked; guests are not asked. Agreement is remembered by LEGAL_VERSION in src/legal.ts, so a changed version asks again.
+- Privacy Policy and Terms of Use open inside the app (new screen /legal), from legal/PRIVACY.md and legal/TERMS.md through scripts/legal_to_ts.py. Settings, Credits and the paywall link there instead of the placeholder web addresses. Both texts rewritten to cover what Apple's guideline 5.1.1(i) and California's CalOPPA ask for: what is collected, who receives it (Supabase, RevenueCat, Anthropic for photo checks), confidentiality, retention, deletion and how to ask, Do Not Track, changes. Publisher name and contact email are still placeholders.
+
 - Veneeta's Walk II email of 4 Dec: new last paragraph at stop 1, two photos moved (stop 4 to 1, stop 7 to 6), the Green Flash paragraph and "I hope you find eternal happiness!" moved from stop 9 to 10 around the Jules Verne quote, the lagoon caption moved from 10 to 11.
 - Map tab (Nick: make it very clear how to get to a walk): a "Choose a walk" row of cards along the bottom, free walk first, then nearest start first when location is allowed. Picking a walk (card or pin) zooms to it, draws her dotted line, marks the Start pin, and shows "Starts at ..." with the distance, "Go to this walk" and "Directions to the start".
 

@@ -81,6 +81,7 @@ export default function RootLayout() {
           <Stack.Screen name="about" options={{ title: 'About the book' }} />
           <Stack.Screen name="help" options={{ title: 'Help' }} />
           <Stack.Screen name="credits" options={{ title: 'Credits and copyright' }} />
+          <Stack.Screen name="legal" options={{ title: 'Privacy Policy' }} />
         </Stack>
         <EndWalkPrompt />
       </SafeAreaProvider>

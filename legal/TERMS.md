@@ -1,13 +1,25 @@
-# Waikīkī Walks Terms of Use (draft)
+# Terms of Use (draft, not yet reviewed by a lawyer)
 
-Effective date: [DATE]
+Effective date: {DATE}
 
-1. **License.** The app and its content are licensed, not sold, for your personal, non-commercial use. Text and photographs from "Waikīkī: Twelve Walks Through Time" are © 2023 Island Heritage and used with permission. The app is © 2026 Veneeta Acson.
-2. **Walk safely.** Pay attention to traffic, terrain, weather, and private property. Directions and map pins are approximate. You are responsible for your own safety, and should not use the app while driving.
-3. **Purchases.** The 7-day pass unlocks all walks for seven days from purchase and does not renew. The lifetime unlock is a one-time purchase. Prices are shown before purchase. Refunds are handled by Apple or Google.
-4. **Content accuracy.** Historical information reflects the author's research. Places change; some sites described may no longer exist or may be closed.
-5. **Respect wahi pana.** Some stops are sacred or culturally significant places. Please treat them with respect.
-6. **Changes.** We may update the app, its content, and these terms.
-7. **Contact.** [CONTACT EMAIL]
+By creating an account you agree to these terms and to the Privacy Policy. You can use the free part of the app as a guest without agreeing to anything.
+
+**The app and the book.** The app and its content are licensed to you, not sold, for personal, non-commercial use. Text and photographs from "Waikīkī: Twelve Walks Through Time" are © 2023 Island Heritage and used with permission. The app is © 2026 Veneeta Acson. Please do not copy or republish its content.
+
+**Walk safely.** Watch for traffic, terrain, weather and private property. Directions and map pins are approximate, and arrival alerts can be early or late. You are responsible for your own safety. Do not use the app while driving.
+
+**Places change.** The history reflects the author's research. Some places described may have changed, closed or gone.
+
+**Respect wahi pana.** Some stops are sacred or culturally significant places. Please treat them with respect.
+
+**Your account.** Keep your sign-in to yourself. You can delete your account at any time in Settings.
+
+**Purchases.** Each purchase opens what it says, for the time it says, and does not renew. Prices are shown before you buy. Apple or Google handle payment and refunds.
+
+**No warranty.** The app is provided as is. To the extent the law allows, we are not liable for indirect or consequential losses from using it.
+
+**Changes.** We may update the app, its content and these terms. If the terms change in a way that matters, the app will ask you to agree again.
+
+**Contact.** {EMAIL}
 
 On iPhone, Apple's Standard License Agreement also applies.
