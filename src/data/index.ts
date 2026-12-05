@@ -71,8 +71,9 @@ export function sidePaths(walk: Walk): LatLng[][] {
   });
 }
 
-export function walkNo(id: string): number | string {
-  return ROMAN[id] ?? id;
+// Walks are numbered in Roman numerals everywhere, as in the book (Veneeta, 29 Nov 2026).
+export function walkNo(id: string): string {
+  return id;
 }
 
 export function getWalk(id: string): Walk | undefined {

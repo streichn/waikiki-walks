@@ -6,7 +6,7 @@ import { DEFAULT_ARRIVAL_RADIUS_M } from '../config';
 import { getWalk, onMap } from '../data';
 import type { Walk } from '../data/types';
 import { useAccount, useProgress, useSettings } from '../store';
-import { canOpenStop } from './access';
+import { canOpenStop, passOpen } from './access';
 import * as LiveActivity from './liveActivity';
 
 /**
@@ -87,7 +87,7 @@ TaskManager.defineTask(GEOFENCE_TASK, async ({ data, error }) => {
   // stops behind the walker, locked stops, and alerts the walker turned off.
   if (useProgress.getState().activeWalkId !== walkId || !prog) return;
   if (prog.visited.includes(index) || index < prog.current) return;
-  if (!canOpenStop(walkId, index, useAccount.getState().isPro)) return;
+  if (!canOpenStop(walkId, index, passOpen())) return;
   if (!useSettings.getState().arrivalAlerts) return;
   useProgress.getState().markVisited(walkId, index);
   useProgress.getState().goTo(walkId, index);
@@ -123,7 +123,7 @@ export async function requestPermissions(): Promise<{ foreground: boolean; backg
 
 function regionsFrom(walk: Walk, fromIndex: number): Location.LocationRegion[] {
   const radius = useSettings.getState().arrivalRadius || DEFAULT_ARRIVAL_RADIUS_M;
-  const isPro = useAccount.getState().isPro;
+  const isPro = passOpen();
   const rest = walk.stops.map((s, k) => ({ s, k })).slice(fromIndex);
   // Stop at the next look-at stop: the walker taps Next through those, so later stops must not fire first.
   const look = rest.findIndex(({ s }, j) => j > 0 && s.look);
@@ -134,8 +134,9 @@ function regionsFrom(walk: Walk, fromIndex: number): Location.LocationRegion[] {
     .slice(0, MAX_REGIONS)
     .map(({ s, k }) => ({
     identifier: `${walk.id}|${k}`,
-    latitude: s.lat,
-    longitude: s.lng,
+    // Centered where the walker passes the stop on her dotted line, when the number sits beside it.
+    latitude: s.line?.lat ?? s.lat,
+    longitude: s.line?.lng ?? s.lng,
     // OS geofences are unreliable under about 100 m, so the background radius is larger;
     // the foreground watcher uses the walker's chosen radius.
     radius: Math.max(100, s.radius ?? radius),

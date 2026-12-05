@@ -54,3 +54,45 @@ export function hawaiianDirection(bearing: number): string {
   for (const d of dirs) if (Math.abs(headingDelta(bearing, d[0])) < Math.abs(headingDelta(bearing, best[0]))) best = d;
   return best[1];
 }
+
+/**
+ * A link that opens the phone's maps app with walking directions to a point.
+ * iOS: Apple Maps (daddr + dirflg=w). Android: Google Maps URLs (api=1, travelmode=walking),
+ * which open the Google Maps app when it is installed and the browser otherwise.
+ */
+/** Directions to a walk's start, by whatever way the walker is coming (car, bus or on foot): the maps app asks. */
+export function directionsUrl(p: LatLng, os: string): string {
+  const q = `${p.lat},${p.lng}`;
+  return os === 'ios' ? `http://maps.apple.com/?daddr=${q}` : `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+}
+
+export function walkingDirectionsUrl(p: LatLng, os: string): string {
+  const q = `${p.lat},${p.lng}`;
+  return os === 'ios' ? `http://maps.apple.com/?daddr=${q}&dirflg=w` : `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=walking`;
+}
+
+/**
+ * Steadies the walker's dot (Veneeta, 1 Dec 2026: "GPS jumps around"). Among Waikīkī's tall buildings single
+ * readings scatter by tens of meters. A simple Kalman filter weighs each reading by its reported accuracy and
+ * lets the estimate move at walking pace; a poor reading (over 60 m) is skipped while good ones are arriving.
+ */
+export function makeSmoother(walkSpeed = 3) {
+  let lat = 0, lng = 0, variance = -1, t0 = 0, lastGood = 0;
+  return (newLat: number, newLng: number, accuracy: number, time: number): { lat: number; lng: number; acc: number } | null => {
+    const acc = Math.max(accuracy || 50, 3);
+    if (variance >= 0 && acc > 60 && time - lastGood < 20000) return null;
+    if (acc <= 30) lastGood = time;
+    if (variance < 0) {
+      lat = newLat; lng = newLng; variance = acc * acc; t0 = time;
+    } else {
+      const dt = Math.max(0, (time - t0) / 1000);
+      t0 = time;
+      variance += dt * walkSpeed * walkSpeed;
+      const k = variance / (variance + acc * acc);
+      lat += k * (newLat - lat);
+      lng += k * (newLng - lng);
+      variance = (1 - k) * variance;
+    }
+    return { lat, lng, acc: Math.sqrt(variance) };
+  };
+}

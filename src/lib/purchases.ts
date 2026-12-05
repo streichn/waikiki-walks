@@ -1,17 +1,19 @@
 import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
-import { PLANS, REVENUECAT } from '../config';
+import { REVENUECAT } from '../config';
 import { useAccount } from '../store';
+import { holdings, liveWalks } from './passes';
 
 /**
  * Payments go through Apple In-App Purchase and Google Play Billing (required by both
- * stores for digital content). RevenueCat wraps both, validates receipts, and tells us
- * whether the walker has the "all_walks" entitlement.
+ * stores for digital content). RevenueCat wraps both and validates receipts.
  *
- * Products (create in App Store Connect / Play Console, then add to RevenueCat's current offering):
- *   ww_week_pass  non-renewing subscription, 7 days, all walks. NOT attached to the entitlement:
- *                 Apple sends no expiry date for non-renewing purchases, so we compute it here.
- *   ww_forever    non-consumable, attached to the "all_walks" entitlement.
+ * Products (App Store Connect type "non-renewing subscription", each added to RevenueCat's current offering);
+ * the list and prices live in PLANS in config.ts, and the rules for what they open in lib/passes.ts:
+ *   ww_walk_i_7d ... ww_walk_xii_7d   one walk for 7 days ($3.99)
+ *   ww_all_7d / ww_all_30d / ww_all_1y  every walk for 7 days, 30 days, a year ($9.99 / $19.99 / $29.99)
+ * Three walks bought within a week open every walk for 7 days (no extra product; see passes.ts).
+ * Refunds are Apple's (reportaproblem.apple.com); a refunded purchase drops out of the transactions and its access with it.
  */
 
 let configured = false;
@@ -20,51 +22,17 @@ export function isConfigured() {
   return configured;
 }
 
-const DAY_MS = 86400000;
-
-/**
- * When a run of week passes ends. Passes stack: a pass bought while another is still active
- * starts when the active one ends, so a walker never loses days they paid for.
- */
-export function passEnd(purchaseTimes: number[], days: number = PLANS.weekPass.days): number | null {
-  if (!purchaseTimes.length) return null;
-  let end = 0;
-  for (const t of [...purchaseTimes].sort((a, b) => a - b)) end = Math.max(end, t) + days * DAY_MS;
-  return end;
-}
-
-/** When the walker's week pass runs out, or null if they never bought one. */
-export function weekPassExpiry(info: CustomerInfo): Date | null {
-  const times = info.nonSubscriptionTransactions
-    .filter((t) => t.productIdentifier === PLANS.weekPass.productId)
-    .map((t) => Date.parse(t.purchaseDate))
-    .filter((n) => Number.isFinite(n));
-  const end = passEnd(times);
-  return end === null ? null : new Date(end);
-}
-
-/** Whether the walker owns the forever unlock (not just a pass). */
-export function ownsForever(info: CustomerInfo): boolean {
-  return Boolean(info.entitlements.active[REVENUECAT.entitlement]);
-}
-
-/** "Wed, Nov 25, 3:40 PM" in the walker's own locale. */
-export function formatPassEnd(ms: number): string {
-  return new Date(ms).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-}
-
-function hasAccess(info: CustomerInfo) {
-  if (ownsForever(info)) return true;
-  const exp = weekPassExpiry(info);
-  return Boolean(exp && exp.getTime() > Date.now());
-}
-
+/** Reads every purchase into what is open now: the all-walks pass and single walks, with their end times. */
 function apply(info: CustomerInfo) {
-  useAccount.getState().setPro(hasAccess(info));
-  const exp = weekPassExpiry(info);
-  // A forever owner has no pass end to show, even if they bought a pass first.
-  useAccount.getState().setPassExpiry(!ownsForever(info) && exp && exp.getTime() > Date.now() ? exp.getTime() : undefined);
+  const h = holdings(info.nonSubscriptionTransactions);
+  useAccount.getState().setHoldings({ passExpiry: h.allUntil || undefined, passKind: h.allKind ?? undefined, walkUntil: h.walkUntil });
+  return h;
 }
+
+const anythingOpen = (info: CustomerInfo) => {
+  const h = holdings(info.nonSubscriptionTransactions);
+  return h.allUntil > Date.now() || liveWalks(h, Date.now()).length > 0;
+};
 
 export async function initPurchases(appUserId?: string) {
   const apiKey = Platform.OS === 'ios' ? REVENUECAT.iosKey : REVENUECAT.androidKey;
@@ -86,14 +54,19 @@ export async function loadPackages(): Promise<PurchasesPackage[]> {
 export async function buy(pkg: PurchasesPackage): Promise<boolean> {
   const { customerInfo } = await Purchases.purchasePackage(pkg);
   apply(customerInfo);
-  return hasAccess(customerInfo);
+  return anythingOpen(customerInfo);
 }
 
 export async function restore(): Promise<boolean> {
   if (!configured) return false;
   const info = await Purchases.restorePurchases();
   apply(info);
-  return hasAccess(info);
+  return anythingOpen(info);
+}
+
+/** App Store offer codes (a free week of a walk, a launch code): Apple's own redeem sheet. iOS only. */
+export async function redeemCode() {
+  if (configured && Platform.OS === 'ios') await Purchases.presentCodeRedemptionSheet();
 }
 
 export async function linkUser(userId: string) {
