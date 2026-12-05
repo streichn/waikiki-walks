@@ -20,6 +20,7 @@ type SettingsState = {
   lineSpacing: number; // multiplier on line height, 0.9 to 1.4
   units: 'imperial' | 'metric';
   onboarded: boolean;
+  showWelcome: boolean; // Settings: show the welcome pages each time the app opens
   introVersion: number; // the welcome slides last seen; a new INTRO_VERSION shows them once more
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 };
@@ -40,6 +41,7 @@ export const useSettings = create<SettingsState>()(
       units: 'imperial',
       onboarded: false,
       introVersion: 0,
+      showWelcome: false,
       set: (patch) => set(patch),
     }),
     { name: 'settings', storage: createJSONStorage(() => AsyncStorage) },

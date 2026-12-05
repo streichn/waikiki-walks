@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 (over-the-air update to TestFlight build 25)
+
+- Welcome ends on "Choose your walk" (Nick): every walk with its cover, the free walk first, then the nearest starts first when location is already allowed (the welcome never asks). Tapping one opens that walk, where Get to the start is ready. Sign-in moves before it ("Not now" goes on to the list).
+- Settings, Welcome: "Show welcome when the app opens" (off by default) shows the pages once per launch. Profile keeps Show the introduction.
+- INTRO_VERSION 3, so testers see the new pages once.
+
 ## 2026-12-04 (over-the-air update to TestFlight build 25)
 
 - The welcome slides show once more to anyone who saw an older version or none (INTRO_VERSION in config.ts), since testers installed before they existed. New slide "Make it yours": where Settings, text size, Help and Show the introduction are.
