@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05, later (over-the-air update to TestFlight build 25)
+
+- The walk bar above the tabs shows pause / go on and stop while a stop is read, like a music player (Nick). No Next there.
+- Welcome page "Make it yours" is now "Settings and help", in plainer words.
+
 ## 2026-12-05 (over-the-air update to TestFlight build 25)
 
 - Welcome ends on "Choose your walk" (Nick): every walk with its cover, the free walk first, then the nearest starts first when location is already allowed (the welcome never asks). Tapping one opens that walk, where Get to the start is ready. Sign-in moves before it ("Not now" goes on to the list).
