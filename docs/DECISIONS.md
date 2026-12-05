@@ -352,3 +352,9 @@ Sources:
 - What we chose: each of her notes is a stop-scoped TEXT_FIXES entry (MOM_4DEC) quoting her email, so the build stops if the book text it targets ever changes. Where her note left a small gap, we kept the book's words and said so in the entry: "a private school" becomes "an independent school" (article), and the I-14 beeping-signal clause stays because her "Change" quote stopped before it. Her straight apostrophes are set as the book's ‘okina and quotes, as on 30 Nov.
 - Why: her text is the source of truth; anything we infer is listed for her or Nick, not decided silently.
 - Sources: Expo, EAS Update introduction (https://docs.expo.dev/eas-update/introduction/); our CHANGELOG, 3 Dec.
+
+## 2026-12-05 · Author moves of text across stops (scheduled run)
+- How it is normally done: the same as the 4 Dec entry: content corrections ship as data, not app code, and each one names its source so a reviewer can trace it.
+- What we chose: her Walk II notes move whole paragraphs between stops 9, 10 and 11. Stop 9's Green Flash paragraph is cut in two by the ‘Ilikai plaque box until the box fixes run, so these fixes (MOM_5DEC) go through a new apply_late_fixes step right after apply_box_fixes, with the same rules as TEXT_FIXES (each must match or the build stops; an empty result deletes the paragraph; a blank line starts a new one). PHOTO_MOVES now puts a moved photo first at its new stop, since she asked for "the beginning of 6" (the one earlier move, IX-25 to IX-26, is unaffected: IX-26 had no other photo).
+- Why: moving the text after the boxes are lifted keeps each fix a plain copy of her words, instead of fixing half-sentences that exist only in the PDF's reading order.
+- Open: narration for II-01, II-09, II-10 and II-11 was recorded from the old text; the next narration batch should re-record them.

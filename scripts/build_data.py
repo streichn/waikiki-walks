@@ -164,6 +164,24 @@ MOM_4DEC = {
 for _k, _v in MOM_4DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta's Walk II notes, by email 4 Dec 2026 ('Walk II', 22:44Z). Her typos "Hobraon" and "quate" are set
+# as Hobron and quote; her straight apostrophes as the book's ‘okina.
+_W2 = "Veneeta by email, 4 Dec 2026 ('Walk II')"
+_GF = 'Be sure to enjoy the overlook at the Ala Wai Harbor, especially late afternoon when the sun drops into the ocean leaving behind the legendary Green Flash: a momentary burst of bright green light, the result of the after-effect of the image of the sun.'
+_EH = 'I hope you find eternal happiness!'
+_LEAHI = 'From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi and the buildings at the ocean’s edge.'
+MOM_5DEC = {
+    'II-01': [('On the makai side of Ala Moana Boulevard, you will go past the Hilton Hawaiian Village and the ‘Ilikai. The walk back from the Hobron Lane District will visit both hotels.',
+               'As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village.',
+               _W2 + ": 'At the end of stop 1, replace: ... With:' her paragraph")],
+    'II-09': [(_GF, '', _W2 + ": 'Delete from 9 and place at the end of 10'"), (_EH, '', _W2 + ": 'Delete from 9 and place at the end of 10'")],
+    'II-10': [('Jules Verne, of science fiction fame, described the green flash:', _GF + '\n\nJules Verne, of science fiction fame, described the green flash:', _W2 + ": 'This should go before the Jules Verne quote'"),
+              ('should search after the green ray.”', 'should search after the green ray.”\n\n' + _EH, _W2 + ": 'This should go after the Jules Verne quote: I hope you find eternal happiness!'"),
+              (_LEAHI, '', _W2 + ": 'From 10 to 11, after the paragraph about the lagoon' (it printed as a caption at the end of 10)")],
+    'II-11': [('perfect for keiki (children).', 'perfect for keiki (children).\n\n' + _LEAHI, _W2 + ": 'From 10 to 11, after the paragraph about the lagoon: From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi and the buildings at the ocean’s edge.'")],
+}
+# Applied after the plaque boxes are lifted out (LATE_FIXES below), since the Green Flash paragraph is split by a box until then.
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),
@@ -883,6 +901,22 @@ def apply_box_fixes(walks):
 
 apply_box_fixes(walks)
 
+
+def apply_late_fixes(walks, fixes):
+    """Stop-scoped text fixes applied after the box fixes, same rules as TEXT_FIXES: each must match, '' deletes a
+    paragraph, and a blank line inside the replacement starts a new paragraph of the same kind."""
+    by = {st['id']: st for w in walks for st in w['stops']}
+    for sid, fx in fixes.items():
+        st = by[sid]
+        for a, b, _why in fx:
+            if not any(a in x['text'] for x in st['blocks']):
+                raise SystemExit(f"late text fix {sid}: '{a}' not found")
+            st['blocks'] = [{**x, 'text': x['text'].replace(a, b)} for x in st['blocks']]
+        st['blocks'] = [{**x, 'text': t.strip()} for x in st['blocks'] for t in x['text'].split('\n\n') if t.strip()]
+
+
+apply_late_fixes(walks, MOM_5DEC)
+
 # Hyphens the book prints at a line end that belong to the word (1890-1968, well-known,
 # mauka-Koko Head). The PDF text drops them; scripts/extract/line_hyphens.py lists them.
 _LH = json.load(open(f'{ROOT}/scripts/extract/line_hyphens.json'))['keep'] if os.path.exists(f'{ROOT}/scripts/extract/line_hyphens.json') else {}
@@ -1137,14 +1171,16 @@ def _spot_on_line(stops, routes, i):
             best = (d, (round(a[0] + t * (b[0] - a[0]), 6), round(a[1] + t * (b[1] - a[1]), 6)))
     return best if best and best[0] > 10 else None
 # Photos Veneeta moved to another stop.
-PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)")}
+PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)"),
+               'p1-44-89.jpg': ('II-04', 'II-01', "Veneeta by email, 4 Dec 2026 ('Walk II'): 'The photo of the hula dancer at stop 4 should be moved to the beginning of the walk' (stop 1 describes the statue)"),
+               'p1-45-90.jpg': ('II-07', 'II-06', "Veneeta by email, 4 Dec 2026 ('Walk II'): 'Photo at stop 7 should be moved to beginning of 6' (its caption is about the Līpe‘epe‘e street name)")}
 _by = {st['id']: st for w in walks for st in w['stops']}
 for _f, (_a, _b, _why) in PHOTO_MOVES.items():
     _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
     if not _ph:
         raise SystemExit(f'PHOTO_MOVES: {_f} not found at {_a}')
     _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
-    _by[_b].setdefault('photos', []).extend(_ph)
+    _by[_b]['photos'] = _ph + _by[_b].get('photos', [])  # at the beginning of the stop, as she asks
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

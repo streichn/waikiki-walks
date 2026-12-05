@@ -94,3 +94,6 @@
 - 'Walk I' (18:58Z): stop 7 "Change 'private' to 'independent'"; stop 10 "Add the word 'area'"; stop 14 the library's new name and her Pōhaku burial stone sentence; stop 23 "2nd paragraph here" (Kāne, Kapōlei); stop 27 "Drainable" to "Drainage". Status: fixed in improve/2026-12-04-1428, waiting for Nick.
 - 'IX' (19:22Z): stop 17 "nā 'io (space between the 2 words)". Status: fixed by the live session (a8907ed).
 - 'Go' (19:16Z): red Go on IX-b, IX-c ("the 100th/442nd regiment") and Q-4. Status: fixed by the live session (a8907ed).
+
+## 2026-12-05 · Scheduled run: her Walk II notes of 4 Dec
+- 'Walk II' (4 Dec 22:44Z): "The photo of the hula dancer at stop 4 should be moved to the beginning of the walk"; stop 1 "replace: On the makai side of Ala Moana Boulevard ..." with her paragraph; "Photo at stop 7 should be moved to beginning of 6"; "Delete from 9 and place at the end of 10" (Green Flash before the Jules Verne quote, "I hope you find eternal happiness!" after it); "From 10 to 11, after the paragraph about the lagoon: From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi ...". Status: fixed in improve/2026-12-05-1413, waiting for Nick. Open: if "the beginning of the walk" meant the walk page rather than stop 1, the hula photo moves again.

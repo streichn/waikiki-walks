@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 (scheduled run)
+
+- Veneeta's Walk II notes (4 Dec): stop 1 ends with her new paragraph about the hotels across Ala Moana Boulevard (Hilton Hawaiian Village, the ‘Ilikai Hotel, Prince Waikīkī Hotel); the hula dancer statue photo moves from stop 4 to stop 1; the Līpe‘epe‘e photo moves from stop 7 to the start of stop 6; the Green Flash paragraph and "I hope you find eternal happiness!" move from stop 9 to stop 10, around the Jules Verne quote; the view of Lē‘ahi from the Duke Kahanamoku Lagoon moves to stop 11, after the lagoon paragraph.
+- Build: text fixes can now run after the plaque boxes are lifted out (apply_late_fixes), and a moved photo goes first at its new stop.
+- Review list: Walk XII re-check, nothing new.
+
 ## 2026-12-05, night (over-the-air update to TestFlight build 25)
 
 - Home: no "Walk in progress" card while a walk is active; the green walk bar above the tabs is the one place for it (Nick saw two).
