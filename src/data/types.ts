@@ -22,6 +22,7 @@ export type Stop = {
   geo: GeoConfidence;
   radius?: number; // arrival radius override in meters
   side?: boolean; // a whole stop that is a purple-line side trip, off the main route
+  line?: { lat: number; lng: number }; // where the walker passes it on her dotted line, when that is more than 10 m from the pin; arrival counts either
   look?: boolean; // her map prints the number off her line: you look at it from the line, so no arrival alert; tap Next
   page: string; // source page in the PDF, for review
 };

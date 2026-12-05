@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getWalk, walkNo } from '../data';
 import { confirmEndWalk } from '../lib/endWalk';
-import { stop as stopReading, useNarration } from '../lib/narration';
+import { stop as stopReading, togglePause, useNarration } from '../lib/narration';
 import { useProgress } from '../store';
 import { useTheme } from '../theme';
 import { T, tap } from './ui';
@@ -17,6 +17,7 @@ export function ActiveWalkBar({ bottom }: { bottom: number }) {
   const id = useProgress((s) => s.activeWalkId);
   const prog = useProgress((s) => (id ? s.progress[id] : undefined));
   const speaking = useNarration((s) => s.speakingStopId);
+  const paused = useNarration((s) => s.paused);
   const walk = id ? getWalk(id) : undefined;
   if (!walk || !prog) return null;
   const stop = walk.stops[prog.current];
@@ -41,10 +42,16 @@ export function ActiveWalkBar({ bottom }: { bottom: number }) {
           Walk {walkNo(walk.id)} · {walk.title} · {prog.visited.length}/{walk.stops.length} visited
         </T>
       </View>
+      {/* While a stop is read: pause or go on, and stop, like a music player (Nick, 5 Dec 2026). No Next here: a stop is opened on the walk screen. */}
       {speaking ? (
-        <Pressable accessibilityLabel="Stop reading" hitSlop={10} onPress={() => { tap(); stopReading(); }}>
-          <Ionicons name="stop-circle" size={32} color={t.primaryText} />
-        </Pressable>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={paused ? 'Go on reading' : 'Pause reading'} hitSlop={8} onPress={() => { tap(); togglePause(); }}>
+            <Ionicons name={paused ? 'play-circle' : 'pause-circle'} size={34} color={t.primaryText} />
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Stop reading" hitSlop={8} onPress={() => { tap(); stopReading(); }}>
+            <Ionicons name="stop-circle-outline" size={30} color={t.primaryText} />
+          </Pressable>
+        </View>
       ) : (
         <Ionicons name="chevron-up" size={22} color={t.primaryText} />
       )}

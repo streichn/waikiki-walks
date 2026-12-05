@@ -8,17 +8,21 @@ import { Hibiscus } from '../../components/Flora';
 import { Button, Card, T } from '../../components/ui';
 import { walks } from '../../data';
 import { signOut, updateDisplayName } from '../../lib/auth';
-import { formatPassEnd } from '../../lib/purchases';
 import { LENS_LIVE, TRIAL } from '../../config';
 import { useAccount, useProgress } from '../../store';
+import { useIsPro } from '../../lib/access';
 import { useTheme } from '../../theme';
 
 export default function Profile() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const profile = useAccount((s) => s.profile);
-  const isPro = useAccount((s) => s.isPro);
-  const passExpiry = useAccount((s) => s.passExpiry);
+  const isPro = useIsPro();
+  const passExpiry = useAccount((s) => s.passExpiry ?? 0);
+  const passKind = useAccount((s) => s.passKind);
+  const walkUntil = useAccount((s) => s.walkUntil ?? {});
+  const openWalks = Object.keys(walkUntil).filter((w) => walkUntil[w] > Date.now());
+  const endDate = (ms: number) => new Date(ms).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
   const progress = useProgress((s) => s.progress);
   const finished = Object.values(progress).filter((p) => p.finishedAt).length;
   const visited = Object.values(progress).reduce((a, p) => a + p.visited.length, 0);
@@ -65,32 +69,32 @@ export default function Profile() {
       {!signedIn ? <Button label="Sign in or create account" icon="log-in" onPress={() => router.push('/auth')} /> : null}
 
       <Card style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-        <Stat n={finished} label="Walks finished" />
-        <Stat n={visited} label="Stops visited" />
-        <Stat n={Math.round((visited / Math.max(1, totalStops)) * 100)} label="% of the book" />
+        <Stat n={`${finished}`} label="walks finished" />
+        <Stat n={`${visited}`} label="stops visited" />
+        <Stat n={`${Math.round((visited / Math.max(1, totalStops)) * 100)}%`} label="of the book" />
       </Card>
 
       <Card style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Ionicons name={isPro ? 'ribbon' : 'lock-open'} size={20} color={isPro ? t.goldInk : t.primary} />
-          <T variant="h2">{isPro ? 'All twelve walks unlocked' : 'Free preview'}</T>
+          <T variant="h2">{isPro ? 'All twelve walks open' : openWalks.length ? `Walk ${openWalks.join(', ')} open` : 'Free preview'}</T>
         </View>
         <T variant="small">
           {isPro
-            ? passExpiry
-              ? `Your 7-day pass runs until ${formatPassEnd(passExpiry)}. It never renews. Mahalo for supporting the book.`
-              : 'All twelve walks are yours for good. Mahalo for supporting the book.'
-            : `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, is free. Unlock every walk and every stop with a one-time purchase.`}
+            ? `Every walk is open until ${endDate(passExpiry)}. Mahalo for supporting the book.`
+            : openWalks.length
+              ? openWalks.map((w) => `Walk ${w} is open until ${endDate(walkUntil[w])}.`).join(' ')
+              : `Walk ${TRIAL.walkId}, stops 1 to ${TRIAL.freeStops}, is free. Open a walk for a week, or every walk for a week, a month or a year. One charge, nothing renews.`}
         </T>
-        {/* Nothing here renews, so there is no subscription to manage. Pass holders can extend or keep the walks for good. */}
-        {isPro && !passExpiry ? null : (
-          <Button kind="accent" icon="sparkles" label={passExpiry ? 'Add days or keep forever' : 'Unlock all walks'} onPress={() => router.push('/paywall')} />
-        )}
+        {/* Passes are bought once and end on their date; nothing renews. */}
+        {passKind === '1y' && isPro ? null : <Button kind="accent" icon="sparkles" label={isPro ? 'Add more time' : openWalks.length ? 'Add walks' : 'Unlock walks'} onPress={() => router.push('/paywall')} />}
       </Card>
 
       <Card style={{ paddingVertical: 4 }}>
         <Row icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />
         <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
+        <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
+        <Row icon="images-outline" label="Show the introduction" onPress={() => router.push('/welcome')} />
         <Row icon="book-outline" label="About the book" onPress={() => router.push('/about')} />
         <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} />
         <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL('mailto:?subject=Waik%C4%AB%C4%AB%20Walks%20feedback')} last={!signedIn} />
@@ -100,12 +104,13 @@ export default function Profile() {
   );
 }
 
-function Stat({ n, label }: { n: number; label: string }) {
+// Three equal columns; a label may take two lines rather than run into its neighbor (Nick, 5 Dec 2026).
+function Stat({ n, label }: { n: string; label: string }) {
   const t = useTheme();
   return (
-    <View style={{ alignItems: 'center' }}>
-      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }}>{n}</T>
-      <T variant="small">{label}</T>
+    <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 4 }}>
+      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }} numberOfLines={1}>{n}</T>
+      <T variant="small" style={{ textAlign: 'center' }} numberOfLines={2}>{label}</T>
     </View>
   );
 }
