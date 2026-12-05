@@ -77,4 +77,4 @@ export const DEFAULT_ARRIVAL_RADIUS_M = 35;
 export const UNLOCK_ALL = process.env.EXPO_PUBLIC_UNLOCK_ALL === '1';
 
 /** The welcome slides' version: bump it to show them once more to everyone who saw an older version. */
-export const INTRO_VERSION = 2;
+export const INTRO_VERSION = 3;

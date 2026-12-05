@@ -58,6 +58,10 @@ export default function Settings() {
         </View>
       </Section>
 
+      <Section title="Welcome">
+        <Toggle label="Show the welcome each time the app opens" hint="The same tick box is at the bottom of the welcome. Profile also has Show the introduction." value={s.welcomeAtLaunch ?? true} onChange={(v) => s.set({ welcomeAtLaunch: v })} />
+      </Section>
+
       <Section title="Walking">
         <Toggle label="Arrival alerts" hint="Tell me when I reach a stop" value={s.arrivalAlerts} onChange={(v) => s.set({ arrivalAlerts: v })} />
         {s.arrivalAlerts ? <AlertsStatus /> : null}

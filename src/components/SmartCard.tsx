@@ -18,7 +18,7 @@ type Card = { kind: 'continue' | 'resume' | 'nearby' | 'free' | 'next'; walk: Wa
 
 /**
  * The top card on the home screen changes with the walker's situation:
- * 1. a walk in progress → continue it
+ * 1. a walk in progress → nothing here (the walk bar above the tabs shows it)
  * 2. near a walk's start (only if location was already allowed; we never ask on launch) → nearest walk
  * 3. a walk started earlier and not finished → pick it up
  * 4. not purchased → the free Walk IV
@@ -45,12 +45,8 @@ export function SmartCard() {
   if (!card) return null;
 
   function pick(): Card | null {
-    const active = activeId ? getWalk(activeId) : undefined;
-    if (active) {
-      const p = progress[active.id];
-      const s = active.stops[p?.current ?? 0];
-      return { kind: 'continue', walk: active, label: 'Walk in progress', title: `Continue ${active.title}`, body: `Stop ${s?.n ?? 1} of ${active.stops.length}: ${s?.title ?? ''}`, icon: 'play-circle', href: `/walk/${active.id}/go` };
-    }
+    // A walk in progress already has the green bar above the tabs; one place for it, not two (Nick, 5 Dec 2026).
+    if (activeId && getWalk(activeId)) return null;
     if (here) {
       let best: { w: Walk; d: number } | null = null;
       for (const w of walks) {

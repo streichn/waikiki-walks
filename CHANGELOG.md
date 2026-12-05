@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-05, night (over-the-air update to TestFlight build 25)
+
+- Home: no "Walk in progress" card while a walk is active; the green walk bar above the tabs is the one place for it (Nick saw two).
+
+## 2026-12-05, later still (over-the-air update to TestFlight build 25)
+
+- Welcome: a tick box at the bottom, "Show this each time the app opens", on by default and the same switch as in Settings (Nick). Untick it and the welcome stops opening by itself.
+- Profile: the three numbers (walks finished, stops visited, % of the book) sit in equal columns and their labels wrap instead of running together.
+
+## 2026-12-05, later (over-the-air update to TestFlight build 25)
+
+- The walk bar above the tabs shows pause / go on and stop while a stop is read, like a music player (Nick). No Next there.
+- Welcome page "Make it yours" is now "Settings and help", in plainer words.
+
+## 2026-12-05 (over-the-air update to TestFlight build 25)
+
+- Welcome ends on "Choose your walk" (Nick): every walk with its cover, the free walk first, then the nearest starts first when location is already allowed (the welcome never asks). Tapping one opens that walk, where Get to the start is ready. Sign-in moves before it ("Not now" goes on to the list).
+- Settings, Welcome: "Show welcome when the app opens" (off by default) shows the pages once per launch. Profile keeps Show the introduction.
+- INTRO_VERSION 3, so testers see the new pages once.
+
 ## 2026-12-04 (scheduled run)
 
 - Veneeta's notes from her first walk with the app (3 Dec), Walk I: stop 3 "courses through" and her shorter direction to the Ala Wai Park canoe hale; stop 7 "independent school" (twice); stop 10 "This area is"; stop 14 the library's current name, Hawai‘i State Library for the Blind and Print Disabled, and her new paragraph on the Pōhaku burial stone; stop 23 her second paragraph on the name Kānekapōlei; stop 27 "Drainage Canal". The glossary picks up Kapōlei, ‘beloved Kapō’, from her paragraph.
