@@ -1390,14 +1390,21 @@
      },
      {
       "kind": "p",
-      "text": "On the makai side of Ala Moana Boulevard, you will go past the Hilton Hawaiian Village and the ‘Ilikai. The walk back from the Hobron Lane District will visit both hotels."
+      "text": "As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village."
      },
      {
       "kind": "direction",
       "text": "Do not cross the bridge over the canal; rather, walk on the Diamond Head side of the canal’s promenade. Take the ramp down to the canal."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-44-89.jpg",
+      "w": 1050,
+      "h": 630,
+      "caption": "Sculpture of female hula dancer - Kaha ka ‘Io me nā makani"
+     }
+    ],
     "lat": 21.284607,
     "lng": -157.835759,
     "geo": "book",
@@ -1511,14 +1518,7 @@
       "text": "Walk Diamond Head along Kalākaua Avenue, admiring the over 100-year-old stately Mahogany trees in the median, to ‘Ena Road."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-44-89.jpg",
-      "w": 1050,
-      "h": 630,
-      "caption": "Sculpture of female hula dancer - Kaha ka ‘Io me nā makani"
-     }
-    ],
+    "photos": [],
     "lat": 21.28944,
     "lng": -157.834065,
     "geo": "book",
@@ -1564,7 +1564,14 @@
       "text": "Tiny Līpe‘epe‘e Street is best known for its unusual name. Līpe‘epe‘e is a type of seaweed, limu (here contacted to lī), which was kapu (taboo) to students of the hula because the deities were believed to hide, pe‘e, the secrets of the hula from anyone who ate this seaweed."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-45-90.jpg",
+      "w": 351,
+      "h": 353,
+      "caption": "The hidden meaning of this street name is special to hula."
+     }
+    ],
     "lat": 21.287466,
     "lng": -157.837176,
     "geo": "book",
@@ -1602,14 +1609,7 @@
       "text": "Stay on Hobron lane, makai to the corner at Ala Moana Boulevard."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-45-90.jpg",
-      "w": 351,
-      "h": 353,
-      "caption": "The hidden meaning of this street name is special to hula."
-     }
-    ],
+    "photos": [],
     "lat": 21.287104,
     "lng": -157.836897,
     "geo": "book",
@@ -1696,14 +1696,6 @@
       "kind": "p",
       "text": "The Chinn Ho tree was rededicated in 1994 in celebration of the 30th anniversary of the‘Ilikai.”",
       "box": true
-     },
-     {
-      "kind": "p",
-      "text": "Be sure to enjoy the overlook at the Ala Wai Harbor, especially late afternoon when the sun drops into the ocean leaving behind the legendary Green Flash: a momentary burst of bright green light, the result of the after-effect of the image of the sun."
-     },
-     {
-      "kind": "p",
-      "text": "I hope you find eternal happiness!"
      }
     ],
     "photos": [],
@@ -1743,6 +1735,10 @@
      },
      {
       "kind": "p",
+      "text": "Be sure to enjoy the overlook at the Ala Wai Harbor, especially late afternoon when the sun drops into the ocean leaving behind the legendary Green Flash: a momentary burst of bright green light, the result of the after-effect of the image of the sun."
+     },
+     {
+      "kind": "p",
       "text": "Jules Verne, of science fiction fame, described the green flash:"
      },
      {
@@ -1750,8 +1746,8 @@
       "text": "“It will be a green ray of such a fabulous beauty that no painter could produce it upon his palate, a green that nature with all her varied vegetation and all her colored waters, no matter how limpid, has ever equaled. If there is a color called green in paradise, it is perhaps this green, which is without doubt, the true green of hope. Legend declares that happiness will be the portion of those who behold this spectacle. Those who do not know what happiness is should search after the green ray.”"
      },
      {
-      "kind": "caption",
-      "text": "From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi and the buildings at the ocean’s edge."
+      "kind": "p",
+      "text": "I hope you find eternal happiness!"
      }
     ],
     "photos": [
@@ -1784,6 +1780,10 @@
      {
       "kind": "p",
       "text": "As you walk down the ramp, you will see a lagoon near the Hilton Hawaiian Village. This 5-acre saltwater lagoon is named in honor and memory of Hawai‘i’s favorite sportsman, Duke Paoa Kahanamoku, affectionately known as “The Duke.” Anyone can swim in this lagoon, not just guests at the Hilton Hawaiian Village since the Hilton does not own it. All beaches are free and open to the public in Hawai‘i. The lagoon is not very deep with no waves – perfect for keiki (children)."
+     },
+     {
+      "kind": "caption",
+      "text": "From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi and the buildings at the ocean’s edge."
      },
      {
       "kind": "direction",

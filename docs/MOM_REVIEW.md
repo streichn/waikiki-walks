@@ -149,3 +149,6 @@ All done in the app (TEXT_FIXES via MOM_3DEC in scripts/build_data.py), sent by 
 - Missing spaces in the printed book, one red Go for all: V-01 "Ka‘iulani Avenue", VIII-03 "Golf Course", IX-17 "stream, Ala Naio" and "meanings: ‘left over taro,’ ‘a type of seaweed,’ false Sandalwood", IX-19 "Spring. These", IX-20 "HIROSHIMA TO HONOLULU" and "Japanese: “Peace".
 - IX-17, her email 'IX': the last Hawaiian word is "nā ‘io" (space between the two words), was "na‘io".
 - I-01, I-02 and I-12, her emails 'Walk I': the bulleted lists show one item per line (display only; the text is unchanged).
+
+## Her email 'Walk II', 4 Dec 2026
+All applied in scripts/build_data.py (MOM_4DEC, PHOTO_MOVES, BLOCK_MOVES); details in docs/BOOK_UPDATES.md. Not yet sent to phones (Nick, 5 Dec: wait for more of her feedback).

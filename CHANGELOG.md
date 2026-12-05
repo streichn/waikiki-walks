@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05, not yet sent to phones
+
+- Veneeta's Walk II email of 4 Dec: new last paragraph at stop 1, two photos moved (stop 4 to 1, stop 7 to 6), the Green Flash paragraph and "I hope you find eternal happiness!" moved from stop 9 to 10 around the Jules Verne quote, the lagoon caption moved from 10 to 11.
+- Map tab (Nick: make it very clear how to get to a walk): a "Choose a walk" row of cards along the bottom, free walk first, then nearest start first when location is allowed. Picking a walk (card or pin) zooms to it, draws her dotted line, marks the Start pin, and shows "Starts at ..." with the distance, "Go to this walk" and "Directions to the start".
+
 ## 2026-12-05, night (over-the-air update to TestFlight build 25)
 
 - Home: no "Walk in progress" card while a walk is active; the green walk bar above the tabs is the one place for it (Nick saw two).

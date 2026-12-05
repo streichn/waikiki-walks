@@ -143,6 +143,16 @@ MOM_3DEC = {
 for _k, _v in MOM_3DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta by email 'Walk II', 4 Dec 2026 (photo and paragraph moves are in PHOTO_MOVES and BLOCK_MOVES below).
+# Her "Hobraon" is set as "Hobron" and her straight quote in 'Ilikai as ‘Ilikai, as everywhere else in the book.
+MOM_4DEC = {
+    'II-01': [('On the makai side of Ala Moana Boulevard, you will go past the Hilton Hawaiian Village and the ‘Ilikai. The walk back from the Hobron Lane District will visit both hotels.',
+               'As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village.',
+               "Veneeta by email, 4 Dec 2026 ('Walk II'): 'At the end of stop 1, replace'")],
+}
+for _k, _v in MOM_4DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),
@@ -1111,14 +1121,33 @@ def _spot_on_line(stops, routes, i):
             best = (d, (round(a[0] + t * (b[0] - a[0]), 6), round(a[1] + t * (b[1] - a[1]), 6)))
     return best if best and best[0] > 10 else None
 # Photos Veneeta moved to another stop.
-PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)")}
+PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)"),
+               # Veneeta by email 'Walk II', 4 Dec 2026. A fourth item, True, puts the photo first at its new stop.
+               'p1-44-89.jpg': ('II-04', 'II-01', "Veneeta, 4 Dec 2026: 'The photo of the hula dancer at stop 4 should be moved to the beginning of the walk' (the statue is at stop 1)", True),
+               'p1-45-90.jpg': ('II-07', 'II-06', "Veneeta, 4 Dec 2026: 'Photo at stop 7 should be moved to beginning of 6'", True)}
 _by = {st['id']: st for w in walks for st in w['stops']}
-for _f, (_a, _b, _why) in PHOTO_MOVES.items():
+for _f, _mv in PHOTO_MOVES.items():
+    _a, _b, _why = _mv[:3]
     _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
     if not _ph:
         raise SystemExit(f'PHOTO_MOVES: {_f} not found at {_a}')
     _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
-    _by[_b].setdefault('photos', []).extend(_ph)
+    _by[_b]['photos'] = _ph + _by[_b].get('photos', []) if len(_mv) > 3 and _mv[3] else _by[_b].get('photos', []) + _ph
+# Paragraphs Veneeta moved to another stop: (from, start of the paragraph, to, 'before'/'after', start of the anchor paragraph).
+BLOCK_MOVES = [
+    ('II-09', 'Be sure to enjoy the overlook at the Ala Wai Harbor', 'II-10', 'before', 'Jules Verne, of science fiction fame', "Veneeta, 4 Dec 2026: 'Delete from 9 and place at the end of 10 ... before the Jules Verne quote'"),
+    ('II-09', 'I hope you find eternal happiness!', 'II-10', 'after', '“It will be a green ray', "Veneeta, 4 Dec 2026: 'This should go after the Jules Verne quote'"),
+    ('II-10', 'From the Duke Kahanamoku Lagoon there is a view', 'II-11', 'after', 'As you walk down the ramp, you will see a lagoon', "Veneeta, 4 Dec 2026: 'From 10 to 11, after the paragraph about the lagoon'"),
+]
+for _a, _start, _b, _where, _anchor, _why in BLOCK_MOVES:
+    _blk = [b for b in _by[_a]['blocks'] if b.get('text', '').startswith(_start)]
+    if len(_blk) != 1:
+        raise SystemExit(f'BLOCK_MOVES: {_start!r} found {len(_blk)} times at {_a}')
+    _by[_a]['blocks'].remove(_blk[0])
+    _k = [i for i, b in enumerate(_by[_b]['blocks']) if b.get('text', '').startswith(_anchor)]
+    if len(_k) != 1:
+        raise SystemExit(f'BLOCK_MOVES: anchor {_anchor!r} found {len(_k)} times at {_b}')
+    _by[_b]['blocks'].insert(_k[0] + (1 if _where == 'after' else 0), _blk[0])
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

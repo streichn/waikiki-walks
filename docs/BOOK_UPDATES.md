@@ -112,3 +112,9 @@ Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood
 - Walk IX stop 23: "100th/422 regiment" corrected to "100th/442nd regiment".
 - Walk IX stop 17: "na‘io" set as "nā ‘io".
 - Missing spaces in the printed book: Walk V stop 1 "Ka‘iulani Avenue", Walk VIII stop 3 "Golf Course", Walk IX stops 17, 19 and 20.
+
+## Changes Veneeta asked for on 4 Dec 2026 (email 'Walk II')
+- Walk II stop 1: the last paragraph is replaced by hers on the hotels across Ala Moana Boulevard (Hilton Hawaiian Village, the ‘Ilikai Hotel, Prince Waikīkī Hotel, former site of Kaiser Hospital). Her "Hobraon" is set as "Hobron" and her 'Ilikai as ‘Ilikai.
+- Photos: the hula dancer sculpture moves from stop 4 to the start of stop 1; the Līpe‘epe‘e photo moves from stop 7 to the start of stop 6.
+- Stop 9's last two paragraphs move to stop 10: the overlook and Green Flash paragraph goes before the Jules Verne quote, and "I hope you find eternal happiness!" after it.
+- Stop 10's Duke Kahanamoku Lagoon caption moves to stop 11, after the lagoon paragraph.
