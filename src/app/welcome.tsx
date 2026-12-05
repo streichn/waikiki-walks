@@ -44,6 +44,7 @@ export default function Welcome() {
   const list = useRef<FlatList>(null);
   const set = useSettings((s) => s.set);
   const units = useSettings((s) => s.units);
+  const atLaunch = useSettings((s) => s.welcomeAtLaunch ?? true);
   session.welcomeShown = true;
   // Walk starts by distance, only if location is already allowed (the welcome never asks).
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
@@ -165,6 +166,18 @@ export default function Welcome() {
         }}
       />
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
+        {/* Nick, 5 Dec 2026: a tick box on the welcome itself, the same switch as in Settings. */}
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: atLaunch }}
+          accessibilityLabel="Show this each time the app opens"
+          onPress={() => set({ welcomeAtLaunch: !atLaunch })}
+          hitSlop={8}
+          style={styles.tick}
+        >
+          <Ionicons name={atLaunch ? 'checkbox' : 'square-outline'} size={22} color={atLaunch ? t.accent : t.textMuted} />
+          <T style={{ color: t.textMuted, fontSize: 15 }}>Show this each time the app opens</T>
+        </Pressable>
         <View style={styles.dots} accessible accessibilityLabel={`Page ${i + 1} of ${SLIDES.length}`}>
           {SLIDES.map((_, k) => (
             <View key={k} importantForAccessibility="no" style={[styles.dot, { backgroundColor: k === i ? t.accent : t.border, width: k === i ? 22 : 8 }]} />
@@ -190,6 +203,7 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, alignSelf: 'center' },
   dot: { height: 8, borderRadius: 4 },
   skip: { position: 'absolute', right: 16, zIndex: 2, borderWidth: 1, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center', borderRadius: 22 },
+  tick: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', minHeight: 44 },
   choice: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 10, minHeight: 64 },
   thumb: { width: 52, height: 52, borderRadius: 10 },
   free: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 14, padding: 12, marginTop: 6 },

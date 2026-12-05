@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05, later still (over-the-air update to TestFlight build 25)
+
+- Welcome: a tick box at the bottom, "Show this each time the app opens", on by default and the same switch as in Settings (Nick). Untick it and the welcome stops opening by itself.
+- Profile: the three numbers (walks finished, stops visited, % of the book) sit in equal columns and their labels wrap instead of running together.
+
 ## 2026-12-05, later (over-the-air update to TestFlight build 25)
 
 - The walk bar above the tabs shows pause / go on and stop while a stop is read, like a music player (Nick). No Next there.

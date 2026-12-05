@@ -69,9 +69,9 @@ export default function Profile() {
       {!signedIn ? <Button label="Sign in or create account" icon="log-in" onPress={() => router.push('/auth')} /> : null}
 
       <Card style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-        <Stat n={finished} label="Walks finished" />
-        <Stat n={visited} label="Stops visited" />
-        <Stat n={Math.round((visited / Math.max(1, totalStops)) * 100)} label="% of the book" />
+        <Stat n={`${finished}`} label="walks finished" />
+        <Stat n={`${visited}`} label="stops visited" />
+        <Stat n={`${Math.round((visited / Math.max(1, totalStops)) * 100)}%`} label="of the book" />
       </Card>
 
       <Card style={{ gap: 10 }}>
@@ -104,12 +104,13 @@ export default function Profile() {
   );
 }
 
-function Stat({ n, label }: { n: number; label: string }) {
+// Three equal columns; a label may take two lines rather than run into its neighbor (Nick, 5 Dec 2026).
+function Stat({ n, label }: { n: string; label: string }) {
   const t = useTheme();
   return (
-    <View style={{ alignItems: 'center' }}>
-      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }}>{n}</T>
-      <T variant="small">{label}</T>
+    <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 4 }}>
+      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }} numberOfLines={1}>{n}</T>
+      <T variant="small" style={{ textAlign: 'center' }} numberOfLines={2}>{label}</T>
     </View>
   );
 }

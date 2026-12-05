@@ -14,10 +14,10 @@ export default function TabLayout() {
   const onboarded = useSettings((s) => s.onboarded);
   const introVersion = useSettings((s) => s.introVersion ?? 0);
   // First launch, and once more whenever the welcome slides change (Nick, 4 Dec 2026: testers installed before they existed).
-  const showWelcome = useSettings((s) => s.showWelcome ?? false);
+  const welcomeAtLaunch = useSettings((s) => s.welcomeAtLaunch ?? true);
   if (!onboarded || introVersion < INTRO_VERSION) return <Redirect href="/welcome" />;
-  // Settings, "Show welcome when the app opens": once per launch.
-  if (showWelcome && !session.welcomeShown) return <Redirect href="/welcome" />;
+  // "Show each time the app opens" (on by default; untick it on the welcome or in Settings): once per launch.
+  if (welcomeAtLaunch && !session.welcomeShown) return <Redirect href="/welcome" />;
   const tabH = 58 + insets.bottom;
   return (
     <View style={{ flex: 1 }}>
