@@ -145,6 +145,9 @@ export default function ActiveWalk() {
 
   useEffect(() => {
     startWalk(walk.id, stopParam ? Number(stopParam) : undefined);
+    // Opened at a chosen stop: the map mounted on the previous one, so move to the chosen stop and its neighbours.
+    const toStop = stopParam ? Number(stopParam) : undefined;
+    const frameT = toStop !== undefined ? setTimeout(() => mapRef.current?.frameStop(toStop, null), 400) : undefined;
     live.current.unmounted = false;
     (async () => {
       const cur = await Location.getForegroundPermissionsAsync().catch(() => null);
@@ -158,6 +161,7 @@ export default function ActiveWalk() {
       if (now?.granted) beginTracking();
     });
     return () => {
+      if (frameT) clearTimeout(frameT);
       live.current.unmounted = true;
       live.current.started = false;
       live.current.watch?.remove();
@@ -174,10 +178,18 @@ export default function ActiveWalk() {
     else Linking.openSettings();
   };
 
-  // Follow mode, as in Apple Maps: keep the walker centered (and turn the map with them).
+  // Follow mode, as in Apple Maps: keep the walker centered (and turn the map with them) at the zoom they chose.
+  // Someone far from the walk (more than about a kilometre from the stop) still sees the stop and its neighbours until
+  // they come near or tap the locate button, so starting a walk always opens on her line (Nick, 6 Dec 2026).
+  const choseFollow = useRef(false);
+  const rezoom = useRef(false);
   useEffect(() => {
     if (!pos || follow === 'off') return;
-    mapRef.current?.follow(pos.lat, pos.lng, follow === 'heading' && heading !== null ? heading : undefined);
+    if (!choseFollow.current && stop && distanceM(pos, stop) > 1000) return;
+    const z = rezoom.current ? 17 : undefined;
+    rezoom.current = false;
+    mapRef.current?.follow(pos.lat, pos.lng, follow === 'heading' && heading !== null ? heading : undefined, z);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pos, heading, follow]);
 
   // Arrival detection in the foreground.
@@ -223,7 +235,7 @@ export default function ActiveWalk() {
     advanceBackground(walk, i).catch(() => undefined);
     // Show the chosen stop; following the walker resumes when they tap the locate button.
     setFollow('off');
-    mapRef.current?.focusStop(i);
+    mapRef.current?.frameStop(i, pos);
     textRef.current?.scrollTo({ y: 0, animated: false });
   };
 
@@ -264,7 +276,7 @@ export default function ActiveWalk() {
         {bookMap && bookOk ? (
           <BookMapPane walk={walk} current={current} visited={visited} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} me={pos} heading={heading} onSelect={(i) => go(i)} topInset={insets.top + 110} bottomInset={snaps[detent]} />
         ) : (
-        <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={snaps[detent]} mapType={layer} onUserPan={() => setFollow('off')} />
+        <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} startAt={current} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={snaps[detent]} mapType={layer} onUserPan={() => setFollow('off')} />
         )}
       </View>
       {/* Map style at the bottom left and zoom at the bottom right, so the top stays clear for the arrival banner */}
@@ -282,6 +294,8 @@ export default function ActiveWalk() {
             disabled={!pos}
             onPress={() => {
               const m = nextFollow(follow);
+              choseFollow.current = true;
+              if (m === 'follow') rezoom.current = true; // back to street level, e.g. after Show whole walk
               setFollow(m);
               if (m === 'off' && pos) mapRef.current?.recenter(pos.lat, pos.lng);
             }}

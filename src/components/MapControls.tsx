@@ -142,7 +142,21 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
   // opens zoomed so it fills the space between the header and the sheet.
   const pg = pages[page];
   const height = pg ? (width * pg.h) / pg.w : width / 0.7;
-  const fill = Math.min(4, Math.max(1, (screenH - topInset) / height)); // fills the full height under the header, even with the sheet lowered
+  const fillH = Math.min(4, Math.max(1, (screenH - topInset) / height)); // fills the full height under the header, even with the sheet lowered
+  // and zoomed in far enough that her printed numbers stand apart: the typical gap between one stop and the next on this
+  // page is at least a finger wide (Nick, 6 Dec 2026: on Walks IX and X the numbers bunched up).
+  const fill = useMemo(() => {
+    const gaps: number[] = [];
+    let prev: { x: number; y: number } | null = null;
+    for (const s of walk.stops) {
+      const L = bookLabel(walk.id, s.n, page);
+      if (L && prev) gaps.push(Math.hypot((L.x - prev.x) * width, (L.y - prev.y) * height));
+      if (L) prev = L;
+    }
+    gaps.sort((a, b) => a - b);
+    const typical = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
+    return Math.min(4, Math.max(fillH, typical > 0 ? 56 / typical : 1));
+  }, [walk, page, width, height, fillH]);
   const file = page === 0 ? walk.bookMap : pages[page]?.file;
   const dot = me ? bookXY(walk.id, me.lat, me.lng, page) : null;
   // Her maps are drawn mauka-up, not north-up: find which way north points on this page so the heading wedge is true.
@@ -194,6 +208,18 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
     if (follow) centerOnMe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dot?.x, dot?.y, follow]);
+  // On opening (and on another page), show the walker if they are on this page, otherwise the current stop's number.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (follow && dot) return centerOnMe();
+      const L = curN !== undefined ? bookLabel(walk.id, curN, page) : null;
+      if (!L) return;
+      const visible = screenH - topInset - bottomInset, z = view.current.zoom;
+      scroll.current?.scrollTo({ x: Math.max(0, L.x * width * z - width / 2), y: Math.max(0, L.y * height * z - visible / 2), animated: false });
+    }, 80);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [walk.id, page]);
   // When the stop changes (Next, Previous, a tap), show its printed number instead of the walker's dot.
   const firstStop = useRef(true);
   useEffect(() => {
