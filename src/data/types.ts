@@ -22,8 +22,10 @@ export type Stop = {
   geo: GeoConfidence;
   radius?: number; // arrival radius override in meters
   side?: boolean; // a whole stop that is a purple-line side trip, off the main route
+  line?: { lat: number; lng: number }; // where the walker passes it on her dotted line, when that is more than 10 m from the pin; arrival counts either
   look?: boolean; // her map prints the number off her line: you look at it from the line, so no arrival alert; tap Next
   page: string; // source page in the PDF, for review
+  nh?: string; // hash of the text the narrator reads; a recording plays only while its h matches (scripts/build_data.py)
 };
 
 /** One printed paragraph of a walk's information box. kind picks the row icon; heading is a label printed on its own line. */
