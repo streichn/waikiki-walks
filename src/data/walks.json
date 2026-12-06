@@ -2050,7 +2050,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The hotel is spread out over 72 acres of oceanfront splendor, including two hotel buildings, restaurants, gardens, pools, a post exchange, and a lū‘au setting. By the way, a more appropriate Hawaiian term for lū‘au is pā‘ina or ‘aha‘aina, ‘feast.’"
+      "text": "The hotel is spread out over 72 acres of oceanfront splendor, including two hotel buildings, restaurants, gardens, pools, a post exchange, and a lū‘au setting. By the way, a more appropriate Hawaiian term for lū‘au is pā‘ina."
      },
      {
       "kind": "p",
@@ -2063,10 +2063,6 @@
      {
       "kind": "p",
       "text": "If the pathway between the two Hale Koa buildings is open, walk around enjoying the excellent landscaping, and then come back to the beach to walk to the Army Museum."
-     },
-     {
-      "kind": "direction",
-      "text": "To reach the U.S. Army Museum, walk diagonally just past the Hale Koa grounds, across the park toward Kālia Road. The museum building, former Battery Randolph, will be on the makai side of the pathway."
      }
     ],
     "photos": [],
@@ -2199,7 +2195,14 @@
       "text": "Walk ‘Ewa on Kālia Road to the intersection at the Hale Koa Hotel at Maluhia Road. Kuroda Field is located on the mauka side of Kālia Road. The two 12 to13 acre loko of kalo and fish and, later, of rice and ducks would have been located mauka of the road."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-56-102.jpg",
+      "w": 497,
+      "h": 673,
+      "caption": "Nā Lehua Helele‘i – The Kū images honor fallen Hawaiian warriors."
+     }
+    ],
     "lat": 21.278894,
     "lng": -157.833887,
     "geo": "book",
@@ -2250,14 +2253,7 @@
       "text": "Continue mauka along Maluhia Road."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-56-102.jpg",
-      "w": 497,
-      "h": 673,
-      "caption": "Nā Lehua Helele‘i – The Kū images honor fallen Hawaiian warriors."
-     }
-    ],
+    "photos": [],
     "lat": 21.282502,
     "lng": -157.833809,
     "geo": "book",
@@ -2280,6 +2276,10 @@
      {
       "kind": "p",
       "text": "Ft. DeRussy Chapel, 1775, and Pro Deo et Patria (Latin: ‘For God and Country’)"
+     },
+     {
+      "kind": "direction",
+      "text": "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies."
      }
     ],
     "photos": [],
@@ -9713,7 +9713,7 @@
     "text": "(808) 988-0456 or go to Eventbrite"
    }
   ],
-  "cover": "p3-29-311.jpg",
+  "cover": "p3-7-267.jpg",
   "bookMap": "map-X-c1.jpg",
   "color": "#D1495B",
   "stops": [
@@ -9728,6 +9728,12 @@
      }
     ],
     "photos": [
+     {
+      "file": "p3-7-267.jpg",
+      "w": 574,
+      "h": 432,
+      "caption": "Mānoa Valley in 1924, including Kūali‘i, the Cooke house. (Hawai‘i State Archives)"
+     },
      {
       "file": "p3-1-257.jpg",
       "w": 882,
@@ -9812,14 +9818,7 @@
       "text": "According to the most authoritative book on Mō‘ili‘ili, Mō‘ili‘ili-The Life of a Community, this area was first known as Waikīkī Waena or Middle Waikīkī since it was in the middle of the ahupua‘a of Waikīkī. Mō‘ili‘ili is riddled with underground caverns, none accessible today, but filled with stories of cave-ins and sink holes as recently as 1989! There were, and probably still are, blind fish there. A pond, once fed by fresh water springs, can be found at the Willows (formerly) Restaurant on Hausten Street. (Mō‘ili‘ili Walk IX)"
      }
     ],
-    "photos": [
-     {
-      "file": "p3-7-267.jpg",
-      "w": 574,
-      "h": 432,
-      "caption": "Mānoa Valley in 1924, including Kūali‘i, the Cooke house. (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.289405,
     "lng": -157.832111,
     "geo": "book",
@@ -9846,7 +9845,14 @@
       "aside": true
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-8-269.jpg",
+      "w": 433,
+      "h": 294,
+      "caption": "Treat yourself to the ‘water of life!’"
+     }
+    ],
     "lat": 21.292407,
     "lng": -157.828882,
     "geo": "book",
@@ -9881,15 +9887,10 @@
     ],
     "photos": [
      {
-      "file": "p3-8-269.jpg",
-      "w": 433,
-      "h": 294,
-      "caption": "Treat yourself to the ‘water of life!’"
-     },
-     {
-      "file": "p3-9-270.jpg",
-      "w": 383,
-      "h": 274
+      "file": "p3-9-272.jpg",
+      "w": 1050,
+      "h": 631,
+      "caption": "This sign is a landmark."
      }
     ],
     "lat": 21.293983,
@@ -9948,12 +9949,6 @@
       "w": 383,
       "h": 274,
       "caption": "Hawaiian Rent-All never has a dull sign!"
-     },
-     {
-      "file": "p3-9-272.jpg",
-      "w": 1050,
-      "h": 631,
-      "caption": "This sign is a landmark."
      }
     ],
     "lat": 21.296986,
@@ -9970,8 +9965,7 @@
    {
     "id": "X-07",
     "n": 7,
-    "title": "Dole Street",
-    "subtitle": "Metcalf Street",
+    "title": "Dole Street / Metcalf Street",
     "blocks": [
      {
       "kind": "tagline",
@@ -10045,8 +10039,8 @@
     "page": "p3-11",
     "radius": 63,
     "line": {
-     "lat": 21.299364,
-     "lng": -157.827174
+     "lat": 21.299333,
+     "lng": -157.827127
     }
    },
    {
@@ -10064,25 +10058,20 @@
      }
     ],
     "photos": [],
-    "lat": 21.298784,
-    "lng": -157.826485,
+    "lat": 21.299026,
+    "lng": -157.826729,
     "geo": "book",
     "page": "p3-11",
-    "radius": 64,
-    "look": true,
-    "line": {
-     "lat": 21.299364,
-     "lng": -157.827174
-    }
+    "radius": 60
    },
    {
     "id": "X-10",
     "n": 10,
-    "title": "Clement Street (mauka on Wilder",
+    "title": "Clement Street",
     "blocks": [
      {
       "kind": "p",
-      "text": "Avenue) was named for Father Clement Evrand, who founded Sacred Heart Catholic Church, which was first located here. Father Clement said mass for the people of Marquesville, the local Portuguese population."
+      "text": "Clement Street (mauka on Wilder Avenue) was named for Father Clement Evrand, who founded Sacred Heart Catholic Church, which was first located here. Father Clement said mass for the people of Marquesville, the local Portuguese population."
      }
     ],
     "photos": [],
@@ -10108,16 +10097,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.299589,
-    "lng": -157.828232,
+    "lat": 21.299889,
+    "lng": -157.828065,
     "geo": "book",
     "page": "p3-11",
-    "radius": 66,
-    "look": true,
-    "line": {
-     "lat": 21.299903,
-     "lng": -157.827996
-    }
+    "radius": 60
    },
    {
     "id": "X-12",
@@ -10145,8 +10129,8 @@
     "radius": 64,
     "look": true,
     "line": {
-     "lat": 21.299974,
-     "lng": -157.828103
+     "lat": 21.299994,
+     "lng": -157.828132
     }
    },
    {
@@ -10160,16 +10144,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.299873,
-    "lng": -157.829408,
+    "lat": 21.300521,
+    "lng": -157.82901,
     "geo": "book",
     "page": "p3-12",
-    "radius": 90,
-    "look": true,
-    "line": {
-     "lat": 21.300519,
-     "lng": -157.828916
-    }
+    "radius": 60
    },
    {
     "id": "X-14",
@@ -10190,16 +10169,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.300843,
-    "lng": -157.830242,
+    "lat": 21.301233,
+    "lng": -157.830056,
     "geo": "book",
     "page": "p3-11",
-    "radius": 71,
-    "look": true,
-    "line": {
-     "lat": 21.301221,
-     "lng": -157.829949
-    }
+    "radius": 60
    },
    {
     "id": "X-15",
@@ -10220,16 +10194,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.301307,
-    "lng": -157.830985,
+    "lat": 21.30172,
+    "lng": -157.830771,
     "geo": "book",
     "page": "p3-12",
-    "radius": 73,
-    "look": true,
-    "line": {
-     "lat": 21.301713,
-     "lng": -157.830671
-    }
+    "radius": 60
    },
    {
     "id": "X-16",
@@ -10242,38 +10211,28 @@
      }
     ],
     "photos": [],
-    "lat": 21.301725,
-    "lng": -157.831598,
+    "lat": 21.30211,
+    "lng": -157.83136,
     "geo": "book",
     "page": "p3-12",
-    "radius": 71,
-    "look": true,
-    "line": {
-     "lat": 21.302127,
-     "lng": -157.831296
-    }
+    "radius": 60
    },
    {
     "id": "X-17",
     "n": 17,
-    "title": "Spreckels Street was named for Claus",
+    "title": "Spreckels Street",
     "blocks": [
      {
       "kind": "p",
-      "text": "Spreckels, a controversial sugar magnate and supporter of the monarchy, who lived nearby."
+      "text": "Spreckels Street was named for Claus Spreckels, a controversial sugar magnate and supporter of the monarchy, who lived nearby."
      }
     ],
     "photos": [],
-    "lat": 21.302054,
-    "lng": -157.832184,
+    "lat": 21.302447,
+    "lng": -157.83189,
     "geo": "book",
     "page": "p3-12",
-    "radius": 75,
-    "look": true,
-    "line": {
-     "lat": 21.302491,
-     "lng": -157.831869
-    }
+    "radius": 60
    },
    {
     "id": "X-18",
@@ -10306,15 +10265,12 @@
       "caption": "This covered shelter serviced the 1.7 mile open-air trolley ride to the terminus in Mānoa Valley."
      }
     ],
-    "lat": 21.302642,
-    "lng": -157.833384,
+    "lat": 21.302877,
+    "lng": -157.83249,
     "geo": "book",
     "page": "p3-12",
-    "radius": 90,
-    "line": {
-     "lat": 21.30292,
-     "lng": -157.83268
-    }
+    "radius": 60,
+    "look": true
    },
    {
     "id": "X-19",
@@ -10372,8 +10328,8 @@
     "page": "p3-13",
     "radius": 46,
     "line": {
-     "lat": 21.30306,
-     "lng": -157.832513
+     "lat": 21.302916,
+     "lng": -157.832499
     }
    },
    {
@@ -10404,7 +10360,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Pauahi Hall, the next building, completed in 1896, is most noticeable along Punahou Street/Mānoa Road with its lava rock walls, topped with a dome, painted buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Pauahi streets, you will be able to see the red and gold topped dome of the once rival, Roosevelt High School. They are now in different leagues."
+      "text": "Pauahi Hall, the next building, completed in 1896, is most noticeable along Punahou Street/Mānoa Road with its lava rock walls, topped with a dome, painted the school colors of buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Poki streets, you will be able to see the red and gold topped dome of the once rival, Roosevelt High School. They are now in different leagues."
      },
      {
       "kind": "p",
@@ -10469,15 +10425,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.305354,
-    "lng": -157.830612,
+    "lat": 21.305001,
+    "lng": -157.8304,
     "geo": "book",
     "page": "p3-13",
-    "radius": 79,
-    "line": {
-     "lat": 21.305001,
-     "lng": -157.8304
-    }
+    "radius": 60
    },
    {
     "id": "X-24",
@@ -10514,15 +10466,12 @@
      }
     ],
     "photos": [],
-    "lat": 21.304653,
-    "lng": -157.829373,
+    "lat": 21.305106,
+    "lng": -157.829464,
     "geo": "book",
     "page": "p3-14",
-    "radius": 73,
-    "line": {
-     "lat": 21.305067,
-     "lng": -157.829459
-    }
+    "radius": 60,
+    "look": true
    },
    {
     "id": "X-25",
@@ -10587,16 +10536,12 @@
      }
     ],
     "photos": [],
-    "lat": 21.304712,
-    "lng": -157.823826,
+    "lat": 21.305901,
+    "lng": -157.822986,
     "geo": "book",
     "page": "p3-16",
-    "radius": 90,
-    "look": true,
-    "line": {
-     "lat": 21.305935,
-     "lng": -157.823047
-    }
+    "radius": 60,
+    "look": true
    },
    {
     "id": "X-27",
@@ -10651,15 +10596,12 @@
       "caption": "Formerly the home of the Atherton family, now the “president’s house” of the University of Hawai‘i, it is used mainly for academic gatherings."
      }
     ],
-    "lat": 21.303797,
-    "lng": -157.821277,
+    "lat": 21.304009,
+    "lng": -157.821668,
     "geo": "book",
     "page": "p3-16",
-    "radius": 77,
-    "line": {
-     "lat": 21.303994,
-     "lng": -157.821677
-    }
+    "radius": 60,
+    "look": true
    },
    {
     "id": "X-28",

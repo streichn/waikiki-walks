@@ -2,6 +2,10 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Veneeta's emails of 6 Dec, 'con't walk II' and 'Walk X Manoa'. Walk II: stop 15 loses "or ‘aha‘aina, ‘feast.’" and the direction to the Army Museum; the Kū images photo moves from stop 18 to 17; stop 19 ends "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies." Walk X: stops 9, 11, 13 to 17 and 23 are walk-to stops with pins on her line; 18, 24, 26, 27 are Look with pins on her line (pin_overrides.json, look_stops.json); the 1924 Mānoa Valley photo opens the walk and is its cover; Waiola store photo to stop 4, duplicate Rent-All photo removed from stop 5, Mō‘ili‘ili mural photo to stop 5; titles "Dole Street / Metcalf Street", "Clement Street", "Spreckels Street" with her opening sentences; her stop 21 paragraph. Only Walks II and X data changed.
+- Photo captions now show under each photo in a stop, not only full screen (Veneeta: "the photos need captions").
+- Not done: a photo in the middle of a stop's text (photos sit at the top); arrows where Walk X's line crosses itself (stops 32, 33 and 50).
+
 - Walk map zoom on iPhone. Following and "show this stop" set a camera `zoom`, which Apple Maps does not read (react-native-maps reads only center, pitch, altitude and heading there), so the map never zoomed in. Zoom is now set with a region, which means the same on Apple and Google maps.
 - Walk map, overview then street level (Nick, 6 Dec). Until the first arrival the map shows the whole walk, with the walker in view when within 2.5 km. "I'm here" or an automatic arrival brings it to street level following the walker, 300 to 700 m tall and sized so the stop ahead is on screen. It re-zooms once each time the stop ahead changes and otherwise keeps the walker's own pinch zoom. A walk already under way opens at street level.
 - Overview pins that would overlap join into one pin labeled with their numbers ("6, 7" or "12–14"); tapping it zooms in to them. Only neighbors in walking order join, never the current stop, and at walking zoom every stop has its own pin.

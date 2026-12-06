@@ -128,3 +128,6 @@ Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood
 - Photos: the duck ponds photo (stop 2) moves to the start of the walk, before the hula dancer.
 - Stops 6 and 7 switched: Hobron Lane and District is now stop 6 and Līpe‘epe‘e Street stop 7 (scripts/georef/renumber.json). Her printed map still shows the old numbers at those two places. The street sign photo stays with Līpe‘epe‘e Street.
 - Asked of her, 6 Dec: (a) after the switch, the two direction lines at the end of Hobron Lane ("Continue makai-Diamond Head along Hobron Lane ..." and "Stay on Hobron lane ...") come before Līpe‘epe‘e Street; should they move to the end of stop 7? (b) "Delete from the end of walk 9 and move to the end of walk 10 (after the Jules Verne quote)": on 4 Dec the overlook paragraph went before the quote and "I hope you find eternal happiness!" after it; left that way until she says.
+
+## Veneeta's emails of 6 Dec 2026: 'con't walk II' and 'Walk X Manoa'
+Applied as listed in CHANGELOG.md under 2026-12-05. For her OK: stop 21 now says "Dominis and Poki streets" as she wrote (the book has "Dominis and Pauahi streets"); "Photo 3" was taken as the photo at stop 3; the Walk II stop 16 captions already existed and are now shown under the photos (the book's longer villa caption and the State Archives credit kept).

@@ -164,6 +164,11 @@ MOM_4DEC = {
     'II-05': [('Turn ‘Ewa onto Hobron Lane, which is Lshaped, then makai', 'At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai',
                "Veneeta by email 'Walk II', 6 Dec 2026: 'At the end of stop 5, Replace ... With'")],
 }
+MOM_4DEC['II-15'] = [(' is pā‘ina or ‘aha‘aina, ‘feast.’', ' is pā‘ina.', "Veneeta by email 'con't walk II', 6 Dec 2026: 'Delete: or ‘aha‘aina, ‘feast.’'")]
+# Veneeta by email 'Walk X Manoa', 6 Dec 2026 (titles of stops 7, 10 and 17 are in scripts/extract/heading_fixes.json).
+MOM_4DEC['X-21'] = [('painted buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Pauahi streets,',
+                     'painted the school colors of buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Poki streets,',
+                     "Veneeta, 6 Dec 2026: 'Stop 21 Rewrite first paragraph as'")]
 for _k, _v in MOM_4DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
@@ -781,7 +786,7 @@ for k, w in enumerate(SRC['walks']):
         if land:
             cover = land[0]['file']
     # Hand-picked covers where the automatic pick was a sliver or a photo with its book caption printed on it.
-    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg'}.get(wid, cover)
+    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg', 'X': 'p3-7-267.jpg'}.get(wid, cover)  # X: Veneeta, 6 Dec 2026, the intro photo goes back toward the end and photo 3 opens the walk
     if cover:
         images_used.add(cover)  # a hand-picked cover may be a picture no stop uses; without this it never reached the app (Walk I, 1 Dec 2026)
     # Book map page rendered as an image for the "book map" view.
@@ -1147,6 +1152,11 @@ PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 202
                # Veneeta, 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk' (applied after the hula dancer so it comes first, as in her order).
                'p1-43-87.jpg': ('II-02', 'II-01', "Veneeta by email 'Walk II', 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk'", True),
                # From Hobron Lane to Līpe‘epe‘e Street. Since her 6 Dec switch (renumber.json) those are stops 6 and 7.
+               'p1-56-102.jpg': ('II-18', 'II-17', "Veneeta by email 'con't walk II', 6 Dec 2026: move the Kū images photo to stop 17 (she asked for the middle of the stop, before 'The 5 large carved'; photos sit at the top of a stop for now)"),
+               # Veneeta by email 'Walk X Manoa', 6 Dec 2026
+               'p3-7-267.jpg': ('X-03', 'X-01', "Veneeta, 6 Dec 2026: 'Photo 3 should be at the beginning of the walk' (taken as the photo at stop 3, Mānoa Valley in 1924)", True),
+               'p3-8-269.jpg': ('X-05', 'X-04', "Veneeta, 6 Dec 2026: 'move photo of Waiola store in 5 to 4'"),
+               'p3-9-272.jpg': ('X-06', 'X-05', "Veneeta, 6 Dec 2026: 'move Waikiki mural in stop 6 to stop 5' (the Mō‘ili‘ili mural sign)"),
                'p1-45-90.jpg': ('II-06', 'II-07', "Veneeta, 4 Dec 2026: 'Photo at stop 7 should be moved to beginning of 6'; 6 Dec: 'Move the street signs to the beginning of lipe’epe’e stop'", True)}
 _by = {st['id']: st for w in walks for st in w['stops']}
 for _f, _mv in PHOTO_MOVES.items():
@@ -1156,6 +1166,22 @@ for _f, _mv in PHOTO_MOVES.items():
         raise SystemExit(f'PHOTO_MOVES: {_f} not found at {_a}')
     _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
     _by[_b]['photos'] = _ph + _by[_b].get('photos', []) if len(_mv) > 3 and _mv[3] else _by[_b].get('photos', []) + _ph
+# Photos Veneeta removed, paragraphs she deleted, and lines she added at the end of a stop.
+PHOTO_DROPS = {'p3-9-270.jpg': ('X-05', "Veneeta, 6 Dec 2026: 'delete the Hawaiian rent all sign in stop 5' (the same photo stays at stop 6)")}
+for _f, (_a, _why) in PHOTO_DROPS.items():
+    _n = len(_by[_a]['photos'])
+    _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph['file'] != _f]
+    if len(_by[_a]['photos']) != _n - 1:
+        raise SystemExit(f'PHOTO_DROPS: {_f} not at {_a}')
+BLOCK_DROPS = [('II-15', 'To reach the U.S. Army Museum, walk diagonally', "Veneeta by email 'con't walk II', 6 Dec 2026: 'Delete'")]
+for _a, _start, _why in BLOCK_DROPS:
+    _blk = [b for b in _by[_a]['blocks'] if b.get('text', '').startswith(_start)]
+    if len(_blk) != 1:
+        raise SystemExit(f'BLOCK_DROPS: {_start!r} found {len(_blk)} times at {_a}')
+    _by[_a]['blocks'].remove(_blk[0])
+BLOCK_ADDS = [('II-19', 'direction', 'Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies.', "Veneeta by email 'con't walk II', 6 Dec 2026: 'At the end of stop 19, add'")]
+for _a, _kind, _text, _why in BLOCK_ADDS:
+    _by[_a]['blocks'].append({'kind': _kind, 'text': _text})
 # Paragraphs Veneeta moved to another stop: (from, start of the paragraph, to, 'before'/'after', start of the anchor paragraph).
 BLOCK_MOVES = [
     ('II-09', 'Be sure to enjoy the overlook at the Ala Wai Harbor', 'II-10', 'before', 'Jules Verne, of science fiction fame', "Veneeta, 4 Dec 2026: 'Delete from 9 and place at the end of 10 ... before the Jules Verne quote'"),

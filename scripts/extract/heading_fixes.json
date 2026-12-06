@@ -269,5 +269,19 @@
  },
  "XII-24": {
   "title": "Stan Sheriff Center/ Bankoh Arena"
+ },
+ "X-07": {
+  "title": "Dole Street / Metcalf Street",
+  "subtitle": null
+ },
+ "X-10": {
+  "title": "Clement Street",
+  "subtitle": null,
+  "first_prefix": "Clement Street (mauka on Wilder "
+ },
+ "X-17": {
+  "title": "Spreckels Street",
+  "subtitle": null,
+  "first_prefix": "Spreckels Street was named for Claus "
  }
 }
