@@ -121,3 +121,9 @@ Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood
 
 ## Walk I, Veneeta's email of 3 Dec 2026 (missed until 6 Dec)
 - Stop 3 (her "stop 2"): "courses though" corrected to "courses through", and the next paragraph shortened to her wording: "Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8."
+
+## Walk II, Veneeta's email of 6 Dec 2026
+- Stop 1: her new last paragraph replaces her 4 Dec one. Set with two small edits for her OK: "District will visit" as "District, the walk will visit", and her spaced hyphen as the book's en dash.
+- Stop 5: "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai ..."
+- Photos: the duck ponds photo (stop 2) moves to the start of the walk, before the hula dancer.
+- Waiting: switch the order of stops 6 and 7 (her line does pass Hobron Lane before Līpe‘epe‘e Street, but her printed map numbers them 6 and 7 the other way).

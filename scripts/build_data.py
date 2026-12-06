@@ -157,8 +157,12 @@ for _k, _v in MOM_3DEC_I.items():
 # Her "Hobraon" is set as "Hobron" and her straight quote in 'Ilikai as ‘Ilikai, as everywhere else in the book.
 MOM_4DEC = {
     'II-01': [('On the makai side of Ala Moana Boulevard, you will go past the Hilton Hawaiian Village and the ‘Ilikai. The walk back from the Hobron Lane District will visit both hotels.',
-               'As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village.',
-               "Veneeta by email, 4 Dec 2026 ('Walk II'): 'At the end of stop 1, replace'")],
+               # Her 6 Dec wording replaces her 4 Dec one. Her "District will visit" is set as "District, the walk will visit"
+               # and her spaced hyphen as the book's en dash; both flagged to Nick for her OK.
+               'Continue along the mauka side of Ala Moana Boulevard, passing the Hilton Hawaiian Village, the ‘Ilikai Hotel and the Prince Waikīkī Hotel – all on the makai side of the boulevard. After walking around the Hobron Lane District, the walk will visit 2 of these hotels.',
+               "Veneeta by email 'Walk II', 6 Dec 2026 (replacing her 4 Dec wording): 'At the end of stop 1, delete ... Replace with'")],
+    'II-05': [('Turn ‘Ewa onto Hobron Lane, which is Lshaped, then makai', 'At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai',
+               "Veneeta by email 'Walk II', 6 Dec 2026: 'At the end of stop 5, Replace ... With'")],
 }
 for _k, _v in MOM_4DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
@@ -1134,6 +1138,8 @@ def _spot_on_line(stops, routes, i):
 PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)"),
                # Veneeta by email 'Walk II', 4 Dec 2026. A fourth item, True, puts the photo first at its new stop.
                'p1-44-89.jpg': ('II-04', 'II-01', "Veneeta, 4 Dec 2026: 'The photo of the hula dancer at stop 4 should be moved to the beginning of the walk' (the statue is at stop 1)", True),
+               # Veneeta, 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk' (applied after the hula dancer so it comes first, as in her order).
+               'p1-43-87.jpg': ('II-02', 'II-01', "Veneeta by email 'Walk II', 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk'", True),
                'p1-45-90.jpg': ('II-07', 'II-06', "Veneeta, 4 Dec 2026: 'Photo at stop 7 should be moved to beginning of 6'", True)}
 _by = {st['id']: st for w in walks for st in w['stops']}
 for _f, _mv in PHOTO_MOVES.items():

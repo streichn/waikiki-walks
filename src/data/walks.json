@@ -1390,7 +1390,7 @@
      },
      {
       "kind": "p",
-      "text": "As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village."
+      "text": "Continue along the mauka side of Ala Moana Boulevard, passing the Hilton Hawaiian Village, the ‘Ilikai Hotel and the Prince Waikīkī Hotel – all on the makai side of the boulevard. After walking around the Hobron Lane District, the walk will visit 2 of these hotels."
      },
      {
       "kind": "direction",
@@ -1398,6 +1398,12 @@
      }
     ],
     "photos": [
+     {
+      "file": "p1-43-87.jpg",
+      "w": 595,
+      "h": 503,
+      "caption": "Duck ponds behind Waikīkī 1908 photo (Hawai‘i State Archives)"
+     },
      {
       "file": "p1-44-89.jpg",
       "w": 1050,
@@ -1433,14 +1439,7 @@
       "text": "Sculpture of male hula dancer - Kaha ka ‘Io me nā makani"
      }
     ],
-    "photos": [
-     {
-      "file": "p1-43-87.jpg",
-      "w": 595,
-      "h": 503,
-      "caption": "Duck ponds behind Waikīkī 1908 photo (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.287333,
     "lng": -157.839546,
     "geo": "book",
@@ -1545,7 +1544,7 @@
      },
      {
       "kind": "direction",
-      "text": "Turn ‘Ewa onto Hobron Lane, which is Lshaped, then makai and relax on the benches in the mini park on the corner of Hobron Lane and Līpe‘epe‘e Street."
+      "text": "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai and relax on the benches in the mini park on the corner of Hobron Lane and Līpe‘epe‘e Street."
      }
     ],
     "photos": [],

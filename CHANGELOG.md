@@ -2,6 +2,10 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Walk map on iPhone now zooms in when the walk starts. Following set `zoom`, which Apple Maps ignores, so the map stayed at the overview; the camera now sends `altitude` too. The ground view is 300 to 650 m tall, sized so the next stop is on screen, and is set again when a new stop becomes the one to walk to; between those the walker's own pinch zoom is kept. Tapping a stop or Recenter uses the same fix.
+- Overview pins that would overlap join into one pin labeled with their numbers ("6, 7" or "12–14"); tapping it zooms in to them. Only neighbors in walking order join, never the current stop, and at walking zoom every stop has its own pin.
+- Veneeta's Walk II email of 6 Dec: her new stop 1 paragraph (replaces her 4 Dec wording), stop 5 "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped", the duck ponds photo moved to the start of the walk before the hula dancer. Not yet done: switching stops 6 and 7.
+
 - Veneeta's second Walk I email of 3 Dec (found 6 Dec): stop 3 "though" to "through", and her shorter wording for the walk to the Ala Wai Park.
 
 - Sign-in now has an unticked box, "I agree to the Terms of Use and Privacy Policy", with both names as links (Nick). No account can be created until it is ticked; guests are not asked. Agreement is remembered by LEGAL_VERSION in src/legal.ts, so a changed version asks again.
