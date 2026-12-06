@@ -219,6 +219,7 @@ TAIL_CUTS = {'I-38': {'at': 'This walk covers part of a much larger district onc
                       '_why': 'Veneeta 19 Nov 2026: Kalia text at the end of Walk I belongs to Walk II (book p40)'}}
 # Look-at stops: her map prints the number off her dotted line; you look from the line, no arrival alert (scripts/georef/look_stops.json).
 LOOK = {w: set(v['stops']) for w, v in json.load(open(f'{ROOT}/scripts/georef/look_stops.json')).items() if not w.startswith('_')}
+RENUMBER = {w: v for w, v in json.load(open(f'{ROOT}/scripts/georef/renumber.json')).items() if not w.startswith('_')}
 STOP_FIXES = json.load(open(f'{ROOT}/scripts/extract/stop_fixes.json')) if os.path.exists(f'{ROOT}/scripts/extract/stop_fixes.json') else {}
 BOOK_PINS = json.load(open(f'{ROOT}/scripts/extract/book_pins.json')) if os.path.exists(f'{ROOT}/scripts/extract/book_pins.json') else {}
 OVERLAY = json.load(open(f'{ROOT}/scripts/extract/overlay.json')) if os.path.exists(f'{ROOT}/scripts/extract/overlay.json') else {}
@@ -609,6 +610,11 @@ for k, w in enumerate(SRC['walks']):
                 continue
             cur['blocks'].append(b)
         split.append(cur)
+    # App numbers where Veneeta changed the book's order (scripts/georef/renumber.json); the book's own map is renumbered the same way.
+    _rn = {int(k): v for k, v in RENUMBER.get(wid, {}).items() if k != 'why'}
+    for x in split:
+        if x['n'] in _rn:
+            x['n'] = _rn[x['n']]
     stops_src = sorted(split, key=lambda x: x['n'])
 
     # Stops whose headings the parser missed entirely (scripts/extract/stop_fixes.json, titles from the book's bold headings).
@@ -1140,7 +1146,8 @@ PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 202
                'p1-44-89.jpg': ('II-04', 'II-01', "Veneeta, 4 Dec 2026: 'The photo of the hula dancer at stop 4 should be moved to the beginning of the walk' (the statue is at stop 1)", True),
                # Veneeta, 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk' (applied after the hula dancer so it comes first, as in her order).
                'p1-43-87.jpg': ('II-02', 'II-01', "Veneeta by email 'Walk II', 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk'", True),
-               'p1-45-90.jpg': ('II-07', 'II-06', "Veneeta, 4 Dec 2026: 'Photo at stop 7 should be moved to beginning of 6'", True)}
+               # From Hobron Lane to Līpe‘epe‘e Street. Since her 6 Dec switch (renumber.json) those are stops 6 and 7.
+               'p1-45-90.jpg': ('II-06', 'II-07', "Veneeta, 4 Dec 2026: 'Photo at stop 7 should be moved to beginning of 6'; 6 Dec: 'Move the street signs to the beginning of lipe’epe’e stop'", True)}
 _by = {st['id']: st for w in walks for st in w['stops']}
 for _f, _mv in PHOTO_MOVES.items():
     _a, _b, _why = _mv[:3]

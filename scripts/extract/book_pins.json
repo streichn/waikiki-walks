@@ -404,7 +404,7 @@
    "page": "map-II-c.jpg",
    "route_offset_m": 5
   },
-  "6": {
+  "7": {
    "lat": 21.287466,
    "lng": -157.837176,
    "px": [
@@ -414,7 +414,7 @@
    "page": "map-II-c.jpg",
    "route_offset_m": 42
   },
-  "7": {
+  "6": {
    "lat": 21.287104,
    "lng": -157.836897,
    "px": [
@@ -2554,7 +2554,7 @@
    "lat": 21.3187517,
    "lng": -157.8071211,
    "route_offset_m": 30,
-   "place": "M\u0101noa Road at P\u0101waina Street, where the route to the falls and arboretum continues. Kept with the cartographer's map (19 Nov 2026): its top edge squeezes upper M\u0101noa, so the printed 42 sits about 250 m off M\u0101noa Road"
+   "place": "Mānoa Road at Pāwaina Street, where the route to the falls and arboretum continues. Kept with the cartographer's map (19 Nov 2026): its top edge squeezes upper Mānoa, so the printed 42 sits about 250 m off Mānoa Road"
   },
   "43": {
    "lat": 21.3333815,

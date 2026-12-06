@@ -52,7 +52,10 @@ export default function ActiveWalk() {
   // Leaving the walk screen pauses the voice; coming back, Resume carries on.
   useFocusEffect(useCallback(() => () => pauseSpeech(), []));
 
-  const [follow, setFollow] = useState<FollowMode>('follow');
+  // Before the first arrival the map shows the whole walk, so the start is easy to find; "I'm here" or an automatic
+  // arrival then brings it down to street level, following the walker (Nick, 6 Dec 2026). A walk already under way
+  // opens at street level.
+  const [follow, setFollow] = useState<FollowMode>(() => (useProgress.getState().progress[walk.id]?.visited?.length ? 'follow' : 'off'));
   const [layer] = useState<Layer>('standard'); // street map only; satellite dropped as redundant (Nick, 19 Nov 2026)
   const [bookMap, setBookMap] = useState(false);
   const [pos, setPos] = useState<{ lat: number; lng: number; acc: number } | null>(null);
@@ -215,8 +218,10 @@ export default function ActiveWalk() {
   // this only centers it when following starts.
   const hasPos = pos !== null;
   useEffect(() => {
-    if (!pos || follow === 'off') return;
-    mapRef.current?.follow(pos.lat, pos.lng);
+    if (!pos) return;
+    if (follow !== 'off') mapRef.current?.follow(pos.lat, pos.lng);
+    // Not arrived anywhere yet: the whole walk, with the walker in view when they are near enough to walk to it.
+    else if (!visited.length && !(bookMap && bookOk)) mapRef.current?.fitAll(pos);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [follow, hasPos]);
 
@@ -298,6 +303,12 @@ export default function ActiveWalk() {
     Animated.sequence([Animated.spring(banner, { toValue: 1, useNativeDriver: true }), Animated.delay(4200), Animated.timing(banner, { toValue: 0, duration: 300, useNativeDriver: true })]).start(() => setJustArrived(null));
     textRef.current?.scrollTo({ y: 0, animated: true });
     if (navModeOf(useSettings.getState()) === 'voice') playArrival(walk.stops[i]);
+    // Arriving brings the map down to street level: following the walker, or on the stop itself when there is no
+    // position yet ("I'm here" with weak GPS). While already following, WalkMap re-zooms for the stop ahead.
+    if (follow === 'off') {
+      if (pos) setFollow('follow');
+      else mapRef.current?.focusStop(i);
+    }
   };
 
   const go = (i: number) => {

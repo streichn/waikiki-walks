@@ -152,3 +152,6 @@ All done in the app (TEXT_FIXES via MOM_3DEC in scripts/build_data.py), sent by 
 
 ## Her email 'Walk II', 4 Dec 2026
 All applied in scripts/build_data.py (MOM_4DEC, PHOTO_MOVES, BLOCK_MOVES); details in docs/BOOK_UPDATES.md. Not yet sent to phones (Nick, 5 Dec: wait for more of her feedback).
+
+## Her email 'Walk II', 6 Dec 2026 ("MORE IN MY NEXT EMAIL")
+Applied: stop 1 paragraph, stop 5 wording, ducks photo first, stops 6 and 7 switched, street sign photo at Līpe‘epe‘e Street. Two questions sent to her the same day (see docs/BOOK_UPDATES.md). Not yet sent to phones.

@@ -126,4 +126,5 @@ Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood
 - Stop 1: her new last paragraph replaces her 4 Dec one. Set with two small edits for her OK: "District will visit" as "District, the walk will visit", and her spaced hyphen as the book's en dash.
 - Stop 5: "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai ..."
 - Photos: the duck ponds photo (stop 2) moves to the start of the walk, before the hula dancer.
-- Waiting: switch the order of stops 6 and 7 (her line does pass Hobron Lane before Līpe‘epe‘e Street, but her printed map numbers them 6 and 7 the other way).
+- Stops 6 and 7 switched: Hobron Lane and District is now stop 6 and Līpe‘epe‘e Street stop 7 (scripts/georef/renumber.json). Her printed map still shows the old numbers at those two places. The street sign photo stays with Līpe‘epe‘e Street.
+- Asked of her, 6 Dec: (a) after the switch, the two direction lines at the end of Hobron Lane ("Continue makai-Diamond Head along Hobron Lane ..." and "Stay on Hobron lane ...") come before Līpe‘epe‘e Street; should they move to the end of stop 7? (b) "Delete from the end of walk 9 and move to the end of walk 10 (after the Jules Verne quote)": on 4 Dec the overlook paragraph went before the quote and "I hope you find eternal happiness!" after it; left that way until she says.

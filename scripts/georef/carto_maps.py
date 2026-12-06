@@ -52,6 +52,7 @@ MAPS = [
     ('XII', 'W12.pdf', 'map-XII-c.jpg', True),
 ]
 LOOK = json.load(open(os.path.join(HERE, 'look_stops.json')))  # look-at stops, from Veneeta
+RENUMBER = {w: v for w, v in json.load(open(os.path.join(HERE, 'renumber.json'))).items() if not w.startswith('_')}
 ROUTE_COLORS = [(0.99, 0.77, 0.6), (0.86, 0.62, 0.78)]  # main walk path (dotted), alternate route (dotted)
 
 
@@ -158,6 +159,9 @@ def main():
         page, _, labels = read(pdf)
         SR = max(S, MIN_W / page.rect.width); k = SR / S  # render scale, and its ratio to the fitting scale
         _, nums, _ = read(pdf, SR)
+        # app numbers where they differ from the printed ones (renumber.json)
+        rn = {k: str(v) for k, v in RENUMBER.get(wid, {}).items() if k != 'why'}
+        nums = {rn.get(n, n): xy for n, xy in nums.items()}
         page.get_pixmap(matrix=pymupdf.Matrix(SR, SR)).save(os.path.join(ROOT, 'assets/book', fname), jpg_quality=85)
         cross = ransac_seed(crossing_seed(labels), tol_px=25 * S / (110 / 72))
         seed = [(p, m) for p, m, _ in cross]

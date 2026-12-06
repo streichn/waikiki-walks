@@ -10,6 +10,7 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Never run SQL against the live database or deploy functions; list what Nick must run in the pull request.
 
 ## Current state (21 Nov 2026, live session)
+- Stop numbers: where Veneeta changes the book's order, scripts/georef/renumber.json maps the printed number to the app number (Walk II: 6 and 7 switched, 6 Dec 2026). Run carto_maps.py, build.py, routes.py, then build_data.py; a full rerun also nudges other walks' pins by a few meters, so keep the other walks as committed unless that is wanted.
 - Maps: every walk uses the cartographer's vector maps (book/cartographer/, scripts/georef/carto_maps.py). Pins sit on his printed numbers, with author moves in pin_overrides.json. The route is her dotted line (yellow dots on both maps); the walked part fills in see-through blue, live along the current leg. Stop pins on the street map: blue, red for the current stop, purple for side trips.
 - Before unlocking: no book maps; the street map shows only the stops you can open (Walk IV stops 1 to 5, or a locked walk's first stop).
 - Reading: Read / Pause / Resume button above the stop text; Audio mode (read on arrival) beside Next stop.

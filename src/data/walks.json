@@ -1556,35 +1556,6 @@
    {
     "id": "II-06",
     "n": 6,
-    "title": "Līpe‘epe‘e Street",
-    "blocks": [
-     {
-      "kind": "p",
-      "text": "Tiny Līpe‘epe‘e Street is best known for its unusual name. Līpe‘epe‘e is a type of seaweed, limu (here contacted to lī), which was kapu (taboo) to students of the hula because the deities were believed to hide, pe‘e, the secrets of the hula from anyone who ate this seaweed."
-     }
-    ],
-    "photos": [
-     {
-      "file": "p1-45-90.jpg",
-      "w": 351,
-      "h": 353,
-      "caption": "The hidden meaning of this street name is special to hula."
-     }
-    ],
-    "lat": 21.287466,
-    "lng": -157.837176,
-    "geo": "book",
-    "page": "p1-45",
-    "radius": 72,
-    "look": true,
-    "line": {
-     "lat": 21.287142,
-     "lng": -157.836895
-    }
-   },
-   {
-    "id": "II-07",
-    "n": 7,
     "title": "Hobron Lane and District",
     "blocks": [
      {
@@ -1613,6 +1584,35 @@
     "lng": -157.836897,
     "geo": "book",
     "page": "p1-45"
+   },
+   {
+    "id": "II-07",
+    "n": 7,
+    "title": "Līpe‘epe‘e Street",
+    "blocks": [
+     {
+      "kind": "p",
+      "text": "Tiny Līpe‘epe‘e Street is best known for its unusual name. Līpe‘epe‘e is a type of seaweed, limu (here contacted to lī), which was kapu (taboo) to students of the hula because the deities were believed to hide, pe‘e, the secrets of the hula from anyone who ate this seaweed."
+     }
+    ],
+    "photos": [
+     {
+      "file": "p1-45-90.jpg",
+      "w": 351,
+      "h": 353,
+      "caption": "The hidden meaning of this street name is special to hula."
+     }
+    ],
+    "lat": 21.287466,
+    "lng": -157.837176,
+    "geo": "book",
+    "page": "p1-45",
+    "radius": 72,
+    "look": true,
+    "line": {
+     "lat": 21.28708,
+     "lng": -157.837003
+    }
    },
    {
     "id": "II-08",

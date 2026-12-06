@@ -19,10 +19,10 @@
   "stops": [
    3,
    4,
-   6,
+   7,
    17
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 4 Makiki Stream (far); 6 Līpe‘epe‘e Street (street); 17 Fort DeRussy and Battery Randolph (text:look for); Veneeta 29 Nov 2026 ('look/walk'): stop 3 Look, stop 14 Walk"
+  "why": "Numbers are app numbers (renumber.json): Līpe‘epe‘e Street, printed 6, is stop 7 since Veneeta's 6 Dec switch. Claude, 22 Nov 2026, for Veneeta to confirm: 4 Makiki Stream (far); 6 Līpe‘epe‘e Street (street); 17 Fort DeRussy and Battery Randolph (text:look for); Veneeta 29 Nov 2026 ('look/walk'): stop 3 Look, stop 14 Walk"
  },
  "IV": {
   "stops": [
