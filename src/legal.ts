@@ -50,7 +50,7 @@ export const CREDITS: { title: string; lines: string[] }[] = [
 ];
 
 /** Who publishes the app and where people write for their data (Privacy Policy, Terms, deletion). Nick to fill in. */
-export const PUBLISHER = '[publisher name]';
+export const PUBLISHER = 'Veneeta Acson';
 export const CONTACT_EMAIL = '[contact email]';
 /** Raise when either text changes in a way that matters: signed-in people are asked to agree again. */
 export const LEGAL_VERSION = 1;
