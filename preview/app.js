@@ -355,6 +355,16 @@ function blocksHtml(blocks, stopId) {
     const k = ps.findIndex((p) => n && (p.labels || {})[n]);
     return k >= 0 ? k : 0;
   }
+  // Zoom at which the typical gap between one stop's printed number and the next is a finger wide (56 px), for a page
+  // shown W px wide. Used as the least zoom her map opens at (Nick, 6 Dec 2026: on Walks IX and X the numbers bunched up).
+  function bookSpacingZoom(w, g, W) {
+    if (!g || !g.labels) return 1;
+    const gaps = []; let prev = null;
+    w.stops.forEach((s) => { const L = g.labels[String(s.n)]; if (L && prev) gaps.push(Math.hypot(L[0] - prev[0], L[1] - prev[1]) * W / g.w); if (L) prev = L; });
+    gaps.sort((a, b) => a - b);
+    const typ = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
+    return typ > 0 ? 56 / typ : 1;
+  }
   function bm(w) {
     const ps = bmPages(w); if (!ps.length) return null;
     S.bookPage = S.bookPage || {};
@@ -468,7 +478,7 @@ function blocksHtml(blocks, stopId) {
     // Open zoomed so her map fills the height between the header and the sheet (no empty band below it), until the walker zooms.
     if (!S.bookZoomUser && g) {
       const W = $app.clientWidth || 390, H = $app.clientHeight || 800, vis = H - 110;
-      S.bookZoom = Math.max(1, Math.min(5, vis / (W * g.h / g.w)));
+      S.bookZoom = Math.max(1, Math.min(5, Math.max(vis / (W * g.h / g.w), bookSpacingZoom(w, g, W))));
     }
     return `<div class="bookpane" id="bookpane"><div class="bookimg" style="width:${(S.bookZoom || 1.6) * 100}%"><div class="bookwrap">${img(g ? g.file : w.bookMap, '', 'Walk ' + wn(w.id) + ' map ' + (k + 1) + ' from the book')}${bookPins(w)}</div></div></div>${tabs}
       <button class="pinchk" data-act="pinchk" aria-pressed="${!!S.showPins}">${S.showPins ? 'Hide' : 'Check:'} app pins</button>
@@ -598,6 +608,19 @@ function blocksHtml(blocks, stopId) {
         const sDone = S.legProg[key] || 0;
         part.setLatLngs(sDone > 0 ? lineUpTo(xy, sDone).map(([x, y]) => [y / 110574, x / (111320 * k)]) : []);
       },
+      // Walking, show the stop you are heading to with the stop before and after it (and you, when near), street level
+      // (16) to close up (18), so the pins stand apart along her dotted line (Nick, 6 Dec 2026).
+      frame(i, who) {
+        const on = (j) => j >= 0 && j <= lim && w.stops[j] && onMap(w.stops[j]);
+        if (!on(i)) return api.fit();
+        let a = i - 1, b = i + 1;
+        while (a >= 0 && !on(a)) a--;
+        while (b <= lim && b < w.stops.length && !on(b)) b++;
+        const ll = [i, a, b].filter(on).map((j) => pts[j]);
+        if (who && dist(who, w.stops[i]) < 500) ll.push([who.lat, who.lng]);
+        map.fitBounds(L.latLngBounds(ll), { paddingTopLeft: [50, 90], paddingBottomRight: [50, (opts.bottom || 40) + 30], maxZoom: 18, animate: false });
+        if (map.getZoom() < 16) { const c = map.project(pts[i], 16).add([0, (opts.bottom || 0) / 2]); map.setView(map.unproject(c, 16), 16, { animate: false }); }
+      },
       fit() { if (!mapPts.length) { map.setView([21.2900, -157.8200], 14); return; } map.fitBounds(L.latLngBounds(mapPts), { paddingTopLeft: [40, 80], paddingBottomRight: [40, opts.bottom || 40] }); },
       focus(i) { if (!onMap(w.stops[i])) return; const c = map.project(pts[i], 17).add([0, (opts.bottom || 0) / 2]); map.setView(map.unproject(c, 17), 17, { animate: true }); }, // centered in the part above the sheet
       me(p, heading) {
@@ -606,7 +629,9 @@ function blocksHtml(blocks, stopId) {
         me.setLatLng([p.lat, p.lng]);
         const c = me.getElement() && me.getElement().querySelector('.cone'); if (c) c.style.transform = `rotate(${heading || 0}deg)`;
         // Follow mode keeps the walker centered, as in Apple Maps.
-        if (S.follow !== 'off') map.setView([p.lat, p.lng], Math.max(map.getZoom(), 17), { animate: true });
+        const pr = S.progress[w.id], st = pr && w.stops[pr.current];
+        const near = S.followChosen || !st || dist(p, st) <= 1000;
+        if (S.follow !== 'off' && near) map.setView([p.lat, p.lng], map.getZoom(), { animate: true });
         if (S.follow === 'heading') { el.style.transform = `rotate(${-(heading || 0)}deg) scale(1.45)`; el.style.transformOrigin = '50% 50%'; } else { el.style.transform = ''; }
       },
     };
@@ -665,7 +690,12 @@ function blocksHtml(blocks, stopId) {
     gmap.overlay = addOverlay(gmap.map, w);
     gmap.paint(prog.current, prog.visited); gmap.me(S.me, S.heading);
     const toStop = S.stopFocus;
-    setTimeout(() => { gmap.map.invalidateSize(); if (S.me && !toStop && S.follow !== 'off') gmap.map.setView([S.me.lat, S.me.lng], 17); else gmap.focus(prog.current); }, 60);
+    setTimeout(() => {
+      gmap.map.invalidateSize();
+      gmap.frame(prog.current, S.me);
+      const st = w.stops[prog.current];
+      if (S.me && !toStop && S.follow !== 'off' && (S.followChosen || !st || dist(S.me, st) <= 1000)) gmap.map.setView([S.me.lat, S.me.lng], gmap.map.getZoom());
+    }, 60);
   }
   // Bottom sheet with three resting heights, like Apple Maps: peek, half, full.
   function detents() {
@@ -1064,7 +1094,8 @@ function blocksHtml(blocks, stopId) {
       if (S.bookZoomUser || !bp.isConnected) return;
       const ratio = (im.naturalHeight && im.naturalWidth) ? im.naturalHeight / im.naturalWidth : (im.offsetHeight / Math.max(1, im.offsetWidth));
       if (!ratio || !bp.clientWidth) return;
-      const z = Math.max(1, Math.min(5, (bp.clientHeight - 110) / (bp.clientWidth * ratio)));
+      const w = walk(S.walkId), g = w && bm(w);
+      const z = Math.max(1, Math.min(5, Math.max((bp.clientHeight - 110) / (bp.clientWidth * ratio), w ? bookSpacingZoom(w, g, bp.clientWidth) : 1)));
       if (Math.abs(z - (S.bookZoom || 0)) > 0.01) { S.bookZoom = z; bi.style.width = z * 100 + '%'; }
     };
     fit(); if (!im.complete) im.addEventListener('load', fit, { once: true });
@@ -1111,7 +1142,10 @@ function blocksHtml(blocks, stopId) {
       bp.addEventListener('scroll', () => { if (Date.now() - (S.bookAuto || 0) > 900) S.bookFollow = false; }, { passive: true });
       bindBookPinch(bp); fitBook(bp);
       if (S.view === 'go' && S.stopFocus) setTimeout(() => centerBookOnStop(false), 60);
-      else if (S.view === 'go' && S.bookFollow !== false && !(keep && keep.view === 'go')) { S.bookFollow = true; setTimeout(() => centerBookOnMe(false), 60); }
+      else if (S.view === 'go' && S.bookFollow !== false && !(keep && keep.view === 'go')) {
+        S.bookFollow = true;
+        setTimeout(() => { const d = document.getElementById('bme'); if (S.me && d && d.style.display !== 'none') centerBookOnMe(false); else centerBookOnStop(false); }, 60);
+      }
     }
     S.stopFocus = false;
     if (S.view === 'stop') bindSwipe(document.getElementById('stopread'));
@@ -1199,6 +1233,8 @@ function blocksHtml(blocks, stopId) {
         S.follow = S.follow === 'off' ? 'follow' : S.follow === 'follow' ? 'heading' : 'off';
         el.classList.toggle('on', S.follow !== 'off'); el.innerHTML = ic(S.follow === 'heading' ? 'compass' : 'navigate');
         if (S.mapStyle === 'book') { S.bookFollow = S.follow !== 'off'; if (S.bookFollow) centerBookOnMe(true); return toast(S.bookFollow ? 'Following you' : 'Free map'); }
+        S.followChosen = true;
+        if (gmap && S.follow === 'follow') gmap.map.setView([S.me.lat, S.me.lng], Math.max(gmap.map.getZoom(), 17), { animate: true }); // back to street level, e.g. after Show whole walk
         if (gmap) { gmap.me(S.me, S.heading); if (S.follow === 'off') { document.getElementById('gmap').style.transform = ''; } }
         return toast(S.follow === 'off' ? 'Free map' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
       }

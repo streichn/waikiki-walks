@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06
+
+- Walking map opens zoomed in (app and preview). Start walk, or coming back to a walk, now shows the stop you are heading to with the stop before and after it, and you when you are within 500 m, between street level and close up, so the pins stand apart along her dotted line. Next and Previous do the same. Before, the street map opened on the whole walk, and on Walks IX and X (2.4 km and 5 km across) the stops bunched together. Veneeta noticed it; Nick asked for this.
+- iPhone: zooming the street map from code now works. Apple Maps ignores a camera zoom level, so the app's "go to stop", "center on me" and follow mode were only panning and never zoomed in. They now set the matching Apple Maps altitude. The point the map moves to now lands in the open part of the map above the stop sheet, not behind its top edge.
+- Follow mode keeps the zoom you pick instead of snapping back to a fixed close zoom on every GPS update. Tapping the locate button returns to street level, for example after Show whole walk. If you start a walk from more than about 1 km away, the map stays on the stop until you come near or tap the locate button, instead of jumping to where you are.
+- Book map opens on your position if you are on that page, otherwise on the current stop's number, instead of the top-left corner of the page. It also opens zoomed in far enough that the usual gap between one number and the next is about a finger wide (Walks I, VIII, IX, X page 2, XI and XII open a little closer).
+
 ## 2026-11-26
 
 - Walk I look-at stops follow Veneeta's answer (25 Nov): only stop 9, the view of the ridges and valleys, is a look-at stop. Stops 3, 5, 13, 16 and 21 are normal stops again, with arrival alerts, and her dotted line is cut at each of them. No pin moved.
