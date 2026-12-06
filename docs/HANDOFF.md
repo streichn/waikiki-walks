@@ -17,6 +17,9 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Waiting on Nick: run server/003_security_and_limits.sql, redeploy the lens and delete-account functions, set an Anthropic Console spend limit.
 - Waiting on Veneeta: twelve possible book typos (docs/BOOK_UPDATES.md), five possibly dated places, permission to use Jason Nakano's map files, the red note near Walk XI stop 6.
 
+## 2026-12-06 · Live request from Nick
+- Veneeta saw the stops bunch up on Walks IX and X. Branch fix/walk-start-zoom: the walking map opens on the current stop and its neighbours, zoom 16 to 18; Apple Maps now really zooms (it ignores camera zoom, so altitude is set); follow keeps the walker's zoom; the book map opens on the walker or the stop. Nick merges it and publishes the preview; Veneeta looks after that. Needs a check on a real iPhone (TestFlight).
+
 ## Decisions from Nick (22 Nov 2026)
 
 - Reduce Motion (PR #29): leave it out for now. Only the "Did you know?" card change went in. Don't re-propose the map, sheet or banner motion changes unless Nick asks.
