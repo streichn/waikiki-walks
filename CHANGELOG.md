@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 (scheduled run)
+
+- Narration follows the text: each stop now carries a short hash of exactly what the narrator reads (walks.json `nh`, made by build_data.py), and each recording keeps the hash of the text it was made from (narration.ts `h`). The app plays a recording only while the two match, so a stop Veneeta has changed says "Not recorded yet" instead of reading her old words with the highlight on the wrong paragraph. 21 stops wait for a new recording today: I-03, I-07, I-10, I-11, I-14, I-23, I-27, II-01, II-09, II-10, II-11, III-08, V-01, VIII-03, IX-07, IX-11, IX-17, IX-19, IX-20, IX-22, IX-23. build_data.py prints this list on every build; bundle_native.py writes `h` from now on.
+- Review list: Walk I re-check (second pass). New: I-i (Robert Lewers and "the turn of the 19th century") and Q-5 (four small slips printed in the book). They go to Veneeta in tomorrow's review email.
+
 ## 2026-12-05 (scheduled run)
 
 - Veneeta's Walk II notes (4 Dec): stop 1 ends with her new paragraph about the hotels across Ala Moana Boulevard (Hilton Hawaiian Village, the ‘Ilikai Hotel, Prince Waikīkī Hotel); the hula dancer statue photo moves from stop 4 to stop 1; the Līpe‘epe‘e photo moves from stop 7 to the start of stop 6; the Green Flash paragraph and "I hope you find eternal happiness!" move from stop 9 to stop 10, around the Jules Verne quote; the view of Lē‘ahi from the Duke Kahanamoku Lagoon moves to stop 11, after the lagoon paragraph.

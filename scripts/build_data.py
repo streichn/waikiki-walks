@@ -1188,6 +1188,35 @@ for w in walks:
         got = _spot_on_line(w['stops'], _routes.get(w['id'], {}), i)
         if got:
             st['line'] = {'lat': got[1][0], 'lng': got[1][1]}
+
+
+# Narration check (6 Dec 2026). Each stop carries `nh`, a short hash of exactly what the narrator reads (the title
+# line and each paragraph, prepared as in scripts/audio/make_narration.py). bundle_native.py stores the same hash
+# with each recording, and the app plays a recording only while the two match. So when Veneeta changes a stop's
+# text, its old recording stops playing ("Not recorded yet") until it is recorded again, instead of reading her
+# old words with the highlight on the wrong paragraph. The stops waiting for a new recording are listed below.
+def _narr_prep(t):  # mirror of make_narration.py prepare()
+    t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
+    t = re.sub(r'\bRd\.', 'Road', t); t = re.sub(r'\bft\b', 'feet', t); t = re.sub(r'[*•]', '', t)
+    t = t.replace(' – ', ', ').replace(' - ', ', ')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def narration_hash(st):
+    import hashlib
+    texts = [f"Stop {st['n']}. {st['title']}."] + [_narr_prep(b['text']) for b in st['blocks'] if b['kind'] in ('p', 'direction', 'tagline')]
+    return hashlib.sha1('\n'.join(texts).encode()).hexdigest()[:10]
+
+
+for w in walks:
+    for st in w['stops']:
+        st['nh'] = narration_hash(st)
+_narr_ts = f'{OUT}/narration.ts'
+if os.path.exists(_narr_ts):
+    _rec = dict(re.findall(r"'([IVX]+-\d+)': \{[^}]*\bh: '([0-9a-f]+)'", open(_narr_ts).read()))
+    _stale = [st['id'] for w in walks for st in w['stops'] if st['id'] in _rec and _rec[st['id']] != st['nh']]
+    if _stale:
+        print(f'narration out of date (text changed since recording; record again): {len(_stale)}:', ', '.join(_stale))
 json.dump(walks, open(f'{OUT}/walks.json', 'w'), ensure_ascii=False, indent=1)
 with open(f'{ROOT}/review/stops_review.csv', 'w', newline='') as fh:
     wr = csv.DictWriter(fh, fieldnames=list(review[0].keys()))

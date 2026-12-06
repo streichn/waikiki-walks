@@ -30,8 +30,18 @@ async function ensureMode() {
   modeSet = true;
 }
 
+/**
+ * A stop's recording, only while it reads the stop's current text (6 Dec 2026): `h` is the hash of the text it
+ * was recorded from, `nh` the hash of the text now (both from scripts/build_data.py). When Veneeta changes a stop,
+ * its old recording would read her old words with the highlight on the wrong paragraph, so it waits for a new one.
+ */
+function recording(stop: Stop) {
+  const rec = NARRATION[stop.id];
+  return rec && (!stop.nh || rec.h === stop.nh) ? rec : undefined;
+}
+
 export function hasRecording(stop: Stop | undefined): boolean {
-  return !!stop && !!NARRATION[stop.id];
+  return !!stop && !!recording(stop);
 }
 
 function clear() {
@@ -51,7 +61,7 @@ function stopAll() {
 
 /** Plays a stop's narration from the start, or from a paragraph. Returns false when it is not recorded yet. */
 export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
-  const rec = NARRATION[stop.id];
+  const rec = recording(stop);
   stopAll();
   const mine = ticket;
   if (!rec) return false;
@@ -81,7 +91,7 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
 /** Arriving with voice on (Nick, 2 Dec 2026): "You've arrived." in the narration voice, then the stop from its title. */
 const ARRIVED = require('../../assets/cues/arrived.mp3');
 export async function playArrival(stop: Stop): Promise<boolean> {
-  if (!NARRATION[stop.id]) return false;
+  if (!recording(stop)) return false;
   stopAll();
   const mine = ticket;
   await ensureMode();
