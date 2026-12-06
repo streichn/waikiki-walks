@@ -2,6 +2,8 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Veneeta's second Walk I email of 3 Dec (found 6 Dec): stop 3 "though" to "through", and her shorter wording for the walk to the Ala Wai Park.
+
 - Sign-in now has an unticked box, "I agree to the Terms of Use and Privacy Policy", with both names as links (Nick). No account can be created until it is ticked; guests are not asked. Agreement is remembered by LEGAL_VERSION in src/legal.ts, so a changed version asks again.
 - Privacy Policy and Terms of Use open inside the app (new screen /legal), from legal/PRIVACY.md and legal/TERMS.md through scripts/legal_to_ts.py. Settings, Credits and the paywall link there instead of the placeholder web addresses. Both texts rewritten to cover what Apple's guideline 5.1.1(i) and California's CalOPPA ask for: what is collected, who receives it (Supabase, RevenueCat, Anthropic for photo checks), confidentiality, retention, deletion and how to ask, Do Not Track, changes. Publisher name and contact email are still placeholders.
 

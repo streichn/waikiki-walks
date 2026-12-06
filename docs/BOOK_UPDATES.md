@@ -118,3 +118,6 @@ Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood
 - Photos: the hula dancer sculpture moves from stop 4 to the start of stop 1; the Līpe‘epe‘e photo moves from stop 7 to the start of stop 6.
 - Stop 9's last two paragraphs move to stop 10: the overlook and Green Flash paragraph goes before the Jules Verne quote, and "I hope you find eternal happiness!" after it.
 - Stop 10's Duke Kahanamoku Lagoon caption moves to stop 11, after the lagoon paragraph.
+
+## Walk I, Veneeta's email of 3 Dec 2026 (missed until 6 Dec)
+- Stop 3 (her "stop 2"): "courses though" corrected to "courses through", and the next paragraph shortened to her wording: "Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8."

@@ -143,6 +143,16 @@ MOM_3DEC = {
 for _k, _v in MOM_3DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta by email 'Walk I' (second message), 3 Dec 2026. She calls it stop 2; in the app it is I-03.
+MOM_3DEC_I = {
+    'I-03': [('courses though the neighborhood', 'courses through the neighborhood', "Veneeta, 3 Dec 2026: 'Correct to through'"),
+             ('After you cross the bridge walk diagonally makai across the next field to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal. Walk along the canal, stopping at a bench to read about the canal at Stop 8.',
+              'Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8.',
+              "Veneeta, 3 Dec 2026: 'Change this ... To'")],
+}
+for _k, _v in MOM_3DEC_I.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Veneeta by email 'Walk II', 4 Dec 2026 (photo and paragraph moves are in PHOTO_MOVES and BLOCK_MOVES below).
 # Her "Hobraon" is set as "Hobron" and her straight quote in 'Ilikai as ‘Ilikai, as everywhere else in the book.
 MOM_4DEC = {
