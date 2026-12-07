@@ -1436,7 +1436,7 @@
      },
      {
       "kind": "p",
-      "text": "As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village."
+      "text": "Continue along the mauka side of Ala Moana Boulevard, passing the Hilton Hawaiian Village, the ‘Ilikai Hotel and the Prince Waikīkī Hotel – all on the makai side of the boulevard. After walking around the Hobron Lane District, the walk will visit 2 of these hotels."
      },
      {
       "kind": "direction",
@@ -1444,6 +1444,12 @@
      }
     ],
     "photos": [
+     {
+      "file": "p1-43-87.jpg",
+      "w": 595,
+      "h": 503,
+      "caption": "Duck ponds behind Waikīkī 1908 photo (Hawai‘i State Archives)"
+     },
      {
       "file": "p1-44-89.jpg",
       "w": 1050,
@@ -1460,7 +1466,7 @@
      "lat": 21.284735,
      "lng": -157.835671
     },
-    "nh": "baa28fc641"
+    "nh": "1891442aac"
    },
    {
     "id": "II-02",
@@ -1473,21 +1479,10 @@
      },
      {
       "kind": "caption",
-      "text": "Duck ponds behind Waikīkī 1908 photo (Hawai‘i State Archives)"
-     },
-     {
-      "kind": "caption",
       "text": "Sculpture of male hula dancer - Kaha ka ‘Io me nā makani"
      }
     ],
-    "photos": [
-     {
-      "file": "p1-43-87.jpg",
-      "w": 595,
-      "h": 503,
-      "caption": "Duck ponds behind Waikīkī 1908 photo (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.287333,
     "lng": -157.839546,
     "geo": "book",
@@ -1595,7 +1590,7 @@
      },
      {
       "kind": "direction",
-      "text": "Turn ‘Ewa onto Hobron Lane, which is Lshaped, then makai and relax on the benches in the mini park on the corner of Hobron Lane and Līpe‘epe‘e Street."
+      "text": "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai and relax on the benches in the mini park on the corner of Hobron Lane and Līpe‘epe‘e Street."
      }
     ],
     "photos": [],
@@ -1603,7 +1598,7 @@
     "lng": -157.834024,
     "geo": "book",
     "page": "p1-45",
-    "nh": "3a632624a0"
+    "nh": "65431a0d6e"
    },
    {
     "id": "II-06",
@@ -2111,7 +2106,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The hotel is spread out over 72 acres of oceanfront splendor, including two hotel buildings, restaurants, gardens, pools, a post exchange, and a lū‘au setting. By the way, a more appropriate Hawaiian term for lū‘au is pā‘ina or ‘aha‘aina, ‘feast.’"
+      "text": "The hotel is spread out over 72 acres of oceanfront splendor, including two hotel buildings, restaurants, gardens, pools, a post exchange, and a lū‘au setting. By the way, a more appropriate Hawaiian term for lū‘au is pā‘ina."
      },
      {
       "kind": "p",
@@ -2124,10 +2119,6 @@
      {
       "kind": "p",
       "text": "If the pathway between the two Hale Koa buildings is open, walk around enjoying the excellent landscaping, and then come back to the beach to walk to the Army Museum."
-     },
-     {
-      "kind": "direction",
-      "text": "To reach the U.S. Army Museum, walk diagonally just past the Hale Koa grounds, across the park toward Kālia Road. The museum building, former Battery Randolph, will be on the makai side of the pathway."
      }
     ],
     "photos": [],
@@ -2135,7 +2126,7 @@
     "lng": -157.836376,
     "geo": "book",
     "page": "p1-53",
-    "nh": "b3967b1ffc"
+    "nh": "b250b474bf"
    },
    {
     "id": "II-16",
@@ -2262,7 +2253,14 @@
       "text": "Walk ‘Ewa on Kālia Road to the intersection at the Hale Koa Hotel at Maluhia Road. Kuroda Field is located on the mauka side of Kālia Road. The two 12 to13 acre loko of kalo and fish and, later, of rice and ducks would have been located mauka of the road."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-56-102.jpg",
+      "w": 497,
+      "h": 673,
+      "caption": "Nā Lehua Helele‘i – The Kū images honor fallen Hawaiian warriors."
+     }
+    ],
     "lat": 21.278894,
     "lng": -157.833887,
     "geo": "book",
@@ -2314,14 +2312,7 @@
       "text": "Continue mauka along Maluhia Road."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-56-102.jpg",
-      "w": 497,
-      "h": 673,
-      "caption": "Nā Lehua Helele‘i – The Kū images honor fallen Hawaiian warriors."
-     }
-    ],
+    "photos": [],
     "lat": 21.282502,
     "lng": -157.833809,
     "geo": "book",
@@ -2345,6 +2336,10 @@
      {
       "kind": "p",
       "text": "Ft. DeRussy Chapel, 1775, and Pro Deo et Patria (Latin: ‘For God and Country’)"
+     },
+     {
+      "kind": "direction",
+      "text": "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies."
      }
     ],
     "photos": [],
@@ -2357,7 +2352,7 @@
      "lat": 21.283029,
      "lng": -157.83252
     },
-    "nh": "d7dd8469f4"
+    "nh": "e19b780a48"
    },
    {
     "id": "II-20",
@@ -5656,14 +5651,14 @@
      }
     ],
     "photos": [],
-    "lat": 21.271878,
-    "lng": -157.822578,
+    "lat": 21.271824,
+    "lng": -157.822557,
     "geo": "book",
     "page": "p2-18",
     "radius": 55,
     "line": {
-     "lat": 21.27177,
-     "lng": -157.822683
+     "lat": 21.271764,
+     "lng": -157.822679
     },
     "nh": "cb7a95ccf9"
    },
@@ -5703,8 +5698,8 @@
       "caption": "“A Fistful of Salt” is a poignant tale."
      }
     ],
-    "lat": 21.271446,
-    "lng": -157.822184,
+    "lat": 21.271394,
+    "lng": -157.822164,
     "geo": "book",
     "page": "p2-19",
     "nh": "629a7b5e85"
@@ -5724,8 +5719,8 @@
      }
     ],
     "photos": [],
-    "lat": 21.268755,
-    "lng": -157.821605,
+    "lat": 21.268692,
+    "lng": -157.821587,
     "geo": "book",
     "page": "p2-20",
     "nh": "4c7b9b22a2"
@@ -5821,14 +5816,14 @@
       "h": 492
      }
     ],
-    "lat": 21.26677,
-    "lng": -157.819649,
+    "lat": 21.266721,
+    "lng": -157.819637,
     "geo": "book",
     "page": "p2-20",
     "radius": 90,
     "line": {
-     "lat": 21.266073,
-     "lng": -157.819421
+     "lat": 21.266072,
+     "lng": -157.819425
     },
     "nh": "ba6e9a82ed"
    },
@@ -5851,13 +5846,13 @@
      }
     ],
     "photos": [],
-    "lat": 21.269528,
-    "lng": -157.821507,
+    "lat": 21.269473,
+    "lng": -157.821489,
     "geo": "book",
     "page": "p2-20",
     "line": {
-     "lat": 21.269412,
-     "lng": -157.821397
+     "lat": 21.269396,
+     "lng": -157.821416
     },
     "nh": "b9dd7b9b41"
    },
@@ -5895,8 +5890,8 @@
       "caption": "Can you find the various poses of the hula dancers etched on the columns of Kapi‘olani Bandstand?"
      }
     ],
-    "lat": 21.269609,
-    "lng": -157.820928,
+    "lat": 21.269562,
+    "lng": -157.820912,
     "geo": "book",
     "page": "p2-22",
     "radius": 45,
@@ -5933,8 +5928,8 @@
      }
     ],
     "photos": [],
-    "lat": 21.268898,
-    "lng": -157.821053,
+    "lat": 21.268844,
+    "lng": -157.821036,
     "geo": "book",
     "page": "p2-23",
     "nh": "46f6ad4a18"
@@ -5961,8 +5956,8 @@
       "caption": "Lē‘ahi is a Registered National Natural Landmark"
      }
     ],
-    "lat": 21.268081,
-    "lng": -157.820782,
+    "lat": 21.268025,
+    "lng": -157.820766,
     "geo": "book",
     "page": "p2-23",
     "nh": "33e2bc6e9d"
@@ -5991,8 +5986,8 @@
      }
     ],
     "photos": [],
-    "lat": 21.267529,
-    "lng": -157.821252,
+    "lat": 21.267462,
+    "lng": -157.821234,
     "geo": "book",
     "page": "p2-24",
     "nh": "0c2f16a37f"
@@ -6012,14 +6007,10 @@
      }
     ],
     "photos": [],
-    "lat": 21.265912,
-    "lng": -157.82063,
+    "lat": 21.265842,
+    "lng": -157.820614,
     "geo": "book",
     "page": "p2-24",
-    "line": {
-     "lat": 21.265775,
-     "lng": -157.820612
-    },
     "nh": "77ac7e0936"
    },
    {
@@ -6084,8 +6075,8 @@
       "caption": "Gabby “pops” Pahinui, one of Hawai‘i’s great musicians."
      }
     ],
-    "lat": 21.268179,
-    "lng": -157.818471,
+    "lat": 21.268157,
+    "lng": -157.818463,
     "geo": "book",
     "page": "p2-24",
     "radius": 90,
@@ -6119,8 +6110,8 @@
      }
     ],
     "photos": [],
-    "lat": 21.26931,
-    "lng": -157.815444,
+    "lat": 21.269341,
+    "lng": -157.815448,
     "geo": "book",
     "page": "p2-26",
     "radius": 52,
@@ -6141,14 +6132,14 @@
      }
     ],
     "photos": [],
-    "lat": 21.269872,
-    "lng": -157.81907,
+    "lat": 21.269854,
+    "lng": -157.819061,
     "geo": "book",
     "page": "p2-26",
     "radius": 55,
     "line": {
-     "lat": 21.269618,
-     "lng": -157.819115
+     "lat": 21.269616,
+     "lng": -157.819103
     },
     "nh": "dd2cca3e49"
    },
@@ -6232,8 +6223,8 @@
       "caption": "No matter where you go, our native Pueo turns his head to find you!"
      }
     ],
-    "lat": 21.27154,
-    "lng": -157.819557,
+    "lat": 21.271528,
+    "lng": -157.819547,
     "geo": "book",
     "page": "p2-26",
     "radius": 57,
@@ -9941,7 +9932,7 @@
     "text": "(808) 988-0456 or go to Eventbrite"
    }
   ],
-  "cover": "p3-29-311.jpg",
+  "cover": "p3-7-267.jpg",
   "bookMap": "map-X-c1.jpg",
   "color": "#D1495B",
   "stops": [
@@ -10077,7 +10068,14 @@
       "aside": true
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-8-269.jpg",
+      "w": 433,
+      "h": 294,
+      "caption": "Treat yourself to the ‘water of life!’"
+     }
+    ],
     "lat": 21.292407,
     "lng": -157.828882,
     "geo": "book",
@@ -10113,15 +10111,10 @@
     ],
     "photos": [
      {
-      "file": "p3-8-269.jpg",
-      "w": 433,
-      "h": 294,
-      "caption": "Treat yourself to the ‘water of life!’"
-     },
-     {
-      "file": "p3-9-270.jpg",
-      "w": 383,
-      "h": 274
+      "file": "p3-9-272.jpg",
+      "w": 1050,
+      "h": 631,
+      "caption": "This sign is a landmark."
      }
     ],
     "lat": 21.293983,
@@ -10181,12 +10174,6 @@
       "w": 383,
       "h": 274,
       "caption": "Hawaiian Rent-All never has a dull sign!"
-     },
-     {
-      "file": "p3-9-272.jpg",
-      "w": 1050,
-      "h": 631,
-      "caption": "This sign is a landmark."
      }
     ],
     "lat": 21.296986,
@@ -10300,26 +10287,21 @@
      }
     ],
     "photos": [],
-    "lat": 21.298784,
-    "lng": -157.826485,
+    "lat": 21.299364,
+    "lng": -157.827174,
     "geo": "book",
     "page": "p3-11",
-    "radius": 64,
-    "look": true,
-    "line": {
-     "lat": 21.299364,
-     "lng": -157.827174
-    },
+    "radius": 60,
     "nh": "973f48b17b"
    },
    {
     "id": "X-10",
     "n": 10,
-    "title": "Clement Street (mauka on Wilder",
+    "title": "Clement Street",
     "blocks": [
      {
       "kind": "p",
-      "text": "Avenue) was named for Father Clement Evrand, who founded Sacred Heart Catholic Church, which was first located here. Father Clement said mass for the people of Marquesville, the local Portuguese population."
+      "text": "Clement Street (mauka on Wilder Avenue) was named for Father Clement Evrand, who founded Sacred Heart Catholic Church, which was first located here. Father Clement said mass for the people of Marquesville, the local Portuguese population."
      }
     ],
     "photos": [],
@@ -10333,7 +10315,7 @@
      "lat": 21.299671,
      "lng": -157.827644
     },
-    "nh": "1f924ce8df"
+    "nh": "3774a4db21"
    },
    {
     "id": "X-11",
@@ -10346,16 +10328,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.299589,
-    "lng": -157.828232,
+    "lat": 21.299903,
+    "lng": -157.827996,
     "geo": "book",
     "page": "p3-11",
-    "radius": 66,
-    "look": true,
-    "line": {
-     "lat": 21.299903,
-     "lng": -157.827996
-    },
+    "radius": 60,
     "nh": "fb28195ece"
    },
    {
@@ -10400,16 +10377,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.299873,
-    "lng": -157.829408,
+    "lat": 21.300519,
+    "lng": -157.828916,
     "geo": "book",
     "page": "p3-12",
-    "radius": 90,
-    "look": true,
-    "line": {
-     "lat": 21.300519,
-     "lng": -157.828916
-    },
+    "radius": 60,
     "nh": "61523dbdcc"
    },
    {
@@ -10431,16 +10403,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.300843,
-    "lng": -157.830242,
+    "lat": 21.301221,
+    "lng": -157.829949,
     "geo": "book",
     "page": "p3-11",
-    "radius": 71,
-    "look": true,
-    "line": {
-     "lat": 21.301221,
-     "lng": -157.829949
-    },
+    "radius": 60,
     "nh": "927d9cf180"
    },
    {
@@ -10462,16 +10429,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.301307,
-    "lng": -157.830985,
+    "lat": 21.301713,
+    "lng": -157.830671,
     "geo": "book",
     "page": "p3-12",
-    "radius": 73,
-    "look": true,
-    "line": {
-     "lat": 21.301713,
-     "lng": -157.830671
-    },
+    "radius": 60,
     "nh": "d54cbab59f"
    },
    {
@@ -10485,40 +10447,30 @@
      }
     ],
     "photos": [],
-    "lat": 21.301725,
-    "lng": -157.831598,
+    "lat": 21.302127,
+    "lng": -157.831296,
     "geo": "book",
     "page": "p3-12",
-    "radius": 71,
-    "look": true,
-    "line": {
-     "lat": 21.302127,
-     "lng": -157.831296
-    },
+    "radius": 60,
     "nh": "d70d0f5973"
    },
    {
     "id": "X-17",
     "n": 17,
-    "title": "Spreckels Street was named for Claus",
+    "title": "Spreckels Street",
     "blocks": [
      {
       "kind": "p",
-      "text": "Spreckels, a controversial sugar magnate and supporter of the monarchy, who lived nearby."
+      "text": "Spreckels Street was named for Claus Spreckels, a controversial sugar magnate and supporter of the monarchy, who lived nearby."
      }
     ],
     "photos": [],
-    "lat": 21.302054,
-    "lng": -157.832184,
+    "lat": 21.302491,
+    "lng": -157.831869,
     "geo": "book",
     "page": "p3-12",
-    "radius": 75,
-    "look": true,
-    "line": {
-     "lat": 21.302491,
-     "lng": -157.831869
-    },
-    "nh": "cc5f30e24f"
+    "radius": 60,
+    "nh": "56776357f6"
    },
    {
     "id": "X-18",
@@ -10551,15 +10503,12 @@
       "caption": "This covered shelter serviced the 1.7 mile open-air trolley ride to the terminus in Mānoa Valley."
      }
     ],
-    "lat": 21.302642,
-    "lng": -157.833384,
+    "lat": 21.30292,
+    "lng": -157.83268,
     "geo": "book",
     "page": "p3-12",
-    "radius": 90,
-    "line": {
-     "lat": 21.30292,
-     "lng": -157.83268
-    },
+    "radius": 60,
+    "look": true,
     "nh": "07df1432f5"
    },
    {
@@ -10652,7 +10601,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Pauahi Hall, the next building, completed in 1896, is most noticeable along Punahou Street/Mānoa Road with its lava rock walls, topped with a dome, painted buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Pauahi streets, you will be able to see the red and gold topped dome of the once rival, Roosevelt High School. They are now in different leagues."
+      "text": "Pauahi Hall, the next building, completed in 1896, is most noticeable along Punahou Street/Mānoa Road with its lava rock walls, topped with a dome, painted the school colors of buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Poki streets, you will be able to see the red and gold topped dome of the once rival, Roosevelt High School. They are now in different leagues."
      },
      {
       "kind": "p",
@@ -10673,7 +10622,7 @@
      "lat": 21.303969,
      "lng": -157.831519
     },
-    "nh": "303cab7681"
+    "nh": "07b0258f29"
    },
    {
     "id": "X-22",
@@ -10719,15 +10668,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.305354,
-    "lng": -157.830612,
+    "lat": 21.305001,
+    "lng": -157.8304,
     "geo": "book",
     "page": "p3-13",
-    "radius": 79,
-    "line": {
-     "lat": 21.305001,
-     "lng": -157.8304
-    },
+    "radius": 60,
     "nh": "94662f3602"
    },
    {
@@ -10765,15 +10710,12 @@
      }
     ],
     "photos": [],
-    "lat": 21.304653,
-    "lng": -157.829373,
+    "lat": 21.305067,
+    "lng": -157.829459,
     "geo": "book",
     "page": "p3-14",
-    "radius": 73,
-    "line": {
-     "lat": 21.305067,
-     "lng": -157.829459
-    },
+    "radius": 60,
+    "look": true,
     "nh": "6fe2c722ac"
    },
    {
@@ -10840,16 +10782,12 @@
      }
     ],
     "photos": [],
-    "lat": 21.304712,
-    "lng": -157.823826,
+    "lat": 21.305935,
+    "lng": -157.823047,
     "geo": "book",
     "page": "p3-16",
-    "radius": 90,
+    "radius": 60,
     "look": true,
-    "line": {
-     "lat": 21.305935,
-     "lng": -157.823047
-    },
     "nh": "e0c4ee57c4"
    },
    {
@@ -10905,15 +10843,12 @@
       "caption": "Formerly the home of the Atherton family, now the “president’s house” of the University of Hawai‘i, it is used mainly for academic gatherings."
      }
     ],
-    "lat": 21.303797,
-    "lng": -157.821277,
+    "lat": 21.303994,
+    "lng": -157.821677,
     "geo": "book",
     "page": "p3-16",
-    "radius": 77,
-    "line": {
-     "lat": 21.303994,
-     "lng": -157.821677
-    },
+    "radius": 60,
+    "look": true,
     "nh": "677477c1d3"
    },
    {

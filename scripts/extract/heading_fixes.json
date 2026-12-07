@@ -269,5 +269,15 @@
  },
  "XII-24": {
   "title": "Stan Sheriff Center/ Bankoh Arena"
+ },
+ "X-10": {
+  "title": "Clement Street",
+  "first_prefix": "Clement Street (mauka on Wilder ",
+  "_why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): 'delete (mauka on Wilder ... from title. Then redo first part of text to: Clement Street (mauka on Wilder Avenue) was named for...'"
+ },
+ "X-17": {
+  "title": "Spreckels Street",
+  "first_prefix": "Spreckels Street was named for Claus ",
+  "_why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): 'Delete \"was named for Claus\". Then redo first part of text to: Spreckels Street was named for Claus Spreckels,...'"
  }
 }

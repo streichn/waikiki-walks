@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (live session with Nick)
+
+- Veneeta's notes of 6 Dec, Walk II: stop 1 gets her newer hotels paragraph (Hilton Hawaiian Village, ‘Ilikai Hotel, Prince Waikīkī Hotel); the duck ponds photo moves from stop 2 to the start of stop 1; stop 5 ends "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped ..."; stop 15 drops "or ‘aha‘aina, ‘feast.’" and the "To reach the U.S. Army Museum ..." direction; the Nā Lehua Helele‘i photo moves from stop 18 to stop 17; stop 19 ends "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies."
+- Walk X: stops 9, 11 and 13 to 18, 23, 24, 26 and 27 sit on her line (mauka side of Wilder for 9 to 18); 9, 11 and 13 to 17 are now walk stops, and 18, 24, 26 and 27 are look stops; the Waiola store photo moves from stop 5 to 4, the Mō‘ili‘ili mural from 6 to 5, and the second Hawaiian Rent-All photo at stop 5 is gone; the walk page shows Mānoa Valley in 1924 instead of the hikers photo, which stays at stop 42; stop 10 and stop 17 titles are just the street names and their text starts "Clement Street (mauka on Wilder Avenue) was named for ..." and "Spreckels Street was named for Claus Spreckels, ..."; stop 21's first paragraph is her rewrite (school colors, Dominis and Poki streets).
+- Stop subtitles (such as "Metcalf Street" at X-7) are in regular type, not italics, in the app and the preview.
+- Preview: tapping a photo opens it full screen with its caption under it; swipe, the arrows or the arrow keys move between a stop's photos. Photo taps in the one-stop reader no longer fail (they threw an error, so the caption never showed). A line under each photo strip says to tap for the caption.
+- Not done, asked of Veneeta: Walk II stops 6 and 7 swap (her map prints 6 and 7 where they are); little arrows at Walk X 32, 33 and 50.
 ## 2026-12-06 (scheduled run)
 
 - Narration follows the text: each stop now carries a short hash of exactly what the narrator reads (walks.json `nh`, made by build_data.py), and each recording keeps the hash of the text it was made from (narration.ts `h`). The app plays a recording only while the two match, so a stop Veneeta has changed says "Not recorded yet" instead of reading her old words with the highlight on the wrong paragraph. 21 stops wait for a new recording today: I-03, I-07, I-10, I-11, I-14, I-23, I-27, II-01, II-09, II-10, II-11, III-08, V-01, VIII-03, IX-07, IX-11, IX-17, IX-19, IX-20, IX-22, IX-23. build_data.py prints this list on every build; bundle_native.py writes `h` from now on.

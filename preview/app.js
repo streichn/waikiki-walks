@@ -235,7 +235,7 @@ function blocksHtml(blocks, stopId) {
     richSeen = null;
     return html;
   }
-  const photosHtml = (ph) => (ph.length ? `<div class="photos">${ph.map((p, i) => img(p.file, '', p.caption || 'Photograph from the book').replace('<img ', `<img data-ph="${i}" `)).join('')}</div>` : '');
+  const photosHtml = (ph) => (ph.length ? `<div class="photos">${ph.map((p, i) => img(p.file, '', p.caption || 'Photograph from the book').replace('<img ', `<img data-ph="${i}" style="cursor:zoom-in" `)).join('')}</div><p class="small" style="margin:6px 0 0">Tap a photo to see it full size with its caption${ph.length > 1 ? ', then swipe for the next' : ''}.</p>` : '');
 
   function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $app.appendChild(t); setTimeout(() => t.remove(), 2600); }
 
@@ -327,7 +327,7 @@ function blocksHtml(blocks, stopId) {
     const chips = [w.facts.distance && `<span class="chip">${ic('steps', 'width="14" height="14"')} ${esc(w.facts.distance)}</span>`, w.facts.duration && `<span class="chip">${ic('time', 'width="14" height="14"')} ${esc(w.facts.duration)}</span>`, `<span class="chip">${ic('pin', 'width="14" height="14"')} ${w.stops.length} stops</span>`, w.id === TRIAL.walkId && !S.isPro ? `<span class="chip" style="color:var(--gold)">${ic('gift', 'width="14" height="14"')} First ${TRIAL.freeStops} free</span>` : ''].filter(Boolean).join('');
     const stops = `<div class="pad stack" style="gap:8px;margin-top:22px"><h2 style="font-size:22px">The stops</h2><p class="small" style="margin:0 0 4px">Tap a stop to read it, then swipe or use Next to go through them one at a time.</p>${w.stops.map((s, i) => {
       const locked = !canOpen(w.id, i), seen = prog && prog.visited.includes(i);
-      return `<button class="stoprow" data-read="${i}"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div style="flex:1;min-width:0"><div class="srt">${esc(s.title)}</div>${s.subtitle ? `<div class="small italic">${esc(s.subtitle)}</div>` : ''}</div><span class="srmark" style="color:${locked ? 'var(--muted)' : seen ? 'var(--leaf)' : 'var(--primary)'}">${ic(locked ? 'lock' : seen ? 'check' : 'fwd', 'width="18" height="18"')}</span></button>`;
+      return `<button class="stoprow" data-read="${i}"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div style="flex:1;min-width:0"><div class="srt">${esc(s.title)}</div>${s.subtitle ? `<div class="small">${esc(s.subtitle)}</div>` : ''}</div><span class="srmark" style="color:${locked ? 'var(--muted)' : seen ? 'var(--leaf)' : 'var(--primary)'}">${ic(locked ? 'lock' : seen ? 'check' : 'fwd', 'width="18" height="18"')}</span></button>`;
     }).join('')}</div>`;
     return `<div class="screen" id="walk" style="padding-bottom:120px">
       <div id="readview" class="${S.mode === 'read' ? '' : 'hidden'}">
@@ -493,7 +493,7 @@ function blocksHtml(blocks, stopId) {
   function renderStop() {
     const w = walk(S.walkId), i = S.stopIdx, s = w.stops[i], locked = !canOpen(w.id, i), fav = S.favs.includes(s.id);
     return `<div class="screen" id="stopread" style="padding-bottom:150px"><div class="pad stack page ${S.pageAnim || ''}" style="gap:14px;padding-top:calc(env(safe-area-inset-top) + 76px)">
-      <div class="stophead"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div><div class="label">Stop ${s.n} of ${w.stops.length}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="italic small">${esc(s.subtitle)}</div>` : ''}</div></div>${wave(70, w.color)}
+      <div class="stophead"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div><div class="label">Stop ${s.n} of ${w.stops.length}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="small">${esc(s.subtitle)}</div>` : ''}</div></div>${wave(70, w.color)}
       ${locked ? teaser(s) : `<div class="actions"><button class="action" data-listen="${s.id}" data-i="${i}">${ic('volume')} Listen</button><button class="action" data-onmap="${i}">${ic('map')} On map</button><button class="action" data-fav="${s.id}" aria-label="${fav ? 'Remove from saved' : 'Save stop'}" style="color:var(--accent)">${ic(fav ? 'heartFill' : 'heart')}</button></div>
       ${photosHtml(s.photos)}${blocksHtml(s.blocks, s.id)}`}
     </div></div>
@@ -1013,9 +1013,32 @@ function blocksHtml(blocks, stopId) {
     const m = modal(`<div class="stack"><h1 style="font-size:30px">${esc(g.word)}</h1><p class="p">${esc(g.meaning)}</p><div class="row"><button class="btn outline" style="flex:1" data-say>${ic('volume')} Hear it</button><button class="btn" style="flex:1" data-close>Mahalo</button></div><p class="small">As defined in the book.</p><button class="btn ghost" data-howtosay style="color:var(--primary);background:none;min-height:44px">How to say Hawaiian words</button></div>`, true);
     m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } if (e.target.closest('[data-say]') && synth) { synth.cancel(); const u = new SpeechSynthesisUtterance(g.word); u.rate = 0.85; synth.speak(u); } });
   }
+  // Full-screen photos: swipe (or use the arrows or arrow keys) side to side; each caption sits under its photo.
   function openPhotos(stop, idx) {
-    const p = stop.photos[idx]; if (!p) return;
-    modal(`<div class="stack">${img(p.file).replace('<img ', '<img style="width:100%;border-radius:14px" ')}${p.caption ? `<p class="italic">${esc(p.caption)}</p>` : ''}<p class="small">Photo ${idx + 1} of ${stop.photos.length} · ${esc(stop.title)}</p></div>`, true);
+    const ph = stop.photos || []; if (!ph[idx]) return;
+    const n = ph.length;
+    const g = document.createElement('div');
+    g.className = 'gallery'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); g.setAttribute('aria-label', `Photos, ${stop.title}`);
+    g.innerHTML = `<div class="track">${ph.map((p, i) => `<figure class="slide" aria-label="Photo ${i + 1} of ${n}">${img(p.file, '', p.caption || 'Photograph from the book').replace(' loading="lazy"', '')}${p.caption ? `<figcaption class="cap">${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}</div>
+      <div class="gtop"><span data-count aria-live="polite"></span><button class="gbtn" data-gclose aria-label="Close photos">${ic('close')}</button></div>
+      ${n > 1 ? `<button class="gbtn gnav prev" data-gprev aria-label="Previous photo">${ic('back')}</button><button class="gbtn gnav next" data-gnext aria-label="Next photo">${ic('fwd')}</button><div class="dots" aria-hidden="true">${ph.map(() => '<i></i>').join('')}</div>` : ''}`;
+    $app.appendChild(g);
+    const track = g.querySelector('.track');
+    let cur = idx;
+    const show = () => {
+      g.querySelector('[data-count]').textContent = n > 1 ? `${cur + 1} of ${n}` : '';
+      g.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === cur));
+      const pv = g.querySelector('[data-gprev]'), nx = g.querySelector('[data-gnext]');
+      if (pv) pv.disabled = cur === 0; if (nx) nx.disabled = cur === n - 1;
+    };
+    const go = (i, smooth = true) => { cur = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: cur * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); show(); };
+    requestAnimationFrame(() => go(idx, false));
+    track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== cur) { cur = i; show(); } }, { passive: true });
+    const close = () => { g.remove(); document.removeEventListener('keydown', key); };
+    const key = (e) => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); };
+    document.addEventListener('keydown', key);
+    g.addEventListener('click', (e) => { if (e.target.closest('[data-gclose]')) close(); else if (e.target.closest('[data-gprev]')) go(cur - 1); else if (e.target.closest('[data-gnext]')) go(cur + 1); });
+    show(); g.querySelector('[data-gclose]').focus();
   }
 
   // ---------- navigation ----------
@@ -1146,7 +1169,7 @@ function blocksHtml(blocks, stopId) {
     if ((el = q('[data-card]'))) { const i = Number(el.dataset.card); const w = walk(S.walkId); if (!canOpen(w.id, i)) return openPaywall(); if (S.focus !== i) { S.focus = i; syncRail(true); wmap.paint(i, (S.progress[w.id] || { visited: [] }).visited); wmap.focus(i); return; } S.focus = i; S.stopIdx = i; S.view = 'stop'; return render(); }
     if ((el = q('[data-listen]'))) { const w = walk(S.walkId); const s = w.stops[Number(el.dataset.i)]; return speaking.stopId === s.id ? stopSpeak() : speakStop(s); }
     if ((el = q('[data-fav]'))) { const id = el.dataset.fav; S.favs = S.favs.includes(id) ? S.favs.filter((x) => x !== id) : [...S.favs, id]; persist(); el.innerHTML = ic(S.favs.includes(id) ? 'heartFill' : 'heart'); return; }
-    if ((el = q('[data-ph]'))) { const sec = el.closest('[data-i]'); const w = walk(S.walkId); const stop = sec ? w.stops[Number(sec.dataset.i)] : w.stops[S.progress[w.id].current]; return openPhotos(stop, Number(el.dataset.ph)); }
+    if ((el = q('[data-ph]'))) { const sec = el.closest('[data-i]'); const w = walk(S.walkId); const stop = sec ? w.stops[Number(sec.dataset.i)] : S.view === 'stop' ? w.stops[S.stopIdx] : w.stops[(S.progress[w.id] || {}).current || 0]; return openPhotos(stop, Number(el.dataset.ph)); }
     if ((el = q('[data-layout]'))) { S.layout = el.dataset.layout; return render(); }
     if ((el = q('[data-act]'))) {
       const a = el.dataset.act, w = S.walkId && walk(S.walkId);

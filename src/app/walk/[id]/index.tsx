@@ -174,7 +174,7 @@ export default function WalkOverview() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <T style={{ fontFamily: t.font.bodyBold, fontSize: 16 }} numberOfLines={2}>{s.title}</T>
-                    {s.subtitle ? <T variant="small" style={{ fontStyle: 'italic' }} numberOfLines={1}>{s.subtitle}</T> : null}
+                    {s.subtitle ? <T variant="small" numberOfLines={1}>{s.subtitle}</T> : null}
                   </View>
                   <Ionicons name={locked(i) ? 'lock-closed' : seen ? 'checkmark-circle' : 'chevron-forward'} size={20} color={locked(i) ? t.textMuted : seen ? t.leaf : t.primary} />
                 </Pressable>

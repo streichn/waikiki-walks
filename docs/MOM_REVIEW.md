@@ -184,3 +184,11 @@ Email 'Walk II', 4 Dec 22:44Z. Applied on branch improve/2026-12-05-1413 (MOM_5D
 - Photos: the hula dancer statue (Kaha ka ‘Io me nā Makani) from stop 4 to stop 1, the start of the walk, where the statue is described; the Līpe‘epe‘e street-name photo from stop 7 to the beginning of stop 6.
 - II-09 to II-10: the Ala Wai Harbor overlook and Green Flash paragraph now comes before the Jules Verne quote in stop 10, and "I hope you find eternal happiness!" after it.
 - II-10 to II-11: "From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi ..." moves from the end of stop 10 (it printed as a caption) to stop 11, after the lagoon paragraph.
+
+## Her notes of 6 Dec 2026
+
+Emails 'Walk II', "con't walk II" and 'Walk X Manoa', 6 Dec. Applied on branch mom/2026-12-07 (MOM_7DEC, MOM_7DEC_ADD, PHOTO_MOVES, PHOTO_REMOVE in scripts/build_data.py; heading_fixes.json; look_stops.json; pin_overrides.json).
+- II-01: her 6 Dec hotels paragraph replaces the 4 Dec one. Her "After walking around the Hobron Lane District will visit 2 of these hotels" is set as "..., the walk will visit 2 of these hotels" (subject added; check with her).
+- II-15: "is pā‘ina." (the ‘aha‘aina gloss deleted, as she asked, which also drops ‘feast.’).
+- X-21: "painted the school colors of buff ..." and "corner of Dominis and Poki streets".
+- Open: II stops 6 and 7 order; arrows at X-32, X-33, X-50.

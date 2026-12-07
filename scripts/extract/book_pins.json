@@ -1153,8 +1153,8 @@
  },
  "VI": {
   "1": {
-   "lat": 21.271878,
-   "lng": -157.822578,
+   "lat": 21.271824,
+   "lng": -157.822557,
    "px": [
     109,
     675
@@ -1163,8 +1163,8 @@
    "route_offset_m": 25
   },
   "2": {
-   "lat": 21.271446,
-   "lng": -157.822184,
+   "lat": 21.271394,
+   "lng": -157.822164,
    "px": [
     160,
     648
@@ -1173,8 +1173,8 @@
    "route_offset_m": 3
   },
   "3": {
-   "lat": 21.268755,
-   "lng": -157.821605,
+   "lat": 21.268692,
+   "lng": -157.821587,
    "px": [
     456,
     658
@@ -1183,8 +1183,8 @@
    "route_offset_m": 5
   },
   "4": {
-   "lat": 21.26677,
-   "lng": -157.819649,
+   "lat": 21.266721,
+   "lng": -157.819637,
    "px": [
     692,
     520
@@ -1193,8 +1193,8 @@
    "route_offset_m": 72
   },
   "5": {
-   "lat": 21.269528,
-   "lng": -157.821507,
+   "lat": 21.269473,
+   "lng": -157.821489,
    "px": [
     374,
     630
@@ -1203,8 +1203,8 @@
    "route_offset_m": 10
   },
   "6": {
-   "lat": 21.269609,
-   "lng": -157.820928,
+   "lat": 21.269562,
+   "lng": -157.820912,
    "px": [
     372,
     573
@@ -1213,8 +1213,8 @@
    "route_offset_m": 15
   },
   "7": {
-   "lat": 21.268898,
-   "lng": -157.821053,
+   "lat": 21.268844,
+   "lng": -157.821036,
    "px": [
     447,
     602
@@ -1223,8 +1223,8 @@
    "route_offset_m": 3
   },
   "8": {
-   "lat": 21.268081,
-   "lng": -157.820782,
+   "lat": 21.268025,
+   "lng": -157.820766,
    "px": [
     538,
     596
@@ -1233,8 +1233,8 @@
    "route_offset_m": 4
   },
   "9": {
-   "lat": 21.267529,
-   "lng": -157.821252,
+   "lat": 21.267462,
+   "lng": -157.821234,
    "px": [
     592,
     654
@@ -1243,8 +1243,8 @@
    "route_offset_m": 7
   },
   "10": {
-   "lat": 21.265912,
-   "lng": -157.82063,
+   "lat": 21.265842,
+   "lng": -157.820614,
    "px": [
     773,
     634
@@ -1253,8 +1253,8 @@
    "route_offset_m": 8
   },
   "11": {
-   "lat": 21.268179,
-   "lng": -157.818471,
+   "lat": 21.268157,
+   "lng": -157.818463,
    "px": [
     554,
     374
@@ -1263,8 +1263,8 @@
    "route_offset_m": 92
   },
   "12": {
-   "lat": 21.26931,
-   "lng": -157.815444,
+   "lat": 21.269341,
+   "lng": -157.815448,
    "px": [
     467,
     59
@@ -1273,8 +1273,8 @@
    "route_offset_m": 22
   },
   "13": {
-   "lat": 21.269872,
-   "lng": -157.81907,
+   "lat": 21.269854,
+   "lng": -157.819061,
    "px": [
     365,
     390
@@ -1283,8 +1283,8 @@
    "route_offset_m": 25
   },
   "14": {
-   "lat": 21.27154,
-   "lng": -157.819557,
+   "lat": 21.271528,
+   "lng": -157.819547,
    "px": [
     180,
     396
@@ -2221,14 +2221,10 @@
    "route_offset_m": 33
   },
   "9": {
-   "lat": 21.298784,
-   "lng": -157.826485,
-   "px": [
-    592,
-    363
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 34
+   "lat": 21.299364,
+   "lng": -157.827174,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "10": {
    "lat": 21.299907,
@@ -2241,14 +2237,10 @@
    "route_offset_m": 32
   },
   "11": {
-   "lat": 21.299589,
-   "lng": -157.828232,
-   "px": [
-    583,
-    461
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 36
+   "lat": 21.299903,
+   "lng": -157.827996,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "12": {
    "lat": 21.300223,
@@ -2261,64 +2253,40 @@
    "route_offset_m": 34
   },
   "13": {
-   "lat": 21.299873,
-   "lng": -157.829408,
-   "px": [
-    590,
-    522
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 80
+   "lat": 21.300519,
+   "lng": -157.828916,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "14": {
-   "lat": 21.300843,
-   "lng": -157.830242,
-   "px": [
-    556,
-    580
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 41
+   "lat": 21.301221,
+   "lng": -157.829949,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "15": {
-   "lat": 21.301307,
-   "lng": -157.830985,
-   "px": [
-    546,
-    624
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 43
+   "lat": 21.301713,
+   "lng": -157.830671,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "16": {
-   "lat": 21.301725,
-   "lng": -157.831598,
-   "px": [
-    536,
-    661
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 41
+   "lat": 21.302127,
+   "lng": -157.831296,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "17": {
-   "lat": 21.302054,
-   "lng": -157.832184,
-   "px": [
-    530,
-    695
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 45
+   "lat": 21.302491,
+   "lng": -157.831869,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "18": {
-   "lat": 21.302642,
-   "lng": -157.833384,
-   "px": [
-    522,
-    763
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 76
+   "lat": 21.30292,
+   "lng": -157.83268,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
   },
   "19": {
    "lat": 21.302938,
@@ -2361,24 +2329,16 @@
    "route_offset_m": 10
   },
   "23": {
-   "lat": 21.305354,
-   "lng": -157.830612,
-   "px": [
-    334,
-    684
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 49
+   "lat": 21.305001,
+   "lng": -157.8304,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
   },
   "24": {
-   "lat": 21.304653,
-   "lng": -157.829373,
-   "px": [
-    347,
-    612
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 43
+   "lat": 21.305067,
+   "lng": -157.829459,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
   },
   "25": {
    "lat": 21.305839,
@@ -2391,24 +2351,16 @@
    "route_offset_m": 5
   },
   "26": {
-   "lat": 21.304712,
-   "lng": -157.823826,
-   "px": [
-    243,
-    351
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 156
+   "lat": 21.305935,
+   "lng": -157.823047,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
   },
   "27": {
-   "lat": 21.303797,
-   "lng": -157.821277,
-   "px": [
-    243,
-    213
-   ],
-   "page": "map-X-c1.jpg",
-   "route_offset_m": 47
+   "lat": 21.303994,
+   "lng": -157.821677,
+   "route_offset_m": 30,
+   "place": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
   },
   "28": {
    "lat": 21.303349,
