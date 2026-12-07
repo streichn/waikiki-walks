@@ -131,7 +131,8 @@
   const speaking = { stopId: null, para: -1 };
   function speakStop(stop) {
     if (speaking.audio) { speaking.audio.pause(); speaking.audio = null; }
-    const tok = ++speakTok; if (synth) synth.cancel();
+    // One voice at a time: a paused browser voice must be resumed before cancel() really clears it (Chrome).
+    speaking.paused = false; const tok = ++speakTok; if (synth) { synth.resume(); synth.cancel(); }
     if (!synth && (window.WWAUDIO || {})[stop.id] === undefined) return toast('Read aloud is not available in this browser. It uses the phone voice in the app.');
     const parts = [`Stop ${stop.n}. ${stop.title}.`, ...stop.blocks.filter((b) => ['p', 'direction', 'tagline'].includes(b.kind)).map((b) => prep(b.text))];
     let i = 0;
@@ -1011,7 +1012,7 @@ function blocksHtml(blocks, stopId) {
   function openGloss(word) {
     const g = D.glossary.find((x) => x.word === word); if (!g) return;
     const m = modal(`<div class="stack"><h1 style="font-size:30px">${esc(g.word)}</h1><p class="p">${esc(g.meaning)}</p><div class="row"><button class="btn outline" style="flex:1" data-say>${ic('volume')} Hear it</button><button class="btn" style="flex:1" data-close>Mahalo</button></div><p class="small">As defined in the book.</p><button class="btn ghost" data-howtosay style="color:var(--primary);background:none;min-height:44px">How to say Hawaiian words</button></div>`, true);
-    m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } if (e.target.closest('[data-say]') && synth) { synth.cancel(); const u = new SpeechSynthesisUtterance(g.word); u.rate = 0.85; synth.speak(u); } });
+    m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } if (e.target.closest('[data-say]') && synth) { if (speaking.stopId) { if (speaking.audio) pauseSpeak(); else stopSpeak(); } synth.cancel(); const u = new SpeechSynthesisUtterance(g.word); u.rate = 0.85; synth.speak(u); } });
   }
   // Full-screen photos: swipe (or use the arrows or arrow keys) side to side; each caption sits under its photo.
   function openPhotos(stop, idx) {

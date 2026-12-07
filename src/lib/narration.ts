@@ -22,11 +22,15 @@ export const useNarration = create<NarrationState>(() => ({ speakingStopId: unde
 let player: AudioPlayer | null = null;
 let starts: number[] = [];
 let modeSet = false;
+let toggledAt = 0; // when this app last paused or resumed the reading itself
 
-// Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
+// Keep reading with the screen locked or the phone in a pocket, and with the silent switch on.
+// Never two sounds at once (Nick, 7 Dec 2026, after Veneeta heard audio overlapping): 'doNotMix' pauses music,
+// podcasts or videos in other apps while a stop is read, as audiobook and podcast apps do, instead of only
+// lowering them. It is also what iOS needs to show the reading on the lock screen with its pause button.
 async function ensureMode() {
   if (modeSet) return;
-  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'duckOthers' }).catch(() => undefined);
+  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' }).catch(() => undefined);
   modeSet = true;
 }
 
@@ -44,8 +48,28 @@ export function hasRecording(stop: Stop | undefined): boolean {
   return !!stop && !!recording(stop);
 }
 
+// Every player this module has made and not yet released. Stopping releases all of them, not only the
+// newest, so a player that slipped out of `player` during a quick double tap can never keep talking.
+const live = new Set<AudioPlayer>();
+function make(source: Parameters<typeof createAudioPlayer>[0], opts?: Parameters<typeof createAudioPlayer>[1]): AudioPlayer {
+  const p = createAudioPlayer(source, opts);
+  live.add(p);
+  return p;
+}
+function release(p: AudioPlayer) {
+  live.delete(p);
+  try { p.clearLockScreenControls(); } catch { /* not shown */ }
+  try { p.pause(); } catch { /* already released */ }
+  try { p.remove(); } catch { /* already released */ }
+}
+
+/** Shows the reading on the lock screen and in Control Center, with pause and play, so it can be stopped without unlocking. */
+function onLockScreen(p: AudioPlayer, stop: Stop) {
+  try { p.setActiveForLockScreen(true, { title: `Stop ${stop.n}: ${stop.title}`, artist: 'Waikīkī Walks' }); } catch { /* older build */ }
+}
+
 function clear() {
-  player?.remove();
+  [...live].forEach(release);
   player = null;
   starts = [];
   useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
@@ -67,14 +91,17 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   if (!rec) return false;
   await ensureMode();
   if (mine !== ticket) return true;
-  const p = createAudioPlayer(rec.file, { updateInterval: 300 });
+  const p = make(rec.file, { updateInterval: 300 });
   player = p;
   starts = rec.starts;
   p.addListener('playbackStatusUpdate', (s) => {
     if (player !== p) return;
     if (s.didJustFinish) return clear();
     // A phone call or another app can pause the voice; show it as paused so Resume picks up where it stopped.
-    if (!s.playing && !useNarration.getState().paused && s.currentTime > 0.5) useNarration.setState({ paused: true });
+    const settled = Date.now() - toggledAt > 1200; // a status sent just before our own Pause or Resume can be stale
+    if (!s.playing && !useNarration.getState().paused && s.currentTime > 0.5 && settled) useNarration.setState({ paused: true });
+    // Play pressed on the lock screen or in Control Center: show it as reading again.
+    if (s.playing && useNarration.getState().paused && settled) useNarration.setState({ paused: false });
     let k = 0;
     while (k + 1 < starts.length && s.currentTime >= starts[k + 1]) k++;
     if (useNarration.getState().paragraph !== k - 1) useNarration.setState({ paragraph: k - 1 });
@@ -83,7 +110,11 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   if (rate !== 1) p.setPlaybackRate(rate, 'medium');
   const from = starts[Math.min(fromParagraph, starts.length - 1)] ?? 0;
   if (from > 0) await p.seekTo(from).catch(() => undefined);
+  // A newer play or a Stop came in while seeking: this one has already been released and must stay silent.
+  if (mine !== ticket || player !== p) return true;
   p.play();
+  toggledAt = Date.now();
+  onLockScreen(p, stop);
   useNarration.setState({ speakingStopId: stop.id, paragraph: fromParagraph - 1, paused: false });
   return true;
 }
@@ -96,7 +127,7 @@ export async function playArrival(stop: Stop): Promise<boolean> {
   const mine = ticket;
   await ensureMode();
   if (mine !== ticket) return true;
-  const cue = createAudioPlayer(ARRIVED);
+  const cue = make(ARRIVED);
   player = cue;
   starts = [];
   cue.addListener('playbackStatusUpdate', (s) => {
@@ -104,12 +135,13 @@ export async function playArrival(stop: Stop): Promise<boolean> {
     if (s.didJustFinish) play(stop);
   });
   cue.play();
+  onLockScreen(cue, stop);
   useNarration.setState({ speakingStopId: stop.id, paragraph: -1, paused: false });
   return true;
 }
 
+/** Stops everything this app is playing, at once. */
 export async function stop() {
-  player?.pause();
   stopAll();
 }
 
@@ -117,6 +149,7 @@ export async function stop() {
 export function pause() {
   if (!player || useNarration.getState().paused) return;
   player.pause();
+  toggledAt = Date.now();
   useNarration.setState({ paused: true });
 }
 
@@ -125,6 +158,7 @@ export async function togglePause() {
   if (!s.speakingStopId || !player) return;
   if (s.paused) player.play();
   else player.pause();
+  toggledAt = Date.now();
   useNarration.setState({ paused: !s.paused });
 }
 

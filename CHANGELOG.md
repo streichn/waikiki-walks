@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (one sound at a time, Nick's request)
+
+- Never two sounds at once (Veneeta heard overlapping audio). Stopping or starting a reading now pauses and releases every player the app has made, not only the newest one, so a player left over from a quick double tap can't keep talking. A reading started from a paragraph checks again after it seeks, so a newer tap or a Stop during the seek wins and the older one stays silent.
+- Other apps: a reading now pauses music, podcasts or videos in other apps instead of only lowering them (audio mode `doNotMix`, as audiobook and podcast apps do).
+- Always a way to stop: the reading shows on the lock screen and in Control Center (stop number and title) with pause and play, so it can be stopped without unlocking the phone. Pause or Play pressed there is reflected in the walk bar.
+- Preview: tapping "Hear it" on a Hawaiian word pauses the stop being read first (the word used to talk over a recording), and starting a new stop clears a paused browser voice properly.
+
 ## 2026-12-07 (live session with Nick)
 
 - Veneeta's notes of 6 Dec, Walk II: stop 1 gets her newer hotels paragraph (Hilton Hawaiian Village, ‘Ilikai Hotel, Prince Waikīkī Hotel); the duck ponds photo moves from stop 2 to the start of stop 1; stop 5 ends "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped ..."; stop 15 drops "or ‘aha‘aina, ‘feast.’" and the "To reach the U.S. Army Museum ..." direction; the Nā Lehua Helele‘i photo moves from stop 18 to stop 17; stop 19 ends "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies."
