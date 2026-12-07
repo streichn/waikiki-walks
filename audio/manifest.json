@@ -10085,6 +10085,810 @@
     "hash": "982d83b0ac06",
     "sec": 38.78
    }
+  ],
+  "XII-03": [
+   {
+    "file": "XII/XII-03/00.mp3",
+    "hash": "27a2f14c7310",
+    "sec": 3.17
+   },
+   {
+    "file": "XII/XII-03/01.mp3",
+    "hash": "8842ed44302c",
+    "sec": 18.46
+   },
+   {
+    "file": "XII/XII-03/02.mp3",
+    "hash": "9172024f5b85",
+    "sec": 4.13
+   }
+  ],
+  "XII-05": [
+   {
+    "file": "XII/XII-05/00.mp3",
+    "hash": "3f886a0b0cf5",
+    "sec": 2.45
+   },
+   {
+    "file": "XII/XII-05/01.mp3",
+    "hash": "11c9a9fd167f",
+    "sec": 10.01
+   }
+  ],
+  "XII-04": [
+   {
+    "file": "XII/XII-04/00.mp3",
+    "hash": "8bab4706bbb3",
+    "sec": 3.91
+   },
+   {
+    "file": "XII/XII-04/01.mp3",
+    "hash": "92134ef7f3d4",
+    "sec": 43.08
+   },
+   {
+    "file": "XII/XII-04/02.mp3",
+    "hash": "3b48b7913952",
+    "sec": 9.79
+   },
+   {
+    "file": "XII/XII-04/03.mp3",
+    "hash": "66eba573b80b",
+    "sec": 5.64
+   }
+  ],
+  "XI-44": [
+   {
+    "file": "XI/XI-44/00.mp3",
+    "hash": "4ae76c46f37a",
+    "sec": 3.5
+   },
+   {
+    "file": "XI/XI-44/01.mp3",
+    "hash": "89ecaf3462fc",
+    "sec": 42.82
+   },
+   {
+    "file": "XI/XI-44/02.mp3",
+    "hash": "f9aa1376c54b",
+    "sec": 4.97
+   },
+   {
+    "file": "XI/XI-44/03.mp3",
+    "hash": "c16dfc05c5ee",
+    "sec": 21.82
+   },
+   {
+    "file": "XI/XI-44/04.mp3",
+    "hash": "36108d87c025",
+    "sec": 41.33
+   },
+   {
+    "file": "XI/XI-44/05.mp3",
+    "hash": "88b9b0b1a002",
+    "sec": 11.69
+   },
+   {
+    "file": "XI/XI-44/06.mp3",
+    "hash": "7749f68ad9f8",
+    "sec": 38.4
+   },
+   {
+    "file": "XI/XI-44/07.mp3",
+    "hash": "73cc2b34ef5a",
+    "sec": 8.09
+   },
+   {
+    "file": "XI/XI-44/08.mp3",
+    "hash": "60d2933d9696",
+    "sec": 39.77
+   }
+  ],
+  "XII-07": [
+   {
+    "file": "XII/XII-07/00.mp3",
+    "hash": "6f7110e05e9f",
+    "sec": 3.94
+   },
+   {
+    "file": "XII/XII-07/01.mp3",
+    "hash": "2026c48a400e",
+    "sec": 15.91
+   }
+  ],
+  "XII-08": [
+   {
+    "file": "XII/XII-08/00.mp3",
+    "hash": "beffef86c69a",
+    "sec": 2.95
+   },
+   {
+    "file": "XII/XII-08/01.mp3",
+    "hash": "1d44e04ef6c1",
+    "sec": 13.46
+   },
+   {
+    "file": "XII/XII-08/02.mp3",
+    "hash": "2307fb97e9bb",
+    "sec": 6.12
+   }
+  ],
+  "XII-09": [
+   {
+    "file": "XII/XII-09/00.mp3",
+    "hash": "3256033968b3",
+    "sec": 2.33
+   },
+   {
+    "file": "XII/XII-09/01.mp3",
+    "hash": "506619833a7d",
+    "sec": 9.55
+   }
+  ],
+  "XII-11": [
+   {
+    "file": "XII/XII-11/00.mp3",
+    "hash": "135c9e847fbd",
+    "sec": 3.14
+   },
+   {
+    "file": "XII/XII-11/01.mp3",
+    "hash": "fb239eadae0e",
+    "sec": 4.75
+   }
+  ],
+  "XII-06": [
+   {
+    "file": "XII/XII-06/00.mp3",
+    "hash": "b73d9567829a",
+    "sec": 3.19
+   },
+   {
+    "file": "XII/XII-06/01.mp3",
+    "hash": "043960201b2e",
+    "sec": 14.21
+   },
+   {
+    "file": "XII/XII-06/02.mp3",
+    "hash": "1ee9cf366d86",
+    "sec": 24.26
+   },
+   {
+    "file": "XII/XII-06/03.mp3",
+    "hash": "1dd80b611e99",
+    "sec": 10.37
+   },
+   {
+    "file": "XII/XII-06/04.mp3",
+    "hash": "1074f3e6a141",
+    "sec": 9.31
+   },
+   {
+    "file": "XII/XII-06/05.mp3",
+    "hash": "b069ca32f245",
+    "sec": 6.67
+   },
+   {
+    "file": "XII/XII-06/06.mp3",
+    "hash": "e5d4ef25381f",
+    "sec": 6.67
+   },
+   {
+    "file": "XII/XII-06/07.mp3",
+    "hash": "588343c7bf4d",
+    "sec": 10.66
+   },
+   {
+    "file": "XII/XII-06/08.mp3",
+    "hash": "372470c27bce",
+    "sec": 11.69
+   }
+  ],
+  "XII-10": [
+   {
+    "file": "XII/XII-10/00.mp3",
+    "hash": "ca6de2960196",
+    "sec": 2.93
+   },
+   {
+    "file": "XII/XII-10/01.mp3",
+    "hash": "8a919fc402b9",
+    "sec": 10.13
+   },
+   {
+    "file": "XII/XII-10/02.mp3",
+    "hash": "cc2debee7612",
+    "sec": 6.58
+   }
+  ],
+  "XII-12": [
+   {
+    "file": "XII/XII-12/00.mp3",
+    "hash": "2d475724f37f",
+    "sec": 2.57
+   },
+   {
+    "file": "XII/XII-12/01.mp3",
+    "hash": "e42981ed631c",
+    "sec": 25.37
+   },
+   {
+    "file": "XII/XII-12/02.mp3",
+    "hash": "271a8ff9aaf8",
+    "sec": 5.95
+   }
+  ],
+  "XII-13": [
+   {
+    "file": "XII/XII-13/00.mp3",
+    "hash": "296dea5eb286",
+    "sec": 2.93
+   },
+   {
+    "file": "XII/XII-13/01.mp3",
+    "hash": "8607eaedd9a7",
+    "sec": 12.26
+   },
+   {
+    "file": "XII/XII-13/02.mp3",
+    "hash": "53c3e7ccae30",
+    "sec": 11.57
+   },
+   {
+    "file": "XII/XII-13/03.mp3",
+    "hash": "706c3b60ae29",
+    "sec": 12.46
+   },
+   {
+    "file": "XII/XII-13/04.mp3",
+    "hash": "b0b2878ce580",
+    "sec": 4.32
+   },
+   {
+    "file": "XII/XII-13/05.mp3",
+    "hash": "50870892842b",
+    "sec": 3.17
+   },
+   {
+    "file": "XII/XII-13/06.mp3",
+    "hash": "b2ed1d8199d7",
+    "sec": 15.41
+   }
+  ],
+  "XII-16": [
+   {
+    "file": "XII/XII-16/00.mp3",
+    "hash": "b64940de085e",
+    "sec": 2.62
+   },
+   {
+    "file": "XII/XII-16/01.mp3",
+    "hash": "c4e20bf78369",
+    "sec": 2.04
+   },
+   {
+    "file": "XII/XII-16/02.mp3",
+    "hash": "dfcbf1c8b035",
+    "sec": 27.96
+   },
+   {
+    "file": "XII/XII-16/03.mp3",
+    "hash": "8ea47306802e",
+    "sec": 4.85
+   },
+   {
+    "file": "XII/XII-16/04.mp3",
+    "hash": "3ce9aea6abf7",
+    "sec": 7.56
+   }
+  ],
+  "XII-14": [
+   {
+    "file": "XII/XII-14/00.mp3",
+    "hash": "b4fbf577ff33",
+    "sec": 2.59
+   },
+   {
+    "file": "XII/XII-14/01.mp3",
+    "hash": "b9538f7fe220",
+    "sec": 24.96
+   },
+   {
+    "file": "XII/XII-14/02.mp3",
+    "hash": "8dbd3e5f5fb1",
+    "sec": 4.73
+   },
+   {
+    "file": "XII/XII-14/03.mp3",
+    "hash": "ee660d581e3e",
+    "sec": 16.54
+   },
+   {
+    "file": "XII/XII-14/04.mp3",
+    "hash": "93052e76310b",
+    "sec": 22.92
+   },
+   {
+    "file": "XII/XII-14/05.mp3",
+    "hash": "cc6278980a1f",
+    "sec": 4.27
+   },
+   {
+    "file": "XII/XII-14/06.mp3",
+    "hash": "57c79399592a",
+    "sec": 17.69
+   },
+   {
+    "file": "XII/XII-14/07.mp3",
+    "hash": "8fcf1acdc746",
+    "sec": 1.66
+   },
+   {
+    "file": "XII/XII-14/08.mp3",
+    "hash": "b78ffe985d61",
+    "sec": 4.01
+   },
+   {
+    "file": "XII/XII-14/09.mp3",
+    "hash": "41b98ba27d69",
+    "sec": 15.89
+   },
+   {
+    "file": "XII/XII-14/10.mp3",
+    "hash": "14cccdf4d459",
+    "sec": 4.15
+   },
+   {
+    "file": "XII/XII-14/11.mp3",
+    "hash": "344a4c6c5636",
+    "sec": 20.5
+   }
+  ],
+  "XII-17": [
+   {
+    "file": "XII/XII-17/00.mp3",
+    "hash": "f530ce2a58f1",
+    "sec": 3.29
+   },
+   {
+    "file": "XII/XII-17/01.mp3",
+    "hash": "d7d054ebe1ec",
+    "sec": 21.55
+   }
+  ],
+  "XII-19": [
+   {
+    "file": "XII/XII-19/00.mp3",
+    "hash": "ba64266f6bd2",
+    "sec": 3.5
+   },
+   {
+    "file": "XII/XII-19/01.mp3",
+    "hash": "2fbfc1559407",
+    "sec": 14.18
+   },
+   {
+    "file": "XII/XII-19/02.mp3",
+    "hash": "8da58819ed1d",
+    "sec": 17.16
+   }
+  ],
+  "XII-20": [
+   {
+    "file": "XII/XII-20/00.mp3",
+    "hash": "3fb7bbff1a02",
+    "sec": 5.18
+   },
+   {
+    "file": "XII/XII-20/01.mp3",
+    "hash": "493c6c372efb",
+    "sec": 26.33
+   },
+   {
+    "file": "XII/XII-20/02.mp3",
+    "hash": "108c76cf8a92",
+    "sec": 9.43
+   }
+  ],
+  "XII-22": [
+   {
+    "file": "XII/XII-22/00.mp3",
+    "hash": "61d4d85f9feb",
+    "sec": 3.89
+   },
+   {
+    "file": "XII/XII-22/01.mp3",
+    "hash": "da46ee0caff0",
+    "sec": 8.64
+   }
+  ],
+  "XII-15": [
+   {
+    "file": "XII/XII-15/00.mp3",
+    "hash": "511e2eef4053",
+    "sec": 3.22
+   },
+   {
+    "file": "XII/XII-15/01.mp3",
+    "hash": "5701b61995bf",
+    "sec": 17.93
+   },
+   {
+    "file": "XII/XII-15/02.mp3",
+    "hash": "d45fadafb3d3",
+    "sec": 21.17
+   },
+   {
+    "file": "XII/XII-15/03.mp3",
+    "hash": "b0aa58062e65",
+    "sec": 10.97
+   }
+  ],
+  "XII-21": [
+   {
+    "file": "XII/XII-21/00.mp3",
+    "hash": "e0d61979136f",
+    "sec": 2.88
+   },
+   {
+    "file": "XII/XII-21/01.mp3",
+    "hash": "a49a5c06da8e",
+    "sec": 9.07
+   },
+   {
+    "file": "XII/XII-21/02.mp3",
+    "hash": "86267ca18518",
+    "sec": 27.41
+   },
+   {
+    "file": "XII/XII-21/03.mp3",
+    "hash": "cf34ebdac073",
+    "sec": 8.78
+   },
+   {
+    "file": "XII/XII-21/04.mp3",
+    "hash": "0ee72fb405ac",
+    "sec": 38.88
+   },
+   {
+    "file": "XII/XII-21/05.mp3",
+    "hash": "123760c3a047",
+    "sec": 21.5
+   },
+   {
+    "file": "XII/XII-21/06.mp3",
+    "hash": "279413d75ada",
+    "sec": 5.26
+   },
+   {
+    "file": "XII/XII-21/07.mp3",
+    "hash": "3599b23b226a",
+    "sec": 7.1
+   },
+   {
+    "file": "XII/XII-21/08.mp3",
+    "hash": "2e24c594e87c",
+    "sec": 9.22
+   },
+   {
+    "file": "XII/XII-21/09.mp3",
+    "hash": "148bbd379dac",
+    "sec": 18.65
+   },
+   {
+    "file": "XII/XII-21/10.mp3",
+    "hash": "6b57b741f610",
+    "sec": 13.94
+   },
+   {
+    "file": "XII/XII-21/11.mp3",
+    "hash": "1deddb5b10fb",
+    "sec": 30.14
+   },
+   {
+    "file": "XII/XII-21/12.mp3",
+    "hash": "e9872e116f20",
+    "sec": 18.89
+   },
+   {
+    "file": "XII/XII-21/13.mp3",
+    "hash": "c8fe65eaf0c9",
+    "sec": 4.73
+   },
+   {
+    "file": "XII/XII-21/14.mp3",
+    "hash": "0249855c5061",
+    "sec": 9.89
+   }
+  ],
+  "XII-23": [
+   {
+    "file": "XII/XII-23/00.mp3",
+    "hash": "60e048698304",
+    "sec": 4.8
+   },
+   {
+    "file": "XII/XII-23/01.mp3",
+    "hash": "a516651f7ad4",
+    "sec": 2.21
+   },
+   {
+    "file": "XII/XII-23/02.mp3",
+    "hash": "172d7b21ce39",
+    "sec": 5.16
+   },
+   {
+    "file": "XII/XII-23/03.mp3",
+    "hash": "3c9c9bbaf74a",
+    "sec": 7.92
+   },
+   {
+    "file": "XII/XII-23/04.mp3",
+    "hash": "379aa4e8cd9c",
+    "sec": 11.93
+   },
+   {
+    "file": "XII/XII-23/05.mp3",
+    "hash": "279d475bb35a",
+    "sec": 8.09
+   },
+   {
+    "file": "XII/XII-23/06.mp3",
+    "hash": "15e77b2b1882",
+    "sec": 13.9
+   },
+   {
+    "file": "XII/XII-23/07.mp3",
+    "hash": "f2114959fe8e",
+    "sec": 9.5
+   },
+   {
+    "file": "XII/XII-23/08.mp3",
+    "hash": "4035e671b04b",
+    "sec": 6.17
+   }
+  ],
+  "XII-24": [
+   {
+    "file": "XII/XII-24/00.mp3",
+    "hash": "5e6b5074c8ed",
+    "sec": 5.21
+   },
+   {
+    "file": "XII/XII-24/01.mp3",
+    "hash": "60157b9d5ca0",
+    "sec": 21.29
+   },
+   {
+    "file": "XII/XII-24/02.mp3",
+    "hash": "bb8f700eb12d",
+    "sec": 13.46
+   },
+   {
+    "file": "XII/XII-24/03.mp3",
+    "hash": "d443cb8aa178",
+    "sec": 18.74
+   },
+   {
+    "file": "XII/XII-24/04.mp3",
+    "hash": "d357249ea3f4",
+    "sec": 3.82
+   }
+  ],
+  "XII-26": [
+   {
+    "file": "XII/XII-26/00.mp3",
+    "hash": "fa892b37a57f",
+    "sec": 3.02
+   },
+   {
+    "file": "XII/XII-26/01.mp3",
+    "hash": "f72947c371a2",
+    "sec": 42.26
+   }
+  ],
+  "XII-18": [
+   {
+    "file": "XII/XII-18/00.mp3",
+    "hash": "ec50da1db17e",
+    "sec": 4.37
+   },
+   {
+    "file": "XII/XII-18/01.mp3",
+    "hash": "12ed5ef8bf81",
+    "sec": 2.28
+   },
+   {
+    "file": "XII/XII-18/02.mp3",
+    "hash": "b6769aa5688f",
+    "sec": 26.09
+   },
+   {
+    "file": "XII/XII-18/03.mp3",
+    "hash": "f48d0293eae5",
+    "sec": 25.97
+   },
+   {
+    "file": "XII/XII-18/04.mp3",
+    "hash": "b975ca38b9f3",
+    "sec": 30.7
+   },
+   {
+    "file": "XII/XII-18/05.mp3",
+    "hash": "f944729ed586",
+    "sec": 32.95
+   },
+   {
+    "file": "XII/XII-18/06.mp3",
+    "hash": "8e97ecf5bba7",
+    "sec": 12.22
+   },
+   {
+    "file": "XII/XII-18/07.mp3",
+    "hash": "751cfbfee1f1",
+    "sec": 2.42
+   },
+   {
+    "file": "XII/XII-18/08.mp3",
+    "hash": "f3866bbb3031",
+    "sec": 17.11
+   },
+   {
+    "file": "XII/XII-18/09.mp3",
+    "hash": "1d955c605568",
+    "sec": 22.75
+   },
+   {
+    "file": "XII/XII-18/10.mp3",
+    "hash": "0f3cc5cad798",
+    "sec": 29.3
+   },
+   {
+    "file": "XII/XII-18/11.mp3",
+    "hash": "f577ec8c23c3",
+    "sec": 9.82
+   },
+   {
+    "file": "XII/XII-18/12.mp3",
+    "hash": "1eed3a258e15",
+    "sec": 26.26
+   },
+   {
+    "file": "XII/XII-18/13.mp3",
+    "hash": "9de3f66c24c7",
+    "sec": 6.53
+   },
+   {
+    "file": "XII/XII-18/14.mp3",
+    "hash": "4eb062a65aa6",
+    "sec": 20.81
+   },
+   {
+    "file": "XII/XII-18/15.mp3",
+    "hash": "9ad73724acb3",
+    "sec": 25.34
+   },
+   {
+    "file": "XII/XII-18/16.mp3",
+    "hash": "c5b1392a40c4",
+    "sec": 34.58
+   },
+   {
+    "file": "XII/XII-18/17.mp3",
+    "hash": "4e1b14ea81eb",
+    "sec": 42.62
+   },
+   {
+    "file": "XII/XII-18/18.mp3",
+    "hash": "cc375d948e18",
+    "sec": 12.26
+   },
+   {
+    "file": "XII/XII-18/19.mp3",
+    "hash": "46f7ef7898e6",
+    "sec": 13.06
+   }
+  ],
+  "XII-25": [
+   {
+    "file": "XII/XII-25/00.mp3",
+    "hash": "e7b4561f192b",
+    "sec": 4.82
+   },
+   {
+    "file": "XII/XII-25/01.mp3",
+    "hash": "a61f598d5581",
+    "sec": 39.29
+   },
+   {
+    "file": "XII/XII-25/02.mp3",
+    "hash": "59b98a19907e",
+    "sec": 18.26
+   },
+   {
+    "file": "XII/XII-25/03.mp3",
+    "hash": "d6b7b0ee3185",
+    "sec": 17.86
+   },
+   {
+    "file": "XII/XII-25/04.mp3",
+    "hash": "25ab798706be",
+    "sec": 4.9
+   },
+   {
+    "file": "XII/XII-25/05.mp3",
+    "hash": "c301a89d2442",
+    "sec": 14.78
+   },
+   {
+    "file": "XII/XII-25/06.mp3",
+    "hash": "fb69bed5cacd",
+    "sec": 7.97
+   }
+  ],
+  "XII-27": [
+   {
+    "file": "XII/XII-27/00.mp3",
+    "hash": "89918a30b102",
+    "sec": 4.58
+   },
+   {
+    "file": "XII/XII-27/01.mp3",
+    "hash": "514809f84e6f",
+    "sec": 14.09
+   },
+   {
+    "file": "XII/XII-27/02.mp3",
+    "hash": "5627d81381c8",
+    "sec": 22.54
+   },
+   {
+    "file": "XII/XII-27/03.mp3",
+    "hash": "f59aeafc1b26",
+    "sec": 30.05
+   }
+  ],
+  "XII-28": [
+   {
+    "file": "XII/XII-28/00.mp3",
+    "hash": "bacc18a32403",
+    "sec": 3.1
+   },
+   {
+    "file": "XII/XII-28/01.mp3",
+    "hash": "2fb0205f4138",
+    "sec": 1.97
+   },
+   {
+    "file": "XII/XII-28/02.mp3",
+    "hash": "7c7bd092300a",
+    "sec": 25.54
+   },
+   {
+    "file": "XII/XII-28/03.mp3",
+    "hash": "2fb0205f4138",
+    "sec": 2.06
+   },
+   {
+    "file": "XII/XII-28/04.mp3",
+    "hash": "f2fb0927ef5f",
+    "sec": 25.42
+   },
+   {
+    "file": "XII/XII-28/05.mp3",
+    "hash": "21bb6a3f67b0",
+    "sec": 15.22
+   },
+   {
+    "file": "XII/XII-28/06.mp3",
+    "hash": "c860108bb10c",
+    "sec": 33.74
+   },
+   {
+    "file": "XII/XII-28/07.mp3",
+    "hash": "4841afd0a5e1",
+    "sec": 14.33
+   }
   ]
  }
 }
