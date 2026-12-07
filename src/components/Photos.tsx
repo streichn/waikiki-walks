@@ -28,12 +28,6 @@ export function PhotoStrip({ photos, height = 190 }: { photos: Photo[]; height?:
             }}
           >
             <Image accessibilityIgnoresInvertColors source={photo(p.file)} style={{ height, width: Math.min(300, (height * p.w) / Math.max(1, p.h)), borderRadius: 16, backgroundColor: t.cardAlt }} contentFit="cover" transition={200} />
-            {/* The book's caption under each photo (Veneeta, 6 Dec 2026: "the photos need captions") */}
-            {p.caption ? (
-              <T variant="small" numberOfLines={4} style={{ width: Math.max(150, Math.min(300, (height * p.w) / Math.max(1, p.h))), fontStyle: 'italic', marginTop: 4 }}>
-                {p.caption}
-              </T>
-            ) : null}
           </Pressable>
         ))}
       </ScrollView>
