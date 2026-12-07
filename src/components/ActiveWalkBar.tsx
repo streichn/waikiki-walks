@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getWalk, walkNo } from '../data';
 import { confirmEndWalk } from '../lib/endWalk';
-import { stop as stopReading, togglePause, useNarration } from '../lib/narration';
+import { hasRecording, listen, stop as stopReading, togglePause, useNarration } from '../lib/narration';
 import { useProgress } from '../store';
 import { useTheme } from '../theme';
 import { T, tap } from './ui';
@@ -52,6 +52,11 @@ export function ActiveWalkBar({ bottom }: { bottom: number }) {
             <Ionicons name="stop-circle-outline" size={30} color={t.primaryText} />
           </Pressable>
         </View>
+      ) : hasRecording(stop) ? (
+        // Nothing playing yet: one tap reads the stop the walker is on
+        <Pressable accessibilityRole="button" accessibilityLabel="Read this stop aloud" hitSlop={8} onPress={() => { tap(); listen(stop); }}>
+          <Ionicons name="play-circle" size={34} color={t.primaryText} />
+        </Pressable>
       ) : (
         <Ionicons name="chevron-up" size={22} color={t.primaryText} />
       )}

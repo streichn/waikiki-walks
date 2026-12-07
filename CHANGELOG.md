@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Walk bar above the tabs always has a play button when the current stop is recorded (it was only there while a stop was being read). On the walk cards, only the live walk is tagged; the 'Paused' tag on an earlier walk is gone, so one walk shows as open at a time (Nick, 7 Dec).
 - The 'About the book and the author' card is off the home screen. It lives in Profile, with a new row 'How to say Hawaiian words' that opens the book's pronunciation section; Help links to both (Nick, 7 Dec).
 - Glossary words in the stop text (first use per stop) are underlined with a plain line instead of a dotted one, which iPhone drew as dots under every letter (Nick, 7 Dec).
 - Lock screen and Control Center now show the stop title with Pause and Play (expo-audio setActiveForLockScreen; audio mode is now doNotMix, which it requires). The arrival button at the bottom of a walk is a quiet 52 px round icon (hand, pin, or pin with a speaker badge) instead of a wide filled pill with a label; the toast still names the mode.

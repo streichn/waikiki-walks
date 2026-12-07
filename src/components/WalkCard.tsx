@@ -26,7 +26,7 @@ export function WalkCard({ walk, wide }: { walk: Walk; wide?: boolean }) {
     ? { label: 'Completed', bg: '#3E8E5A', fg: '#fff', bar: '#3E8E5A' }
     : active === walk.id
       ? { label: `Walking now · ${prog!.visited.length} of ${walk.stops.length} stops`, bg: '#F4B740', fg: '#3a2200', bar: '#F4B740' }
-      : { label: `Paused · ${prog!.visited.length} of ${walk.stops.length} stops`, bg: 'rgba(255,255,255,0.88)', fg: '#1d4a4c', bar: '#fff' };
+      : null; // only the live walk is marked; an earlier one is picked up from its own page (Nick, 7 Dec 2026)
   return (
     <Pressable
       accessibilityRole="button"
