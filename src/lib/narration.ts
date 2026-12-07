@@ -81,6 +81,11 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   if (rate !== 1) p.setPlaybackRate(rate, 'medium');
   const from = starts[Math.min(fromParagraph, starts.length - 1)] ?? 0;
   if (from > 0) await p.seekTo(from).catch(() => undefined);
+  // Another read started while this one was seeking (an arrival and a tap together): give way, or two voices play at once.
+  if (mine !== ticket || player !== p) {
+    p.remove();
+    return true;
+  }
   p.play();
   useNarration.setState({ speakingStopId: stop.id, paragraph: fromParagraph - 1, paused: false });
   return true;

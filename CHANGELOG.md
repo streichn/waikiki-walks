@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Veneeta's answers of 7 Dec: the library's new name ('Hawai‘i State Library for the Blind and Print Disabled') in Walks I (14), VIII (3), IX (2) and XII (4); Walk X stop 21 'Poki' confirmed; no time or distance for Walk X (already so). Her red mark near Walk XI stop 6 is on Jason's map and is ignored. Look or Walk for VI to XII waits for her. Her glitches: two readings could play at once (an arrival and a tap together, now one voice only); on the welcome pages the words ran under the tick box and Next (the photo now shrinks to leave room).
 - Walk bar above the tabs always has a play button when the current stop is recorded (it was only there while a stop was being read). On the walk cards, only the live walk is tagged; the 'Paused' tag on an earlier walk is gone, so one walk shows as open at a time (Nick, 7 Dec).
 - The 'About the book and the author' card is off the home screen. It lives in Profile, with a new row 'How to say Hawaiian words' that opens the book's pronunciation section; Help links to both (Nick, 7 Dec).
 - Glossary words in the stop text (first use per stop) are underlined with a plain line instead of a dotted one, which iPhone drew as dots under every letter (Nick, 7 Dec).

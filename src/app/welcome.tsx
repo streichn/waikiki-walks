@@ -95,6 +95,7 @@ export default function Welcome() {
       ) : null}
       <FlatList
         ref={list}
+        style={{ flex: 1 }}
         data={SLIDES}
         horizontal
         pagingEnabled
@@ -134,8 +135,9 @@ export default function Welcome() {
             );
           const cover = walks.find((w) => w.id === item.walk)?.cover;
           return (
-            <View style={{ width }}>
-              <View style={{ height: '58%' }}>
+            <View style={{ width, height: '100%' }}>
+              {/* The photo takes whatever height the words leave, so the text never runs under the tick box and Next (Veneeta, 7 Dec 2026) */}
+              <View style={{ flex: 1, minHeight: 90 }}>
                 {cover ? <Image accessibilityIgnoresInvertColors source={photo(cover)} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
                 <LinearGradient colors={['transparent', t.bg]} style={StyleSheet.absoluteFill} />
                 <View style={{ position: 'absolute', left: -20, bottom: -10 }}>

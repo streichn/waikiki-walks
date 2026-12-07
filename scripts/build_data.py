@@ -108,6 +108,13 @@ MOM_28NOV = {
 for _k, _v in MOM_28NOV.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Her answers of 7 Dec 2026 (reply to 'Good morning from Nicholas and Claude'): the library's new name goes in every place the book has it.
+_LIB = ('the Hawai‘i State Library for the Blind and the Physically Handicapped', 'the Hawai‘i State Library for the Blind and Print Disabled',
+        "Veneeta by email, 7 Dec 2026 ('Good morning from Nicholas and Claude'): 'yes! Please change' (the new library name, in Walks I, VIII, IX and XII)")
+MOM_7DEC = {k: [_LIB] for k in ('I-14', 'VIII-03', 'IX-02', 'XII-04')}
+for _k, _v in MOM_7DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Her answers of 29 Nov 2026 ('questions and changes').
 MOM_29NOV = {
     'II-13': [('One plant, in particular, the ‘akia, a small leaf ground cover with tiny yellow flowers and reddish fruits is growing beautifully on the corner of the Ali‘i Tower, as well as on Kālia Avenue. The ‘akia plant is unique to Hawai‘i. The root and bark can be used to stun fish, temporarily, long enough to capture a net-full of fish!', '', "Veneeta by email, 29 Nov 2026 ('questions and changes'): 'Delete entire paragraph: One plant....fish!'")],
