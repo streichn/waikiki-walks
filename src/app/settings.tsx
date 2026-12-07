@@ -5,12 +5,10 @@ import { useEffect, useState } from 'react';
 import * as Location from 'expo-location';
 import * as Notifications from 'expo-notifications';
 import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import type * as Speech from 'expo-speech';
 import { Card, Segmented, T } from '../components/ui';
 import { APPLE_MANUAL_REVOKE_URL, deleteAccount } from '../lib/auth';
-import { englishVoices, speakShort } from '../lib/narration';
 import { restore } from '../lib/purchases';
-import { type ThemeMode, useAccount, useProgress, useSettings } from '../store';
+import { audioModeOf, type ThemeMode, useAccount, useProgress, useSettings } from '../store';
 import { APP_COPYRIGHT, LINKS } from '../legal';
 import { useTheme } from '../theme';
 
@@ -19,10 +17,6 @@ export default function Settings() {
   const s = useSettings();
   const profile = useAccount((x) => x.profile);
   const resetProgress = useProgress((x) => x.reset);
-  const [voices, setVoices] = useState<Speech.Voice[]>([]);
-  useEffect(() => {
-    englishVoices().then(setVoices).catch(() => undefined);
-  }, []);
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: 20, gap: 18, paddingBottom: 60 }}>
@@ -64,6 +58,10 @@ export default function Settings() {
         </View>
       </Section>
 
+      <Section title="Welcome">
+        <Toggle label="Show the welcome each time the app opens" hint="The same tick box is at the bottom of the welcome. Profile also has Show the introduction." value={s.welcomeAtLaunch ?? true} onChange={(v) => s.set({ welcomeAtLaunch: v })} />
+      </Section>
+
       <Section title="Walking">
         <Toggle label="Arrival alerts" hint="Tell me when I reach a stop" value={s.arrivalAlerts} onChange={(v) => s.set({ arrivalAlerts: v })} />
         {s.arrivalAlerts ? <AlertsStatus /> : null}
@@ -72,6 +70,7 @@ export default function Settings() {
         </T>
         <Slider value={s.arrivalRadius} min={15} max={80} step={5} onChange={(v) => s.set({ arrivalRadius: v })} />
         <Toggle label="Haptics" hint="A gentle buzz on arrival" value={s.haptics} onChange={(v) => s.set({ haptics: v })} />
+        <Toggle label="Keep screen on during a walk" hint="The walk screen stays lit. Uses more battery. With location set to Always, arrival alerts also come with the screen off." value={!!s.keepScreenOn} onChange={(v) => s.set({ keepScreenOn: v })} />
         <Segmented<'imperial' | 'metric'>
           value={s.units}
           onChange={(v) => s.set({ units: v })}
@@ -83,34 +82,11 @@ export default function Settings() {
       </Section>
 
       <Section title="Read aloud">
-        <Toggle label="Read each stop on arrival" hint="Great with headphones" value={s.autoNarrate} onChange={(v) => s.set({ autoNarrate: v })} />
+        <Toggle label="Read each stop when I arrive" hint="Auto + voice on the walk screen. The speaker on a stop reads it any time." value={audioModeOf(s) === 'gps'} onChange={(v) => s.set({ audioMode: v ? 'gps' : 'off' })} />
         <T variant="small" style={{ marginTop: 8 }}>
           Speed: {s.speechRate.toFixed(2)}×
         </T>
         <Slider value={s.speechRate} min={0.7} max={1.3} step={0.05} onChange={(v) => s.set({ speechRate: v })} />
-        <T variant="small" style={{ marginTop: 8 }}>
-          Voice
-        </T>
-        <View style={{ gap: 6 }}>
-          {[{ identifier: undefined as string | undefined, name: 'Phone default', quality: 'Default' }, ...voices.slice(0, 8)].map((v) => (
-            <Pressable
-              key={v.identifier ?? 'default'}
-              onPress={() => {
-                s.set({ voiceId: v.identifier });
-                setTimeout(() => speakShort('Aloha! Welcome to Waikīkī.'), 50);
-              }}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: s.voiceId === v.identifier }}
-              accessibilityLabel={`${v.name}${v.quality === 'Enhanced' ? ', enhanced' : ''}`}
-              style={[styles.voice, { borderColor: s.voiceId === v.identifier ? t.accent : t.border, backgroundColor: t.card }]}
-            >
-              <Ionicons name={s.voiceId === v.identifier ? 'radio-button-on' : 'radio-button-off'} size={18} color={t.accent} />
-              <T style={{ flex: 1 }}>{v.name}</T>
-              {v.quality === 'Enhanced' ? <T variant="small">Enhanced</T> : null}
-            </Pressable>
-          ))}
-        </View>
-        <T variant="small">Tip: download "Enhanced" or "Premium" voices in iPhone Settings › Accessibility › Spoken Content › Voices for a more natural reading.</T>
       </Section>
 
       <Section title="Without signal">
@@ -275,5 +251,4 @@ function Row({ label, onPress, danger }: { label: string; onPress: () => void; d
 }
 
 const styles = StyleSheet.create({
-  voice: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 12, borderWidth: 1 },
 });

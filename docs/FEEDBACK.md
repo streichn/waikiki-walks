@@ -72,6 +72,33 @@
 
 ## 2026-11-26 · Scheduled run: her look-at answer (25 Nov, 21:23Z, "Delete this in Walk III")
 - Under the look-at stops list she wrote: "No - most of these are different from Walk III, I'll review each walk separately. Walk I, Stop 9 is the only 'look at' stop in that walk." The live session on 25 Nov missed it (it told her she had marked none).
-- Walk I: look-at stops are now stop 9 only (were 3, 5, 13, 16, 21). Status: fixed in PR improve/2026-11-26-1430, waiting for Nick.
+- Walk I: look-at stops are now stop 9 only (were 3, 5, 13, 16, 21). Status: fixed in PR #36 (merged 26 Nov).
 - Other walks: she will review each one herself. Status: waiting for her; Nick to decide whether the current picks stay until then.
 - Her other new mail: "Perfect! Good morning and thank you!" (25 Nov, 16:00Z) about the publisher letter. Not about the app.
+
+## 2026-11-27 · Scheduled run
+- No new app comments. Her mail since the last run: "I love these emails. And I love you !" (26 Nov 15:34Z, good-morning thread), and a note to Nick on his own children's book ("Greece?", "it could have more pages"). Neither is about the app.
+
+## 2026-11-28 · Scheduled run
+- No new app comments. Her mail since the last run (27 Nov): Linda Legrande's eight Mānoa house pages to proofread, and her redone Pu‘u Pueo intro ("My one change in red was 'gods' to 'deities'"). Already answered from Nick's account the same day (27 Nov 21:16Z) with corrected red copies and four questions. Also a note on Nick's children's book ("Hank was a little chubbier than in your depictions"). None is about the app.
+
+## 2026-12-01 · Scheduled run
+- Her mail since the last run (30 Nov): "VI-14" (her tortoise sentence), "Walk V" (look or walk), "XI stop 20" (the Juliette May Fraser mural paragraph): all already applied by the live session on mom/2026-11-30 and mom/2026-11-30b (in PR #44). "oops... walk VI..." is a blank forward of the VI-14 email. "So beautiful." on The City in the Stars is not about the app. Status: nothing new to fix.
+
+## 2026-12-02 · Scheduled run
+- No new email from Veneeta since 30 Nov (all already handled). Her photos of the Walk III mural (1 Dec) were answered in a live session; the niece or grand-niece question is waiting (III-d).
+
+## 2026-12-04 · Scheduled run: her notes of 3 Dec
+- 'Walk I' (18:19Z, 18:28Z bullets at stops 1, 2, 12): "Please bullet these one under another". Status: fixed by the live session (c9effa5), answered 3 Dec 21:11Z.
+- 'Walk I' (18:28Z): stop 2 (app I-03) "Correct to through"; the bridge direction "Change this ... To: Continue to the Ala Wai Park and canoe hale 'house,' ... at Stop 8." Status: fixed in improve/2026-12-04-1428.
+- 'Walk I' (18:58Z): stop 7 "Change 'private' to 'independent'"; stop 10 "Add the word 'area'"; stop 14 the library's new name and her Pōhaku burial stone sentence; stop 23 "2nd paragraph here" (Kāne, Kapōlei); stop 27 "Drainable" to "Drainage". Status: fixed in improve/2026-12-04-1428, waiting for Nick.
+- 'IX' (19:22Z): stop 17 "nā 'io (space between the 2 words)". Status: fixed by the live session (a8907ed).
+- 'Go' (19:16Z): red Go on IX-b, IX-c ("the 100th/442nd regiment") and Q-4. Status: fixed by the live session (a8907ed).
+
+## 2026-12-05 · Scheduled run: her Walk II notes of 4 Dec
+- 'Walk II' (4 Dec 22:44Z): "The photo of the hula dancer at stop 4 should be moved to the beginning of the walk"; stop 1 "replace: On the makai side of Ala Moana Boulevard ..." with her paragraph; "Photo at stop 7 should be moved to beginning of 6"; "Delete from 9 and place at the end of 10" (Green Flash before the Jules Verne quote, "I hope you find eternal happiness!" after it); "From 10 to 11, after the paragraph about the lagoon: From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi ...". Status: fixed in improve/2026-12-05-1413, waiting for Nick. Open: if "the beginning of the walk" meant the walk page rather than stop 1, the hula photo moves again.
+
+## 2026-12-07 · Live session: her notes of 6 Dec
+- 'Walk II' (20:36Z): ducks photo to the beginning; stop 1 new hotels paragraph; hula photo to the beginning (already done 5 Dec); stop 5 "At the first street, turn ‘Ewa ..."; street signs photo to the beginning of Līpe‘epe‘e (already done 5 Dec); Green Flash from 9 to 10 (already done 5 Dec). Status: fixed in mom/2026-12-07. Not done: "Switch the order of stops 6 and 7" (asked her).
+- "con't walk II" (20:50Z): stop 15 two deletions; stop 16 "The photos need captions: 1901 photo of the Chung Afong Villa. Fort DeRussy in 1949" (both captions are in the data; in the preview a photo tap in the stop reader failed, so she never saw them; fixed); Nā Lehua Helele‘i photo to stop 17 (photos show at the top of a stop, not mid-text); end of stop 19 direction added. Status: fixed in mom/2026-12-07.
+- 'Walk X Manoa' (21:17Z): pins on the line, look stops, photos, cover, titles of 10 and 17, Metcalf Street not italic, stop 21 paragraph. Status: fixed in mom/2026-12-07. Not done: "little arrows" at 32, 33 and 50 (asked her what she would like).

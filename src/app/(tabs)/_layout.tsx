@@ -4,13 +4,20 @@ import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActiveWalkBar } from '../../components/ActiveWalkBar';
 import { useSettings } from '../../store';
+import { INTRO_VERSION } from '../../config';
+import { session } from '../../lib/session';
 import { useTheme } from '../../theme';
 
 export default function TabLayout() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const onboarded = useSettings((s) => s.onboarded);
-  if (!onboarded) return <Redirect href="/welcome" />;
+  const introVersion = useSettings((s) => s.introVersion ?? 0);
+  // First launch, and once more whenever the welcome slides change (Nick, 4 Dec 2026: testers installed before they existed).
+  const welcomeAtLaunch = useSettings((s) => s.welcomeAtLaunch ?? true);
+  if (!onboarded || introVersion < INTRO_VERSION) return <Redirect href="/welcome" />;
+  // "Show each time the app opens" (on by default; untick it on the welcome or in Settings): once per launch.
+  if (welcomeAtLaunch && !session.welcomeShown) return <Redirect href="/welcome" />;
   const tabH = 58 + insets.bottom;
   return (
     <View style={{ flex: 1 }}>

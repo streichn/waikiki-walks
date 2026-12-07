@@ -106,3 +106,21 @@ Each was checked against the book PDF, so these are in the book itself, not from
 - Walk XII stop 23: "Stan Sherriff Center"; the arena is the Stan Sheriff Center.
 - McAllister's 1933 book is spelled "Archeology of O‘ahu" three times and "Archaeology" once; the published title is Archaeology of Oahu (Bishop Museum Bulletin 104).
 Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood" from the book's line-break hyphen "Sandale- wood".
+
+## Missing spaces in the printed book (found 2 Dec 2026; Q-4, Go 3 Dec, fixed: see below)
+Each was checked on the rendered page image, so the space is missing in the book itself, not lost by our text extraction.
+- Walk V stop 1 (part 2, p. 4): "Turn mauka at Ka‘iulaniAvenue".
+- Walk VIII stop 3 (part 2, p. 53): "the Clubhouse of the Ala Wai GolfCourse."
+- Walk IX stop 17 (part 2, p. 74): "a little stream,Ala Naio"; "several meanings:‘left over taro,’ ‘a type of seaweed,’false Sandalwood".
+- Walk IX stop 19 (part 2, p. 75): "Kānewai Spring.These waters".
+- Walk IX stop 20 (part 2, p. 76): "HIROSHIMATO HONOLULU HAWAI‘I FRIENDSHIP TORII"; "In both English and Japanese:“Peace and Remembrance”".
+Also asked (IX-c): Walk IX stop 23 prints "100th/422 regiment"; the "Go for Broke" unit is the 442nd.
+
+Fixed without asking (our extraction, not the book), 2 Dec 2026, in scripts/extract/text_fixes.json: "on-thespot" (I-11, IX-7; book "on-the-" / "spot"), "dedi cated" (IX-11), "fishon" (IX-17; book "of fish- on"), "4 to 8foot" (III-8; book "4- to 8- foot"), and in Walk II's introduction "12 to 30foot" and "600 to 800-year-old" (book "12- to 30- foot", "600- to 800-year-old").
+
+## Changes Veneeta approved on 3 Dec 2026
+- Walk IX stop 22: the Wednesday People's Open Market sentence is removed; the sentence ends at "a comfort station."
+- Walk IX stop 23: "100th/422 regiment" corrected to "100th/442nd regiment".
+- Walk IX stop 17: "na‘io" set as "nā ‘io".
+- Missing spaces in the printed book: Walk V stop 1 "Ka‘iulani Avenue", Walk VIII stop 3 "Golf Course", Walk IX stops 17, 19 and 20.
+
