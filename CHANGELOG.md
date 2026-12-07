@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 (scheduled run)
+
+- Direction arrows on her line (Veneeta, 6 Dec, Walk X: "Can we have little arrows here?" at 32, 33 and 50). Small open chevrons along her dotted route point the way the walk goes, so where the line goes into Mānoa Valley on O‘ahu Avenue and comes back out on University Avenue a walker can tell in from out. One arrow on each leg between stops (more on long legs, about one per 300 m on the street map and one per 15% of the page on her map), none on very short legs. Shown on every walk, on both the street map and her book map, so all the places where a line crosses or doubles back get them, not only Walk X. The book map arrows are orange with a white edge, sized to her page, so they zoom with it.
+- Review list: I-i and Q-5 sent to Veneeta on the review email. Walk II re-check (second pass): nothing new.
+
 ## 2026-12-07 (live session with Nick)
 
 - Veneeta's notes of 6 Dec, Walk II: stop 1 gets her newer hotels paragraph (Hilton Hawaiian Village, ‘Ilikai Hotel, Prince Waikīkī Hotel); the duck ponds photo moves from stop 2 to the start of stop 1; stop 5 ends "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped ..."; stop 15 drops "or ‘aha‘aina, ‘feast.’" and the "To reach the U.S. Army Museum ..." direction; the Nā Lehua Helele‘i photo moves from stop 18 to stop 17; stop 19 ends "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies."

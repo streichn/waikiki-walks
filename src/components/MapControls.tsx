@@ -3,9 +3,9 @@ import { Image } from 'expo-image';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Polyline } from 'react-native-svg';
-import { BOOK_TRAIL, photo, walkNo } from '../data';
-import { alongLine, lineUpTo } from '../lib/polyline';
+import Svg, { G, Polyline } from 'react-native-svg';
+import { BOOK_TRAIL, photo, ROUTE_DOTS, walkNo } from '../data';
+import { alongLine, chevron, lineUpTo, routeArrows } from '../lib/polyline';
 import type { Walk } from '../data/types';
 import { bookLabel, bookLegs, bookPages, bookXY, pageFor } from '../lib/bookmap';
 import { useTheme } from '../theme';
@@ -183,6 +183,12 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
   // Her own dotted line between stops fills in as each stop is reached: the intended route, never the walker's track.
   const reachedN = finished ? Infinity : Math.max(0, ...(visited ?? []).map((i) => walk.stops[i]?.n ?? 0));
   const trail = useMemo(() => bookLegs(walk.id, page).filter((l) => l.n + 1 <= reachedN), [walk.id, page, reachedN]);
+  // Little arrows along her dotted line showing which way the walk goes, where it crosses or doubles back
+  // (Veneeta, 6 Dec 2026, Walk X stops 32, 33 and 50). In screen points on the page, so they zoom with her map.
+  const arrows = useMemo(() => {
+    const legs = bookLegs(walk.id, page).sort((a, b) => a.n - b.n).map((l) => l.pts.map((q) => ({ x: q.x * width, y: q.y * height })));
+    return routeArrows(legs, width * 0.15, width * 0.03).map((a) => chevron(a, width * 0.012));
+  }, [walk.id, page, width, height]);
   // While walking toward a stop, her line from the previous stop fills in as far as the walker has come along it: the
   // position is projected onto her line, only counts when near it, and the fill never shrinks when someone doubles back.
   const legProg = useRef<Record<string, number>>({});
@@ -261,8 +267,17 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
       style={{ flex: 1, backgroundColor: t.dark ? t.bg : '#FBF6EC' }} maximumZoomScale={4} minimumZoomScale={1} contentContainerStyle={{ paddingTop: topInset, paddingBottom: bottomInset }} showsVerticalScrollIndicator={false}>
       <View style={{ width, height }}>
         <Image accessibilityIgnoresInvertColors source={photo(file)} style={{ width, height }} contentFit="contain" accessibilityLabel={`Walk ${walkNo(walk.id)} map ${page + 1} from the book`} />
-        {trail.length || partial.length > 1 ? (
+        {trail.length || partial.length > 1 || arrows.length ? (
           <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill}>
+            {arrows.map((c, k) => {
+              const pts = c.map((p) => `${p.x},${p.y}`).join(' ');
+              return (
+                <G key={`a${k}`}>
+                  <Polyline points={pts} fill="none" stroke="#fff" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+                  <Polyline points={pts} fill="none" stroke={ROUTE_DOTS} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+                </G>
+              );
+            })}
             {trail.map((l) => (
               <Polyline key={l.n} points={l.pts.map((p) => `${p.x * width},${p.y * height}`).join(' ')} fill="none" stroke={BOOK_TRAIL} strokeOpacity={0.6} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
             ))}

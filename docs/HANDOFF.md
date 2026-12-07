@@ -9,6 +9,10 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Questions for Nick go in "Questions for Nick" below and in the push notification, first sentence.
 - Never run SQL against the live database or deploy functions; list what Nick must run in the pull request.
 
+## 2026-12-07 · Scheduled run
+- Veneeta's 6 Dec emails were all answered by the live session (Nick's 08:52Z email). Morning email sent; I-i and Q-5 sent on the review email (now waiting). Walk II re-check: nothing new. Next re-check: Walk III.
+- This PR builds on #53 (mom/2026-12-07) and adds the direction arrows she asked for (Walk X 32, 33, 50) on every walk's street map and book map. Not in the web preview, because preview/solid-trail is reworking the preview's line; add routeArrows there once that lands.
+
 ## 2026-12-06 · Scheduled run
 - Veneeta wrote nothing new since her Walk II notes (4 Dec). Morning email sent. No new review items were waiting to send.
 - Narration check: walks.json `nh` vs narration.ts `h`; stale recordings no longer play. build_data.py prints the stops to record again (21 today). bundle_native.py now needs walks.json built by this version of build_data.py (it reads `nh`).

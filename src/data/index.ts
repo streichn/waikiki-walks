@@ -62,6 +62,12 @@ export function walkPath(walk: Walk, upto?: number): LatLng[] {
   return out;
 }
 
+/** The main route leg by leg (stop to stop, in walking order, skipping side trips), up to a stop if given. */
+export function walkLegs(walk: Walk, upto?: number): LatLng[][] {
+  const idx = walk.stops.map((s, i) => (onMain(s) && (upto === undefined || i <= upto) ? i : -1)).filter((i) => i >= 0);
+  return idx.slice(0, -1).map((i, k) => between(walk, i, idx[k + 1]));
+}
+
 /** Purple connectors for side-trip stops: from the main stop before, to the side stop, to the main stop after. */
 export function sidePaths(walk: Walk): LatLng[][] {
   return walk.stops.flatMap((s, i) => {

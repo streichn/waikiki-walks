@@ -102,3 +102,7 @@
 - 'Walk II' (20:36Z): ducks photo to the beginning; stop 1 new hotels paragraph; hula photo to the beginning (already done 5 Dec); stop 5 "At the first street, turn ‘Ewa ..."; street signs photo to the beginning of Līpe‘epe‘e (already done 5 Dec); Green Flash from 9 to 10 (already done 5 Dec). Status: fixed in mom/2026-12-07. Not done: "Switch the order of stops 6 and 7" (asked her).
 - "con't walk II" (20:50Z): stop 15 two deletions; stop 16 "The photos need captions: 1901 photo of the Chung Afong Villa. Fort DeRussy in 1949" (both captions are in the data; in the preview a photo tap in the stop reader failed, so she never saw them; fixed); Nā Lehua Helele‘i photo to stop 17 (photos show at the top of a stop, not mid-text); end of stop 19 direction added. Status: fixed in mom/2026-12-07.
 - 'Walk X Manoa' (21:17Z): pins on the line, look stops, photos, cover, titles of 10 and 17, Metcalf Street not italic, stop 21 paragraph. Status: fixed in mom/2026-12-07. Not done: "little arrows" at 32, 33 and 50 (asked her what she would like).
+
+## 2026-12-06 · Veneeta, email "Walk X Manoa" (arrows)
+- "Minor problem with the intersection of the paths/walk coming onto the valley (32 & 33) and going out (50.) Can we have little arrows here?" (Walk X 32, 33, 50). The rest of that email was applied in the live session (mom/2026-12-07, CHANGELOG 7 Dec). Status: done in PR improve/2026-12-07-1500 (direction arrows along her line on every walk, street map and book map), waiting for Nick's review.
+

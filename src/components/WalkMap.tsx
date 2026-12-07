@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { legPath, onMap, PIN, PIN_HERE, ROUTE_DOTS, SIDE_TRIP, sidePaths, TRAIL, walkPath } from '../data';
-import { alongLine, lineUpTo } from '../lib/polyline';
+import { legPath, onMap, PIN, PIN_HERE, ROUTE_DOTS, SIDE_TRIP, sidePaths, TRAIL, walkLegs, walkPath } from '../data';
+import { alongLine, chevron, lineUpTo, routeArrows } from '../lib/polyline';
 import { distanceM, headingDelta } from '../lib/geo';
 import MapView, { Marker, Polyline, type Region } from 'react-native-maps';
 import type { Walk } from '../data/types';
@@ -63,6 +63,14 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     const p = lim >= walk.stops.length - 1 ? walkPath(walk) : lim > 0 ? walkPath(walk, lim) : [];
     return p.length > 1 ? p : mapCoords;
   }, [walk, mapCoords, lim]);
+  // Little arrows along her line showing which way the walk goes, where it crosses or doubles back
+  // (Veneeta, 6 Dec 2026). Drawn as short strokes in meters on the ground, so they turn with the map on
+  // both Apple and Google maps and stay out of the way when zoomed out to the whole walk.
+  const arrows = useMemo(() => {
+    const k = Math.cos((21.3 * Math.PI) / 180);
+    const legs = walkLegs(walk, lim >= walk.stops.length - 1 ? undefined : lim).map((l) => l.map((c) => ({ x: c.longitude * 111320 * k, y: c.latitude * 110574 })));
+    return routeArrows(legs, 300, 60).map((a) => chevron(a, 9).map((q) => ({ latitude: q.y / 110574, longitude: q.x / (111320 * k) })));
+  }, [walk, lim]);
   const initial: Region = useMemo(() => {
     const lats = mapCoords.map((c) => c.latitude);
     const lngs = mapCoords.map((c) => c.longitude);
@@ -140,6 +148,7 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     >
       {/* Her route as on her map, a dotted yellow line; the part walked fills in solid blue over it (Nick, 21 Nov 2026) */}
       <Polyline coordinates={routeCoords} strokeColor={ROUTE_DOTS} strokeWidth={5} lineDashPattern={[1, 9]} lineCap="round" />
+      {arrows.map((c, k) => <Polyline key={`arrow${k}`} coordinates={c} strokeColor={ROUTE_DOTS} strokeWidth={4} lineCap="round" lineJoin="round" />)}
       {/* The part already walked, solid and bright over the dashed route, so the circuit fills in as you go. */}
       {trail.length > 1 ? <Polyline coordinates={trail} strokeColor={TRAIL} strokeWidth={6} /> : null}
       {sidePaths(walk).filter((_p, k) => walk.stops.indexOf(walk.stops.filter((s) => s.side && onMap(s))[k]) <= lim).map((p, k) => <Polyline key={`side${k}`} coordinates={p} strokeColor={SIDE_TRIP} strokeWidth={3} lineDashPattern={[4, 6]} />)}
