@@ -1,5 +1,212 @@
 # Changelog
 
+## 2026-12-07 (one sound at a time, Nick's request)
+
+- Never two sounds at once (Veneeta heard overlapping audio). Stopping or starting a reading now pauses and releases every player the app has made, not only the newest one, so a player left over from a quick double tap can't keep talking. A reading started from a paragraph checks again after it seeks, so a newer tap or a Stop during the seek wins and the older one stays silent.
+- Other apps: a reading now pauses music, podcasts or videos in other apps instead of only lowering them (audio mode `doNotMix`, as audiobook and podcast apps do).
+- Always a way to stop: the reading shows on the lock screen and in Control Center (stop number and title) with pause and play, so it can be stopped without unlocking the phone. Pause or Play pressed there is reflected in the walk bar.
+- Preview: tapping "Hear it" on a Hawaiian word pauses the stop being read first (the word used to talk over a recording), and starting a new stop clears a paused browser voice properly.
+
+## 2026-12-07 (live session with Nick)
+
+- Veneeta's notes of 6 Dec, Walk II: stop 1 gets her newer hotels paragraph (Hilton Hawaiian Village, ‘Ilikai Hotel, Prince Waikīkī Hotel); the duck ponds photo moves from stop 2 to the start of stop 1; stop 5 ends "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped ..."; stop 15 drops "or ‘aha‘aina, ‘feast.’" and the "To reach the U.S. Army Museum ..." direction; the Nā Lehua Helele‘i photo moves from stop 18 to stop 17; stop 19 ends "Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies."
+- Walk X: stops 9, 11 and 13 to 18, 23, 24, 26 and 27 sit on her line (mauka side of Wilder for 9 to 18); 9, 11 and 13 to 17 are now walk stops, and 18, 24, 26 and 27 are look stops; the Waiola store photo moves from stop 5 to 4, the Mō‘ili‘ili mural from 6 to 5, and the second Hawaiian Rent-All photo at stop 5 is gone; the walk page shows Mānoa Valley in 1924 instead of the hikers photo, which stays at stop 42; stop 10 and stop 17 titles are just the street names and their text starts "Clement Street (mauka on Wilder Avenue) was named for ..." and "Spreckels Street was named for Claus Spreckels, ..."; stop 21's first paragraph is her rewrite (school colors, Dominis and Poki streets).
+- Stop subtitles (such as "Metcalf Street" at X-7) are in regular type, not italics, in the app and the preview.
+- Preview: tapping a photo opens it full screen with its caption under it; swipe, the arrows or the arrow keys move between a stop's photos. Photo taps in the one-stop reader no longer fail (they threw an error, so the caption never showed). A line under each photo strip says to tap for the caption.
+- Not done, asked of Veneeta: Walk II stops 6 and 7 swap (her map prints 6 and 7 where they are); little arrows at Walk X 32, 33 and 50.
+## 2026-12-06 (scheduled run)
+
+- Narration follows the text: each stop now carries a short hash of exactly what the narrator reads (walks.json `nh`, made by build_data.py), and each recording keeps the hash of the text it was made from (narration.ts `h`). The app plays a recording only while the two match, so a stop Veneeta has changed says "Not recorded yet" instead of reading her old words with the highlight on the wrong paragraph. 21 stops wait for a new recording today: I-03, I-07, I-10, I-11, I-14, I-23, I-27, II-01, II-09, II-10, II-11, III-08, V-01, VIII-03, IX-07, IX-11, IX-17, IX-19, IX-20, IX-22, IX-23. build_data.py prints this list on every build; bundle_native.py writes `h` from now on.
+- Review list: Walk I re-check (second pass). New: I-i (Robert Lewers and "the turn of the 19th century") and Q-5 (four small slips printed in the book). They go to Veneeta in tomorrow's review email.
+
+## 2026-12-05 (scheduled run)
+
+- Veneeta's Walk II notes (4 Dec): stop 1 ends with her new paragraph about the hotels across Ala Moana Boulevard (Hilton Hawaiian Village, the ‘Ilikai Hotel, Prince Waikīkī Hotel); the hula dancer statue photo moves from stop 4 to stop 1; the Līpe‘epe‘e photo moves from stop 7 to the start of stop 6; the Green Flash paragraph and "I hope you find eternal happiness!" move from stop 9 to stop 10, around the Jules Verne quote; the view of Lē‘ahi from the Duke Kahanamoku Lagoon moves to stop 11, after the lagoon paragraph.
+- Build: text fixes can now run after the plaque boxes are lifted out (apply_late_fixes), and a moved photo goes first at its new stop.
+- Review list: Walk XII re-check, nothing new.
+
+## 2026-12-05, night (over-the-air update to TestFlight build 25)
+
+- Home: no "Walk in progress" card while a walk is active; the green walk bar above the tabs is the one place for it (Nick saw two).
+
+## 2026-12-05, later still (over-the-air update to TestFlight build 25)
+
+- Welcome: a tick box at the bottom, "Show this each time the app opens", on by default and the same switch as in Settings (Nick). Untick it and the welcome stops opening by itself.
+- Profile: the three numbers (walks finished, stops visited, % of the book) sit in equal columns and their labels wrap instead of running together.
+
+## 2026-12-05, later (over-the-air update to TestFlight build 25)
+
+- The walk bar above the tabs shows pause / go on and stop while a stop is read, like a music player (Nick). No Next there.
+- Welcome page "Make it yours" is now "Settings and help", in plainer words.
+
+## 2026-12-05 (over-the-air update to TestFlight build 25)
+
+- Welcome ends on "Choose your walk" (Nick): every walk with its cover, the free walk first, then the nearest starts first when location is already allowed (the welcome never asks). Tapping one opens that walk, where Get to the start is ready. Sign-in moves before it ("Not now" goes on to the list).
+- Settings, Welcome: "Show welcome when the app opens" (off by default) shows the pages once per launch. Profile keeps Show the introduction.
+- INTRO_VERSION 3, so testers see the new pages once.
+
+## 2026-12-04 (scheduled run)
+
+- Veneeta's notes from her first walk with the app (3 Dec), Walk I: stop 3 "courses through" and her shorter direction to the Ala Wai Park canoe hale; stop 7 "independent school" (twice); stop 10 "This area is"; stop 14 the library's current name, Hawai‘i State Library for the Blind and Print Disabled, and her new paragraph on the Pōhaku burial stone; stop 23 her second paragraph on the name Kānekapōlei; stop 27 "Drainage Canal". The glossary picks up Kapōlei, ‘beloved Kapō’, from her paragraph.
+- Review list: X-g and X-h sent to her 4 Dec. Walk XI re-check: nothing new.
+
+## 2026-12-04 (over-the-air update to TestFlight build 25)
+
+- The welcome slides show once more to anyone who saw an older version or none (INTRO_VERSION in config.ts), since testers installed before they existed. New slide "Make it yours": where Settings, text size, Help and Show the introduction are.
+- Narration for 256 stops (Walks I to IX, X stops 1 to 38 except 36).
+
+## 2026-12-03 (over-the-air update to TestFlight build 25)
+
+- Veneeta's answers of 3 Dec: Walk IX stop 22 ends at "a comfort station."; stop 23 "100th/442nd regiment"; stop 17 "nā ‘io"; missing spaces fixed in V-01, VIII-03, IX-17, IX-19, IX-20. See docs/MOM_REVIEW.md.
+
+## 2026-12-03 (pricing, in code only: not built, not pushed as an update)
+
+- New pricing (Nick, simplified the same day): one walk for 7 days $3.99; every walk for 7 days $9.99, 30 days $19.99, a year $29.99. All one charge, nothing renews (non-renewing subscription products). A third walk bought while two are still open opens every walk for 7 days, with no extra product; the paywall counts toward it ("You have 2 of 3 walks this week"). Back-to-back passes stack. "Redeem a code" on the paywall for App Store offer codes (free walk weeks). Launch sale: a real, time-limited price change in App Store Connect, not a raised "was" price.
+- Rules in src/lib/passes.ts, tested by scripts/sim/passes_test.ts (14 checks). Access reads end times, so a pass closes when it runs out without restarting the app. Profile shows what is open and until when.
+- Still to do before it can sell: create the products in App Store Connect (ww_walk_i_7d ... ww_walk_xii_7d, ww_all_7d, ww_all_30d, ww_all_1y; 15 in all) and add them to RevenueCat's current offering with the RevenueCat keys in .env; test a sandbox offer code before printing any.
+
+## 2026-12-03 (TestFlight build 24, first with over-the-air updates)
+
+- The page no longer jumps while she reads (Veneeta: "GPS keeps moving the stop"). For a minute after a stop opens, and while a stop is read aloud, reaching the next stop shows "Stop N is here" with Open; it opens by itself after that. An arrival needs two readings in a row inside the stop's circle, so a stray GPS fix cannot open a stop. Simulated walks still reach every stop in order.
+- Inline book lists ("• Milo…; • Kou…") show one item per line, in the app and the preview (Veneeta, Walk I stops 1 and 2).
+
+## 2026-12-03 (set up, not yet built)
+
+- Over-the-air updates (expo-updates): runtimeVersion by app version (0.1.0; the fingerprint policy differed between this machine and EAS and failed build 24), so bump "version" in app.json whenever native code or app.json changes, channels per build profile (TestFlight builds use channel "testflight"). After the next build, text, layout and narration changes go out without a build: `EXPO_PUBLIC_UNLOCK_ALL=1 npx eas-cli update --channel testflight --message "..."` (the unlock flag must be set, since it is fixed when the update is bundled). A change to native modules or app.json needs a version bump and a new build. Phones download an update when the app opens and use it from the next launch.
+
+## 2026-12-03 (TestFlight build 23)
+
+- Start this walk over and Start the walk from here are rounded buttons (bubbles) instead of underlined links (Nick).
+- Narration bundled for 222 stops (Walks I to VIII, IX except stop 26, X stops 1 to 4).
+
+## 2026-12-03 (scheduled run)
+
+- New setting, off by default: Settings, Walking, "Keep screen on during a walk". The walk screen stays lit while it is in front (expo-keep-awake, released when you leave the screen). Help has a short entry on it and on battery use.
+- Review list: IX-b, IX-c and Q-4 sent to Veneeta 3 Dec. The Walk X re-check found X-g (Lyon Arboretum "open by appointment"; its page says no reservations, Monday to Friday 9 to 3) and X-h ("a new keiki play structure"). No book text changes.
+- This branch also merges build/testflight-1 (builds 21 and 22) into the review chain (#46), so the two can be merged as one.
+
+
+## 2026-12-02 (TestFlight build 22)
+
+- One button at the bottom of the walk screen sets what happens at each stop (Nick): Manual (tap I'm here), Auto (the stop opens), Auto + voice ("You've arrived" in the narration voice, then the stop is read). Changing it never stops a reading; the speaker on the stop card does. With Auto + voice the speaker is pink.
+- Getting to the start: opening a walk always shows it for reading. If location is allowed and you are more than 200 m from stop 1, the main button is "Get to the start": the map shows you and stop 1 with your distance and a Directions hand-off to Apple or Google Maps; at the start it says so and offers Begin walk. "Start the walk from here" skips it.
+- Arrival fixes found by simulated walks (scripts/sim/walk_sim.ts, all 12 walks, noisy GPS): each stop uses its own arrival radius when looking ahead (a park's 90 m radius had made the next stop fire early and skip one); where two stops share a spot the earlier fires first; and progress along her dotted line (src/lib/route.ts) stops routes that double back from jumping to a later stop or firing a stop on an earlier pass. Before: one to five stops missed on most walks. After: every stop, in order, on ten random runs.
+- Welcome, Help and Settings wording updated to match.
+
+## 2026-12-02 (TestFlight build 21)
+
+- New welcome, four slides (Nick): welcome and the book, how a walk works, getting to the start (Map tab, Directions to the start), and an optional sign-in with Sign in and Not now. Profile has Show the introduction to see it again.
+- Sign-in screen hides Continue with Google until Google sign-in is configured.
+- Help no longer mentions hearing a Hawaiian word.
+## 2026-12-02 (scheduled run)
+
+- Text cleanup against the book: seven places where our PDF extraction joined words wrongly are fixed to read as printed: "on-the-spot" (Walk I stop 11, Walk IX stop 7), "dedicated" (IX-11), "Kāhala - a type of fish - on the other side" (IX-17), "4- to 8-foot walls" (III-8), and in Walk II's introduction "12- to 30-foot" and "600- to 800-year-old". The cause: a hyphen followed by a space in the middle of a line was treated like a line-end hyphen. Text fixes can now also target a walk's introduction (key "II-intro" in scripts/extract/text_fixes.json).
+- Review list: VIII-c and VIII-d sent to Veneeta. The Walk IX re-check found IX-b (the People's Open Market at Old Stadium Park is no longer on the city's schedule) and IX-c (the book's "100th/422 regiment", likely 442nd). Q-4: a list of spaces missing in the printed book, for one Go.
+
+## 2026-12-02 (TestFlight build 20)
+
+- Hawaiian words are no longer spoken aloud (Veneeta did not like the synthetic pronunciation). Tapping an underlined word shows its meaning from the glossary and the link to the book's pronunciation guide. The "Hawaiian words on this stop" list under each stop is gone, and the word recordings are no longer bundled.
+- Narration bundled for 195 stops (Walks I to VIII and IX stops 1 to 5).
+
+## 2026-12-02 (TestFlight build 19)
+
+- The street map no longer lurches under the blue dot. In follow mode the camera moved with the app's own GPS feed while Apple drew the dot from its feed, so the two disagreed. The camera now follows Apple's feed (onUserLocationChange in WalkMap), skips moves under 2 m, and glides.
+- The map turns with the direction of walking (GPS course when moving), and with a steadied compass only when standing; turns under 4 degrees are ignored. The book map's heading wedge uses the same steadier heading.
+
+## 2026-12-01 (TestFlight build 18)
+
+- Steadier blue dot (Veneeta: the GPS jumps around): readings are weighed by their accuracy and the estimate moves at walking pace; a reading worse than 60 m is skipped while good ones are arriving (makeSmoother in src/lib/geo.ts). In a simulated walk, average error fell from about 12 m to 8 m.
+
+## 2026-12-01 (TestFlight build 17)
+
+- Walk I's cover was blank in the app: its hand-picked cover (p1-26-65) is a picture no stop uses, so it was never copied in. build_data.py now always includes the cover.
+## 2026-12-01 (scheduled run)
+
+- Review list: Walk VIII re-check found two new items for Veneeta: VIII-c (the Library for the Blind is now the Hawai‘i State Library for the Blind and Print Disabled) and VIII-d (a question: are Da ‘Ono and Haili’s still open?). Walk V look-at stops marked done (4 and 19); Walk VI Look or Walk sent to her. Includes the 29 and 30 Nov re-checks (PR #43). No app text changes.
+
+## 2026-12-01 (TestFlight build 16)
+
+- Walk I: two book pictures were missing. Stop 1 gets the full-page Ala Wai Canal photo from p. 24 (the hau flower caption sits on it); stop 2 gets the green Lei of Parks sign from p. 25. Added through PHOTO_ADD in scripts/build_data.py.
+- "You've arrived" now covers the header row (back arrow to X) instead of the map; tap or swipe to dismiss.
+
+## 2026-12-01 (TestFlight build 14)
+
+- The only hand-off to the phone's maps app is Directions to the start, on the walk page and now on the Map tab's walk card; it no longer forces walking, since people may drive or take the bus. The per-stop directions button on the stop card is gone.
+- New Help screen (Profile, Help: how the app works): getting to the start, following the walk, Read aloud and GPS linked audio, pauses, map buttons, Map / Split / Text, Hawaiian words, ending a walk, offline use, what is free.
+
+## 2026-12-01 (TestFlight build 13)
+
+- While a stop is reading, the Read aloud button is Pause and Resume, keeping the place. Tapping a paragraph starts from there; that is also how to start over.
+- A Hawaiian word's Hear it, a phone call, or leaving the walk screen pauses the voice; Resume carries on. Going to another stop ends it, and that stop starts from the top.
+
+## 2026-12-01 (pricing)
+
+- Prices (Nick, 1 Dec 2026): one walk $3.99 or all 12 walks $19.99, both bought once and kept for good. The 7-day and 1-year passes are gone. Products: ww_walk_i ... ww_walk_xii and ww_all_walks, all non-consumable.
+
+## 2026-12-01 (TestFlight build 12)
+
+- Audio is two pink buttons, never both on: Read aloud on the stop card (reads this stop now; tap a paragraph to read from there; turns GPS linked audio off) and GPS linked audio on or off in the bottom row (reads each stop on arrival, starting with the next one; stops any reading). While anything plays, the Read aloud button is a stop square for all of it.
+- One voice at a time: a new stop, word or paragraph stops whatever is playing.
+- Map view and layers buttons stay in the same place on the street map and her book map; the book map's own follow button is gone. The whole-walk icon is an arrow outline again. Follow zooms in about halfway, on both maps.
+- The "First 5 free" chip on the walk page is gone.
+
+## 2026-12-01 (TestFlight unlock)
+
+- TestFlight builds open every walk (EXPO_PUBLIC_UNLOCK_ALL, set only by the new "testflight" profile in eas.json) so Veneeta can test before purchases work. App Store builds use "production" and keep the locks.
+
+## 2026-11-30 (Veneeta's answers, evening)
+
+- XI-20: her new paragraph on the Juliette May Fraser mural replaces the Yvonne Cheng sentence.
+- Walk V look-at stops are now 4 and 19 (were 4, 6, 16), from her red answers.
+- VI-14: her tortoise wording (earlier today).
+
+## 2026-11-30 (phone app, TestFlight build 9)
+
+- Street map or book map is one stacked-layers button under the map view button (walk screen and walk page), in place of the switch at the bottom left.
+- Her book map opens zoomed so her stops fill the space between the header and the panel, centered on the current stop, instead of filling the full height from the top left.
+- The audio button turns red with "Stop voice" while a stop plays, and a short note says what each mode does when you tap it.
+- Word card: "How to say Hawaiian words" sits centered under Hear it; the "From the book's Hawaiian glossary" line is gone.
+
+## 2026-11-30 (phone app, TestFlight build 7)
+
+- Walk screen in Split has room to read: slimmer Map / Split / Text switch; the stop card is two lines (number and title, then distance or "You're here") with Previous and Next arrows on its sides; the separate pager row is gone.
+- One bottom row: a small audio button (each tap: Read aloud, GPS linked, Off; Stop while a stop plays) beside I'm here or Next stop. "Read this stop now" and the three-way bar are gone.
+- Back arrow points left. The X asks "End this walk?" with two choices, End and save my place or End and start over next time, and a corner X to keep walking.
+- Back buttons say "Back to walk" instead of the screen's internal name.
+- Hawaiian word card: an X in the corner closes it; "Hear it" plays each of the 77 glossary words recorded in the narration voice (scripts/audio/make_words.py).
+
+## 2026-11-30 (phone app, TestFlight build 6)
+
+- Read-aloud plays the recorded narration only (105 stops so far); the phone's own voice is gone, including "Hear it" on Hawaiian words until those are recorded.
+- One audio control on the walk screen: Read aloud, GPS linked, Off, with Pause and Stop reading while a stop plays. The separate Read button and Audio mode switch are gone. Settings has the same three choices.
+- Map: one view button (whole walk, follow me, map turns with me); the "Show whole walk" button is gone. Her book map now shows in the free walk too.
+- "Both" is now "Split".
+- Prices: one walk $2.99 (kept for good), 7-day pass $9.99, 1-year pass $39.99; neither pass renews. "Yours forever" is gone.
+- Build: plain internal app name (Waikiki Walks) so signing finds the target; the phone still shows Waikīkī Walks.
+
+## 2026-11-30
+
+- Review list: VI-a (the tortoise year at the zoo, Walk VI stop 14) sent to Veneeta. Walk VII re-check found nothing new (Hō‘ailona's return, the La Pietra school and historichawaii.org confirmed). Includes the 29 Nov Walk VI re-check (PR #41). No app text changes.
+
+## 2026-11-29
+
+- Veneeta's 29 Nov answers: Walk II stop 3 and Walk IV stop 5 are look-at stops, Walk IV stop 3 is not; the pins of II-14, IV-3, IV-4 and IV-27 sit on her line; II-13 'akia paragraph deleted; IX-24 shrine bullet rewritten in her words; IX-26 now shows the mural's words and the fence photo (moved from IX-25); IX-28 'street names'; V-10 the grass house today. Walk numbers show in Roman numerals everywhere, as in the book.
+- Review list: V-a (the Wai‘oli grass house) sent to Veneeta. One new item from the Walk VI re-check: VI-a, the year the Galapagos tortoises came to the zoo (the book says 1928; the Star-Advertiser and the zoo give 1929 and 1932). No app text changes.
+- Arrival alerts also fire where her dotted line passes a stop, not only at the printed number. End-to-end demo walks of all twelve walks stalled at the first stop whose number sits beside her line (86 stops are 36 to 508 m from it, so a walker on the route never came within the 35 m radius). Each stop now carries that spot (`line` in walks.json, built by scripts/build_data.py); the walking screen counts either point, and the background geofence is centered on the line spot.
+
+## 2026-11-28
+
+- Walk page: a "Directions to the start" row under the walk's chips opens Apple Maps (iPhone) or Google Maps (Android) with walking directions to stop 1, the way VoiceMap's "Get Directions" works. It shows only when Veneeta's map prints stop 1, and screen readers read it as a link with the stop's name.
+- Walk page: the Share button in the top bar did nothing when tapped; it is gone until there is something to share (a store link).
+- The walking screen's "Walking directions" button and the new row share one link builder (src/lib/geo.ts), and a failed hand-off to the maps app no longer throws.
+- Veneeta's answers of 28 Nov applied as text fixes (docs/MOM_REVIEW.md): Walk I 27 and 28; Walk III 9 (over 100-year-old banyan); Walk IV 10, 13, 17, 28, the Ho‘okela lines deleted in IV-23, V-15 and V-19, the IV-22 plaque sentences deleted; Walk VII 1, 2, 5, 6, 7; Walk VIII 20; Walk IX 22; Walk X 38, 39, 42, 44, 51; Walk XII 24 (Bankoh Arena, title and text). Walk I 12 stays as printed (her No-go). A text fix now also reaches a caption already attached to its photo.
+- Review list: one new item from the Walk V re-check (V-a, the grass house at Wai‘oli: the original was lost in 2003 and rebuilt in 2012).
+
+## 2026-11-27
+
+- Three sentences that a page break had cut in two are whole again: Walk III stop 2 (the mural, "Israel ‘Iz’ Kamakawiwo‘ole’s niece"), Walk X stop 36 (the Woolsey family) and Walk X stop 43 (Dr. Harold L. Lyon). Each was checked against the printed page. Before, the second half showed as its own short paragraph and reading aloud paused in the middle.
+- Review list: four new items from the Walk IV re-check (IV-f "newly named" Waikīkī Beach Walk, now "named in 2007"; IV-g the Moana banyan, now "over 100-year-old"; IV-h Federated is now Macy's, Inc.; IV-i Amfac). All sent to Veneeta on 27 Nov with III-d and III-e, at Nick's word; III-e's suggestion also changed to "over 100-year-old".
+
 ## 2026-11-26
 
 - Walk I look-at stops follow Veneeta's answer (25 Nov): only stop 9, the view of the ridges and valleys, is a look-at stop. Stops 3, 5, 13, 16 and 21 are normal stops again, with arrival alerts, and her dotted line is cut at each of them. No pin moved.

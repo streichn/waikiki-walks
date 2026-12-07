@@ -56,7 +56,7 @@ export default function StopReader() {
         }}
         renderItem={({ item, index: i }) => (
           <ScrollView style={{ width }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: insets.top + 74, paddingBottom: insets.bottom + 110 }}>
-            <T variant="label" style={{ marginBottom: 6 }}>
+            <T variant="label" numberOfLines={1} style={{ marginBottom: 6 }}>
               Stop {item.n} of {walk.stops.length}
             </T>
             <StopSection
@@ -85,8 +85,9 @@ export default function StopReader() {
 
       <View style={[styles.pager, { paddingBottom: insets.bottom + 12, backgroundColor: t.bg, borderTopColor: t.border }]}>
         <PageButton label="Previous" icon="chevron-back" disabled={index === 0} onPress={() => turnTo(index - 1)} />
-        <T style={{ fontFamily: t.font.bodyBold, color: t.textMuted }}>
-          {walk.stops[index].n} / {walk.stops.length}
+        {/* Always one line, even at 20 / 29 with large text (Nick, 1 Dec 2026) */}
+        <T numberOfLines={1} style={{ fontFamily: t.font.bodyBold, color: t.textMuted, flexShrink: 0, minWidth: 64, textAlign: 'center' }}>
+          {`${walk.stops[index].n}\u00a0/\u00a0${walk.stops.length}`}
         </T>
         <PageButton label="Next" icon="chevron-forward" iconRight disabled={index === walk.stops.length - 1} onPress={() => turnTo(index + 1)} />
       </View>

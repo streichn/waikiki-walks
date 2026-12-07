@@ -6,7 +6,7 @@ import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { TRIAL } from '../config';
 import { photo, walkNo } from '../data';
 import type { Walk } from '../data/types';
-import { useIsPro } from '../lib/access';
+import { ownsWalk, useIsPro } from '../lib/access';
 import { beginWalkOrSwitch } from '../lib/endWalk';
 import { useProgress } from '../store';
 import { useTheme } from '../theme';
@@ -18,7 +18,7 @@ export function WalkCard({ walk, wide }: { walk: Walk; wide?: boolean }) {
   const prog = useProgress((s) => s.progress[walk.id]);
   const active = useProgress((s) => s.activeWalkId);
   const resetWalk = useProgress((s) => s.resetWalk);
-  const locked = !isPro && walk.id !== TRIAL.walkId;
+  const locked = !isPro && !ownsWalk(walk.id) && walk.id !== TRIAL.walkId;
   const done = prog?.finishedAt;
   const pct = prog ? Math.round((prog.visited.length / Math.max(1, walk.stops.length)) * 100) : 0;
   const started = !!prog && prog.visited.length > 0;
@@ -38,7 +38,7 @@ export function WalkCard({ walk, wide }: { walk: Walk; wide?: boolean }) {
         Alert.alert('Walk it again?', `You finished ${walk.title}. Start over from stop 1, or just look through it again.`, [
           { text: 'Cancel', style: 'cancel' },
           { text: 'Just look', onPress: () => router.push(`/walk/${walk.id}?mode=map`) },
-          { text: 'Start over', onPress: () => { resetWalk(walk.id); if (!(isPro || walk.id === TRIAL.walkId)) return router.push('/paywall'); beginWalkOrSwitch(walk.id, () => router.push(`/walk/${walk.id}/go`)); } },
+          { text: 'Start over', onPress: () => { resetWalk(walk.id); if (!(isPro || ownsWalk(walk.id) || walk.id === TRIAL.walkId)) return router.push({ pathname: '/paywall', params: { walk: walk.id } }); beginWalkOrSwitch(walk.id, () => router.push(`/walk/${walk.id}/go`)); } },
         ]);
       }}
       style={({ pressed }) => [styles.card, wide ? styles.wide : styles.narrow, { opacity: pressed ? 0.9 : 1, backgroundColor: t.card }]}
