@@ -38,6 +38,8 @@ Typos in the printed book that the app corrects (found 20 Nov 2026; for Veneeta 
 | Walk XII, stop 10 | p3-66 | "Palani avenues.." | "Palani avenues." |
 | Walk IX, information box | p2-66 | "Mō`ili`ili" (backticks) | "Mō‘ili‘ili" |
 
+Her emails of 7 Dec 2026: the library's new name (Hawai‘i State Library for the Blind and Print Disabled) in Walks I, VIII, IX and XII; Walk VIII ('walk VIII Kaimukī'): the City Mill mural sentence added to stop 14, 'beige and green' (stop 16), 'Saint' for 'St.' in stops 15 and 17, and photo, subtitle and line changes (see CHANGELOG.md).
+
 Questions about the walk information boxes (found 21 Nov 2026; the app shows them as printed until she answers):
 
 | Walk | Page | What the book prints | Question |

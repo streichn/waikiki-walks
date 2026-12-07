@@ -25,7 +25,8 @@
  "VIII-08": {
   "page": "p2-54",
   "subtitle": "Winam Avenue",
-  "drop_first": true
+  "drop_first": true,
+  "plain_subtitle": true
  },
  "VIII-24": {
   "page": "p2-60",
@@ -283,5 +284,18 @@
   "title": "Spreckels Street",
   "subtitle": null,
   "first_prefix": "Spreckels Street was named for Claus "
+ },
+ "VIII-09": {
+  "title": "Waiola (‘Water of Life’) Shave Ice store",
+  "subtitle": "Mokihana Street",
+  "plain_subtitle": true
+ },
+ "VIII-15": {
+  "subtitle": "Kalaepōhaku",
+  "drop_first": true,
+  "plain_subtitle": true
+ },
+ "VIII-17": {
+  "title": "Sacred Hearts Academy and Saint Patrick Catholic Church"
  }
 }

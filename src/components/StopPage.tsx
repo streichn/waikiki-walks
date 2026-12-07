@@ -30,7 +30,7 @@ export function StopSection({ stop, index, locked, walkColor, onMap, width }: { 
             {stop.title}
           </T>
           {stop.subtitle ? (
-            <T variant="italic" style={{ color: t.textMuted }}>
+            <T variant={stop.subtitlePlain ? 'body' : 'italic'} style={{ color: t.textMuted }}>
               {stop.subtitle}
             </T>
           ) : null}

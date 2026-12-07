@@ -15,6 +15,7 @@ export type Stop = {
   n: number; // number printed in the book
   title: string;
   subtitle?: string;
+  subtitlePlain?: boolean; // shown in regular type, not italics (Veneeta, 7 Dec 2026)
   blocks: Block[];
   photos: Photo[];
   lat: number;

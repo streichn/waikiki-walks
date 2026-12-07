@@ -115,6 +115,19 @@ MOM_7DEC = {k: [_LIB] for k in ('I-14', 'VIII-03', 'IX-02', 'XII-04')}
 for _k, _v in MOM_7DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026. "St." is written out because the reading voice says "street".
+_V8 = "Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: "
+MOM_7DEC_VIII = {
+    'VIII-15': [('and St. Louis High School', 'and Saint Louis High School', _V8 + "'Write out St. as Saint because the voice reads it as street'"),
+                ('which began as St. Louis Junior College', 'which began as Saint Louis Junior College', _V8 + "'Write out St. as Saint'")],
+    'VIII-16': [('battleship beige and grey', 'battleship beige and green', _V8 + "'Replace beige and grey with beige and green'")],
+    'VIII-17': [('stately St. Patrick Catholic Church', 'stately Saint Patrick Catholic Church', _V8 + "'Write out St. as Saint'"),
+                ('St. Patrick Catholic Church is arguably', 'Saint Patrick Catholic Church is arguably', _V8 + "'Write out St. as Saint'"),
+                ('Pālolo Valley. St. Patrick Church educates', 'Pālolo Valley. Saint Patrick Church educates', _V8 + "'Write out St. as Saint'")],
+}
+for _k, _v in MOM_7DEC_VIII.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Her answers of 29 Nov 2026 ('questions and changes').
 MOM_29NOV = {
     'II-13': [('One plant, in particular, the ‘akia, a small leaf ground cover with tiny yellow flowers and reddish fruits is growing beautifully on the corner of the Ali‘i Tower, as well as on Kālia Avenue. The ‘akia plant is unique to Hawai‘i. The root and bark can be used to stun fish, temporarily, long enough to capture a net-full of fish!', '', "Veneeta by email, 29 Nov 2026 ('questions and changes'): 'Delete entire paragraph: One plant....fish!'")],
@@ -1204,6 +1217,27 @@ for _a, _start, _b, _where, _anchor, _why in BLOCK_MOVES:
     if len(_k) != 1:
         raise SystemExit(f'BLOCK_MOVES: anchor {_anchor!r} found {len(_k)} times at {_b}')
     _by[_b]['blocks'].insert(_k[0] + (1 if _where == 'after' else 0), _blk[0])
+# Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: photos to the stop they belong to, one new paragraph, plain subtitles.
+PHOTO_MOVES_VIII = {'p2-52-214.jpg': ('VIII-03', 'VIII-02', "the fire station photo, 'move to stop 2'"),
+                    'p2-54-216.jpg': ('VIII-11', 'VIII-09', "'Photo at stop 11 should be at stop 9'"),
+                    'p2-57-219.jpg': ('VIII-18', 'VIII-15', "'Move photo from 18 to stop 15'"),
+                    'p2-58-220.jpg': ('VIII-21', 'VIII-20', "'Move photo from 21 to 20'"),
+                    'p2-59-222.jpg': ('VIII-22', 'VIII-21', "'Move 2nd photo of stop 22 \"dream come true\" to stop 21'"),
+                    'p2-60-224.jpg': ('VIII-23', 'VIII-24', "'Move 2nd photo Puu o Kaimukī in stop 23 to stop 24'"),
+                    'p2-63-227.jpg': ('VIII-31', 'VIII-30', "'Move 2nd photo in 31 to stop 30'")}
+for _f, (_a, _b, _why) in PHOTO_MOVES_VIII.items():
+    _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
+    if not _ph:
+        raise SystemExit(f'PHOTO_MOVES_VIII: {_f} not found at {_a}')
+    _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
+    _by[_b]['photos'] = _by[_b].get('photos', []) + _ph
+_k = [i for i, b in enumerate(_by['VIII-14']['blocks']) if b.get('text', '').startswith('May everyone, from the old men and women')]
+if len(_k) != 1:
+    raise SystemExit('VIII-14: translation paragraph not found')
+_by['VIII-14']['blocks'].insert(_k[0] + 1, {'kind': 'p', 'text': 'Take a moment to read the history of City Mill through the brightly colored mural on Wai‘alae Avenue.'})
+for _id in ('VIII-08', 'VIII-09', 'VIII-15'):
+    _by[_id]['subtitlePlain'] = True  # her 7 Dec email: Winam Avenue in regular type; Mokihana Street and Kalaepōhaku on a line of their own, regular type
+
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):
