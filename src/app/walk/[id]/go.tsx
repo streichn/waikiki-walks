@@ -539,15 +539,21 @@ export default function ActiveWalk() {
           <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controlsWrap, { paddingBottom: insets.bottom + 8, backgroundColor: t.bg, borderTopColor: t.border }]}>
             <View style={styles.controls}>
             {/* What happens on arrival: Manual, Auto, Auto + voice (Nick, 2 Dec 2026) */}
+            {/* Quiet icon button: the icon says the mode, a thin tinted ring marks Auto and Auto + voice (Nick, 7 Dec 2026) */}
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Arrival: ${navMode === 'manual' ? 'manual' : navMode === 'auto' ? 'auto' : 'auto with voice'}`}
               accessibilityHint="Changes what happens when you reach a stop"
               onPress={cycleMode}
-              style={[styles.audioBtn, { borderColor: navMode === 'voice' ? t.accent : navMode === 'auto' ? t.primary : t.border, backgroundColor: navMode === 'voice' ? t.accent : navMode === 'auto' ? t.primary : t.card }]}
+              hitSlop={4}
+              style={[styles.audioBtn, { borderColor: navMode === 'voice' ? t.accent : navMode === 'auto' ? t.primary : t.border, backgroundColor: t.card }]}
             >
-              <Ionicons name={navMode === 'voice' ? 'volume-high' : navMode === 'auto' ? 'location' : 'hand-left-outline'} size={20} color={navMode === 'manual' ? t.text : '#fff'} />
-              <T numberOfLines={1} style={{ fontSize: 11, fontFamily: t.font.bodyBold, color: navMode === 'manual' ? t.text : '#fff' }}>{navMode === 'voice' ? 'Auto + voice' : navMode === 'auto' ? 'Auto' : 'Manual'}</T>
+              <Ionicons name={navMode === 'manual' ? 'hand-left-outline' : 'location'} size={22} color={navMode === 'voice' ? t.accent : navMode === 'auto' ? t.primary : t.textMuted} />
+              {navMode === 'voice' ? (
+                <View style={[styles.audioBadge, { backgroundColor: t.accent, borderColor: t.card }]}>
+                  <Ionicons name="volume-high" size={9} color="#fff" />
+                </View>
+              ) : null}
             </Pressable>
             {arrivedHere ? (
               <Button
@@ -590,7 +596,8 @@ const styles = StyleSheet.create({
   nav: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
   arrowBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   hint: { position: 'absolute', alignSelf: 'center', zIndex: 7, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, opacity: 0.92, maxWidth: '86%' },
-  audioBtn: { width: 84, height: 52, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 2, paddingHorizontal: 4 },
+  audioBtn: { width: 52, height: 52, borderRadius: 26, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  audioBadge: { position: 'absolute', right: -2, bottom: -2, width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   controlsWrap: { paddingHorizontal: 14, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 10 },
 });

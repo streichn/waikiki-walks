@@ -23,10 +23,10 @@ let player: AudioPlayer | null = null;
 let starts: number[] = [];
 let modeSet = false;
 
-// Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
+// Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; pause other audio while the voice reads (the lock screen controls need this).
 async function ensureMode() {
   if (modeSet) return;
-  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'duckOthers' }).catch(() => undefined);
+  await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' }).catch(() => undefined);
   modeSet = true;
 }
 
@@ -65,10 +65,18 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
     if (s.didJustFinish) return clear();
     // A phone call or another app can pause the voice; show it as paused so Resume picks up where it stopped.
     if (!s.playing && !useNarration.getState().paused && s.currentTime > 0.5) useNarration.setState({ paused: true });
+    // Play from the lock screen clears the paused state here
+    if (s.playing && useNarration.getState().paused) useNarration.setState({ paused: false });
     let k = 0;
     while (k + 1 < starts.length && s.currentTime >= starts[k + 1]) k++;
     if (useNarration.getState().paragraph !== k - 1) useNarration.setState({ paragraph: k - 1 });
   });
+  // Lock screen and Control Center: stop title, Pause and Play, no skip buttons (Nick, 7 Dec 2026)
+  try {
+    p.setActiveForLockScreen(true, { title: `${stop.n}. ${stop.title}`, artist: 'Veneeta Acson', albumTitle: 'Waikīkī Walks' }, { showSeekForward: false, showSeekBackward: false });
+  } catch {
+    // older builds without the lock screen module still play
+  }
   const rate = useSettings.getState().speechRate ?? 1;
   if (rate !== 1) p.setPlaybackRate(rate, 'medium');
   const from = starts[Math.min(fromParagraph, starts.length - 1)] ?? 0;
