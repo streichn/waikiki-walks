@@ -189,7 +189,7 @@ function Rich({ text, style, hits, onWord }: { text: string; style: object; hits
           const g = lookupWord(p);
           if (g)
             return (
-              <Text key={i} onPress={() => onWord(g)} accessibilityRole="button" accessibilityHint="Shows its meaning from the book's glossary" style={{ color: t.primary, textDecorationLine: 'underline', textDecorationStyle: 'dotted' }}>
+              <Text key={i} onPress={() => onWord(g)} accessibilityRole="button" accessibilityHint="Shows its meaning from the book's glossary" style={{ color: t.primary, textDecorationLine: 'underline' }}>
                 {p}
               </Text>
             );
