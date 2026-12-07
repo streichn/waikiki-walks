@@ -58,6 +58,10 @@ export default function Settings() {
         </View>
       </Section>
 
+      <Section title="Welcome">
+        <Toggle label="Show the welcome each time the app opens" hint="The same tick box is at the bottom of the welcome. Profile also has Show the introduction." value={s.welcomeAtLaunch ?? true} onChange={(v) => s.set({ welcomeAtLaunch: v })} />
+      </Section>
+
       <Section title="Walking">
         <Toggle label="Arrival alerts" hint="Tell me when I reach a stop" value={s.arrivalAlerts} onChange={(v) => s.set({ arrivalAlerts: v })} />
         {s.arrivalAlerts ? <AlertsStatus /> : null}
@@ -66,6 +70,7 @@ export default function Settings() {
         </T>
         <Slider value={s.arrivalRadius} min={15} max={80} step={5} onChange={(v) => s.set({ arrivalRadius: v })} />
         <Toggle label="Haptics" hint="A gentle buzz on arrival" value={s.haptics} onChange={(v) => s.set({ haptics: v })} />
+        <Toggle label="Keep screen on during a walk" hint="The walk screen stays lit. Uses more battery. With location set to Always, arrival alerts also come with the screen off." value={!!s.keepScreenOn} onChange={(v) => s.set({ keepScreenOn: v })} />
         <Segmented<'imperial' | 'metric'>
           value={s.units}
           onChange={(v) => s.set({ units: v })}
@@ -77,7 +82,7 @@ export default function Settings() {
       </Section>
 
       <Section title="Read aloud">
-        <Toggle label="GPS linked audio" hint="Reads each stop aloud when you arrive. Tap Read aloud on a stop to hear it any time." value={audioModeOf(s) === 'gps'} onChange={(v) => s.set({ audioMode: v ? 'gps' : 'off' })} />
+        <Toggle label="Read each stop when I arrive" hint="Auto + voice on the walk screen. The speaker on a stop reads it any time." value={audioModeOf(s) === 'gps'} onChange={(v) => s.set({ audioMode: v ? 'gps' : 'off' })} />
         <T variant="small" style={{ marginTop: 8 }}>
           Speed: {s.speechRate.toFixed(2)}×
         </T>

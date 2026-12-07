@@ -127,6 +127,83 @@ MOM_30NOV = {
 for _k, _v in MOM_30NOV.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Veneeta's answers by email, 3 Dec 2026: Go in red on the Walk IX review ("Go"), and "IX" (stop 17).
+_GO = "Veneeta by email, 3 Dec 2026 ('Go', in red)"
+_SPACES = _GO + ": missing spaces in the printed book, one Go for all"
+MOM_3DEC = {
+    'IX-22': [(', a comfort station, and a People’s Open Market (POM), a local farmers’ market on Wednesday mornings from 8:15 to 9:15.', ', and a comfort station.', _GO + ': end the sentence at "a comfort station."')],
+    'IX-23': [('100th/422 regiment', '100th/442nd regiment', _GO + ': "the 100th/442nd regiment"')],
+    'IX-17': [('stream,Ala Naio', 'stream, Ala Naio', _SPACES), ('meanings:‘left over taro,’ ‘a type of seaweed,’false Sandalwood', 'meanings: ‘left over taro,’ ‘a type of seaweed,’ false Sandalwood', _SPACES),
+              ("‘the Hawks ’ - na‘io)", "‘the Hawks ’ - nā ‘io)", "Veneeta by email, 3 Dec 2026 ('IX', stop 17): 'The last Hawaiian word in this paragraph should be nā 'io (space between the 2 words)'")],
+    'V-01': [('Ka‘iulaniAvenue', 'Ka‘iulani Avenue', _SPACES)],
+    'VIII-03': [('GolfCourse', 'Golf Course', _SPACES)],
+    'IX-19': [('Spring.These', 'Spring. These', _SPACES)],
+    'IX-20': [('HIROSHIMATO HONOLULU', 'HIROSHIMA TO HONOLULU', _SPACES), ('Japanese:“Peace', 'Japanese: “Peace', _SPACES)],
+}
+for _k, _v in MOM_3DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Veneeta's notes from her first walk with the app, by email 3 Dec 2026 ('Walk I', 18:28Z and 18:58Z).
+# Her straight apostrophes are set as the book's ‘okina and quotes.
+_W1 = "Veneeta by email, 3 Dec 2026 ('Walk I')"
+MOM_4DEC = {
+    'I-03': [('courses though the neighborhood', 'courses through the neighborhood', _W1 + ": 'Correct to through'"),
+             ('After you cross the bridge walk diagonally makai across the next field to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal. Walk along the canal, stopping at a bench to read about the canal at Stop 8.',
+              'Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8.', _W1 + ": 'Change this ... To' her sentence")],
+    'I-07': [('‘Iolani School, a private school,', '‘Iolani School, an independent school,', _W1 + ": \"Change 'private' to 'independent'\" ('a' becomes 'an')"),
+             ('one of the largest private schools', 'one of the largest independent schools', _W1 + ": \"Change 'private' to 'independent'\" (her sentence reads 'one of the largest independent schools')")],
+    'I-10': [('This is the original confluence of the Mānoa and Pālolo streams.', 'This area is the original confluence of the Mānoa and Pālolo streams.', _W1 + ": \"Add the word 'area'\"")],
+    'I-14': [('the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal across Kapahulu Avenue beeps.',
+              'the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal across Kapahulu Avenue beeps.\n\nThe large Pōhaku just makai of this library is a burial stone for all the iwi (bones) uncovered when excavating the area around Queen Lili‘uokalani’s former residences along this area.',
+              _W1 + ": 'Change ... To: ... the Blind and Print Disabled.' and 'Add:' her Pōhaku sentence (she wrote Li'liuokalani; set as the book's Lili‘uokalani). The beeping-signal clause is kept: her 'Change' quote stopped before it")],
+    'I-23': [('who was named for an uncle of a wife of King Kamehameha I.',
+              'who was named for an uncle of a wife of King Kamehameha I.\n\nThe name Kānekapōlei can also be broken down into Kāne, ‘man,’ (of) Kapōlei, a place name on the southwest coast of O‘ahu; furthermore, Kapō was sister to Pele, and Kapōlei means ‘beloved Kapō.’',
+              _W1 + ": '2nd paragraph here' (her closing quote set as ’)")],
+    'I-27': [('Mānoa-Pālolo Drainable Canal', 'Mānoa-Pālolo Drainage Canal', _W1 + ": 'reword ... As The Mānoa-Pālolo Drainage Canal'")],
+}
+for _k, _v in MOM_4DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Veneeta's Walk II notes, by email 4 Dec 2026 ('Walk II', 22:44Z). Her typos "Hobraon" and "quate" are set
+# as Hobron and quote; her straight apostrophes as the book's ‘okina.
+_W2 = "Veneeta by email, 4 Dec 2026 ('Walk II')"
+_GF = 'Be sure to enjoy the overlook at the Ala Wai Harbor, especially late afternoon when the sun drops into the ocean leaving behind the legendary Green Flash: a momentary burst of bright green light, the result of the after-effect of the image of the sun.'
+_EH = 'I hope you find eternal happiness!'
+_LEAHI = 'From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi and the buildings at the ocean’s edge.'
+MOM_5DEC = {
+    'II-01': [('On the makai side of Ala Moana Boulevard, you will go past the Hilton Hawaiian Village and the ‘Ilikai. The walk back from the Hobron Lane District will visit both hotels.',
+               'As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village.',
+               _W2 + ": 'At the end of stop 1, replace: ... With:' her paragraph")],
+    'II-09': [(_GF, '', _W2 + ": 'Delete from 9 and place at the end of 10'"), (_EH, '', _W2 + ": 'Delete from 9 and place at the end of 10'")],
+    'II-10': [('Jules Verne, of science fiction fame, described the green flash:', _GF + '\n\nJules Verne, of science fiction fame, described the green flash:', _W2 + ": 'This should go before the Jules Verne quote'"),
+              ('should search after the green ray.”', 'should search after the green ray.”\n\n' + _EH, _W2 + ": 'This should go after the Jules Verne quote: I hope you find eternal happiness!'"),
+              (_LEAHI, '', _W2 + ": 'From 10 to 11, after the paragraph about the lagoon' (it printed as a caption at the end of 10)")],
+    'II-11': [('perfect for keiki (children).', 'perfect for keiki (children).\n\n' + _LEAHI, _W2 + ": 'From 10 to 11, after the paragraph about the lagoon: From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi and the buildings at the ocean’s edge.'")],
+}
+# Applied after the plaque boxes are lifted out (LATE_FIXES below), since the Green Flash paragraph is split by a box until then.
+
+# Veneeta's notes by email, 6 Dec 2026 ('Walk II' 20:36Z, "con't walk II" 20:50Z, 'Walk X Manoa' 21:17Z).
+# Applied after MOM_5DEC. Her straight apostrophes are set as the book's ‘okina.
+_W2b = "Veneeta by email, 6 Dec 2026 ('Walk II')"
+_W2c = "Veneeta by email, 6 Dec 2026 (\"con't walk II\")"
+_WX = "Veneeta by email, 6 Dec 2026 ('Walk X Manoa')"
+MOM_7DEC = {
+    'II-01': [('As you walk on the mauka side of Ala Moana Boulevard, you will notice several prominent hotels across the way: Hilton Hawaiian Village, the ‘Ilikai Hotel, and Prince Waikīkī Hotel (former site of Kaiser Hospital). After walking around the Hobron Lane District, the walk continues in and out of the ‘Ilikai and the Hilton Hawaiian Village.',
+               'Continue along the mauka side of Ala Moana Boulevard, passing the Hilton Hawaiian Village, the ‘Ilikai Hotel and the Prince Waikīkī Hotel – all on the makai side of the boulevard. After walking around the Hobron Lane District, the walk will visit 2 of these hotels.',
+               _W2b + ": 'At the end of stop 1, delete ... Replace with:' her paragraph (her 'District will visit' set as 'District, the walk will visit')")],
+    'II-05': [('Turn ‘Ewa onto Hobron Lane, which is Lshaped, then makai',
+               'At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai', _W2b + ": 'At the end of stop 5, Replace: ... With: At the first street, turn ‘Ewa ...'")],
+    'II-15': [('is pā‘ina or ‘aha‘aina, ‘feast.’', 'is pā‘ina.', _W2c + ": 'Stop 15 Delete: or ‘aha‘aina, ‘feast.’'"),
+              ('To reach the U.S. Army Museum, walk diagonally just past the Hale Koa grounds, across the park toward Kālia Road. The museum building, former Battery Randolph, will be on the makai side of the pathway.', '',
+               _W2c + ": 'Delete: To reach the U.S. Army Museum ... makai side of the pathway.'")],
+    'X-21': [('painted buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Pauahi streets,',
+              'painted the school colors of buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Poki streets,',
+              _WX + ": 'Stop 21 Rewrite first paragraph as:' her paragraph")],
+}
+# Directions she added at the end of a stop: (stop, kind, text, why).
+MOM_7DEC_ADD = [('II-19', 'direction', 'Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies.',
+                 _W2c + ": 'At the end of stop 19, add: Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies'")]
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),
@@ -735,7 +812,10 @@ for k, w in enumerate(SRC['walks']):
         if land:
             cover = land[0]['file']
     # Hand-picked covers where the automatic pick was a sliver or a photo with its book caption printed on it.
-    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg'}.get(wid, cover)
+    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg',
+             'X': 'p3-7-267.jpg'}.get(wid, cover)  # X: Veneeta 6 Dec 2026, 'The intro photo should [go] toward the end. Photo 3 should be at the beginning of the walk.'
+    if cover:
+        images_used.add(cover)  # a hand-picked cover may be a picture no stop uses; without this it never reached the app (Walk I, 1 Dec 2026)
     # Book map page rendered as an image for the "book map" view.
     book_map = None
     if wid in MAP_PAGES:
@@ -761,6 +841,11 @@ for k, w in enumerate(SRC['walks']):
             st['blocks'] = [b for b in st['blocks'] if not (b['kind'] == 'info' and sum(norm(t) in norm(b['text']) for t in texts) >= 2)]
     else:
         info = [{'kind': 'note', 'text': x} for x in info]
+    # Text fixes for a walk's introduction use the key '<walk>-intro' (text_fixes.json), and stop the build if they no longer match.
+    for a, b, _why in TEXT_FIXES.get(f"{wid}-intro", []):
+        if not any(a in (x.get('text') or '') for x in intro):
+            raise SystemExit(f"text fix {wid}-intro: '{a}' not found")
+        intro = [{**x, 'text': x['text'].replace(a, b)} if x.get('text') else x for x in intro]
     walks.append({'id': wid, 'num': k + 1, 'title': title, 'theme': theme, 'facts': FACTS.get(wid, {}), 'intro': intro, 'info': info,
                   **({'cover': cover} if cover else {}), **({'bookMap': book_map} if book_map else {}), 'color': COLORS[k % len(COLORS)], 'stops': stops})
 
@@ -838,6 +923,27 @@ def apply_box_fixes(walks):
 
 
 apply_box_fixes(walks)
+
+
+def apply_late_fixes(walks, fixes):
+    """Stop-scoped text fixes applied after the box fixes, same rules as TEXT_FIXES: each must match, '' deletes a
+    paragraph, and a blank line inside the replacement starts a new paragraph of the same kind."""
+    by = {st['id']: st for w in walks for st in w['stops']}
+    for sid, fx in fixes.items():
+        st = by[sid]
+        for a, b, _why in fx:
+            if not any(a in x['text'] for x in st['blocks']):
+                raise SystemExit(f"late text fix {sid}: '{a}' not found")
+            st['blocks'] = [{**x, 'text': x['text'].replace(a, b)} for x in st['blocks']]
+        st['blocks'] = [{**x, 'text': t.strip()} for x in st['blocks'] for t in x['text'].split('\n\n') if t.strip()]
+
+
+apply_late_fixes(walks, MOM_5DEC)
+apply_late_fixes(walks, MOM_7DEC)
+_by7 = {st['id']: st for w in walks for st in w['stops']}
+for _sid, _kind, _text, _why in MOM_7DEC_ADD:
+    if not any(b['text'] == _text for b in _by7[_sid]['blocks']):
+        _by7[_sid]['blocks'].append({'kind': _kind, 'text': _text})
 
 # Hyphens the book prints at a line end that belong to the word (1890-1968, well-known,
 # mauka-Koko Head). The PDF text drops them; scripts/extract/line_hyphens.py lists them.
@@ -1093,14 +1199,28 @@ def _spot_on_line(stops, routes, i):
             best = (d, (round(a[0] + t * (b[0] - a[0]), 6), round(a[1] + t * (b[1] - a[1]), 6)))
     return best if best and best[0] > 10 else None
 # Photos Veneeta moved to another stop.
-PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)")}
+PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)"),
+               'p1-44-89.jpg': ('II-04', 'II-01', "Veneeta by email, 4 Dec 2026 ('Walk II'): 'The photo of the hula dancer at stop 4 should be moved to the beginning of the walk' (stop 1 describes the statue)"),
+               'p1-45-90.jpg': ('II-07', 'II-06', "Veneeta by email, 4 Dec 2026 ('Walk II'): 'Photo at stop 7 should be moved to beginning of 6' (its caption is about the Līpe‘epe‘e street name)"),
+               'p1-43-87.jpg': ('II-02', 'II-01', "Veneeta by email, 6 Dec 2026 ('Walk II'): 'Move the photo of the ducks to the beginning of the walk'"),
+               'p1-56-102.jpg': ('II-18', 'II-17', "Veneeta by email, 6 Dec 2026 (\"con't walk II\"): 'Move the photo of Nā Lehua Helele‘i ... to the middle of stop 17, just before \"the 5 large carved\"' (photos show at the top of a stop)"),
+               'p3-8-269.jpg': ('X-05', 'X-04', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move photo of Waiola store in 5 to 4'"),
+               'p3-9-272.jpg': ('X-06', 'X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move Waikiki mural in stop 6 to stop 5' (the Mō‘ili‘ili mural sign)")}
+# Photos Veneeta asked to delete: file -> (stop, why).
+PHOTO_REMOVE = {'p3-9-270.jpg': ('X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'delete the Hawaiian rent all sign in stop 5' (a second copy; stop 6 keeps the captioned one)")}
 _by = {st['id']: st for w in walks for st in w['stops']}
 for _f, (_a, _b, _why) in PHOTO_MOVES.items():
     _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
     if not _ph:
         raise SystemExit(f'PHOTO_MOVES: {_f} not found at {_a}')
     _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
-    _by[_b].setdefault('photos', []).extend(_ph)
+    _caps = {ph.get('caption') for ph in _ph if ph.get('caption')}  # its caption, if also printed as text at the old stop, goes with it
+    _by[_a]['blocks'] = [b for b in _by[_a]['blocks'] if not (b['kind'] == 'caption' and b['text'] in _caps)]
+    _by[_b]['photos'] = _ph + _by[_b].get('photos', [])  # at the beginning of the stop, as she asks
+for _f, (_a, _why) in PHOTO_REMOVE.items():
+    if not any(ph['file'] == _f for ph in _by[_a].get('photos', [])):
+        raise SystemExit(f'PHOTO_REMOVE: {_f} not found at {_a}')
+    _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph['file'] != _f]
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):
@@ -1108,6 +1228,35 @@ for w in walks:
         got = _spot_on_line(w['stops'], _routes.get(w['id'], {}), i)
         if got:
             st['line'] = {'lat': got[1][0], 'lng': got[1][1]}
+
+
+# Narration check (6 Dec 2026). Each stop carries `nh`, a short hash of exactly what the narrator reads (the title
+# line and each paragraph, prepared as in scripts/audio/make_narration.py). bundle_native.py stores the same hash
+# with each recording, and the app plays a recording only while the two match. So when Veneeta changes a stop's
+# text, its old recording stops playing ("Not recorded yet") until it is recorded again, instead of reading her
+# old words with the highlight on the wrong paragraph. The stops waiting for a new recording are listed below.
+def _narr_prep(t):  # mirror of make_narration.py prepare()
+    t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
+    t = re.sub(r'\bRd\.', 'Road', t); t = re.sub(r'\bft\b', 'feet', t); t = re.sub(r'[*•]', '', t)
+    t = t.replace(' – ', ', ').replace(' - ', ', ')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def narration_hash(st):
+    import hashlib
+    texts = [f"Stop {st['n']}. {st['title']}."] + [_narr_prep(b['text']) for b in st['blocks'] if b['kind'] in ('p', 'direction', 'tagline')]
+    return hashlib.sha1('\n'.join(texts).encode()).hexdigest()[:10]
+
+
+for w in walks:
+    for st in w['stops']:
+        st['nh'] = narration_hash(st)
+_narr_ts = f'{OUT}/narration.ts'
+if os.path.exists(_narr_ts):
+    _rec = dict(re.findall(r"'([IVX]+-\d+)': \{[^}]*\bh: '([0-9a-f]+)'", open(_narr_ts).read()))
+    _stale = [st['id'] for w in walks for st in w['stops'] if st['id'] in _rec and _rec[st['id']] != st['nh']]
+    if _stale:
+        print(f'narration out of date (text changed since recording; record again): {len(_stale)}:', ', '.join(_stale))
 json.dump(walks, open(f'{OUT}/walks.json', 'w'), ensure_ascii=False, indent=1)
 with open(f'{ROOT}/review/stops_review.csv', 'w', newline='') as fh:
     wr = csv.DictWriter(fh, fieldnames=list(review[0].keys()))

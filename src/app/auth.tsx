@@ -8,6 +8,7 @@ import { Hibiscus, Monstera } from '../components/Flora';
 import { Button, IconButton, T } from '../components/ui';
 import { authReady, continueAsGuest, sendEmailLink, signInWithApple, signInWithGoogle, verifyEmailCode } from '../lib/auth';
 import { useTheme } from '../theme';
+import { GOOGLE } from '../config';
 
 export default function Auth() {
   const t = useTheme();
@@ -49,10 +50,10 @@ export default function Auth() {
               onPress={() => run('apple', signInWithApple)}
             />
           ) : null}
-          <Pressable onPress={() => run('google', signInWithGoogle)} style={[styles.google, { backgroundColor: t.card, borderColor: t.border }]}>
+          {GOOGLE.webClientId ? <Pressable onPress={() => run('google', signInWithGoogle)} style={[styles.google, { backgroundColor: t.card, borderColor: t.border }]}>
             <Ionicons name="logo-google" size={20} color="#4285F4" />
             <T style={{ fontFamily: t.font.bodyBold }}>{busy === 'google' ? 'Connecting…' : 'Continue with Google'}</T>
-          </Pressable>
+          </Pressable> : null}
 
           <View style={styles.or}>
             <View style={[styles.line, { backgroundColor: t.border }]} />

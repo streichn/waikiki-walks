@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, FlatList, Linking, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Alert, AppState, FlatList, Linking, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../../components/Flora';
 import { FunFacts } from '../../../components/FunFacts';
@@ -17,9 +17,10 @@ import { getWalk, onMap, photo, walkNo } from '../../../data';
 import type { Stop } from '../../../data/types';
 import { canOpenStop, canStartWalk, ownsWalk, useIsPro } from '../../../lib/access';
 import { beginWalkOrSwitch } from '../../../lib/endWalk';
-import { directionsUrl } from '../../../lib/geo';
+import * as Location from 'expo-location';
+import { directionsUrl, distanceM, formatDistance, walkMinutes } from '../../../lib/geo';
 import { stop as stopSpeech } from '../../../lib/narration';
-import { useProgress } from '../../../store';
+import { useProgress, useSettings } from '../../../store';
 import { readableOn, useTheme } from '../../../theme';
 
 type Mode = 'read' | 'map';
@@ -81,6 +82,39 @@ export default function WalkOverview() {
     if (startOnMap) Linking.openURL(directionsUrl(first, Platform.OS)).catch(() => undefined);
   };
 
+  // Getting to the start (Nick, 2 Dec 2026). Opening a walk always shows it for reading. If location is already
+  // allowed and you are away from stop 1, the main button becomes "Get to the start": our map with you and stop 1,
+  // a hand-off to Apple or Google Maps, and, once you are there (coming back from the maps app included), Begin walk.
+  const units = useSettings((s) => s.units);
+  const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
+  const [approaching, setApproaching] = useState(false);
+  useEffect(() => {
+    let live = true;
+    let sub: Location.LocationSubscription | undefined;
+    const check = async () => {
+      const perm = await Location.getForegroundPermissionsAsync().catch(() => null);
+      if (!perm?.granted) return; // never ask here; the walk asks when it starts
+      const p = (await Location.getLastKnownPositionAsync({ maxAge: 60000 }).catch(() => null)) ?? (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }).catch(() => null));
+      if (live && p) setHere({ lat: p.coords.latitude, lng: p.coords.longitude });
+      // While heading to the start, keep the distance current.
+      if (live && approaching && !sub) sub = await Location.watchPositionAsync({ accuracy: Location.Accuracy.High, distanceInterval: 10 }, (q) => setHere({ lat: q.coords.latitude, lng: q.coords.longitude })).catch(() => undefined);
+    };
+    check();
+    const app = AppState.addEventListener('change', (st) => { if (st === 'active') check(); });
+    return () => { live = false; sub?.remove(); app.remove(); };
+  }, [approaching]);
+  const toStart = here && startOnMap ? distanceM(here, first) : null;
+  const AT_START = 200; // meters: close enough to begin
+  const atStart = toStart !== null && toStart <= AT_START;
+  const fresh = !isActive && !resuming && !prog?.finishedAt;
+  const farFromStart = fresh && canStartWalk(walk.id, isPro) && toStart !== null && toStart > AT_START;
+  const approach = () => {
+    tap();
+    setApproaching(true);
+    showOnMap(0);
+    if (here) setTimeout(() => mapRef.current?.showWith(0, here.lat, here.lng), 400);
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       {mode === 'read' ? (
@@ -140,7 +174,7 @@ export default function WalkOverview() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <T style={{ fontFamily: t.font.bodyBold, fontSize: 16 }} numberOfLines={2}>{s.title}</T>
-                    {s.subtitle ? <T variant="small" style={{ fontStyle: 'italic' }} numberOfLines={1}>{s.subtitle}</T> : null}
+                    {s.subtitle ? <T variant="small" numberOfLines={1}>{s.subtitle}</T> : null}
                   </View>
                   <Ionicons name={locked(i) ? 'lock-closed' : seen ? 'checkmark-circle' : 'chevron-forward'} size={20} color={locked(i) ? t.textMuted : seen ? t.leaf : t.primary} />
                 </Pressable>
@@ -161,6 +195,20 @@ export default function WalkOverview() {
             </View>
           ) : null}
           {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={242} /> : null}
+          {approaching && startOnMap ? (
+            <View style={[styles.approach, { bottom: insets.bottom + 96, backgroundColor: atStart ? t.leaf : t.card, borderColor: t.border }]}>
+              <Ionicons name={atStart ? 'checkmark-circle' : 'flag'} size={26} color={atStart ? '#fff' : t.primary} />
+              <View style={{ flex: 1 }} accessible accessibilityLiveRegion="polite">
+                <T style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: atStart ? '#fff' : t.text }} numberOfLines={2}>
+                  {atStart ? `You're at the start of Walk ${walkNo(walk.id)}` : `Stop 1, ${first.title}`}
+                </T>
+                <T variant="small" style={{ color: atStart ? '#fff' : t.textMuted }} numberOfLines={1}>
+                  {atStart ? 'Tap Begin walk when you are ready' : toStart !== null ? `${formatDistance(toStart, units)} away · ${walkMinutes(toStart)} min on foot` : 'Finding you…'}
+                </T>
+              </View>
+              {!atStart ? <Button kind="outline" icon="navigate-circle" label="Directions" onPress={directionsToStart} /> : null}
+            </View>
+          ) : (
           <FlatList
             ref={cards}
             data={walk.stops}
@@ -194,6 +242,7 @@ export default function WalkOverview() {
               </Pressable>
             )}
           />
+          )}
         </View>
       )}
 
@@ -213,12 +262,22 @@ export default function WalkOverview() {
       </View>
 
       <View style={[styles.cta, { paddingBottom: insets.bottom + 12, backgroundColor: mode === 'read' ? t.bg : 'transparent' }]}>
-        <Button
-          kind={canStartWalk(walk.id, isPro) ? 'primary' : 'accent'}
-          icon={canStartWalk(walk.id, isPro) ? 'navigate' : 'lock-open'}
-          label={!canStartWalk(walk.id, isPro) ? 'Unlock this walk' : isActive ? 'Return to walk' : prog?.finishedAt ? 'Walk it again' : resuming ? 'Continue walk' : 'Start walk'}
-          onPress={begin}
-        />
+        {farFromStart && !(approaching && mode === 'map') ? (
+          <>
+            <Button kind="primary" icon="flag" label={`Get to the start · ${formatDistance(toStart!, units)}`} onPress={approach} />
+            <Pressable accessibilityRole="button" onPress={begin} style={[styles.pill, { borderColor: t.border, backgroundColor: t.card }]}>
+              <Ionicons name="play" size={16} color={t.text} />
+              <T style={{ fontFamily: t.font.bodyBold, color: t.text }}>Start the walk from here</T>
+            </Pressable>
+          </>
+        ) : (
+          <Button
+            kind={canStartWalk(walk.id, isPro) ? 'primary' : 'accent'}
+            icon={canStartWalk(walk.id, isPro) ? 'navigate' : 'lock-open'}
+            label={!canStartWalk(walk.id, isPro) ? 'Unlock this walk' : isActive ? 'Return to walk' : prog?.finishedAt ? 'Walk it again' : resuming ? 'Continue walk' : 'Begin walk'}
+            onPress={begin}
+          />
+        )}
         {prog?.visited.length ? (
           <Pressable
             accessibilityRole="button"
@@ -228,9 +287,10 @@ export default function WalkOverview() {
                 { text: 'Start over', style: 'destructive', onPress: () => { if (isActive) stopSpeech(); useProgress.getState().resetWalk(walk.id); } },
               ])
             }
-            style={{ alignSelf: 'center', paddingVertical: 8 }}
+            style={[styles.pill, { borderColor: t.border, backgroundColor: t.card }]}
           >
-            <T style={{ fontFamily: t.font.bodyBold, color: t.textMuted, textDecorationLine: 'underline' }}>Start this walk over</T>
+            <Ionicons name="refresh" size={16} color={t.text} />
+            <T style={{ fontFamily: t.font.bodyBold, color: t.text }}>Start this walk over</T>
           </Pressable>
         ) : null}
       </View>
@@ -239,6 +299,9 @@ export default function WalkOverview() {
 }
 
 const styles = StyleSheet.create({
+  // Small rounded secondary buttons under the main one (Nick, 3 Dec 2026).
+  pill: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 16, marginTop: 8, borderRadius: 22, borderWidth: 1 },
+  approach: { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 18, borderWidth: 1 },
   hero: { height: 330 },
   heroFlower: { position: 'absolute', right: -24, bottom: 40 },
   roman: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 },

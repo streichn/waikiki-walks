@@ -1,7 +1,7 @@
 import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { Alert } from 'react-native';
 import { create } from 'zustand';
-import { NARRATION, WORDS } from '../data/narration';
+import { NARRATION } from '../data/narration';
 import type { Stop } from '../data/types';
 import { useSettings } from '../store';
 
@@ -21,7 +21,6 @@ export const useNarration = create<NarrationState>(() => ({ speakingStopId: unde
 
 let player: AudioPlayer | null = null;
 let starts: number[] = [];
-let wordPlayer: AudioPlayer | null = null;
 let modeSet = false;
 
 // Keep reading with the screen locked or the phone in a pocket, and with the silent switch on; lower other audio rather than stop it.
@@ -31,8 +30,18 @@ async function ensureMode() {
   modeSet = true;
 }
 
+/**
+ * A stop's recording, only while it reads the stop's current text (6 Dec 2026): `h` is the hash of the text it
+ * was recorded from, `nh` the hash of the text now (both from scripts/build_data.py). When Veneeta changes a stop,
+ * its old recording would read her old words with the highlight on the wrong paragraph, so it waits for a new one.
+ */
+function recording(stop: Stop) {
+  const rec = NARRATION[stop.id];
+  return rec && (!stop.nh || rec.h === stop.nh) ? rec : undefined;
+}
+
 export function hasRecording(stop: Stop | undefined): boolean {
-  return !!stop && !!NARRATION[stop.id];
+  return !!stop && !!recording(stop);
 }
 
 function clear() {
@@ -42,19 +51,17 @@ function clear() {
   useNarration.setState({ speakingStopId: undefined, paragraph: -1, paused: false });
 }
 
-// One voice at a time (Nick, 1 Dec 2026): every new play, word or stop stops whatever is playing.
+// One voice at a time (Nick, 1 Dec 2026): every new play stops whatever is playing.
 // Each call takes a ticket; a call whose ticket is stale after its await gives way to the newer one.
 let ticket = 0;
 function stopAll() {
   ticket++;
-  wordPlayer?.remove();
-  wordPlayer = null;
   clear();
 }
 
 /** Plays a stop's narration from the start, or from a paragraph. Returns false when it is not recorded yet. */
 export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
-  const rec = NARRATION[stop.id];
+  const rec = recording(stop);
   stopAll();
   const mine = ticket;
   if (!rec) return false;
@@ -81,6 +88,26 @@ export async function play(stop: Stop, fromParagraph = 0): Promise<boolean> {
   return true;
 }
 
+/** Arriving with voice on (Nick, 2 Dec 2026): "You've arrived." in the narration voice, then the stop from its title. */
+const ARRIVED = require('../../assets/cues/arrived.mp3');
+export async function playArrival(stop: Stop): Promise<boolean> {
+  if (!recording(stop)) return false;
+  stopAll();
+  const mine = ticket;
+  await ensureMode();
+  if (mine !== ticket) return true;
+  const cue = createAudioPlayer(ARRIVED);
+  player = cue;
+  starts = [];
+  cue.addListener('playbackStatusUpdate', (s) => {
+    if (player !== cue || mine !== ticket) return;
+    if (s.didJustFinish) play(stop);
+  });
+  cue.play();
+  useNarration.setState({ speakingStopId: stop.id, paragraph: -1, paused: false });
+  return true;
+}
+
 export async function stop() {
   player?.pause();
   stopAll();
@@ -104,21 +131,4 @@ export async function togglePause() {
 /** Plays a stop, or says it is not recorded yet. */
 export async function listen(stop: Stop) {
   if (!(await play(stop))) Alert.alert('Not recorded yet', 'Narration for this stop is still being recorded.');
-}
-
-/** A Hawaiian word from the book's glossary, recorded in the narration voice (scripts/audio/make_words.py). */
-export function hasWord(word: string): boolean {
-  return !!WORDS[word];
-}
-
-export async function playWord(word: string) {
-  const file = WORDS[word];
-  if (!file) return;
-  // The word pauses the stop's narration rather than ending it, so Resume picks up where it was.
-  pause();
-  wordPlayer?.remove();
-  wordPlayer = null;
-  await ensureMode();
-  wordPlayer = createAudioPlayer(file);
-  wordPlayer.play();
 }

@@ -20,6 +20,7 @@ How this file is used:
 | I-f | I-4 | "Until recently, the Mālia, a sacred canoe, was housed..." | time word | her wording | earlier list | done (go 25 Nov: her rewrite) |
 | I-g | I-13 | "it was constructed 100 years ago, in 1927." | 1927 is 99 years ago and the count grows | her rewrite: "it was constructed over 100 years ago." | her email 25 Nov | done (go 25 Nov) |
 | I-h | I-11 | (new paragraph after "In 1948 ... clubhouse was constructed.") | her addition | the Dance Palladium paragraph, her wording | her email 25 Nov | done (go 25 Nov) |
+| I-i | I-28, IV-10 | "At the turn of the 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman and his family resided at the present site of the Halekūlani Hotel." (IV-10 says the same) | A question: "the turn of the 19th century" usually means about 1800, before he was born. The Halekulani's own history page says Robert Lewers built a two-story house on the site in 1883, and the hotel began there in 1907 (https://www.halekulani.com/hotel/the-halekulani-legacy) | "In the late 19th century, Robert Lewers ..." in both places (or her wording) | | new |
 
 ## Walk II
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
@@ -32,7 +33,7 @@ How this file is used:
 | III-a | III-14 | Ho‘okela paragraph ("If you have time to spare ... true Hawaiian culture.") | | delete | her email 22 Nov | done (8be9a59) |
 | III-b | III-13 | pin in the water | | pin on land | her email 22 Nov | done (8be9a59) |
 | III-c | III-9 | "Historic tours are offered throughout the week" | tours twice a week, free for hotel guests | "offered twice a week" | 22 Nov | done (go 25 Nov: her edit: "Historic tours are offered: check dates and times in the main lobby.") |
-| III-d | III-2 | "The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s niece." | Outrigger's page for the mural names Kawena Kamakawiwo‘ole, "the grand-niece of Israel Kamakawiwo‘ole", at the bow of the canoe, and does not mention an ‘ukulele (https://outrigger.com/hawaii/oahu/outrigger-reef-waikiki-beach-resort/activities/artwork/kamea-hadar) | "The girl at the bow of the canoe is Israel ‘Iz’ Kamakawiwo‘ole’s grand-niece." (or her wording) | 27 Nov | waiting: her 28 Nov note 'Let me check this one in person' |
+| III-d | III-2 | "The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s niece." | Outrigger's page for the mural names Kawena Kamakawiwo‘ole, "the grand-niece of Israel Kamakawiwo‘ole", at the bow of the canoe, and does not mention an ‘ukulele (https://outrigger.com/hawaii/oahu/outrigger-reef-waikiki-beach-resort/activities/artwork/kamea-hadar) | "The girl at the bow of the canoe is Israel ‘Iz’ Kamakawiwo‘ole’s grand-niece." (or her wording) | 27 Nov | 1 Dec: her photos of the mural and plaque show the ʻukulele girl at the bow (the book is right; the web page was incomplete). The plaque says "grand-niece"; asked her Go / No-go on niece to grand-niece, 1 Dec. |
 | III-e | III-9 | "a plaque on the almost 100-year-old Banyan tree" | the book says the tree was planted in 1904, so it is about 122 years old, and the count grows each year | "For years there was a plaque on the over 100-year-old Banyan tree" (Nick, 27 Nov: "over 100 years old", like her fire station rewrite; first sent 27 Nov with "planted in 1904", corrected the same day) | 27 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 
 ## Walk IV
@@ -51,7 +52,7 @@ How this file is used:
 ## Walk V
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
-| V-a | V-10 | "had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day ... At least, an authentic grass shack has been preserved!" | The original grass house was destroyed by high winds in 2003; a replica was built and reopened on the grounds in 2012. The Tea Room reopened in 2018 as Wai‘oli Kitchen and Bake Shop (the name Walk X uses). (https://en.wikipedia.org/wiki/Salvation_Army_Wai%CA%BBoli_Tea_Room) | "had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today." (or her wording) | go 29 Nov (this PR): her red Go in 'questions and changes' |
+| V-a | V-10 | "had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day ... At least, an authentic grass shack has been preserved!" | The original grass house was destroyed by high winds in 2003; a replica was built and reopened on the grounds in 2012. The Tea Room reopened in 2018 as Wai‘oli Kitchen and Bake Shop (the name Walk X uses). (https://en.wikipedia.org/wiki/Salvation_Army_Wai%CA%BBoli_Tea_Room) | "had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today." (or her wording) | 29 Nov | go 29 Nov (PR #42): her red Go in 'questions and changes' |
 
 IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 
@@ -72,11 +73,15 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 |---|---|---|---|---|---|---|
 | VIII-a | VIII-20 | "Queen Theater - with optimistic renovation plans afoot" | for sale June 2026; city reluctant to buy | "whose future is uncertain" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | VIII-b | VIII-10, XII-11 | "7-foot telescope on its roof" | not confirmed | ask her | 22 Nov | done (go 25 Nov: she says the telescope is gone: both paragraphs deleted, with the web address) |
+| VIII-c | VIII-3 | "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal beeps." | The library's own page names it "The Hawai‘i State Library for the Blind and Print Disabled (LBPD)", at 402 Kapahulu Avenue; "Physically Handicapped" is no longer used (https://www.librarieshawaii.org/branch/library-for-the-blind-and-print-disabled/) | "... the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal beeps." | 2 Dec | waiting. 3 Dec: in her Walk I notes she renamed it herself at I-14 ("the Hawai‘i State Library for the Blind and Print Disabled"), applied there (improve/2026-12-04); asked 4 Dec whether the same change goes in VIII-3, IX-2 and XII-4 |
+| VIII-d | VIII-6, VIII-7 | "Da ‘Ono Hawaiian food on the ‘Ewa side of Kapahulu, 1/2 block past Date Street." and "Haili’s Hawaiian food is located at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues." | A question, not a finding: MapQuest marks Haili's (760 Palani Ave) "Permanently closed", with a 2024 review saying it would close June 30 after 70 years, and marks Da Ono (726 Kapahulu Ave) "Closed" with no date. No news report found to confirm either (https://startpage.mapquest.com/us/hawaii/hailis-hawaiian-foods-264919535 ; https://www.mapquest.com/us/hawaii/da-ono-526496251) | Ask her whether both are still open; change only with her word | 2 Dec | waiting |
 
 ## Walk IX
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
 |---|---|---|---|---|---|---|
 | IX-a | IX-22 | "WAIOLA STORE open every day 12-6" | about 10 or 11 to 6 | "(check hours)" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| IX-b | IX-22 | "a People’s Open Market (POM), a local farmers’ market on Wednesday mornings from 8:15 to 9:15." | The city's current People's Open Market schedule lists 13 sites, and Old Stadium Park is not one of them (Kapi‘olani Park is the Wednesday market nearby, 10 to 11 a.m.) (https://www.honolulu.gov/dpr/peoples-open-markets/, schedule flyer of Aug 2025) | end the sentence at "a comfort station." and drop the market (or her wording) | 3 Dec | done (a8907ed, OTA 3 Dec): her red Go on 'Go', 3 Dec |
+| IX-c | IX-23 | "the World War II battles fought by the soldiers of the 100th/422 regiment" | A question, likely a typo: the unit with the motto "Go for Broke" is the 442nd Regimental Combat Team, joined by the 100th Infantry Battalion (U.S. Army, https://www.army.mil/article/283793/). The PDF prints "422" | "the 100th/442nd regiment" (or her wording) | 3 Dec | done (a8907ed, OTA 3 Dec): her red Go and red "the 100th/442nd regiment", 3 Dec |
 
 ## Walk X
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
@@ -87,6 +92,8 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 | X-d | X-44 | "our newly renovated Mānoa Marketplace" | time word | drop "newly renovated" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | X-e | X-51 | "has recently been revealed" | time word | drop "recently" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
 | X-f | X-38 | "recently lovingly restored as housing" | time word | drop "recently" | 22 Nov | go 28 Nov (this PR): her red Go in 'Go/No-Go' |
+| X-g | X-43 | "Lyon Arboretum, ‘Ewa of Mānoa Falls Trail, is open by appointment to walk and hike to their waterfall" | same as X-a: the arboretum's own page says "Reservations are not required at this time" and it is "open to the public Mondays through Fridays from 9:00 am until 3:00 pm", closed weekends and holidays (https://manoa.hawaii.edu/lyon/visit/visit-lyon) | "is open Monday through Friday, 9 to 3, to walk and hike to their waterfall" (or her wording) | 4 Dec | waiting |
+| X-h | X-44 | "where you will find stores and restaurants, and a new keiki play structure!" | time word | "and a keiki play structure!" | 4 Dec | waiting |
 
 ## Walk XII
 | ID | Stop | Book text | Finding | Suggested change | Sent | Status |
@@ -101,8 +108,8 @@ IV-a (Ho‘okela) also covers V-15 (caption) and V-19.
 | I | 9 only (was 3, 5, 13, 16, 21) | 22 Nov | done (#36): her reply 25 Nov 21:23Z: "Walk I, Stop 9 is the only 'look at' stop in that walk." |
 | II | 4, 6, 17 | 22 Nov | waiting |
 | IV | 3, 7, 9, 10, 11, 13, 14, 15, 16, 21, 23, 24 | 22 Nov | waiting |
-| V | 4, 6, 16 | 22 Nov | waiting |
-| VI | 11 | 22 Nov | waiting |
+| V | 4, 19 (was 4, 6, 16) | 22 Nov; walk list 29 Nov | done (mom/2026-11-30b, PR #44): her email 'Walk V', 30 Nov: Look 4 ("just like stop 3") and 19; Walk 6 ("on the line") and 16 |
+| VI | 11 | 22 Nov; walk list 1 Dec | waiting (Look or Walk asked 1 Dec on the review email) |
 | VII | 8 | 22 Nov | waiting |
 | VIII | 9, 13, 15, 20, 21, 22, 29, 32 | 22 Nov | waiting |
 | IX | 6, 12, 15, 21, 23, 26, 27, 28 | 22 Nov | waiting |
@@ -118,6 +125,8 @@ Her answer for the other walks (25 Nov, 21:23Z, under the list): "No - most of t
 | Q-1 | Red ink note near Walk XI stop 6 | waiting |
 | Q-2 | Permission to use Jason's maps | waiting |
 | Q-3 | Walk X time and distance chips; Walk III "Lewers Street & Road" | waiting |
+| Q-4 | Missing spaces printed in the book (checked on the page images, 2 Dec 2026): V-1 "Ka‘iulaniAvenue", VIII-3 "GolfCourse", IX-17 "stream,Ala Naio" and "meanings:‘left over taro,’ ‘a type of seaweed,’false Sandalwood", IX-19 "Spring.These", IX-20 "HIROSHIMATO HONOLULU" and "Japanese:“Peace". Suggest: add the spaces in the app (one Go for all); listed in docs/BOOK_UPDATES.md | done (a8907ed, OTA 3 Dec): her red Go for all, 3 Dec |
+| Q-5 | Small slips printed in the book (checked against the PDF text, 6 Dec 2026): I-9 "because it not a mirror image" ("it is not"); I-11 and IX-7 "emergency landing air stip" ("air strip"); I-12 "All except the first one are Hawaiianized English name:" ("names:"); I-27 "waters that flowed though Waikīkī" ("through"). Suggest: correct them in the app (one Go for all) | new |
 
 ## Checked and still correct (22 Nov 2026)
 Army Museum (II-17), Hau Tree (II-13), Lappert's (II-12), Kani Ka Pila (III-2), Macy's (IV-17), Royal Hawaiian Band Sunday concerts, Art on the Zoo Fence hours (VI-13), South Shore Grill and Diamond Head Market, City Mill Kaimukī, Good Guys, Waiola Kapahulu, Nijiya and Longs, Mānoa Valley Inn, Mānoa Heritage Center, John Young Museum, whiteterns.org. www.waimeavalley.net (III-6) loads (checked 26 Nov); its exhibit page shows ‘ulu maika as artifacts, and no page found today says whether the games area is still set up.
@@ -135,8 +144,51 @@ One line per run: date, walk checked, new items added (IDs) or "none".
 - 2026-11-26: Walk III. New: III-d, III-e. Checked and fine: Royal Hawaiian Hotel has Herb Kane's last painting on permanent display, at the entrance to the Monarch Room (https://www.hawaiimagazine.com/historic-hawaii-foundation-honors-herb-kane-unveils-big-island-artists-last-painting/, 2011); Moana's historical artifacts are in the second-floor lobby of the Banyan Wing, with tours (https://www.historichotels.org/us/hotels-resorts/moana-surfrider-a-westin-resort-and-spa); Kamea Hadar's mural is at the Outrigger Reef (link under III-d); waimeavalley.net loads. Not checked: the Sheraton beach walkway closure (III-3), no reliable current page found.
 - 2026-11-27: Walk IV. New: IV-f, IV-g, IV-h, IV-i (sent to her 27 Nov at Nick's word, with the banyan wording for III-e and IV-g changed to "over 100-year-old"). Checked and fine: Waikīkī Community Center still runs from the old St. Augustine school building at 310 Paoakalani Ave (2026 grant application, https://data.capitol.hawaii.gov/sessions/session2026/2026GIA-Apps/WaikikiCommunityCenter_OP_2026-01-23_1052_Redacted.pdf). Already listed: IV-a (Ho‘okela), IV-b (Top of Waikīkī), IV-c (St. Augustine museum). Not checked: which store is in the Gump Building today (IV-9, "a popular retail store" is general enough to stay), Duke's and the ABC store plaque.
 - 2026-11-28: Walk V. New: V-a (the grass house at Wai‘oli). Checked and fine: the Princess Ka‘iulani Hotel is still open; Kyo-ya plans to demolish and rebuild it, with construction "tentatively targeted to begin ... as early as 2029" (https://www.kyoyahotelsandresorts.com/princess-kaiulani/), so V-2 stays for now and is worth a look each year; the Waikīkī Beach Marriott towers are still named Paoakalani and Kealohilani (https://www.marriott.com/stay/fact-sheet/HNLMC); the Stone of Līloa sits outside the Archives Building on the ‘Iolani Palace grounds (https://imagesofoldhawaii.com/liloa/). Already listed: IV-a (Ho‘okela, V-15 and V-19). Not checked: the ‘Āinahau Vista plaque, the lobby portrait at the Princess Ka‘iulani.
+- 2026-11-29: Walk VI. New: VI-a (the year the Galapagos tortoises came, a date question for her). Checked and fine: Mari and Vaigai are still at the zoo, "Mari, now 51, has lived in Honolulu since 1982, while Vaigai, 40, arrived in 1992" (zoo director, Civil Beat commentary, 28 Sept 2026, https://www.civilbeat.org/2026/09/honolulu-zoo-elephants-are-healthy-active-and-loved/), matching VI-14; the 1929 tortoises Jaws and Charlotte are still on the zoo's list. Not checked: the Kapi‘olani Park time capsule stone, the Jogger's Rest water fountain, Bishop Museum hula shows, the zoo's "over 1200" animals. V-a sent to her 29 Nov.
+- 2026-11-30: Walk VII. New: none. VI-a sent to her 30 Nov. Checked and fine: Hō‘ailona is back at the aquarium (SOEST, 17 Mar 2026: "the successful return of Hōʻailona ... to his refurbished enclosure", https://www.soest.hawaii.edu/soestwp/announce/news/waq-new-leadership-122-bday/), matching her VII-5 rewrite; the girls' school at La Pietra is still operating (its site now redirects to hawaiischoolforgirls.org, and its news headline calls it "Hawaii School for Girls at La Pietra"; the book's own wording is close enough, no item); historichawaii.org loads. Already listed: VII-a to VII-g. Not checked: the aquarium's "over 2,500 organisms and over 420 species" (no current count found), whether historichawaii.org still offers a tour map of the Kalākaua Avenue homes (its home page shows none; worth a look by hand).
+- 2026-12-01: Walk VIII. New: VIII-c (the library for the blind's current name), VIII-d (are Da Ono and Haili's still open? a question). Already listed: VIII-a (Queen Theater), VIII-b (telescope). Checked and fine earlier: Good Guys, Waiola Kapahulu, City Mill, South Shore Grill and Diamond Head Market. Not checked: Leonard's Bakery, the Kaimukī Shopping Center stores, the Christmas tree on Pu‘u o Kaimukī, Lē‘ahi Hospital's services. Walk VI Look or Walk sent to her 1 Dec.
+- 2026-12-02: Walk IX. New: IX-b (the People's Open Market at Old Stadium Park is no longer on the city's schedule), IX-c (100th/422 likely 100th/442nd), and Q-4 (missing spaces printed in the book, found during today's text cleanup). VIII-c and VIII-d sent to her 2 Dec. Checked and fine: First Hawaiian Bank's University branch is open at 2411 S. King Street, the Isenberg corner (https://locations.fhb.com/hi-island-first-hawaiian-bank-university-branch-48); The Willows closed in 2018 (https://alohastatedaily.com/2026/02/10/echoes-of-the-willows), which the book's "(former) Willows Restaurant ... if the gates are open" already allows for. Already listed: IX-a (Waiola hours). Not checked: the Japanese Cultural Center, the barbershop in the Chrones Building, the display at 933 Wiliwili Street (IX-c is about its wording only), the Mō‘ili‘ili fence mural (the book already says "as of this writing").
+- 2026-12-03: Walk X. New: X-g (Lyon Arboretum "open by appointment", same finding as X-a), X-h ("a new keiki play structure"). IX-b, IX-c and Q-4 sent to her 3 Dec. Checked and fine: Wai‘oli Kitchen's number 808-744-1619 (https://www.waiolikitchen.com/); TheBus information line, "Call (808) 848-5555 and Press 2" (https://www.thebus.org/CS/InformationDept.asp); Wai‘oli's second-chance hiring (Hawaii News Now, 2022, https://www.hawaiinewsnow.com/2022/10/15/waioli-restaurant-manoa-marks-100-years-serving-food-second-chances/). Already listed: X-a to X-f. Not checked: Safeway at Mānoa Marketplace, the Toyo's dates, the Thurston Chapel courtyard hours.
+- 2026-12-04: Walk XI. New: none. X-g and X-h sent to her 4 Dec. Checked: Paradise Palms (XI-21) stayed open during its renovation, due to finish early 2026 (https://www.hawaii.edu/news/2025/05/29/mccarthy-mall-paradise-palms-construction/), so the book's "if open" still fits; whiteterns.org checked earlier. Not confirmed: whether the Sinclair Student Success Center (XI-10, "might be undergoing renovations"; XI-43) has opened; UH's projects page still speaks of it in the future tense (https://manoa.hawaii.edu/campus-environments/campus-transformation-projects/). Worth a look on a later pass. Not checked: C-MORE (XI-23), the Campus Center food court (XI-39).
+- 2026-12-05: Walk XII. New: none. Checked and fine: UH football still plays at the Clarence T.C. Ching Complex (2026 home opener, https://hawaiiathletics.com/news/2026/8/31/football-rainbow-warriors-clash-with-conferne-rival-unlv-in-home-opener.aspx), so XII-23 "As of the 2021-2022 season" still holds; the arena's full name is "Bankoh Arena at Stan Sheriff Center", with naming rights extended through 2037 (https://www.hawaii.edu/news/2025/08/26/bankoh-arena-at-stan-sheriff-center/ ; https://www.hawaiinewsnow.com/2026/09/22/bank-hawaii-university-hawaii-extend-arena-naming-rights-through-2037/), so "Stan Sheriff Center" at XII-25 is still right and XII-a stands. Already listed: XII-a, and XII-4's library name (in VIII-c's follow-up). Checked earlier: City Mill (XII-14), Waiola shave ice (XII-12). Not checked: First Hawaiian Bank Kapahulu's old photographs (XII-5), the Klum Gym building (XII-26).
+- 2026-12-06: Walk I (second pass). New: I-i ("the turn of the 19th century" for Robert Lewers, a question) and Q-5 (four small slips printed in the book, one Go for all). Checked and fine: the Hawai‘i Convention Center opened in 1998 (I-1); TheBus line "(808) 848-5555, option 2" (I-12, I-38, checked 3 Dec); the Halekulani's Lewers house of 1883 (under I-i). Already listed or decided: I-a to I-h. Not checked: www.dancefeveroahu.com (her own paragraph of 25 Nov; the page could not be opened from here), the Ala Wai depth of 6 feet (I-2), the Marco-Polo building's colors (I-3).
 
 ## Her answers of 30 Nov 2026 (evening)
 
 - XI-20 (Hamilton Library), her email 'XI stop 20': the Yvonne Cheng / Nana i ke Kumu sentence is replaced by her paragraph on Juliette May Fraser's mural Makahiki Ho‘okupu (1938). Her straight apostrophes are set as the book's ‘okina and quotes.
 - Walk V look or walk, her email 'Walk V': Look 4 ("just like stop 3") and 19 (Kūhiō Beach Park); Walk 6 ("on the line") and 16. scripts/georef/look_stops.json now lists V: 4, 19.
+
+## Her answers of 3 Dec 2026
+
+All done in the app (TEXT_FIXES via MOM_3DEC in scripts/build_data.py), sent by over-the-air update.
+- IX-22 (Old Stadium Park), her red Go on 'Go': the sentence ends at "a comfort station."; the Wednesday People's Open Market is gone (not on the city's current schedule).
+- IX-23 (933 Wiliwili Street), her red Go and her red "the 100th/442nd regiment": "100th/422" is now "100th/442nd".
+- Missing spaces in the printed book, one red Go for all: V-01 "Ka‘iulani Avenue", VIII-03 "Golf Course", IX-17 "stream, Ala Naio" and "meanings: ‘left over taro,’ ‘a type of seaweed,’ false Sandalwood", IX-19 "Spring. These", IX-20 "HIROSHIMA TO HONOLULU" and "Japanese: “Peace".
+- IX-17, her email 'IX': the last Hawaiian word is "nā ‘io" (space between the two words), was "na‘io".
+- I-01, I-02 and I-12, her emails 'Walk I': the bulleted lists show one item per line (display only; the text is unchanged).
+
+## Her Walk I notes of 3 Dec 2026 (after her first walk with the app)
+
+Emails 'Walk I', 3 Dec 18:19Z to 18:58Z. The live session applied the list layout (stops 1, 2 and 12, one item per line). The rest is applied on branch improve/2026-12-04-1428 (MOM_4DEC in scripts/build_data.py):
+- I-03: "courses though" to "through"; the bridge direction in her words: "Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8."
+- I-07: "private" to "independent" in both places ("an independent school"; "one of the largest independent schools").
+- I-10: "This area is the original confluence".
+- I-14: "the Hawai‘i State Library for the Blind and Print Disabled" (the beeping-signal clause kept), and her new paragraph on the Pōhaku burial stone (her "Li'liuokalani" set as Lili‘uokalani).
+- I-23: her second paragraph on Kāne and Kapōlei.
+- I-27: "Drainable" to "Drainage".
+
+## Her Walk II notes of 4 Dec 2026
+
+Email 'Walk II', 4 Dec 22:44Z. Applied on branch improve/2026-12-05-1413 (MOM_5DEC and PHOTO_MOVES in scripts/build_data.py). Her typos "Hobraon" and "quate" are set as Hobron and quote.
+- II-01: her paragraph replaces "On the makai side of Ala Moana Boulevard ... will visit both hotels." (Hilton Hawaiian Village, the ‘Ilikai Hotel, Prince Waikīkī Hotel, "former site of Kaiser Hospital").
+- Photos: the hula dancer statue (Kaha ka ‘Io me nā Makani) from stop 4 to stop 1, the start of the walk, where the statue is described; the Līpe‘epe‘e street-name photo from stop 7 to the beginning of stop 6.
+- II-09 to II-10: the Ala Wai Harbor overlook and Green Flash paragraph now comes before the Jules Verne quote in stop 10, and "I hope you find eternal happiness!" after it.
+- II-10 to II-11: "From the Duke Kahanamoku Lagoon there is a view of Lē‘ahi ..." moves from the end of stop 10 (it printed as a caption) to stop 11, after the lagoon paragraph.
+
+## Her notes of 6 Dec 2026
+
+Emails 'Walk II', "con't walk II" and 'Walk X Manoa', 6 Dec. Applied on branch mom/2026-12-07 (MOM_7DEC, MOM_7DEC_ADD, PHOTO_MOVES, PHOTO_REMOVE in scripts/build_data.py; heading_fixes.json; look_stops.json; pin_overrides.json).
+- II-01: her 6 Dec hotels paragraph replaces the 4 Dec one. Her "After walking around the Hobron Lane District will visit 2 of these hotels" is set as "..., the walk will visit 2 of these hotels" (subject added; check with her).
+- II-15: "is pā‘ina." (the ‘aha‘aina gloss deleted, as she asked, which also drops ‘feast.’).
+- X-21: "painted the school colors of buff ..." and "corner of Dominis and Poki streets".
+- Open: II stops 6 and 7 order; arrows at X-32, X-33, X-50.

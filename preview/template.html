@@ -283,6 +283,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap
 .modal .panel { background: var(--bg); width: 100%; max-height: 92%; overflow-y: auto; border-radius: 26px 26px 0 0; padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); position: relative; }
 .modal.center { align-items: center; padding: 24px; }
 .modal.center .panel { border-radius: 22px; }
+.gallery { position: absolute; inset: 0; z-index: 2100; background: #050B0C; color: #eee; display: flex; flex-direction: column; }
+.gallery .track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.gallery .track::-webkit-scrollbar { display: none; }
+.gallery .slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 64px 16px 24px; box-sizing: border-box; overflow-y: auto; }
+.gallery .slide img { max-width: 100%; max-height: 66vh; object-fit: contain; border-radius: 10px; }
+.gallery .cap { font-style: italic; text-align: center; margin: 14px 8px 0; max-width: 560px; line-height: 1.45; }
+.gallery .gtop { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; font: 700 14px var(--body); }
+.gallery .gbtn { width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.15); color: #fff; display: flex; align-items: center; justify-content: center; border: 0; }
+.gallery .gnav { position: absolute; top: 50%; transform: translateY(-50%); }
+.gallery .gnav.prev { left: 10px; } .gallery .gnav.next { right: 10px; }
+.gallery .gnav[disabled] { opacity: 0; pointer-events: none; }
+.gallery .dots { display: flex; gap: 6px; justify-content: center; padding: 10px 0 calc(16px + env(safe-area-inset-bottom)); }
+.gallery .dots i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.35); }
+.gallery .dots i.on { background: #fff; }
 .plan { display: flex; gap: 12px; align-items: center; width: 100%; padding: 16px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); text-align: left; position: relative; }
 .plan[aria-checked="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
 .plan .best { position: absolute; top: -9px; right: 14px; background: var(--gold); color: #3a2200; font: 800 10px var(--body); padding: 2px 8px; border-radius: 8px; }

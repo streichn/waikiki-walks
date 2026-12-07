@@ -18,6 +18,7 @@ export const images: Record<string, number> = {
   'p1-23-63.jpg': require('../../assets/book/p1-23-63.jpg'),
   'p1-24-ala-wai.jpg': require('../../assets/book/p1-24-ala-wai.jpg'),
   'p1-25-64.jpg': require('../../assets/book/p1-25-64.jpg'),
+  'p1-26-65.jpg': require('../../assets/book/p1-26-65.jpg'),
   'p1-26-66.jpg': require('../../assets/book/p1-26-66.jpg'),
   'p1-26-67.jpg': require('../../assets/book/p1-26-67.jpg'),
   'p1-27-68.jpg': require('../../assets/book/p1-27-68.jpg'),
