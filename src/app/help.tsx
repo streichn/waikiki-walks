@@ -41,6 +41,9 @@ export default function Help() {
         <Pressable onPress={() => router.push('/about')} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
           <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>Read the book's introduction</T>
         </Pressable>
+        <Pressable onPress={() => router.push({ pathname: '/about', params: { section: 'pronunciation' } })} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+          <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>How to say Hawaiian words</T>
+        </Pressable>
       </Card>
     </ScrollView>
   );
