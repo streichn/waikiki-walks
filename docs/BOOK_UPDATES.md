@@ -136,3 +136,6 @@ Applied as listed in CHANGELOG.md under 2026-12-05. For her OK: stop 21 now says
 
 ## Her red Go on the Walk X review email (reply of 7 Dec 2026)
 Walk X stop 43: "is open by appointment to walk and hike" is now "is open Monday through Friday, 9 to 3, to walk and hike". Walk X stop 44: "a new keiki play structure" is now "a keiki play structure". Source: her red Go under each item, 7 Dec 2026.
+
+## Her answers on "One clean list" (reply of 7 Dec 2026, 19:30Z)
+Walk VIII stop 15: the Marianists sentence ("In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ...") is now the first paragraph of the stop, as she asked. Still open: Walk X item 2 (which stops go on her line), Walk II item 4 (where the Hobron Lane direction lines go), Walk X "Photo 3", Walk VIII stops 6 and 7, Jason's maps, Look or Walk for the other walks.

@@ -1227,6 +1227,14 @@ for _a, _start, _b, _where, _anchor, _why in BLOCK_MOVES:
     if len(_k) != 1:
         raise SystemExit(f'BLOCK_MOVES: anchor {_anchor!r} found {len(_k)} times at {_b}')
     _by[_b]['blocks'].insert(_k[0] + (1 if _where == 'after' else 0), _blk[0])
+# Her red answer on "One clean list", 7 Dec 2026 (19:30Z): the Marianists sentence becomes the first paragraph of Walk VIII stop 15.
+_MAR = 'In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate.'
+_b15 = _by['VIII-15']['blocks']
+_hit = [b for b in _b15 if b.get('text', '').endswith(' ' + _MAR)]
+if len(_hit) != 1:
+    raise SystemExit(f'MARIANISTS: sentence found {len(_hit)} times at VIII-15')
+_hit[0]['text'] = _hit[0]['text'][:-len(_MAR) - 1]
+_b15.insert(0, {'kind': 'p', 'text': _MAR})
 # Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: photos to the stop they belong to, one new paragraph, plain subtitles.
 PHOTO_MOVES_VIII = {'p2-52-214.jpg': ('VIII-03', 'VIII-02', "the fire station photo, 'move to stop 2'"),
                     'p2-54-216.jpg': ('VIII-11', 'VIII-09', "'Photo at stop 11 should be at stop 9'"),

@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Her answer on "One clean list" (7 Dec, 19:30Z): Walk VIII stop 15 now opens with "In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate." It was the last sentence of the Chaminade paragraph.
 - Her red Go on the Walk X review email (reply of 7 Dec, found 8 Dec): stop 43 says Lyon Arboretum "is open Monday through Friday, 9 to 3, to walk and hike"; stop 44 drops "new" before "keiki play structure". We had asked her again by mistake because her red Go sat on our own words.
 - Veneeta's email 'walk VIII Kaimukī' (7 Dec): photos move to the stop they belong to (fire station to stop 2; Leonard's photo to 9; art deco photo to 15; 21 to 20; the "dream come true" photo to 21; the second Pu‘u o Kaimukī photo to 24; the Diamond Head Theater photo to 30). Stop 14 gets the City Mill mural sentence after the Law of the Splintered Paddle. Stop 8 'Winam Avenue', stop 9 'Mokihana Street' (now its own line) and stop 15 'Kalaepōhaku' (now under the title, no longer a heading line) are in regular type. 'St.' is 'Saint' in stops 15 and 17 (title too); stop 16 'beige and green'. Stops 9, 14, 15 and 17 need their narration re-recorded.
 - Her reply to my Walk VIII email (7 Dec, evening): the Lē‘ahi photo goes to stop 25 and stop 28 has none; 'Saint' in stop 16 too (Chaminade/Saint Louis). Still open: the Marianists sentence, Da ‘Ono and Haili's (she will check).
