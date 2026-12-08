@@ -202,6 +202,8 @@ MOM_7DEC = {
 }
 # Her answer of 7 Dec 2026, 21:42Z ('RE: walk VIII Kaimukī'), to the live session's question 3.
 _W8 = "Veneeta by email, 7 Dec 2026 ('RE: walk VIII Kaimukī')"
+_W8K = "Veneeta by email, 7 Dec 2026 ('walk VIII Kaimukī')"
+_W8L = "Veneeta by email, 7 Dec 2026 ('RE: Good morning'): 'should your new library name from Walk I go in Walks VIII, IX and XII too? yes! Please change'"
 _RV = "Veneeta by email, 7 Dec 2026 20:32Z ('RE: Delete this in Walk III'), her answers marked in red"
 _NICK8 = "Nick, 8 Dec 2026: 'She said grandniece is okay' (review item III-d, the plaque reads 'grand-niece')"
 MOM_8DEC = {
@@ -213,7 +215,17 @@ MOM_8DEC = {
     'IX-07': [('emergency landing air stip', 'emergency landing air strip', _RV + " (Q-5, 'Stop 11 (and Walk IX, stop 7)'): red 'air strip'")],
     'I-12': [('Hawaiianized English name:', 'Hawaiianized English names:', _RV + " (Q-5): red 'names'")],
     'I-27': [('waters that flowed though Waikīkī', 'waters that flowed through Waikīkī', _RV + " (Q-5): red 'through'")],
-    'VIII-16': [('Chaminade/St. Louis campus', 'Chaminade/Saint Louis campus',
+    # Her Walk VIII notes, 'walk VIII Kaimukī' (7 Dec 21:18Z). Done in the live session of 7 Dec but never pushed; redone here.
+    'VIII-03': [('the Hawai‘i State Library for the Blind and the Physically Handicapped', 'the Hawai‘i State Library for the Blind and Print Disabled', _W8L)],
+    'IX-02': [('the Hawai‘i State Library for the Blind and the Physically Handicapped', 'the Hawai‘i State Library for the Blind and Print Disabled', _W8L)],
+    'XII-04': [('the Hawai‘i State Library for the Blind and the Physically Handicapped', 'the Hawai‘i State Library for the Blind and Print Disabled', _W8L)],
+    'VIII-14': [('Be free to go forth and lie in the road Without fear of harm.',
+                 'Be free to go forth and lie in the road Without fear of harm.\n\nTake a moment to read the history of City Mill through the brightly colored mural on Wai‘alae Avenue.',
+                 _W8K + ": 'After the law of the splintered paddle add (new info): Take a moment to read the history of City Mill through the brightly colored mural on Wai’alae Avenue.'")],
+    'VIII-15': [('St. Louis', 'Saint Louis', _W8K + ": 'Stops 15 and 17. Write out St. as Saint because the voice reads it as “street”!'")],
+    'VIII-17': [('St. Patrick', 'Saint Patrick', _W8K + ": 'Stops 15 and 17. Write out St. as Saint ...'")],
+    'VIII-16': [('battleship beige and grey building', 'battleship beige and green building', _W8K + ": 'Replace “beige and grey” with “beige and green”'"),
+                ('Chaminade/St. Louis campus', 'Chaminade/Saint Louis campus',
                  _W8 + ": 'stop 16 also has \"Chaminade/St. Louis\". Should that be Saint too? yes' (the voice reads St. as street)")],
 }
 # Directions she added at the end of a stop: (stop, kind, text, why).
@@ -957,6 +969,17 @@ def apply_late_fixes(walks, fixes):
 apply_late_fixes(walks, MOM_5DEC)
 apply_late_fixes(walks, MOM_7DEC)
 apply_late_fixes(walks, MOM_8DEC)
+# Her Walk VIII headings, 'walk VIII Kaimukī' (7 Dec): 'Mokihana Street on one line'; 'Kalaepōhaku not in italics and place
+# below Chaminade University with a small space in between'; Saint in the stop 17 title.
+_by8 = {st['id']: st for w in walks for st in w['stops']}
+for _sid, _title, _sub in [('VIII-09', 'Waiola (‘Water of Life’) Shave Ice store', 'Mokihana Street'), ('VIII-15', None, 'Kalaepōhaku'),
+                           ('VIII-17', 'Sacred Hearts Academy and Saint Patrick Catholic Church', None)]:
+    _st = _by8[_sid]
+    if _title:
+        _st['title'] = _title
+    if _sub:
+        _st['subtitle'] = _sub
+        _st['blocks'] = [b for b in _st['blocks'] if not (b['kind'] == 'tagline' and b['text'] == _sub)]
 _by7 = {st['id']: st for w in walks for st in w['stops']}
 for _sid, _kind, _text, _why in MOM_7DEC_ADD:
     if not any(b['text'] == _text for b in _by7[_sid]['blocks']):
@@ -1223,6 +1246,13 @@ PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 202
                'p1-56-102.jpg': ('II-18', 'II-17', "Veneeta by email, 6 Dec 2026 (\"con't walk II\"): 'Move the photo of Nā Lehua Helele‘i ... to the middle of stop 17, just before \"the 5 large carved\"' (photos show at the top of a stop)"),
                'p3-8-269.jpg': ('X-05', 'X-04', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move photo of Waiola store in 5 to 4'"),
                'p3-9-272.jpg': ('X-06', 'X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move Waikiki mural in stop 6 to stop 5' (the Mō‘ili‘ili mural sign)"),
+               'p2-52-215.jpg': ('VIII-03', 'VIII-02', _W8K + ": 'Stop 3: 1st photo is oft the fire station, so move to stop 2'"),
+               'p2-54-216.jpg': ('VIII-11', 'VIII-09', _W8K + ": 'Photo at stop 11 should be at stop 9' (Waiola Shave Ice)"),
+               'p2-57-219.jpg': ('VIII-18', 'VIII-15', _W8K + ": 'Move photo from 18 to stop 15'"),
+               'p2-58-220.jpg': ('VIII-21', 'VIII-20', _W8K + ": 'Move photo from 21 to 20' (Queen Theater, 1943)"),
+               'p2-59-222.jpg': ('VIII-22', 'VIII-21', _W8K + ": 'Move 2nd photo of stop 22 “dream come true” to stop 21'"),
+               'p2-60-224.jpg': ('VIII-23', 'VIII-24', _W8K + ": 'Move 2nd photo Puu o Kaimukī in stop 23 to stop 24'"),
+               'p2-63-227.jpg': ('VIII-31', 'VIII-30', _W8K + ": 'Move 2nd photo in 31 to sop 30' (Diamond Head Theater, 1934)"),
                'p2-62-225.jpg': ('VIII-28', 'VIII-25', "Veneeta by email, 7 Dec 2026 ('RE: walk VIII Kaimukī'): 'Move 28 to 25. No photo at 28'")}
 # Photos Veneeta asked to delete: file -> (stop, why).
 PHOTO_REMOVE = {'p3-9-270.jpg': ('X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'delete the Hawaiian rent all sign in stop 5' (a second copy; stop 6 keeps the captioned one)")}

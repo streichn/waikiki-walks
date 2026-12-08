@@ -11,6 +11,7 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 
 ## 2026-12-08 · Scheduled run
 - Her 7 Dec 21:42Z answers came after the live session's 21:31Z email: VIII-25 photo from 28, VIII-16 Saint. Applied here (MOM_8DEC). The live session's Walk VIII work of 7 Dec (photos, Saint at 15 and 17, beige and green, City Mill, library name) is not on any branch on GitHub; merge carefully, as both touch PHOTO_MOVES and the MOM_ blocks in build_data.py.
+- Nick, 8 Dec: the live session's unpushed Walk VIII work was redone on this branch from her email (MOM_8DEC, PHOTO_MOVES and the heading block after it in build_data.py). If the old local copy turns up, drop it rather than merge it.
 - Later the same day (live, with Nick): her 7 Dec 20:32Z reply had answered I-i and Q-5 by turning our text red; plain text hides that, so read her replies as HTML. Applied I-i, Q-5 and III-d (grand-niece, Nick's word). The last tab is now Info with the book's opening sections as separate pages.
 - I-i, Q-5, X-g, X-h resent on the review email at her request. Draft for Nick in Gmail explains "Walk II questions 2 to 6". Walk III re-check: nothing new. Next re-check: Walk IV.
 - No feature work: 15 pull requests are open, well over the limit of three. This branch builds on #54 (which holds #53).

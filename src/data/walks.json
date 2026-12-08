@@ -7465,7 +7465,14 @@
       "text": "Its sleek, clean lines make this building appear quite modern, but it was constructed in 1927. The firehouse was designed by architects Davis and Fishbourne and is surely one of the loveliest firehouses, especially its Hawaiian style roof line, to be found anywhere. Davis and Fishbourne were the original architects for McKinley High School."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-52-215.jpg",
+      "w": 389,
+      "h": 270,
+      "caption": "Waikīkī’s Fire Station No. 7 is always ready"
+     }
+    ],
     "lat": 21.273194,
     "lng": -157.816561,
     "geo": "book",
@@ -7488,7 +7495,7 @@
      },
      {
       "kind": "p",
-      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal beeps."
+      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal beeps."
      },
      {
       "kind": "p",
@@ -7505,12 +7512,6 @@
       "w": 367,
       "h": 275,
       "caption": "This outrigger canoe is on the high seas, not on the Ala Wai Canal."
-     },
-     {
-      "file": "p2-52-215.jpg",
-      "w": 389,
-      "h": 270,
-      "caption": "Waikīkī’s Fire Station No. 7 is always ready"
      }
     ],
     "lat": 21.274268,
@@ -7522,7 +7523,7 @@
      "lat": 21.274095,
      "lng": -157.816299
     },
-    "nh": "7926bb0906"
+    "nh": "0edb195ece"
    },
    {
     "id": "VIII-04",
@@ -7673,25 +7674,33 @@
    {
     "id": "VIII-09",
     "n": 9,
-    "title": "Waiola (‘Water of Life’) Shave Ice store Mokihana Street",
+    "title": "Waiola (‘Water of Life’) Shave Ice store",
     "blocks": [
      {
       "kind": "p",
       "text": "Turn Diamond Head onto Mokihana (a section of Kaua‘i, as well as a tree and its flowers in Kaua‘i) Street for a gustatory delight. That small blue building on the makai side of the street is a 1999 off-shoot of the original store on Waiola Street in Mō‘ili‘ili."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-54-216.jpg",
+      "w": 512,
+      "h": 366,
+      "caption": "Stop in for a treat at Waiola Shave Ice"
+     }
+    ],
     "lat": 21.282003,
     "lng": -157.812456,
     "geo": "book",
     "page": "p2-54",
     "radius": 90,
     "look": true,
+    "subtitle": "Mokihana Street",
     "line": {
      "lat": 21.282311,
      "lng": -157.814053
     },
-    "nh": "b811b96917"
+    "nh": "26c09dbea6"
    },
    {
     "id": "VIII-10",
@@ -7761,14 +7770,7 @@
       "text": "You can return the way you came or go to Stop 25 to walk behind Lē‘ahi to Waikīkī."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-54-216.jpg",
-      "w": 512,
-      "h": 366,
-      "caption": "Stop in for a treat at Waiola Shave Ice"
-     }
-    ],
+    "photos": [],
     "lat": 21.284697,
     "lng": -157.813044,
     "geo": "book",
@@ -7899,6 +7901,11 @@
       "box": true
      },
      {
+      "kind": "p",
+      "text": "Take a moment to read the history of City Mill through the brightly colored mural on Wai‘alae Avenue.",
+      "box": true
+     },
+     {
       "kind": "direction",
       "text": "As you walk on the mauka side of Wai‘alae Avenue to the next stop, notice the 10 foot lava wall and the lone (unused?) lava boulder."
      }
@@ -7913,7 +7920,7 @@
      "lat": 21.288593,
      "lng": -157.810628
     },
-    "nh": "b97c8fc638"
+    "nh": "8c4cb9baca"
    },
    {
     "id": "VIII-15",
@@ -7921,34 +7928,38 @@
     "title": "Chaminade University",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Kalaepōhaku"
+      "kind": "p",
+      "text": "The Spanish Mission-designed Chaminade University and Saint Louis High School, both Catholic supported institutions, are located off 3rd Avenue."
      },
      {
       "kind": "p",
-      "text": "The Spanish Mission-designed Chaminade University and St. Louis High School, both Catholic supported institutions, are located off 3rd Avenue."
-     },
-     {
-      "kind": "p",
-      "text": "Chaminade University of Honolulu, which began as St. Louis Junior College, was named after Father William Joseph Chaminade (1761-1850), a French Catholic priest who was persecuted during the French Revolution and established the Society of Mary (known as the Marianists). A statue of Father Chaminade was erected at the entrance to the campus on the 250th anniversary of his birth. A plaque honoring the arrival of the first Marianist brothers is located next to the statue. In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate."
+      "text": "Chaminade University of Honolulu, which began as Saint Louis Junior College, was named after Father William Joseph Chaminade (1761-1850), a French Catholic priest who was persecuted during the French Revolution and established the Society of Mary (known as the Marianists). A statue of Father Chaminade was erected at the entrance to the campus on the 250th anniversary of his birth. A plaque honoring the arrival of the first Marianist brothers is located next to the statue. In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate."
      },
      {
       "kind": "p",
       "text": "A United States flag and a State of Hawai‘i flag are proudly flown on the campus. The flag of the State of Hawai‘i, which was officially adopted in 1845, incorporates the Union Jack of the British flag, commemorating the historic relationship with the British empire dating back to Kamehameha I. The 8 horizontal stripes allude to the 8 major islands of the state. The Hawaiian flag was designed by George Charles Beckley (1787-1826), who came to Hawai‘i from England in 1801 and lived in the area now part of the mauka section of the University of Hawai‘i campus. (University of Hawai‘i Campus Walk, XI)"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-57-219.jpg",
+      "w": 447,
+      "h": 388,
+      "caption": "In this 1930 photo of the Castle mansion in Waikīkī, the buildings of Chaminade / St. Louis School are clearly visible in the hills behind Waikīkī. (Hawai‘i State Archives)"
+     }
+    ],
     "lat": 21.289205,
     "lng": -157.808403,
     "geo": "book",
     "page": "p2-56",
     "radius": 90,
     "look": true,
+    "subtitle": "Kalaepōhaku",
     "line": {
      "lat": 21.287885,
      "lng": -157.809141
     },
-    "nh": "b40c975512"
+    "nh": "5181fe95cc"
    },
    {
     "id": "VIII-16",
@@ -7962,7 +7973,7 @@
      },
      {
       "kind": "p",
-      "text": "Kaimukī Shopping Center, the battleship beige and grey building, on the makai side of Wai‘alae Avenue between 4th and 5th avenues, houses our local supermarket, drug store, and various community stores."
+      "text": "Kaimukī Shopping Center, the battleship beige and green building, on the makai side of Wai‘alae Avenue between 4th and 5th avenues, houses our local supermarket, drug store, and various community stores."
      },
      {
       "kind": "p",
@@ -7987,20 +7998,20 @@
      "lat": 21.287084,
      "lng": -157.807514
     },
-    "nh": "5c4d21f088"
+    "nh": "62bc236266"
    },
    {
     "id": "VIII-17",
     "n": 17,
-    "title": "Sacred Hearts Academy and St. Patrick Catholic Church",
+    "title": "Sacred Hearts Academy and Saint Patrick Catholic Church",
     "blocks": [
      {
       "kind": "p",
-      "text": "On the makai side of Wai‘alae Avenue between 5th and 7th avenues are the Sacred Hearts Academy and stately St. Patrick Catholic Church. Notice the lava wall topped by Bougainvillea flowers and the symbolic Olive trees on the church lawn. The church, built in 1929, is in the style of a Romanesque cruciform."
+      "text": "On the makai side of Wai‘alae Avenue between 5th and 7th avenues are the Sacred Hearts Academy and stately Saint Patrick Catholic Church. Notice the lava wall topped by Bougainvillea flowers and the symbolic Olive trees on the church lawn. The church, built in 1929, is in the style of a Romanesque cruciform."
      },
      {
       "kind": "p",
-      "text": "St. Patrick Catholic Church is arguably the best-known building designed by architect Ralph Fishbourne (1884–1936), who was also the architect for McKinley High School and (unfortunately overlooked) May’s Shopping Center on the corner of S. Beretania and Pensacola streets. He was also one of the partners who designed the Waikīkī Fire Station. The buildings reflect Romanesque architectural features in the arches. Sacred Hearts Academy was founded in 1909 as a boarding school for Catholic girls living in Hawai‘i. If possible, stand on the lānai of Sacred Hearts Academy for a great view of Pālolo Valley. St. Patrick Church educates boys."
+      "text": "Saint Patrick Catholic Church is arguably the best-known building designed by architect Ralph Fishbourne (1884–1936), who was also the architect for McKinley High School and (unfortunately overlooked) May’s Shopping Center on the corner of S. Beretania and Pensacola streets. He was also one of the partners who designed the Waikīkī Fire Station. The buildings reflect Romanesque architectural features in the arches. Sacred Hearts Academy was founded in 1909 as a boarding school for Catholic girls living in Hawai‘i. If possible, stand on the lānai of Sacred Hearts Academy for a great view of Pālolo Valley. Saint Patrick Church educates boys."
      },
      {
       "kind": "p",
@@ -8017,7 +8028,7 @@
      "lat": 21.286198,
      "lng": -157.805789
     },
-    "nh": "5b982f9552"
+    "nh": "2be996bb8d"
    },
    {
     "id": "VIII-18",
@@ -8033,14 +8044,7 @@
       "text": "The Y. F. Zane Art Deco building on the makai-Koko Head corner of 9th and Wai‘alae avenues has been especially well-maintained."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-57-219.jpg",
-      "w": 447,
-      "h": 388,
-      "caption": "In this 1930 photo of the Castle mansion in Waikīkī, the buildings of Chaminade / St. Louis School are clearly visible in the hills behind Waikīkī. (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.283778,
     "lng": -157.801919,
     "geo": "book",
@@ -8100,7 +8104,14 @@
       "text": "Even the Palm trees on Center Street have seen better days! If you have a few minutes, take in the view of Honolulu and the Wai‘anae range from the parking lot."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-58-220.jpg",
+      "w": 713,
+      "h": 467,
+      "caption": "A 1943 photo of Queen Theater and patrons waiting patiently in the shade. (Lowell Angell Collection)"
+     }
+    ],
     "lat": 21.283534,
     "lng": -157.799489,
     "geo": "book",
@@ -8133,10 +8144,10 @@
     ],
     "photos": [
      {
-      "file": "p2-58-220.jpg",
-      "w": 713,
-      "h": 467,
-      "caption": "A 1943 photo of Queen Theater and patrons waiting patiently in the shade. (Lowell Angell Collection)"
+      "file": "p2-59-222.jpg",
+      "w": 413,
+      "h": 205,
+      "caption": "“A Dream Come True,” a thanks to Mayor Crane, was carved into this sidewalk entrance when the shop opened"
      }
     ],
     "lat": 21.28236,
@@ -8200,12 +8211,6 @@
       "w": 404,
       "h": 516,
       "caption": "Queen Lili‘uokalani presided at the opening of her namesake school 5 years before she died - in 1917. The ceramic tile mosaic portraying the queen was hand painted by the children and staff."
-     },
-     {
-      "file": "p2-59-222.jpg",
-      "w": 413,
-      "h": 205,
-      "caption": "“A Dream Come True,” a thanks to Mayor Crane, was carved into this sidewalk entrance when the shop opened"
      }
     ],
     "lat": 21.281608,
@@ -8240,11 +8245,6 @@
       "file": "p2-60-223.jpg",
       "w": 798,
       "h": 309
-     },
-     {
-      "file": "p2-60-224.jpg",
-      "w": 407,
-      "h": 354
      }
     ],
     "lat": 21.278484,
@@ -8321,7 +8321,13 @@
       "text": "Depending on your walking stamina, you can continue or take a bus back on Wai‘alae Avenue. Alternatively, if you‘d like to walk back to Kapahulu where you started, when you reach 12th Avenue, look for Kaimukī Avenue, going ‘Ewa, and take it straight down to Kapahulu Avenue."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-60-224.jpg",
+      "w": 407,
+      "h": 354
+     }
+    ],
     "lat": 21.277769,
     "lng": -157.799574,
     "geo": "book",
@@ -8482,7 +8488,14 @@
       "text": "Just before you come to Diamond Head Road, you will pass our local theater, Diamond Head Theater on the corner, then turn ‘Ewa onto Diamond Head Road. The original 1933 theatre was built by the Armyas the Fort Ruger USO movie theater, only to be replaced next door in 2022 with a new theater. The remaining building is the rear portion of the original building."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-63-227.jpg",
+      "w": 746,
+      "h": 456,
+      "caption": "This 1934 photo of Diamond Head Theater displays the building’s clean, modern lines. (Lowell Angell Collection)"
+     }
+    ],
     "lat": 21.271295,
     "lng": -157.803169,
     "geo": "book",
@@ -8542,12 +8555,6 @@
       "w": 391,
       "h": 330,
       "caption": "The “gates” at the entryway to Ft. Ruger."
-     },
-     {
-      "file": "p2-63-227.jpg",
-      "w": 746,
-      "h": 456,
-      "caption": "This 1934 photo of Diamond Head Theater displays the building’s clean, modern lines. (Lowell Angell Collection)"
      },
      {
       "file": "p2-63-228.jpg",
@@ -8750,7 +8757,7 @@
      },
      {
       "kind": "p",
-      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal across Kapahulu Avenue beeps."
+      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal across Kapahulu Avenue beeps."
      },
      {
       "kind": "direction",
@@ -8771,7 +8778,7 @@
      "lat": 21.273929,
      "lng": -157.81658
     },
-    "nh": "0ebde48227"
+    "nh": "cdefc93f59"
    },
    {
     "id": "IX-03",
@@ -14185,7 +14192,7 @@
      },
      {
       "kind": "p",
-      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and the Physically Handicapped, which is why the walk signal beeps."
+      "text": "Behind Waikīkī-Kapahulu Library is another library – the Hawai‘i State Library for the Blind and Print Disabled, which is why the walk signal beeps."
      },
      {
       "kind": "p",
@@ -14202,7 +14209,7 @@
      "lat": 21.274181,
      "lng": -157.816249
     },
-    "nh": "53891dc634"
+    "nh": "fa3875f5b3"
    },
    {
     "id": "XII-05",

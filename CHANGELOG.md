@@ -2,6 +2,7 @@
 
 ## 2026-12-08 (scheduled run)
 
+- Walk VIII, her notes of 7 Dec ('walk VIII Kaimukī'), redone here because the live session's version was never pushed: photos moved (fire station 3 to 2, Waiola 11 to 9, the 1930 Castle mansion photo 18 to 15, Queen Theater 21 to 20, "A Dream Come True" 22 to 21, the second Pu‘u o Kaimukī photo 23 to 24, Diamond Head Theater 31 to 30); stop 9's title is the Waiola Shave Ice store with Mokihana Street on its own line; stop 15 shows Kalaepōhaku under the title in regular type; Saint for St. at stops 15 and 17 (and the stop 17 title); "beige and green" at stop 16; the City Mill mural sentence after the Law of the Splintered Paddle at stop 14. The library's new name (Hawai‘i State Library for the Blind and Print Disabled) in VIII-3, IX-2 and XII-4. Not done, waiting for her: moving the 1922 Kalaepōhaku sentence at stop 15.
 - Walk VIII, from Veneeta's answers of 7 Dec: the photo of the lava garages along Ocean View moves from stop 28 to stop 25 ("Move 28 to 25. No photo at 28"), and stop 16 says "Chaminade/Saint Louis" so the voice no longer reads "St." as "street".
 - Walk III stop 2: Iz's "grand-niece", as on the mural's plaque (Veneeta's okay, via Nick).
 - Walk I stop 28 and Walk IV stop 10: "In the late 19th century, Robert Lewers ..." (was "At the turn of the 19th century"). Small slips printed in the book corrected: "it is not a mirror image" (I-9), "air strip" (I-11, IX-7), "names:" (I-12), "through" (I-27). All from her red answers of 7 Dec.
