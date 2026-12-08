@@ -9,6 +9,11 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Questions for Nick go in "Questions for Nick" below and in the push notification, first sentence.
 - Never run SQL against the live database or deploy functions; list what Nick must run in the pull request.
 
+## 2026-12-08 · Scheduled run
+- Her 7 Dec 21:42Z answers came after the live session's 21:31Z email: VIII-25 photo from 28, VIII-16 Saint. Applied here (MOM_8DEC). The live session's Walk VIII work of 7 Dec (photos, Saint at 15 and 17, beige and green, City Mill, library name) is not on any branch on GitHub; merge carefully, as both touch PHOTO_MOVES and the MOM_ blocks in build_data.py.
+- I-i, Q-5, X-g, X-h resent on the review email at her request. Draft for Nick in Gmail explains "Walk II questions 2 to 6". Walk III re-check: nothing new. Next re-check: Walk IV.
+- No feature work: 15 pull requests are open, well over the limit of three. This branch builds on #54 (which holds #53).
+
 ## 2026-12-07 · Scheduled run
 - Veneeta's 6 Dec emails were all answered by the live session (Nick's 08:52Z email). Morning email sent; I-i and Q-5 sent on the review email (now waiting). Walk II re-check: nothing new. Next re-check: Walk III.
 - This PR builds on #53 (mom/2026-12-07) and adds the direction arrows she asked for (Walk X 32, 33, 50) on every walk's street map and book map. Not in the web preview, because preview/solid-trail is reworking the preview's line; add routeArrows there once that lands.

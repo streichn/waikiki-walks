@@ -373,3 +373,8 @@ Sources:
 - On the street map the chevrons are short Polylines in meters, not rotated Markers: react-native-maps' Marker `rotation` and `flat` are Google Maps only on iOS (MapMarker.tsx docs in react-native-maps: "@platform iOS: Google Maps only"), and the app uses Apple Maps on iPhone. A Polyline turns with the map on both. At whole-walk zoom they are tiny, which keeps the overview clean; at walking zoom they are about 8 points long.
 - Not changed: her line itself, the pins, the look-at stops. The web preview is not changed in this run, because a live branch (preview/solid-trail) is reworking the preview's line drawing; the same helper can be used there afterward.
 
+
+## 2026-12-08 · Author answers that arrive after a live reply (scheduled run)
+- No outside research this run (no feature work while 15 pull requests are open).
+- What we chose: her 21:42Z reply quoted the live session's 21:31Z questions with her answers inline. The run read the thread in full, found the two inline answers, applied them as a small stop-scoped block (MOM_8DEC) and a PHOTO_MOVES entry, and logged them in docs/FEEDBACK.md and docs/MOM_REVIEW.md.
+- Why: inline answers in a quoted reply are easy to miss (as happened on 25 Nov). Keeping each answer as its own small, cited entry makes it easy to merge with the live session's unpushed Walk VIII work.

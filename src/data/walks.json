@@ -7958,7 +7958,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Pālolo Stream runs through the lower part of Chaminade/St. Louis campus, then meets up with Mānoa Stream makai-‘Ewa on Wai‘alae Avenue, where they are, collectively, known as the Mānoa-Pālolo Drainage Canal. Lovely name… Pālolo Stream parallels Wai‘alae Avenue, crossing under Pālolo Avenue mauka of Pukele ‘muddy’ Avenue Park."
+      "text": "Pālolo Stream runs through the lower part of Chaminade/Saint Louis campus, then meets up with Mānoa Stream makai-‘Ewa on Wai‘alae Avenue, where they are, collectively, known as the Mānoa-Pālolo Drainage Canal. Lovely name… Pālolo Stream parallels Wai‘alae Avenue, crossing under Pālolo Avenue mauka of Pukele ‘muddy’ Avenue Park."
      },
      {
       "kind": "p",
@@ -7987,7 +7987,7 @@
      "lat": 21.287084,
      "lng": -157.807514
     },
-    "nh": "eb5ba40e17"
+    "nh": "5c4d21f088"
    },
    {
     "id": "VIII-17",
@@ -8359,7 +8359,14 @@
       "text": "There was once a heiau (an open-air religious structure) in the area toward Kahala."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-62-225.jpg",
+      "w": 771,
+      "h": 511,
+      "caption": "A secure parking space: lava garages along Ocean View Avenue."
+     }
+    ],
     "lat": 21.277101,
     "lng": -157.798724,
     "geo": "book",
@@ -8430,14 +8437,7 @@
       "text": "There most likely was a heiau on this property, which is not surprising, considering the commanding view."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-62-225.jpg",
-      "w": 771,
-      "h": 511,
-      "caption": "A secure parking space: lava garages along Ocean View Avenue."
-     }
-    ],
+    "photos": [],
     "lat": 21.273041,
     "lng": -157.802003,
     "geo": "book",

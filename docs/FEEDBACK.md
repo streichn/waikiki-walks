@@ -106,3 +106,8 @@
 ## 2026-12-06 · Veneeta, email "Walk X Manoa" (arrows)
 - "Minor problem with the intersection of the paths/walk coming onto the valley (32 & 33) and going out (50.) Can we have little arrows here?" (Walk X 32, 33, 50). The rest of that email was applied in the live session (mom/2026-12-07, CHANGELOG 7 Dec). Status: done in PR improve/2026-12-07-1500 (direction arrows along her line on every walk, street map and book map), waiting for Nick's review.
 
+
+## 2026-12-08 · Scheduled run: her emails of 7 Dec (evening)
+- '2 glitches..' (20:20Z): "Sometime there are 2 narratives at the same time" and the welcome words hidden by the tick box and Next button. Status: the live session told her both are fixed (21:31Z); the narration fix is PR #55. Not re-done here.
+- 'RE: walk VIII Kaimukī' (21:42Z), answers to the live session's questions: stop 25 "Move 28 to 25. No photo at 28"; stop 16 Saint: "yes". Status: fixed in improve/2026-12-08-1430, waiting for Nick. Her other Walk VIII notes (stops 2 to 31, photos, Saint at 15 and 17, beige and green, City Mill) were done in the live session of 7 Dec but are not on GitHub yet.
+- Same email: "Can you please resend these?" (Walk I and Walk X review items). Status: resent 8 Dec. "And what is this? Walk II questions 2 to 6": draft reply for Nick in Gmail Drafts.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 (scheduled run)
+
+- Walk VIII, from Veneeta's answers of 7 Dec: the photo of the lava garages along Ocean View moves from stop 28 to stop 25 ("Move 28 to 25. No photo at 28"), and stop 16 says "Chaminade/Saint Louis" so the voice no longer reads "St." as "street".
+- Review list: the Walk I and Walk X items (I-i, Q-5, X-g, X-h) resent at her request; her 7 Dec answers logged. Walk III re-check (second pass): nothing new.
+
 ## 2026-12-07 (scheduled run)
 
 - Direction arrows on her line (Veneeta, 6 Dec, Walk X: "Can we have little arrows here?" at 32, 33 and 50). Small open chevrons along her dotted route point the way the walk goes, so where the line goes into Mānoa Valley on O‘ahu Avenue and comes back out on University Avenue a walker can tell in from out. One arrow on each leg between stops (more on long legs, about one per 300 m on the street map and one per 15% of the page on her map), none on very short legs. Shown on every walk, on both the street map and her book map, so all the places where a line crosses or doubles back get them, not only Walk X. The book map arrows are orange with a white edge, sized to her page, so they zoom with it.

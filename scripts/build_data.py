@@ -200,6 +200,12 @@ MOM_7DEC = {
               'painted the school colors of buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Poki streets,',
               _WX + ": 'Stop 21 Rewrite first paragraph as:' her paragraph")],
 }
+# Her answer of 7 Dec 2026, 21:42Z ('RE: walk VIII Kaimukī'), to the live session's question 3.
+_W8 = "Veneeta by email, 7 Dec 2026 ('RE: walk VIII Kaimukī')"
+MOM_8DEC = {
+    'VIII-16': [('Chaminade/St. Louis campus', 'Chaminade/Saint Louis campus',
+                 _W8 + ": 'stop 16 also has \"Chaminade/St. Louis\". Should that be Saint too? yes' (the voice reads St. as street)")],
+}
 # Directions she added at the end of a stop: (stop, kind, text, why).
 MOM_7DEC_ADD = [('II-19', 'direction', 'Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies.',
                  _W2c + ": 'At the end of stop 19, add: Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies'")]
@@ -940,6 +946,7 @@ def apply_late_fixes(walks, fixes):
 
 apply_late_fixes(walks, MOM_5DEC)
 apply_late_fixes(walks, MOM_7DEC)
+apply_late_fixes(walks, MOM_8DEC)
 _by7 = {st['id']: st for w in walks for st in w['stops']}
 for _sid, _kind, _text, _why in MOM_7DEC_ADD:
     if not any(b['text'] == _text for b in _by7[_sid]['blocks']):
@@ -1205,7 +1212,8 @@ PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 202
                'p1-43-87.jpg': ('II-02', 'II-01', "Veneeta by email, 6 Dec 2026 ('Walk II'): 'Move the photo of the ducks to the beginning of the walk'"),
                'p1-56-102.jpg': ('II-18', 'II-17', "Veneeta by email, 6 Dec 2026 (\"con't walk II\"): 'Move the photo of Nā Lehua Helele‘i ... to the middle of stop 17, just before \"the 5 large carved\"' (photos show at the top of a stop)"),
                'p3-8-269.jpg': ('X-05', 'X-04', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move photo of Waiola store in 5 to 4'"),
-               'p3-9-272.jpg': ('X-06', 'X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move Waikiki mural in stop 6 to stop 5' (the Mō‘ili‘ili mural sign)")}
+               'p3-9-272.jpg': ('X-06', 'X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'move Waikiki mural in stop 6 to stop 5' (the Mō‘ili‘ili mural sign)"),
+               'p2-62-225.jpg': ('VIII-28', 'VIII-25', "Veneeta by email, 7 Dec 2026 ('RE: walk VIII Kaimukī'): 'Move 28 to 25. No photo at 28'")}
 # Photos Veneeta asked to delete: file -> (stop, why).
 PHOTO_REMOVE = {'p3-9-270.jpg': ('X-05', "Veneeta by email, 6 Dec 2026 ('Walk X Manoa'): 'delete the Hawaiian rent all sign in stop 5' (a second copy; stop 6 keeps the captioned one)")}
 _by = {st['id']: st for w in walks for st in w['stops']}
