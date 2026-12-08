@@ -427,7 +427,7 @@
      },
      {
       "kind": "p",
-      "text": "This location and anywhere along the canal are excellent viewing points for late afternoon double rainbows. Double rainbows, which are often seen in Hawai‘i after a rainfall, consist of a bright main rainbow below a fainter outer rainbow. The outside rainbow is always a mirror image of the main rainbow, and its colors are in reverse order. Perhaps you have noticed the two stylized rainbows on the side of the Hilton Hawaiian Village: that is not a double rainbow because it not a mirror image (refer to Kālia, Walk II)."
+      "text": "This location and anywhere along the canal are excellent viewing points for late afternoon double rainbows. Double rainbows, which are often seen in Hawai‘i after a rainfall, consist of a bright main rainbow below a fainter outer rainbow. The outside rainbow is always a mirror image of the main rainbow, and its colors are in reverse order. Perhaps you have noticed the two stylized rainbows on the side of the Hilton Hawaiian Village: that is not a double rainbow because it is not a mirror image (refer to Kālia, Walk II)."
      },
      {
       "kind": "direction",
@@ -441,7 +441,7 @@
     "page": "p1-29",
     "radius": 60,
     "look": true,
-    "nh": "d64707ad53"
+    "nh": "32a54d925c"
    },
    {
     "id": "I-10",
@@ -491,7 +491,7 @@
      },
      {
       "kind": "p",
-      "text": "The original nine-hole golf course opened on September 13, 1931, as the first municipal course in Hawai‘i. The course was built on the site of the Territorial Fairgrounds. The second nine holes opened on July 10, 1937, with one of the structures at the fair serving as its clubhouse. During World War II, the golf course was set up as an emergency landing air stip."
+      "text": "The original nine-hole golf course opened on September 13, 1931, as the first municipal course in Hawai‘i. The course was built on the site of the Territorial Fairgrounds. The second nine holes opened on July 10, 1937, with one of the structures at the fair serving as its clubhouse. During World War II, the golf course was set up as an emergency landing air strip."
      },
      {
       "kind": "p",
@@ -523,7 +523,7 @@
      "lat": 21.283365,
      "lng": -157.818898
     },
-    "nh": "14524f4686"
+    "nh": "216e0eec4c"
    },
    {
     "id": "I-12",
@@ -536,7 +536,7 @@
      },
      {
       "kind": "p",
-      "text": "Along Date Street, on the mauka side, you will pass some unusual street names because even though they look Hawaiian, they are not. Frank L. James developed this area in 1926 and named these streets after people in his family. All except the first one are Hawaiianized English name:"
+      "text": "Along Date Street, on the mauka side, you will pass some unusual street names because even though they look Hawaiian, they are not. Frank L. James developed this area in 1926 and named these streets after people in his family. All except the first one are Hawaiianized English names:"
      },
      {
       "kind": "p",
@@ -584,7 +584,7 @@
     "lng": -157.817781,
     "geo": "book",
     "page": "p1-31",
-    "nh": "ad59ece9e9"
+    "nh": "ad7646b78e"
    },
    {
     "id": "I-13",
@@ -984,7 +984,7 @@
      },
      {
       "kind": "p",
-      "text": "Waikolu Way: A few blocks makai of Aloha Drive is Waikolu Way, meaning ‘3 waters,’ waters that flowed though Waikīkī before the canal was built:",
+      "text": "Waikolu Way: A few blocks makai of Aloha Drive is Waikolu Way, meaning ‘3 waters,’ waters that flowed through Waikīkī before the canal was built:",
       "aside": true
      },
      {
@@ -1011,7 +1011,7 @@
     "lng": -157.825665,
     "geo": "book",
     "page": "p1-36",
-    "nh": "991373c724"
+    "nh": "7cd9927a11"
    },
    {
     "id": "I-28",
@@ -1020,7 +1020,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Originally Lewers Road, this is the longest north-south street in Waikīkī beach. At the turn of the 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman and his family resided at the present site of the Halekūlani Hotel."
+      "text": "Originally Lewers Road, this is the longest north-south street in Waikīkī beach. In the late 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman and his family resided at the present site of the Halekūlani Hotel."
      },
      {
       "kind": "p",
@@ -1032,7 +1032,7 @@
     "lng": -157.827019,
     "geo": "book",
     "page": "p1-37",
-    "nh": "c7af497098"
+    "nh": "2e93fb8425"
    },
    {
     "id": "I-29",
@@ -2517,7 +2517,7 @@
      },
      {
       "kind": "p",
-      "text": "You will pass the Outrigger East/ Reef Hotel that has a lively Kani Ka Pila Grille open-air restaurant. Stop in at night for authentic Hawaiian music. While you are there, feast your eyes on the Waikīkī mural ‘I Ka Wā Ma Mua, Ka Wā Ma Hope’ (‘Through the Past is the Future’) by local artist Kamea Hadar. The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s niece."
+      "text": "You will pass the Outrigger East/ Reef Hotel that has a lively Kani Ka Pila Grille open-air restaurant. Stop in at night for authentic Hawaiian music. While you are there, feast your eyes on the Waikīkī mural ‘I Ka Wā Ma Mua, Ka Wā Ma Hope’ (‘Through the Past is the Future’) by local artist Kamea Hadar. The little girl playing the ‘ukulele is Israel ‘Iz’ Kamakawiwo‘ole’s grand-niece."
      },
      {
       "kind": "direction",
@@ -2565,7 +2565,7 @@
      "lat": 21.278867,
      "lng": -157.831261
     },
-    "nh": "05966d52e9"
+    "nh": "d16a17d73f"
    },
    {
     "id": "III-03",
@@ -3606,7 +3606,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Makai of Kalākaua Avenue is “Waikīkī Beach Walk,” named in 2007 – not to be confused with the street Beachwalk, which you just crossed ‘Ewa of here. This is actually Lewers Street –the longest north-south street in Waikīkī. At the turn of the 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman, and his family, resided at the present site of the Halekūlani Hotel."
+      "text": "Makai of Kalākaua Avenue is “Waikīkī Beach Walk,” named in 2007 – not to be confused with the street Beachwalk, which you just crossed ‘Ewa of here. This is actually Lewers Street –the longest north-south street in Waikīkī. In the late 19th century, Robert Lewers (1836-1926), a New Yorker who became a local businessman, and his family, resided at the present site of the Halekūlani Hotel."
      },
      {
       "kind": "p",
@@ -3637,7 +3637,7 @@
      "lat": 21.279972,
      "lng": -157.829683
     },
-    "nh": "13fb4c6426"
+    "nh": "dda021c669"
    },
    {
     "id": "IV-11",
@@ -8896,7 +8896,7 @@
      },
      {
       "kind": "p",
-      "text": "The original nine-hole golf course opened on September 13, 1931, as the first municipal course in Hawai‘i. The course was built on the site of the Territorial Fairgrounds. The second nine holes were opened on July 10, 1937, with one of the structures at the fair serving as its clubhouse. During World War II, the golf course was set up as an emergency landing air stip."
+      "text": "The original nine-hole golf course opened on September 13, 1931, as the first municipal course in Hawai‘i. The course was built on the site of the Territorial Fairgrounds. The second nine holes were opened on July 10, 1937, with one of the structures at the fair serving as its clubhouse. During World War II, the golf course was set up as an emergency landing air strip."
      },
      {
       "kind": "p",
@@ -8928,7 +8928,7 @@
      "lat": 21.279693,
      "lng": -157.814606
     },
-    "nh": "ae8369ce9e"
+    "nh": "211ee071bf"
    },
    {
     "id": "IX-08",

@@ -25,8 +25,8 @@ const SLIDES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: strin
   { icon: 'flower', title: 'Welcome to Waikīkī Walks', body: `Twelve walks through Waikīkī’s past, from the book Waikīkī: Twelve Walks Through Time by ${AUTHOR} Her stories, photographs and maps go with you.`, walk: 'III' },
   { icon: 'walk', title: 'How a walk works', body: 'Tap Begin walk and follow the dotted line from the book’s map. Your phone tells you when you reach a stop and opens its story. Tap the speaker to hear it read, or set the button at the bottom to Auto + voice to hear each stop as you arrive.', walk: 'IV' },
   { icon: 'navigate', title: 'Getting to the start', body: 'Open a walk and tap Get to the start. The map shows you and stop 1, and Directions hands off to your maps app. When you get there, tap Begin walk.', walk: 'VI' },
-  { icon: 'options', title: 'Settings and help', body: 'Change the text size, arrival alerts and reading aloud in Settings. Help explains every button. You will find both on the Profile tab.', walk: 'VII' },
-  { icon: 'person-circle', title: 'Keep your walks', body: 'Sign in to keep your place, saved stops and purchases on every phone. It is optional: you can sign in later from Profile.', walk: 'I' },
+  { icon: 'options', title: 'Settings and help', body: 'Change the text size, arrival alerts and reading aloud in Settings. Help explains every button. You will find both on the Info tab, with the opening pages of the book.', walk: 'VII' },
+  { icon: 'person-circle', title: 'Keep your walks', body: 'Sign in to keep your place, saved stops and purchases on every phone. It is optional: you can sign in later from the Info tab.', walk: 'I' },
   { icon: 'map', title: 'Choose your walk', body: '', walk: 'II', choose: true },
 ];
 const SIGN_IN = SLIDES.findIndex((x) => x.title === 'Keep your walks');

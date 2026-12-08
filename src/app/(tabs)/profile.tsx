@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../components/Flora';
 import { Button, Card, T } from '../../components/ui';
 import { walks } from '../../data';
+import about from '../../data/about.json';
 import { signOut, updateDisplayName } from '../../lib/auth';
 import { LENS_LIVE, TRIAL } from '../../config';
 import { useAccount, useProgress } from '../../store';
@@ -68,6 +69,15 @@ export default function Profile() {
 
       {!signedIn ? <Button label="Sign in or create account" icon="log-in" onPress={() => router.push('/auth')} /> : null}
 
+      {/* Each of the book's opening sections opens on its own page (Nick, 8 Dec 2026). */}
+      <Card style={{ paddingVertical: 4 }}>
+        <T variant="label" style={{ paddingTop: 10 }}>FROM THE BOOK</T>
+        {(about as { title: string }[]).map((s, i) => (
+          <Row key={s.title} icon={BOOK_ICONS[i] ?? 'book-outline'} label={s.title} onPress={() => router.push({ pathname: '/about', params: { part: String(i) } })} />
+        ))}
+        <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} last />
+      </Card>
+
       <Card style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
         <Stat n={`${finished}`} label="walks finished" />
         <Stat n={`${visited}`} label="stops visited" />
@@ -95,14 +105,16 @@ export default function Profile() {
         <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
         <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
         <Row icon="images-outline" label="Show the introduction" onPress={() => router.push('/welcome')} />
-        <Row icon="book-outline" label="About the book" onPress={() => router.push('/about')} />
-        <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} />
         <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL('mailto:?subject=Waik%C4%AB%C4%AB%20Walks%20feedback')} last={!signedIn} />
         {signedIn ? <Row icon="log-out-outline" label="Sign out" onPress={signOut} last /> : null}
       </Card>
     </ScrollView>
   );
 }
+
+// Icons for the book's opening sections, in about.json order: Dedications, Foreword, Introduction,
+// Hawaiian Language and Guide to Pronunciation, Hawaiian Monarchy and Some Historic Dates, Wahi Pana.
+const BOOK_ICONS: (keyof typeof Ionicons.glyphMap)[] = ['heart-outline', 'reader-outline', 'book-outline', 'chatbubbles-outline', 'calendar-outline', 'leaf-outline'];
 
 // Three equal columns; a label may take two lines rather than run into its neighbor (Nick, 5 Dec 2026).
 function Stat({ n, label }: { n: string; label: string }) {

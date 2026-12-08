@@ -202,7 +202,17 @@ MOM_7DEC = {
 }
 # Her answer of 7 Dec 2026, 21:42Z ('RE: walk VIII Kaimukī'), to the live session's question 3.
 _W8 = "Veneeta by email, 7 Dec 2026 ('RE: walk VIII Kaimukī')"
+_RV = "Veneeta by email, 7 Dec 2026 20:32Z ('RE: Delete this in Walk III'), her answers marked in red"
+_NICK8 = "Nick, 8 Dec 2026: 'She said grandniece is okay' (review item III-d, the plaque reads 'grand-niece')"
 MOM_8DEC = {
+    'III-02': [('Kamakawiwo‘ole’s niece.', 'Kamakawiwo‘ole’s grand-niece.', _NICK8)],
+    'I-28': [('At the turn of the 19th century, Robert Lewers', 'In the late 19th century, Robert Lewers', _RV + " (I-i): red 'In the late 19th century, Robert Lewers' and red 'Go'")],
+    'IV-10': [('At the turn of the 19th century, Robert Lewers', 'In the late 19th century, Robert Lewers', _RV + " (I-i, 'in both places'): red 'Go'")],
+    'I-09': [('because it not a mirror image', 'because it is not a mirror image', _RV + " (Q-5): red 'because it is not a mirror image', red 'Go'")],
+    'I-11': [('emergency landing air stip', 'emergency landing air strip', _RV + " (Q-5): red 'air strip'")],
+    'IX-07': [('emergency landing air stip', 'emergency landing air strip', _RV + " (Q-5, 'Stop 11 (and Walk IX, stop 7)'): red 'air strip'")],
+    'I-12': [('Hawaiianized English name:', 'Hawaiianized English names:', _RV + " (Q-5): red 'names'")],
+    'I-27': [('waters that flowed though Waikīkī', 'waters that flowed through Waikīkī', _RV + " (Q-5): red 'through'")],
     'VIII-16': [('Chaminade/St. Louis campus', 'Chaminade/Saint Louis campus',
                  _W8 + ": 'stop 16 also has \"Chaminade/St. Louis\". Should that be Saint too? yes' (the voice reads St. as street)")],
 }

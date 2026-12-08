@@ -3,7 +3,10 @@
 ## 2026-12-08 (scheduled run)
 
 - Walk VIII, from Veneeta's answers of 7 Dec: the photo of the lava garages along Ocean View moves from stop 28 to stop 25 ("Move 28 to 25. No photo at 28"), and stop 16 says "Chaminade/Saint Louis" so the voice no longer reads "St." as "street".
-- Review list: the Walk I and Walk X items (I-i, Q-5, X-g, X-h) resent at her request; her 7 Dec answers logged. Walk III re-check (second pass): nothing new.
+- Walk III stop 2: Iz's "grand-niece", as on the mural's plaque (Veneeta's okay, via Nick).
+- Walk I stop 28 and Walk IV stop 10: "In the late 19th century, Robert Lewers ..." (was "At the turn of the 19th century"). Small slips printed in the book corrected: "it is not a mirror image" (I-9), "air strip" (I-11, IX-7), "names:" (I-12), "through" (I-27). All from her red answers of 7 Dec.
+- The last tab is now Info (was Profile). At the top, "From the book" lists each opening section of the book (Dedications, Foreword, Introduction, Hawaiian Language and Guide to Pronunciation, Hawaiian Monarchy and Some Historic Dates, Wahi Pana) and opens it on its own page, then Credits and copyright. Settings, Help and the account stay on the same tab. Same in the web preview.
+- Review list: X-g and X-h resent; her 7 Dec answers logged. Walk III re-check (second pass): nothing new.
 
 ## 2026-12-07 (scheduled run)
 

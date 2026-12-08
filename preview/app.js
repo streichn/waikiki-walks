@@ -848,12 +848,13 @@ function blocksHtml(blocks, stopId) {
       ${signed ? '' : `<button class="btn block" data-act="auth">${ic('person')} Sign in or create account</button>`}
       <div class="card row" style="justify-content:space-around;text-align:center">${[[fin, 'Walks finished'], [vis, 'Stops visited'], [Math.round((vis / tot) * 100), '% of the book']].map(([n, l]) => `<div><div style="font-family:var(--display);font-size:28px;color:var(--primary)">${n}</div><div class="small">${l}</div></div>`).join('')}</div>
       <div class="card stack" style="gap:10px"><div class="row" style="font-weight:800">${ic(S.isPro ? 'sparkles' : 'unlock', 'width="20" height="20"')} ${S.isPro ? 'All twelve walks unlocked' : 'Free preview'}</div><div class="small">${S.isPro ? 'All twelve walks are yours for good. Mahalo for supporting the book.' : 'Walk IV, stops 1 to 5, is free. Unlock every walk and every stop with a one-time purchase.'}</div>${S.isPro ? `<button class="btn outline" data-act="unpro">Reset preview purchase</button>` : `<button class="btn accent" data-act="paywall">${ic('sparkles')} Unlock all walks</button>`}</div>
-      <div class="card" style="padding:4px 16px">${row('settings', 'Settings', 'settings')}<div class="setrow" aria-disabled="true" style="width:100%;border-bottom:1px solid var(--line);opacity:.55"><span>${ic('scan', 'width="22" height="22"')}</span><span style="flex:1">What am I looking at?</span><span class="small">Coming soon</span></div>${row('book', 'About the book', 'about')}${row('sparkles', 'Credits and copyright', 'credits')}${signed ? row('back', 'Sign out', 'signout') : ''}</div>
+      <div class="card" style="padding:4px 16px"><div class="label" style="padding-top:10px">From the book</div>${D.about.map((s, i) => row('book', esc(s.title), 'aboutpart:' + i)).join('')}${row('sparkles', 'Credits and copyright', 'credits')}</div>
+      <div class="card" style="padding:4px 16px">${row('settings', 'Settings', 'settings')}<div class="setrow" aria-disabled="true" style="width:100%;border-bottom:1px solid var(--line);opacity:.55"><span>${ic('scan', 'width="22" height="22"')}</span><span style="flex:1">What am I looking at?</span><span class="small">Coming soon</span></div>${signed ? row('back', 'Sign out', 'signout') : ''}</div>
       <p class="small" style="text-align:center">Web preview of the iPhone and Android app. Purchases and sign-in are simulated here.</p></div></div>`;
   }
 
   function tabs() {
-    const t = [['home', 'flower', 'Walks'], ['explore', 'map', 'Map'], ['saved', 'heart', 'Saved'], ['profile', 'person', 'Profile']];
+    const t = [['home', 'flower', 'Walks'], ['explore', 'map', 'Map'], ['saved', 'heart', 'Saved'], ['profile', 'info', 'Info']];
     return `<nav class="tabs" role="tablist">${t.map(([k, i, l]) => `<button role="tab" aria-selected="${S.tab === k}" data-tab="${k}">${ic(i)}${l}</button>`).join('')}</nav>`;
   }
   // Ending a walk asks whether to keep the walker's place or start over next time.
@@ -970,6 +971,11 @@ function blocksHtml(blocks, stopId) {
       ${D.about.map((s, i) => `<div class="card stack" id="about-${i}" data-aboutid="${esc(s.id || '')}" style="gap:10px"><h2 style="font-size:21px">${esc(s.title)}</h2>${s.blocks.map(aboutBlock).join('')}</div>`).join('')}<p class="small" style="text-align:center">Text and photographs © 2023 Island Heritage. All rights reserved.</p></div>`);
     m.addEventListener('click', (e) => { const b = e.target.closest('[data-aboutjump]'); if (b) m.querySelector(`#about-${b.dataset.aboutjump}`).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     if (section) { const el = m.querySelector(`[data-aboutid="${section}"]`); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 0); }
+  }
+  // One opening section of the book on its own page (Info tab, Nick 8 Dec 2026).
+  function openAboutPart(i) {
+    const s = D.about[i]; if (!s) return;
+    modal(`<div class="stack" style="align-items:stretch"><div class="card stack" style="gap:10px"><h2 style="font-size:24px">${esc(s.title)}</h2>${s.blocks.map(aboutBlock).join('')}</div><p class="small" style="text-align:center">Text © 2023 Island Heritage. All rights reserved.</p></div>`);
   }
   function openLayers(w) {
     const m = modal(`<div class="stack"><div class="label">Map style</div>
@@ -1189,6 +1195,7 @@ function blocksHtml(blocks, stopId) {
       if (a === 'auth') return openAuth();
       if (a === 'settings') return openSettings();
       if (a === 'about') return openAbout();
+      if (a.startsWith('aboutpart:')) return openAboutPart(+a.split(':')[1]);
       if (a === 'credits') return openCredits();
       if (a === 'lens') return openLens();
       if (a === 'pretend') { S.pretendHere = !S.pretendHere; return render(); }
@@ -1278,5 +1285,5 @@ function blocksHtml(blocks, stopId) {
   drawBar();
 
   render();
-  // Guest first: no sign-in wall on launch. Sign-in lives in Profile and the purchase sheet.
+  // Guest first: no sign-in wall on launch. Sign-in lives in the Info tab and the purchase sheet.
 })();
