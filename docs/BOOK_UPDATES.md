@@ -133,3 +133,6 @@ Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood
 
 ## Veneeta's emails of 6 Dec 2026: 'con't walk II' and 'Walk X Manoa'
 Applied as listed in CHANGELOG.md under 2026-12-05. For her OK: stop 21 now says "Dominis and Poki streets" as she wrote (the book has "Dominis and Pauahi streets"); "Photo 3" was taken as the photo at stop 3; the Walk II stop 16 captions already existed and are now shown under the photos (the book's longer villa caption and the State Archives credit kept).
+
+## Her red Go on the Walk X review email (reply of 7 Dec 2026)
+Walk X stop 43: "is open by appointment to walk and hike" is now "is open Monday through Friday, 9 to 3, to walk and hike". Walk X stop 44: "a new keiki play structure" is now "a keiki play structure". Source: her red Go under each item, 7 Dec 2026.

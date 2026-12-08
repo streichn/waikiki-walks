@@ -115,6 +115,15 @@ MOM_7DEC = {k: [_LIB] for k in ('I-14', 'VIII-03', 'IX-02', 'XII-04')}
 for _k, _v in MOM_7DEC.items():
     TEXT_FIXES.setdefault(_k, []).extend(_v)
 
+# Her red "Go" on the Walk X review email of 4 Dec 2026, in her reply of 7 Dec 2026 (found 8 Dec; her answers were in red on our own words).
+_X_WHY = "Veneeta by email, 7 Dec 2026 (reply to the Walk X review email of 4 Dec): red Go"
+MOM_7DEC_X = {
+    'X-43': [('is open by appointment to walk and hike', 'is open Monday through Friday, 9 to 3, to walk and hike', _X_WHY)],
+    'X-44': [('and a new keiki play structure!', 'and a keiki play structure!', _X_WHY)],
+}
+for _k, _v in MOM_7DEC_X.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026. "St." is written out because the reading voice says "street".
 _V8 = "Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: "
 MOM_7DEC_VIII = {
