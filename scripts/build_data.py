@@ -120,7 +120,8 @@ _V8 = "Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: "
 MOM_7DEC_VIII = {
     'VIII-15': [('and St. Louis High School', 'and Saint Louis High School', _V8 + "'Write out St. as Saint because the voice reads it as street'"),
                 ('which began as St. Louis Junior College', 'which began as Saint Louis Junior College', _V8 + "'Write out St. as Saint'")],
-    'VIII-16': [('battleship beige and grey', 'battleship beige and green', _V8 + "'Replace beige and grey with beige and green'")],
+    'VIII-16': [('battleship beige and grey', 'battleship beige and green', _V8 + "'Replace beige and grey with beige and green'"),
+                ('Chaminade/St. Louis', 'Chaminade/Saint Louis', "Veneeta by email, 7 Dec 2026 (reply 'RE: walk VIII Kaimukī'): 'yes' to Saint in stop 16 too")],
     'VIII-17': [('stately St. Patrick Catholic Church', 'stately Saint Patrick Catholic Church', _V8 + "'Write out St. as Saint'"),
                 ('St. Patrick Catholic Church is arguably', 'Saint Patrick Catholic Church is arguably', _V8 + "'Write out St. as Saint'"),
                 ('Pālolo Valley. St. Patrick Church educates', 'Pālolo Valley. Saint Patrick Church educates', _V8 + "'Write out St. as Saint'")],
@@ -1224,7 +1225,9 @@ PHOTO_MOVES_VIII = {'p2-52-214.jpg': ('VIII-03', 'VIII-02', "the fire station ph
                     'p2-58-220.jpg': ('VIII-21', 'VIII-20', "'Move photo from 21 to 20'"),
                     'p2-59-222.jpg': ('VIII-22', 'VIII-21', "'Move 2nd photo of stop 22 \"dream come true\" to stop 21'"),
                     'p2-60-224.jpg': ('VIII-23', 'VIII-24', "'Move 2nd photo Puu o Kaimukī in stop 23 to stop 24'"),
-                    'p2-63-227.jpg': ('VIII-31', 'VIII-30', "'Move 2nd photo in 31 to stop 30'")}
+                    'p2-63-227.jpg': ('VIII-31', 'VIII-30', "'Move 2nd photo in 31 to stop 30'"),
+                    # Her first note said 'Move photo in stop 25 to stop 28'; her reply later the same day: 'Move 28 to 25. No photo at 28'.
+                    'p2-62-225.jpg': ('VIII-28', 'VIII-25', "reply 'RE: walk VIII Kaimukī', 7 Dec 2026: 'Move 28 to 25. No photo at 28'")}
 for _f, (_a, _b, _why) in PHOTO_MOVES_VIII.items():
     _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
     if not _ph:
