@@ -225,12 +225,21 @@ MOM_8DEC = {
     'VIII-15': [('St. Louis', 'Saint Louis', _W8K + ": 'Stops 15 and 17. Write out St. as Saint because the voice reads it as “street”!'"),
                 (' In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate.', '',
                  _W8 + ": red 'first paragraph of stop 15' for the 1922 sentence ('Also move: In 1922, the Marianists acquired ...')"),
-                ('are located off 3rd Avenue.', 'are located off 3rd Avenue. In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate.',
-                 _W8 + ": red 'first paragraph of stop 15'")],
+                ('The Spanish Mission-designed Chaminade University', 'In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate.\n\nThe Spanish Mission-designed Chaminade University',
+                 _W8 + ": red 'first paragraph of stop 15'; confirmed 8 Dec 2026 19:30Z ('RE: One clean list'): red 'In 1922, the Marianists acquired the ‘ili of Kalaepōhaku should be the 1st paragraph of stop 15'")],
     'VIII-17': [('St. Patrick', 'Saint Patrick', _W8K + ": 'Stops 15 and 17. Write out St. as Saint ...'")],
     'VIII-16': [('battleship beige and grey building', 'battleship beige and green building', _W8K + ": 'Replace “beige and grey” with “beige and green”'"),
                 ('Chaminade/St. Louis campus', 'Chaminade/Saint Louis campus',
                  _W8 + ": 'stop 16 also has \"Chaminade/St. Louis\". Should that be Saint too? yes' (the voice reads St. as street)")],
+}
+# Her red Go answers of 7 Dec 2026, 20:15Z ('RE: Delete this in Walk III', inside the quoted 4 Dec email 'Two small new
+# items from checking Walk X this week'). Missed by the plain-text read; found 9 Dec in the HTML. Nick's 8 Dec email told
+# her both were done, but no branch had them.
+_RVX = "Veneeta by email, 7 Dec 2026 20:15Z ('RE: Delete this in Walk III'), red 'Go'"
+MOM_9DEC = {
+    'X-43': [('is open by appointment to walk and hike to their waterfall', 'is open Monday through Friday, 9 to 3, to walk and hike to their waterfall',
+              _RVX + " on X-g (Lyon Arboretum hours, https://manoa.hawaii.edu/lyon/visit/visit-lyon)")],
+    'X-44': [('and a new keiki play structure!', 'and a keiki play structure!', _RVX + " on X-h ('new' is a time word)")],
 }
 # Directions she added at the end of a stop: (stop, kind, text, why).
 MOM_7DEC_ADD = [('II-19', 'direction', 'Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies.',
@@ -973,6 +982,7 @@ def apply_late_fixes(walks, fixes):
 apply_late_fixes(walks, MOM_5DEC)
 apply_late_fixes(walks, MOM_7DEC)
 apply_late_fixes(walks, MOM_8DEC)
+apply_late_fixes(walks, MOM_9DEC)
 # Her Walk VIII headings, 'walk VIII Kaimukī' (7 Dec): 'Mokihana Street on one line'; 'Kalaepōhaku not in italics and place
 # below Chaminade University with a small space in between'; Saint in the stop 17 title.
 _by8 = {st['id']: st for w in walks for st in w['stops']}

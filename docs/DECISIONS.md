@@ -378,3 +378,9 @@ Sources:
 - No outside research this run (no feature work while 15 pull requests are open).
 - What we chose: her 21:42Z reply quoted the live session's 21:31Z questions with her answers inline. The run read the thread in full, found the two inline answers, applied them as a small stop-scoped block (MOM_8DEC) and a PHOTO_MOVES entry, and logged them in docs/FEEDBACK.md and docs/MOM_REVIEW.md.
 - Why: inline answers in a quoted reply are easy to miss (as happened on 25 Nov). Keeping each answer as its own small, cited entry makes it easy to merge with the live session's unpushed Walk VIII work.
+
+## 2026-12-09 · Checking "done" claims against the branches (scheduled run)
+- No outside research this run (no feature work while 15 pull requests are open; HANDOFF limit is three).
+- How it is normally done: a change is "done" when it is in version control. Release notes and messages to reviewers are written from the commit history, not the other way round.
+- What we chose: before telling Veneeta an item is done, search the branches for the new text (`git log --all -S"<new words>"`). Today that found X-g and X-h, reported done to her on 8 Dec, on no branch; they are applied now in MOM_9DEC with her 7 Dec red Go as the citation.
+- Why: twice now (Walk VIII on 7 Dec, Walk X on 8 Dec) a live reply said something was done that never reached GitHub. A one-line search catches it before the next email repeats the claim.

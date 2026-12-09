@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09 (scheduled run)
+
+- Walk VIII stop 15: "In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ..." is now the stop's first paragraph, on its own (Veneeta, 8 Dec: "should be the 1st paragraph of stop 15"). Yesterday's build had put it at the end of the first paragraph.
+- Walk X stop 43: Lyon Arboretum "is open Monday through Friday, 9 to 3, to walk and hike to their waterfall" (was "open by appointment"); stop 44: "a keiki play structure" (was "a new keiki play structure"). Her red Go of 7 Dec on X-g and X-h, found today in the HTML of her reply.
+- Review list: her 8 Dec answers logged. Walk IV re-check (second pass): new IV-j (Damien "succumbed to leprosy himself in 1884", though the same stop says he died in 1889), a question for her.
+
 ## 2026-12-08 (scheduled run)
 
 - Walk VIII, her notes of 7 Dec ('walk VIII Kaimukī'), redone here because the live session's version was never pushed: photos moved (fire station 3 to 2, Waiola 11 to 9, the 1930 Castle mansion photo 18 to 15, Queen Theater 21 to 20, "A Dream Come True" 22 to 21, the second Pu‘u o Kaimukī photo 23 to 24, Diamond Head Theater 31 to 30); stop 9's title is the Waiola Shave Ice store with Mokihana Street on its own line; stop 15 shows Kalaepōhaku under the title in regular type; Saint for St. at stops 15 and 17 (and the stop 17 title); "beige and green" at stop 16; the City Mill mural sentence after the Law of the Splintered Paddle at stop 14. The library's new name (Hawai‘i State Library for the Blind and Print Disabled) in VIII-3, IX-2 and XII-4. The 1922 Kalaepōhaku sentence at stop 15 moves to the end of the first paragraph (her red "first paragraph of stop 15").

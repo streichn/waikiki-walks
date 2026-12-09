@@ -7929,7 +7929,11 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The Spanish Mission-designed Chaminade University and Saint Louis High School, both Catholic supported institutions, are located off 3rd Avenue. In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate."
+      "text": "In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate."
+     },
+     {
+      "kind": "p",
+      "text": "The Spanish Mission-designed Chaminade University and Saint Louis High School, both Catholic supported institutions, are located off 3rd Avenue."
      },
      {
       "kind": "p",
@@ -7959,7 +7963,7 @@
      "lat": 21.287885,
      "lng": -157.809141
     },
-    "nh": "f1ed4bf477"
+    "nh": "72f886b736"
    },
    {
     "id": "VIII-16",
@@ -11766,7 +11770,7 @@
      },
      {
       "kind": "p",
-      "text": "Lyon Arboretum, ‘Ewa of Mānoa Falls Trail, is open by appointment to walk and hike to their waterfall, ‘Aihualama Falls, which is on ‘Aihualama Stream. Lyon Arboretum is a 193-acre public botanic garden affiliated with the University of Hawai‘i."
+      "text": "Lyon Arboretum, ‘Ewa of Mānoa Falls Trail, is open Monday through Friday, 9 to 3, to walk and hike to their waterfall, ‘Aihualama Falls, which is on ‘Aihualama Stream. Lyon Arboretum is a 193-acre public botanic garden affiliated with the University of Hawai‘i."
      },
      {
       "kind": "p",
@@ -11887,7 +11891,7 @@
      "lat": 21.329105,
      "lng": -157.802405
     },
-    "nh": "57f836093d"
+    "nh": "a4ef95532e"
    },
    {
     "id": "X-44",
@@ -11901,7 +11905,7 @@
      },
      {
       "kind": "p",
-      "text": "Take a break at our Mānoa Marketplace on E. Mānoa Road where you will find stores and restaurants, and a new keiki play structure! Look for our two anchor stores: Longs and Safeway."
+      "text": "Take a break at our Mānoa Marketplace on E. Mānoa Road where you will find stores and restaurants, and a keiki play structure! Look for our two anchor stores: Longs and Safeway."
      },
      {
       "kind": "p",
@@ -11935,7 +11939,7 @@
      "lat": 21.308715,
      "lng": -157.809806
     },
-    "nh": "76d5fcae2b"
+    "nh": "5abead4f9f"
    },
    {
     "id": "X-45",

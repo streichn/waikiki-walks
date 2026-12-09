@@ -9,6 +9,11 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Questions for Nick go in "Questions for Nick" below and in the push notification, first sentence.
 - Never run SQL against the live database or deploy functions; list what Nick must run in the pull request.
 
+## 2026-12-09 · Scheduled run
+- Her 8 Dec 19:30Z answers to 'One clean list' (red, typed under each number). Applied: VIII-15 1922 sentence as stop 15's own first paragraph. Found in the HTML of her 7 Dec 20:15Z reply: red Go on X-g and X-h (Nick's 8 Dec email had already told her they were done); applied in MOM_9DEC. Waiting: Hobron Lane directions (Nick's 21:23Z question), VIII-d (after the rain), Look or Walk (this week). Jason's maps: she wrote "IDK", so Nick decides.
+- Nick promised her on 8 Dec that morning emails are a short hello with no lists; the morning email keeps the review reminder to one line.
+- Walk IV re-check: IV-j (new). Next re-check: Walk V. This branch builds on #56 (improve/2026-12-08-1430).
+
 ## 2026-12-08 · Scheduled run
 - Her 7 Dec 21:42Z answers came after the live session's 21:31Z email: VIII-25 photo from 28, VIII-16 Saint. Applied here (MOM_8DEC). The live session's Walk VIII work of 7 Dec (photos, Saint at 15 and 17, beige and green, City Mill, library name) is not on any branch on GitHub; merge carefully, as both touch PHOTO_MOVES and the MOM_ blocks in build_data.py.
 - She answers by typing or colouring text red inside our quoted email. Always read her replies as HTML (FULL_CONTENT) and look for color:#EE0000; the plain text hides which words are hers.
