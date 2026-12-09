@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
-import { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { legPath, onMap, PIN, PIN_HERE, ROUTE_DOTS, SIDE_TRIP, sidePaths, TRAIL, walkPath } from '../data';
-import { alongLine, lineUpTo } from '../lib/polyline';
+import { legPath, onMap, PIN, PIN_HERE, ROUTE_DOTS, SIDE_TRIP, sidePaths, TRAIL, walkLegs, walkPath } from '../data';
+import { alongLine, chevron, lineUpTo, routeArrows } from '../lib/polyline';
+import { distanceM, headingDelta } from '../lib/geo';
 import MapView, { Marker, Polyline, type Region } from 'react-native-maps';
 import type { Walk } from '../data/types';
 import { readableOn, useTheme } from '../theme';
 
-export type WalkMapHandle = { focusStop: (i: number) => void; fitAll: () => void; recenter: (lat: number, lng: number) => void; follow: (lat: number, lng: number, heading?: number) => void; zoomBy: (dir: 1 | -1) => void };
+export type WalkMapHandle = { focusStop: (i: number) => void; fitAll: () => void; recenter: (lat: number, lng: number) => void; follow: (lat: number, lng: number, heading?: number) => void; zoomBy: (dir: 1 | -1) => void; showWith: (i: number, lat: number, lng: number) => void };
 
 type Props = {
   walk: Walk;
@@ -23,10 +24,12 @@ type Props = {
   onUserPan?: () => void;
   me?: { lat: number; lng: number } | null; // the walker, for filling in the leg being walked
   limitTo?: number; // last stop index to show (before unlocking, only the stops you can open)
+  followMode?: 'off' | 'follow' | 'heading'; // keep the walker centered, as Apple Maps does
+  heading?: number | null; // the way the walker is going, for turning the map
 };
 
 /** Numbered pins in walking order with the route drawn between them. */
-export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk, current = -1, visited = [], finished = false, isLocked, onSelect, showsUser = true, style, bottomInset = 0, mapType = 'standard', onUserPan, me, limitTo }, ref) {
+export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk, current = -1, visited = [], finished = false, isLocked, onSelect, showsUser = true, style, bottomInset = 0, mapType = 'standard', onUserPan, me, limitTo, followMode = 'off', heading = null }, ref) {
   const t = useTheme();
   const map = useRef<MapView>(null);
   const coords = useMemo(() => walk.stops.map((s) => ({ latitude: s.lat, longitude: s.lng })), [walk]);
@@ -60,6 +63,14 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     const p = lim >= walk.stops.length - 1 ? walkPath(walk) : lim > 0 ? walkPath(walk, lim) : [];
     return p.length > 1 ? p : mapCoords;
   }, [walk, mapCoords, lim]);
+  // Little arrows along her line showing which way the walk goes, where it crosses or doubles back
+  // (Veneeta, 6 Dec 2026). Drawn as short strokes in meters on the ground, so they turn with the map on
+  // both Apple and Google maps and stay out of the way when zoomed out to the whole walk.
+  const arrows = useMemo(() => {
+    const k = Math.cos((21.3 * Math.PI) / 180);
+    const legs = walkLegs(walk, lim >= walk.stops.length - 1 ? undefined : lim).map((l) => l.map((c) => ({ x: c.longitude * 111320 * k, y: c.latitude * 110574 })));
+    return routeArrows(legs, 300, 60).map((a) => chevron(a, 9).map((q) => ({ latitude: q.y / 110574, longitude: q.x / (111320 * k) })));
+  }, [walk, lim]);
   const initial: Region = useMemo(() => {
     const lats = mapCoords.map((c) => c.latitude);
     const lngs = mapCoords.map((c) => c.longitude);
@@ -67,6 +78,28 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     const lng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
     return { latitude: lat, longitude: lng, latitudeDelta: Math.max(0.006, (Math.max(...lats) - Math.min(...lats)) * 1.5), longitudeDelta: Math.max(0.006, (Math.max(...lngs) - Math.min(...lngs)) * 1.5) };
   }, [mapCoords]);
+
+  // Follow mode moves the camera with the same location feed that draws Apple's blue dot,
+  // so the dot and the map never disagree (Mom saw the dot jump, 1 Dec 2026). Small moves are
+  // skipped and each move glides, as in Apple Maps.
+  const cam = useRef<{ lat: number; lng: number; head: number | null } | null>(null);
+  const followRef = useRef({ mode: followMode, heading });
+  followRef.current = { mode: followMode, heading };
+  const glide = (lat: number, lng: number, force = false) => {
+    const { mode, heading: h } = followRef.current;
+    if (mode === 'off') return;
+    const head = mode === 'heading' && h !== null ? h : null;
+    const last = cam.current;
+    if (!force && last && distanceM(last, { lat, lng }) < 2 && (head === null || last.head === null || Math.abs(headingDelta(last.head, head)) < 6)) return;
+    cam.current = { lat, lng, head };
+    map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 16.5, ...(head !== null ? { heading: head, pitch: 35 } : { heading: 0, pitch: 0 }) }, { duration: 900 });
+  };
+  const userAt = useRef<{ lat: number; lng: number } | null>(null);
+  // Turning in place: rotate the map without waiting for a new position.
+  useEffect(() => {
+    if (followMode === 'heading' && userAt.current) glide(userAt.current.lat, userAt.current.lng);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [heading, followMode]);
 
   const padding = { top: 80, right: 50, bottom: 60 + bottomInset, left: 50 };
   useImperativeHandle(ref, () => ({
@@ -81,11 +114,15 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
       if (c.altitude) map.current?.animateCamera({ altitude: c.altitude * (dir > 0 ? 0.5 : 2) }, { duration: 250 });
       else if (c.zoom !== undefined) map.current?.animateCamera({ zoom: c.zoom + dir }, { duration: 250 });
     },
+    // The walker and one stop on screen together, for getting to the start.
+    showWith: (i, lat, lng) => coords[i] && map.current?.fitToCoordinates([coords[i], { latitude: lat, longitude: lng }], { edgePadding: padding, animated: true }),
     fitAll: () => map.current?.fitToCoordinates(mapCoords, { edgePadding: padding, animated: true }),
     recenter: (lat, lng) => map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 17, heading: 0 }, { duration: 500 }),
-    // Follow mode keeps the blue dot centered; with a heading the map rotates to face where you face.
-    follow: (lat, lng, heading) =>
-      map.current?.animateCamera({ center: { latitude: lat, longitude: lng }, zoom: 18, ...(heading !== undefined ? { heading, pitch: 35 } : { heading: 0, pitch: 0 }) }, { duration: 400 }),
+    // Start following: center on Apple's own reading of the walker if it has one yet.
+    follow: (lat, lng) => {
+      const at = userAt.current ?? { lat, lng };
+      glide(at.lat, at.lng, true);
+    },
   }));
 
   return (
@@ -96,6 +133,12 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
       showsUserLocation={showsUser}
       mapType={mapType}
       onPanDrag={onUserPan}
+      onUserLocationChange={(e) => {
+        const c = e.nativeEvent.coordinate;
+        if (!c) return;
+        userAt.current = { lat: c.latitude, lng: c.longitude };
+        glide(c.latitude, c.longitude);
+      }}
       showsMyLocationButton={false}
       showsCompass
       showsPointsOfInterests={false}
@@ -105,6 +148,7 @@ export const WalkMap = forwardRef<WalkMapHandle, Props>(function WalkMap({ walk,
     >
       {/* Her route as on her map, a dotted yellow line; the part walked fills in solid blue over it (Nick, 21 Nov 2026) */}
       <Polyline coordinates={routeCoords} strokeColor={ROUTE_DOTS} strokeWidth={5} lineDashPattern={[1, 9]} lineCap="round" />
+      {arrows.map((c, k) => <Polyline key={`arrow${k}`} coordinates={c} strokeColor={ROUTE_DOTS} strokeWidth={4} lineCap="round" lineJoin="round" />)}
       {/* The part already walked, solid and bright over the dashed route, so the circuit fills in as you go. */}
       {trail.length > 1 ? <Polyline coordinates={trail} strokeColor={TRAIL} strokeWidth={6} /> : null}
       {sidePaths(walk).filter((_p, k) => walk.stops.indexOf(walk.stops.filter((s) => s.side && onMap(s))[k]) <= lim).map((p, k) => <Polyline key={`side${k}`} coordinates={p} strokeColor={SIDE_TRIP} strokeWidth={3} lineDashPattern={[4, 6]} />)}

@@ -314,3 +314,73 @@ Sources:
 - Why: the author knows which places a walker actually goes to. A wrong look-at stop silently drops an arrival alert, which is the app's core promise.
 - Sources: her email of 25 Nov 2026 (thread "Delete this in Walk III"); scripts/georef/look_stops.json.
 
+
+## 2026-11-27 · Sentences split by a page break, when the second part starts with a capital
+- How it is done: the build already rejoins a paragraph that stops mid-sentence when the next one starts in lower case (a PDF column or photo break). That rule cannot see a break before a capitalized word, such as a name.
+- What we found: three sentences were still cut in two, each confirmed against the printed page with `pdftotext -layout`: Walk III stop 2 ("...is Israel ‘Iz’" / "Kamakawiwo‘ole’s niece."), Walk X stop 36 ("..., a local" / "Hawaiian family, are buried..."), Walk X stop 43 ("...first director Dr. Harold" / "L. Lyon, a plant pathologist...").
+- What we chose: an explicit list, PARA_JOINS in scripts/build_data.py, keyed by stop with the exact end of the first part. Not a looser general rule, because a capital after an unpunctuated line is also how the book starts real new paragraphs, chant lines and bullet lists (Walk IV stop 13, Walk X stop 42). Each entry must still be found or the build stops, like TEXT_FIXES.
+- Why it matters: the app shows and reads aloud paragraph by paragraph, so a split sentence showed as a one-line paragraph and the voice paused in the middle of a name. Screen readers also announce each paragraph separately.
+- Sources: the book PDFs in book/ (the project's source of truth, CLAUDE.md). No outside research was needed for this cleanup.
+
+## 2026-11-28 · Getting to the start of a walk
+- How it is normally done: VoiceMap shows each tour's fixed starting point on the tour's cover page with a photo, and a "Get Directions" button that hands off to Google Maps or another navigation app; Start Tour turns on once you are close (https://support.voicemap.me/where-does-my-tour-start/ , https://support.voicemap.me/how-do-i-take-a-voicemap-tour/). Apps hand off with documented map links: Google Maps URLs (https://www.google.com/maps/dir/?api=1&destination=...&travelmode=walking; on Android this opens the Google Maps app when installed, the browser otherwise; https://developers.google.com/maps/documentation/urls/get-started) and Apple Map Links (daddr with dirflg=w for walking).
+- What we chose: a "Directions to the start" row on the walk page, under the chips, that opens the phone's maps app with walking directions to stop 1. It appears only when Veneeta's map prints stop 1 (the same rule as pins and distances). Free walkers can use it on every walk, since stop 1 is always open to browse. The walking screen's directions button uses the same link builder.
+- Also: the walk page's Share button had no action. A button that does nothing confuses walkers and screen-reader users, so it is removed until there is a store link to share; Nick decides what sharing should say.
+- Why: the first question at a walk is "where do I begin?". A hand-off to the maps app is the standard answer, needs no new permission, and does not draw a route of our own on her map.
+
+
+## Review answers by email: read every reply (29 Nov 2026, scheduled run)
+- Usual practice: when an author marks up a change list by replying to it, each reply is a separate round, and the tracker counts an item as open only after every reply has been read (the same way a pull request review counts all review comments, not just the newest).
+- What happened: Veneeta answered the 22 Nov list in red in two replies on 25 Nov; only the second was read, so her first answers stayed "waiting" for three days and the morning reminders asked her again.
+- What we chose: before the morning reminder counts open items, read every message from her in the review thread, newest and older, and read the HTML body for red text (her answers are color, which the plain text drops). Keep the reminder to what is truly still open.
+- Source: her email of 28 Nov 2026 ("I'm confused: why, in your last email did you ask me about these go/no-goes? I answered them in red.").
+
+## 2026-12-02 · Mid-line "word- word" is not a line-end hyphen (text cleanup, scheduled run)
+- **How it is normally done:** dehyphenation should only rejoin a hyphen that ends a line; a hyphen inside a line is part of the text (pypdf, Post-Processing in Text Extraction; Hernaes 2019, both cited in the 20 Nov entry). Suspended hyphens such as "12- to 30-foot" are standard English and keep their hyphens.
+- **What we found:** our cleanup also joined a hyphen followed by a space in the middle of a line, which the book uses for suspended hyphens ("4- to 8- foot") and for its loose dashes ("of fish- on"). That gave "8foot", "30foot" and "fishon". Two line-end cases were also wrong: "on-thespot" (the hyphen belongs to the word) and "dedi cated".
+- **What we chose:** fix each one through scripts/extract/text_fixes.json, checked against the page, rather than change the cleanup rule now: a rule change would touch every walk at once and could shift paragraphs that the recorded narration is timed to. Text fixes can now target a walk's introduction ('II-intro'). Spaces missing in the printed book itself (checked on the page images) are not changed; they go to Veneeta as one question (Q-4).
+- **Open:** narration for I-11 and III-8 was recorded from the old wording ("on-thespot", "8foot"); paragraph counts are unchanged, so timings still line up, but those two files should be re-recorded with the next narration batch.
+
+## 2026-12-03 · Keep the screen on during a walk (scheduled run)
+- **How it is normally done:** outdoor navigation apps let the screen go dark by default and lean on voice or alerts, because the lit display and GPS are what drain the battery. Komoot uses voice guidance with the display off, and on Android can wake the screen for each instruction (netzwelt, "Komoot Energiespartipps", https://www.netzwelt.de/navigation/komoot/komoot-energiespartipps.html). Decathlon Outdoor has no in-app switch and tells users to lengthen the phone's Auto-Lock instead (https://support.decathlon-outdoor.com/hc/en-us/articles/32343352513426-Screen-Sleep-Sleep-Mode-How-to-Prevent-the-Screen-from-Turning-Off-During-an-Activity). Other apps add an opt-in "keep screen on" (Campy help, https://campy.helpscoutdocs.com/article/79-why-does-my-screen-turn-off-while-im-navigating-and-how-can-i-keep-it-on). Expo's tool for this is expo-keep-awake, with a tag so it can be switched off cleanly.
+- **What we chose:** an opt-in switch, off by default: Settings, Walking, "Keep screen on during a walk". It holds the screen awake only while the walk screen is in front (useFocusEffect with activateKeepAwakeAsync / deactivateKeepAwake and the tag "walk-screen"), and lets go when the walker leaves it or ends the walk. A Help entry says it uses more battery and that arrival alerts still come with the screen locked when location is allowed Always.
+- **Why:** reading the book's text while standing at a stop, the phone tends to lock mid-paragraph, and Split view is most useful when the map stays visible. Keeping it optional leaves the battery-friendly default for walkers who listen with the phone in a pocket.
+- **Open:** expo-keep-awake is a native module, so it needs a new TestFlight build (it is already in the Expo SDK, no config plugin needed).
+
+## 2026-12-04 · Author corrections after a field walk
+- How it is normally done: content fixes ship separately from the app binary, so a text correction reaches phones without a store release (Expo's EAS Update sends JavaScript and asset changes to installed builds; we set it up on 3 Dec).
+- What we chose: each of her notes is a stop-scoped TEXT_FIXES entry (MOM_4DEC) quoting her email, so the build stops if the book text it targets ever changes. Where her note left a small gap, we kept the book's words and said so in the entry: "a private school" becomes "an independent school" (article), and the I-14 beeping-signal clause stays because her "Change" quote stopped before it. Her straight apostrophes are set as the book's ‘okina and quotes, as on 30 Nov.
+- Why: her text is the source of truth; anything we infer is listed for her or Nick, not decided silently.
+- Sources: Expo, EAS Update introduction (https://docs.expo.dev/eas-update/introduction/); our CHANGELOG, 3 Dec.
+
+## 2026-12-05 · Author moves of text across stops (scheduled run)
+- How it is normally done: the same as the 4 Dec entry: content corrections ship as data, not app code, and each one names its source so a reviewer can trace it.
+- What we chose: her Walk II notes move whole paragraphs between stops 9, 10 and 11. Stop 9's Green Flash paragraph is cut in two by the ‘Ilikai plaque box until the box fixes run, so these fixes (MOM_5DEC) go through a new apply_late_fixes step right after apply_box_fixes, with the same rules as TEXT_FIXES (each must match or the build stops; an empty result deletes the paragraph; a blank line starts a new one). PHOTO_MOVES now puts a moved photo first at its new stop, since she asked for "the beginning of 6" (the one earlier move, IX-25 to IX-26, is unaffected: IX-26 had no other photo).
+- Why: moving the text after the boxes are lifted keeps each fix a plain copy of her words, instead of fixing half-sentences that exist only in the PDF's reading order.
+- Open: narration for II-01, II-09, II-10 and II-11 was recorded from the old text; the next narration batch should re-record them.
+
+## 2026-12-06 · Narration that matches the text (scheduled run)
+
+- How it is normally done: audio tour publishers re-record a stop when its script changes. VoiceMap asks publishers to go through the script "and flag anything that no longer holds", and to record "a short replacement clip" for minor fixes (https://docs.voicemap.me/tour-publishers/maintaining-a-published-tour/). The usual engineering pattern is a content hash per recording, so a changed script is detected automatically rather than by memory.
+- What we had: bundle_native.py already skips stops whose text changed, but only when it is run on the machine with the audio files. Text changes made in the repo since (Veneeta's Walk I, II and IX corrections) left 21 old recordings in the app, reading her old words; at five stops (I-14, I-23, II-09, II-10, II-11) the paragraph count changed too, so the reading highlight would land on the wrong paragraph.
+- What we chose: build_data.py writes `nh` (hash of the narrated text) on every stop and prints which recordings are out of date; bundle_native.py stores the same hash as `h` with each recording; the app plays a recording only while `h` equals `nh`. The existing 222 recordings got their `h` from walks.json at a3791f8, the commit that bundled them (each one's paragraph count matches that text exactly).
+- Why: Nick's rule is recorded narration only, no phone voice, and a stop not yet recorded says so. An old recording that contradicts the author's correction is worse than none. Nick can choose to keep playing old recordings instead; that is a one-line change in recording() in src/lib/narration.ts.
+
+## 2026-12-07 · Direction arrows on the route (scheduled run)
+- How it is normally done: map apps mark which way a route runs with small repeated arrow symbols on the line (Google Maps Platform "symbols on polylines", with FORWARD_OPEN_ARROW repeated along the path: https://developers.google.com/maps/documentation/javascript/symbols and https://developers.google.com/maps/documentation/javascript/examples/overlay-symbol-arrow). Walking-tour and route apps draw the same kind of chevrons where a route doubles back.
+- What we chose: open chevrons spread evenly along each leg of her dotted line, pointing the way the walk goes: one at the middle of a short leg and about one per 300 m (street map) or per 15% of the page width (her map) on long ones; none on legs under 60 m (3% of the page), so clusters of stops stay clear. src/lib/polyline.ts: routeArrows and chevron; data: walkLegs.
+- Why this way: Veneeta asked for arrows where the Walk X line goes in and out of the valley (32, 33, 50). Arrows only at true crossings were tried first, but where her line goes out and back on the same street the traces wiggle across each other, so a crossing test found dozens of false crossings on some walks (XI) and missed the in-and-out on Walk X, which runs on two parallel streets. Even spacing is predictable and is what the platform symbols do.
+- On the street map the chevrons are short Polylines in meters, not rotated Markers: react-native-maps' Marker `rotation` and `flat` are Google Maps only on iOS (MapMarker.tsx docs in react-native-maps: "@platform iOS: Google Maps only"), and the app uses Apple Maps on iPhone. A Polyline turns with the map on both. At whole-walk zoom they are tiny, which keeps the overview clean; at walking zoom they are about 8 points long.
+- Not changed: her line itself, the pins, the look-at stops. The web preview is not changed in this run, because a live branch (preview/solid-trail) is reworking the preview's line drawing; the same helper can be used there afterward.
+
+
+## 2026-12-08 · Author answers that arrive after a live reply (scheduled run)
+- No outside research this run (no feature work while 15 pull requests are open).
+- What we chose: her 21:42Z reply quoted the live session's 21:31Z questions with her answers inline. The run read the thread in full, found the two inline answers, applied them as a small stop-scoped block (MOM_8DEC) and a PHOTO_MOVES entry, and logged them in docs/FEEDBACK.md and docs/MOM_REVIEW.md.
+- Why: inline answers in a quoted reply are easy to miss (as happened on 25 Nov). Keeping each answer as its own small, cited entry makes it easy to merge with the live session's unpushed Walk VIII work.
+
+## 2026-12-09 · Checking "done" claims against the branches (scheduled run)
+- No outside research this run (no feature work while 15 pull requests are open; HANDOFF limit is three).
+- How it is normally done: a change is "done" when it is in version control. Release notes and messages to reviewers are written from the commit history, not the other way round.
+- What we chose: before telling Veneeta an item is done, search the branches for the new text (`git log --all -S"<new words>"`). Today that found X-g and X-h, reported done to her on 8 Dec, on no branch; they are applied now in MOM_9DEC with her 7 Dec red Go as the citation.
+- Why: twice now (Walk VIII on 7 Dec, Walk X on 8 Dec) a live reply said something was done that never reached GitHub. A one-line search catches it before the next email repeats the claim.

@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { directionsUrl } from '../../lib/geo';
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Card, T, tap } from '../../components/ui';
@@ -63,6 +64,13 @@ export default function Explore() {
             <T style={{ color: t.primaryText, fontFamily: t.font.bodyBold }}>Open walk</T>
             <Ionicons name="arrow-forward" size={18} color={t.primaryText} />
           </Pressable>
+          {/* Getting to the start: the one place the app hands off to the phone's maps app (Nick, 1 Dec 2026) */}
+          {onMap(sel.stops[0]) ? (
+            <Pressable onPress={() => Linking.openURL(directionsUrl(sel.stops[0], Platform.OS)).catch(() => undefined)} accessibilityRole="link" accessibilityHint="Opens your maps app with directions" style={[styles.open, { marginTop: 8, borderWidth: 1, borderColor: t.border }]}>
+              <Ionicons name="navigate-circle" size={20} color={t.primary} />
+              <T style={{ color: t.primary, fontFamily: t.font.bodyBold }}>Directions to the start</T>
+            </Pressable>
+          ) : null}
         </Card>
       ) : null}
     </View>
