@@ -147,7 +147,8 @@ export default function Welcome() {
                   <Plumeria size={56} rotate={30} />
                 </View>
               </View>
-              <View style={{ paddingHorizontal: 28, gap: 12 }}>
+              {/* Large iPhone text sizes (Veneeta, 10 Dec 2026): the words scroll and the photo shrinks, so nothing hides under the footer. */}
+              <ScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ paddingHorizontal: 28, gap: 12, paddingBottom: 8 }}>
                 <Ionicons name={item.icon} size={30} color={t.accent} />
                 <T variant="display">{item.title}</T>
                 <T style={{ color: t.textMuted, fontSize: 17, lineHeight: 25 }}>{item.body}</T>
@@ -162,7 +163,7 @@ export default function Welcome() {
                     {DEDICATION}
                   </T>
                 ) : null}
-              </View>
+              </ScrollView>
             </View>
           );
         }}
@@ -178,7 +179,7 @@ export default function Welcome() {
           style={styles.tick}
         >
           <Ionicons name={atLaunch ? 'checkbox' : 'square-outline'} size={22} color={atLaunch ? t.accent : t.textMuted} />
-          <T style={{ color: t.textMuted, fontSize: 15 }}>Show this each time the app opens</T>
+          <T style={{ color: t.textMuted, fontSize: 15, flexShrink: 1 }}>Show this each time the app opens</T>
         </Pressable>
         <View style={styles.dots} accessible accessibilityLabel={`Page ${i + 1} of ${SLIDES.length}`}>
           {SLIDES.map((_, k) => (
@@ -205,7 +206,7 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, alignSelf: 'center' },
   dot: { height: 8, borderRadius: 4 },
   skip: { position: 'absolute', right: 16, zIndex: 2, borderWidth: 1, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center', borderRadius: 22 },
-  tick: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', minHeight: 44 },
+  tick: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'stretch', minHeight: 44 },
   choice: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 10, minHeight: 64 },
   thumb: { width: 52, height: 52, borderRadius: 10 },
   free: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 14, padding: 12, marginTop: 6 },

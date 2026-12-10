@@ -23,7 +23,7 @@ export function T({ children, style, variant = 'body', numberOfLines, selectable
     italic: { fontFamily: t.font.displayItalic, fontSize: 17, lineHeight: 24, color: t.text },
   };
   return (
-    <Text style={[base[variant], style as TextStyle]} numberOfLines={numberOfLines} selectable={selectable} accessibilityRole={header ? 'header' : undefined}>
+    <Text style={[base[variant], style as TextStyle]} maxFontSizeMultiplier={variant === 'display' || variant === 'title' ? 1.4 : 1.8} numberOfLines={numberOfLines} selectable={selectable} accessibilityRole={header ? 'header' : undefined}>
       {children}
     </Text>
   );
