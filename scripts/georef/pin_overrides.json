@@ -48,6 +48,66 @@
    "lat": 21.3333815,
    "lng": -157.8033873,
    "why": "Lyon Arboretum. Kept with the cartographer's map: the arboretum is past its top edge"
+  },
+  "9": {
+   "lat": 21.299364,
+   "lng": -157.827174,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "11": {
+   "lat": 21.299903,
+   "lng": -157.827996,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "13": {
+   "lat": 21.300519,
+   "lng": -157.828916,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "14": {
+   "lat": 21.301221,
+   "lng": -157.829949,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "15": {
+   "lat": 21.301713,
+   "lng": -157.830671,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "16": {
+   "lat": 21.302127,
+   "lng": -157.831296,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "17": {
+   "lat": 21.302491,
+   "lng": -157.831869,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "18": {
+   "lat": 21.30292,
+   "lng": -157.83268,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line, on the mauka side of Wilder. Pin moved to where her dotted line passes the printed number."
+  },
+  "23": {
+   "lat": 21.305001,
+   "lng": -157.8304,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
+  },
+  "24": {
+   "lat": 21.305067,
+   "lng": -157.829459,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
+  },
+  "26": {
+   "lat": 21.305935,
+   "lng": -157.823047,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
+  },
+  "27": {
+   "lat": 21.303994,
+   "lng": -157.821677,
+   "why": "Veneeta 6 Dec 2026 ('Walk X Manoa'): on the line. Pin moved to where her dotted line passes the printed number."
   }
  },
  "II": {
@@ -75,7 +135,12 @@
    749,
    656,
    "Veneeta 21 Nov 2026: pin 16 should be on the same line, no loop. Placed on her dotted line where it passes closest to the printed 16 (cartographer's map)"
-  ]
+  ],
+  "14": {
+   "lat": 21.281931,
+   "lng": -157.836923,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+  }
  },
  "IV": {
   "19": {
@@ -87,6 +152,21 @@
    "lat": 21.276931,
    "lng": -157.826057,
    "why": "Not printed on the cartographer's Walk IV map; kept where the book's map printed it (19 Nov 2026)"
+  },
+  "3": {
+   "lat": 21.28344,
+   "lng": -157.831633,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+  },
+  "4": {
+   "lat": 21.283156,
+   "lng": -157.831461,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+  },
+  "27": {
+   "lat": 21.274416,
+   "lng": -157.824284,
+   "why": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
   }
  },
  "III": {

@@ -1,4 +1,5 @@
 import { Alert } from 'react-native';
+import { create } from 'zustand';
 import { getWalk } from '../data';
 import type { Walk } from '../data/types';
 import { useProgress } from '../store';
@@ -14,13 +15,12 @@ export async function endWalkNow(walk: Walk, discard: boolean, finished = false)
   useProgress.getState().endWalk(finished, discard);
 }
 
-/** Ask how to end the walk: keep the walker's place, or clear it to start at stop 1 next time. */
+/** The end-walk card (components/EndWalkPrompt): which walk, and what to do once it has ended. */
+export const useEndPrompt = create<{ walk?: Walk; onEnded?: () => void }>(() => ({}));
+
+/** Ask how to end the walk: keep the walker's place, or clear it to start at stop 1 next time. The corner X keeps walking. */
 export function confirmEndWalk(walk: Walk, onEnded?: () => void) {
-  Alert.alert('End this walk?', 'Keep your place to pick up where you left off, or clear it to start this walk from stop 1 next time.', [
-    { text: 'End and save my place', onPress: () => endWalkNow(walk, false).then(onEnded) },
-    { text: 'End and start over next time', style: 'destructive', onPress: () => endWalkNow(walk, true).then(onEnded) },
-    { text: 'Keep walking', style: 'cancel' },
-  ]);
+  useEndPrompt.setState({ walk, onEnded });
 }
 
 /**
