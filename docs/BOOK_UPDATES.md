@@ -38,6 +38,8 @@ Typos in the printed book that the app corrects (found 20 Nov 2026; for Veneeta 
 | Walk XII, stop 10 | p3-66 | "Palani avenues.." | "Palani avenues." |
 | Walk IX, information box | p2-66 | "Mō`ili`ili" (backticks) | "Mō‘ili‘ili" |
 
+Her emails of 7 Dec 2026: the library's new name (Hawai‘i State Library for the Blind and Print Disabled) in Walks I, VIII, IX and XII; Walk VIII ('walk VIII Kaimukī'): the City Mill mural sentence added to stop 14, 'beige and green' (stop 16), 'Saint' for 'St.' in stops 15 and 17, and photo, subtitle and line changes (see CHANGELOG.md).
+
 Questions about the walk information boxes (found 21 Nov 2026; the app shows them as printed until she answers):
 
 | Walk | Page | What the book prints | Question |
@@ -106,3 +108,37 @@ Each was checked against the book PDF, so these are in the book itself, not from
 - Walk XII stop 23: "Stan Sherriff Center"; the arena is the Stan Sheriff Center.
 - McAllister's 1933 book is spelled "Archeology of O‘ahu" three times and "Archaeology" once; the published title is Archaeology of Oahu (Bishop Museum Bulletin 104).
 Fixed without asking (our extraction, not the book): Walk II stop 4 "Sandalewood" from the book's line-break hyphen "Sandale- wood".
+
+## Changes Veneeta approved on 3 Dec 2026
+- Walk IX stop 22: the Wednesday People's Open Market sentence is removed; the sentence ends at "a comfort station."
+- Walk IX stop 23: "100th/422 regiment" corrected to "100th/442nd regiment".
+- Walk IX stop 17: "na‘io" set as "nā ‘io".
+- Missing spaces in the printed book: Walk V stop 1 "Ka‘iulani Avenue", Walk VIII stop 3 "Golf Course", Walk IX stops 17, 19 and 20.
+
+## Changes Veneeta asked for on 4 Dec 2026 (email 'Walk II')
+- Walk II stop 1: the last paragraph is replaced by hers on the hotels across Ala Moana Boulevard (Hilton Hawaiian Village, the ‘Ilikai Hotel, Prince Waikīkī Hotel, former site of Kaiser Hospital). Her "Hobraon" is set as "Hobron" and her 'Ilikai as ‘Ilikai.
+- Photos: the hula dancer sculpture moves from stop 4 to the start of stop 1; the Līpe‘epe‘e photo moves from stop 7 to the start of stop 6.
+- Stop 9's last two paragraphs move to stop 10: the overlook and Green Flash paragraph goes before the Jules Verne quote, and "I hope you find eternal happiness!" after it.
+- Stop 10's Duke Kahanamoku Lagoon caption moves to stop 11, after the lagoon paragraph.
+
+## Walk I, Veneeta's email of 3 Dec 2026 (missed until 6 Dec)
+- Stop 3 (her "stop 2"): "courses though" corrected to "courses through", and the next paragraph shortened to her wording: "Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8."
+
+## Walk II, Veneeta's email of 6 Dec 2026
+- Stop 1: her new last paragraph replaces her 4 Dec one. Set with two small edits for her OK: "District will visit" as "District, the walk will visit", and her spaced hyphen as the book's en dash.
+- Stop 5: "At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai ..."
+- Photos: the duck ponds photo (stop 2) moves to the start of the walk, before the hula dancer.
+- Stops 6 and 7 switched: Hobron Lane and District is now stop 6 and Līpe‘epe‘e Street stop 7 (scripts/georef/renumber.json). Her printed map still shows the old numbers at those two places. The street sign photo stays with Līpe‘epe‘e Street.
+- Asked of her, 6 Dec: (a) after the switch, the two direction lines at the end of Hobron Lane ("Continue makai-Diamond Head along Hobron Lane ..." and "Stay on Hobron lane ...") come before Līpe‘epe‘e Street; should they move to the end of stop 7? (b) "Delete from the end of walk 9 and move to the end of walk 10 (after the Jules Verne quote)": on 4 Dec the overlook paragraph went before the quote and "I hope you find eternal happiness!" after it; left that way until she says.
+
+## Veneeta's emails of 6 Dec 2026: 'con't walk II' and 'Walk X Manoa'
+Applied as listed in CHANGELOG.md under 2026-12-05. For her OK: stop 21 now says "Dominis and Poki streets" as she wrote (the book has "Dominis and Pauahi streets"); "Photo 3" was taken as the photo at stop 3; the Walk II stop 16 captions already existed and are now shown under the photos (the book's longer villa caption and the State Archives credit kept).
+
+## Her red Go on the Walk X review email (reply of 7 Dec 2026)
+Walk X stop 43: "is open by appointment to walk and hike" is now "is open Monday through Friday, 9 to 3, to walk and hike". Walk X stop 44: "a new keiki play structure" is now "a keiki play structure". Source: her red Go under each item, 7 Dec 2026.
+
+## Her answers on "One clean list" (reply of 7 Dec 2026, 19:30Z)
+Walk VIII stop 15: the Marianists sentence ("In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ...") is now the first paragraph of the stop, as she asked. Still open: Walk X item 2 (which stops go on her line), Walk II item 4 (where the Hobron Lane direction lines go), Walk X "Photo 3", Walk VIII stops 6 and 7, Jason's maps, Look or Walk for the other walks.
+
+## Veneeta's emails of 10 Dec 2026
+Haili's closed: Walk VIII stop 7 and Walk XII stop 10 replaced with her Hon Kau Lei Bldg. paragraph. Walk X: E. to East throughout; stop 35 'only' deleted; titles of 36, 37, 38, 39 as she listed; Starbucks photo to 36A. Her spelling 'Kūka‘o‘o' for the stop 36 title kept as the book's 'Kūka‘ō‘ō' (asked). Still open: Walk II Hobron directions placement.

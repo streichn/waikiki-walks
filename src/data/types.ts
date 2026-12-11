@@ -1,10 +1,10 @@
-export type BlockKind = 'p' | 'direction' | 'info' | 'caption' | 'tagline' | 'heading';
+export type BlockKind = 'p' | 'direction' | 'info' | 'caption' | 'tagline' | 'heading' | 'photo';
 
 /**
  * aside: part of a purple-line side trip in the book, shown as a highlighted box.
  * box: part of a plaque, sign or quotation the book prints in a shaded box, shown framed.
  */
-export type Block = { kind: BlockKind; text: string; aside?: boolean; box?: boolean };
+export type Block = { kind: BlockKind; text: string; aside?: boolean; box?: boolean; file?: string; w?: number; h?: number };
 
 export type Photo = { file: string; w: number; h: number; caption?: string };
 
@@ -15,6 +15,7 @@ export type Stop = {
   n: number; // number printed in the book
   title: string;
   subtitle?: string;
+  subtitlePlain?: boolean; // shown in regular type, not italics (Veneeta, 7 Dec 2026)
   blocks: Block[];
   photos: Photo[];
   lat: number;
@@ -22,6 +23,7 @@ export type Stop = {
   geo: GeoConfidence;
   radius?: number; // arrival radius override in meters
   side?: boolean; // a whole stop that is a purple-line side trip, off the main route
+  line?: { lat: number; lng: number }; // where the walker passes it on her dotted line, when that is more than 10 m from the pin; arrival counts either
   look?: boolean; // her map prints the number off her line: you look at it from the line, so no arrival alert; tap Next
   page: string; // source page in the PDF, for review
 };

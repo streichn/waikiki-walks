@@ -10,6 +10,7 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - Never run SQL against the live database or deploy functions; list what Nick must run in the pull request.
 
 ## Current state (21 Nov 2026, live session)
+- Stop numbers: where Veneeta changes the book's order, scripts/georef/renumber.json maps the printed number to the app number (Walk II: 6 and 7 switched, 6 Dec 2026). Run carto_maps.py, build.py, routes.py, then build_data.py; a full rerun also nudges other walks' pins by a few meters, so keep the other walks as committed unless that is wanted.
 - Maps: every walk uses the cartographer's vector maps (book/cartographer/, scripts/georef/carto_maps.py). Pins sit on his printed numbers, with author moves in pin_overrides.json. The route is her dotted line (yellow dots on both maps); the walked part fills in see-through blue, live along the current leg. Stop pins on the street map: blue, red for the current stop, purple for side trips.
 - Before unlocking: no book maps; the street map shows only the stops you can open (Walk IV stops 1 to 5, or a locked walk's first stop).
 - Reading: Read / Pause / Resume button above the stop text; Audio mode (read on arrival) beside Next stop.
@@ -28,6 +29,15 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 - The route is her dotted line, exactly. Never draw or route a path of our own, and never jog the line out to a pin.
 - Some numbers sit off her line (Walk III: 2, 5, 6, 8, from Veneeta). The walker looks at them from the line; there is no arrival alert, and the walker taps Next. At Nick's request, Claude applied the same rule to every walk (75 stops in scripts/georef/look_stops.json, each with its reason); they are going to Veneeta to confirm. Change that list only with Nick's or Veneeta's word.
 - The book text's bold "Walk ..." directions say where to go; when the line and the text disagree, ask Veneeta.
+
+## 2026-11-28 · Scheduled run
+- Built on PR #37 (not yet merged). Walk page: Directions to the start (stop 1) and the dead Share button removed. Re-check: Walk V, new V-a. Her mail since 27 Nov was the house pages (already answered by Nick on 27 Nov) and a note on his children's book. The web preview is unchanged (its published app.js is still newer than main; not republished).
+
+## 2026-11-27 · Scheduled run
+- Walk IV re-check: new IV-f to IV-i, sent to her 27 Nov at Nick's word (banyan wording "over 100-year-old", Nick). III-d and III-e also sent today.
+- Text: PARA_JOINS in build_data.py rejoins three page-break splits before a capital letter.
+- Open PRs: #32 and #34 closed at Nick's word (27 Nov). #31 and #33 brought up to date with main (merge, no rebase).
+- The published preview's app.js is newer than main (a live session, likely narration-audio), so this run did not republish it.
 
 ## 2026-11-26 · Scheduled run
 - Her 25 Nov 21:23Z reply did answer the look-at list (the live session read it as blank): Walk I has only stop 9; the other walks she will review herself. Walk I is applied in PR improve/2026-11-26-1430. Re-check: Walk III, new III-d and III-e.

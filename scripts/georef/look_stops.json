@@ -17,15 +17,16 @@
  },
  "II": {
   "stops": [
+   3,
    4,
-   6,
+   7,
    17
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 4 Makiki Stream (far); 6 Līpe‘epe‘e Street (street); 17 Fort DeRussy and Battery Randolph (text:look for)"
+  "why": "Numbers are app numbers (renumber.json): Līpe‘epe‘e Street, printed 6, is stop 7 since Veneeta's 6 Dec switch. Claude, 22 Nov 2026, for Veneeta to confirm: 4 Makiki Stream (far); 6 Līpe‘epe‘e Street (street); 17 Fort DeRussy and Battery Randolph (text:look for); Veneeta 29 Nov 2026 ('look/walk'): stop 3 Look, stop 14 Walk"
  },
  "IV": {
   "stops": [
-   3,
+   5,
    7,
    9,
    10,
@@ -38,15 +39,14 @@
    23,
    24
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Nāmāhana Street (street); 7 Kālaimoku Street (street); 9 Gump Building (text:across,diagonally); 10 Lewers Street (street); 11 Helumoa (far); 13 Princess Bernice Pauahi Bishop sta (text:look for,was once); 14 Seaside Avenue (street); 15 Former Waikīkī Theater (text:closed in,demolished); 16 Duke’s Lane/ Duke’s Marketplace (street); 21 Outrigger Hotel (text:across,former); 23 Hyatt Regency Waikīkī Hotel (text:across); 24 Honolulu Police Department Waikīkī (text:once owned,was located)"
+  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Nāmāhana Street (street); 7 Kālaimoku Street (street); 9 Gump Building (text:across,diagonally); 10 Lewers Street (street); 11 Helumoa (far); 13 Princess Bernice Pauahi Bishop sta (text:look for,was once); 14 Seaside Avenue (street); 15 Former Waikīkī Theater (text:closed in,demolished); 16 Duke’s Lane/ Duke’s Marketplace (street); 21 Outrigger Hotel (text:across,former); 23 Hyatt Regency Waikīkī Hotel (text:across); 24 Honolulu Police Department Waikīkī (text:once owned,was located); Veneeta 29 Nov 2026 ('look/walk'): stop 5 Look; stops 3, 4, 17, 18, 20, 22, 25, 26, 27, 28 Walk (3 removed from this list)"
  },
  "V": {
   "stops": [
    4,
-   6,
-   16
+   19
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 4 Prince Edward Street (street); 6 Kānekapōlei Street (street); 16 Lalani Hawaiian Village (text:was located)"
+  "why": "Veneeta 30 Nov 2026 ('Walk V'): stop 4 Look ('just like stop 3'); stop 19 Kūhiō Beach Park Look; stop 6 Walk ('on the line'); stop 16 Walk. Earlier proposal (Claude, 22 Nov): 4, 6, 16."
  },
  "VI": {
   "stops": [
@@ -91,16 +91,12 @@
    3,
    5,
    6,
-   9,
    10,
-   11,
    12,
-   13,
-   14,
-   15,
-   16,
-   17,
+   18,
+   24,
    26,
+   27,
    34,
    37,
    41,
@@ -108,7 +104,7 @@
    44,
    51
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Kapi‘olani Boulevard/ along McCull (street); 5 Algaroba Street (street); 6 S. Beretania and McCully streets (text:across,was known as); 9 Wilder Avenue (street); 10 Clement Street (mauka on Wilder (street); 11 Oliver Street and Evelyn Lane (street); 12 First Artesian Well (text:across,was known as); 13 Artesian Way (street); 14 Alexander Street (street); 15 Sacred Heart Catholic Church (text:across); 16 Halekula (schoolhouse) Way (street); 17 Spreckels Street was named for Cla (street); 26 College Hill Tract (far); 34 Ānuenue Street (far); 37 Koganji Temple (far); 41 Mānoa Chinese Cemetery (far); 43 Lyon Arboretum (far); 44 Mānoa Marketplace (text:look for); 51 Kamānele Park (text:across)"
+  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Kapi‘olani Boulevard/ along McCull (street); 5 Algaroba Street (street); 6 S. Beretania and McCully streets (text:across,was known as); 9 Wilder Avenue (street); 10 Clement Street (mauka on Wilder (street); 11 Oliver Street and Evelyn Lane (street); 12 First Artesian Well (text:across,was known as); 13 Artesian Way (street); 14 Alexander Street (street); 15 Sacred Heart Catholic Church (text:across); 16 Halekula (schoolhouse) Way (street); 17 Spreckels Street was named for Cla (street); 26 College Hill Tract (far); 34 Ānuenue Street (far); 37 Koganji Temple (far); 41 Mānoa Chinese Cemetery (far); 43 Lyon Arboretum (far); 44 Mānoa Marketplace (text:look for); 51 Kamānele Park (text:across); Veneeta by email 'Walk X Manoa', 6 Dec 2026: 9, 11, 13 to 17 and 23 on the line (walk); 18, 24, 26, 27 on the line, Look"
  },
  "XI": {
   "stops": [

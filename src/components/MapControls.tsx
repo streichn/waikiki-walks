@@ -29,7 +29,7 @@ export function LocateButton({ mode, onPress, disabled }: { mode: FollowMode; on
   const icon = mode === 'heading' ? 'compass' : mode === 'follow' ? 'navigate' : 'navigate-outline';
   return (
     <Pressable
-      accessibilityLabel={mode === 'off' ? 'Center on my location' : mode === 'follow' ? 'Follow my direction' : 'Stop following'}
+      accessibilityLabel={mode === 'off' ? 'Map view: whole walk. Tap to follow me' : mode === 'follow' ? 'Map view: following you. Tap to turn the map with you' : 'Map view: turns with you. Tap to show the whole walk'}
       onPress={() => {
         tap();
         onPress();
@@ -88,6 +88,22 @@ export function LayersButton({ layer, onChange, bookMap, bookActive, onBook }: {
 }
 
 /** Street map or Veneeta's own map from the book, as the main map view. */
+/** Street map or her book map, as one stacked-layers button under the map view button (Nick, 30 Nov 2026). */
+export function MapLayerButton({ book, onChange }: { book: boolean; onChange: (book: boolean) => void }) {
+  const t = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityState={{ checked: book }}
+      accessibilityLabel={book ? 'Book map showing. Tap for the street map' : 'Street map showing. Tap for the book map'}
+      onPress={() => { tap(); onChange(!book); }}
+      style={[styles.btn, { backgroundColor: book ? t.primary : t.card, borderColor: t.border }]}
+    >
+      <Ionicons name={book ? 'layers' : 'layers-outline'} size={22} color={book ? t.primaryText : t.text} />
+    </Pressable>
+  );
+}
+
 export function MapStyleSwitch({ book, onChange }: { book: boolean; onChange: (book: boolean) => void }) {
   const t = useTheme();
   const opt = (label: string, value: boolean, icon?: keyof typeof Ionicons.glyphMap) => {
@@ -127,9 +143,11 @@ export function ZoomButtons({ onZoom, bottom, children }: { onZoom: (dir: 1 | -1
  * Veneeta's walk map filling the map area, with the stops and the walker's position drawn on it.
  * Pinch or the + and - buttons to zoom; drag to pan.
  */
-export function BookMapPane({ walk, current, visited, finished, isLocked, me, heading, onSelect, topInset = 0, bottomInset = 0 }: {
+export function BookMapPane({ walk, current, visited, finished, isLocked, me, heading, onSelect, topInset = 0, bottomInset = 0, follow: followMode }: {
   walk: Walk; current?: number; visited?: number[]; finished?: boolean; isLocked?: (i: number) => boolean; me?: { lat: number; lng: number } | null; heading?: number | null;
   onSelect?: (i: number) => void; topInset?: number; bottomInset?: number;
+  /** Set by the walk screen's map view button; when given, the pane has no follow button of its own. */
+  follow?: FollowMode;
 }) {
   const t = useTheme();
   const { width, height: screenH } = useWindowDimensions();
@@ -143,6 +161,17 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
   const pg = pages[page];
   const height = pg ? (width * pg.h) / pg.w : width / 0.7;
   const fill = Math.min(4, Math.max(1, (screenH - topInset) / height)); // fills the full height under the header, even with the sheet lowered
+  // Opening view (Nick, 30 Nov 2026): zoomed so her stops on this page fill the space between the header and the
+  // sheet, never smaller than the page's width and never more than filling the full height, centered on the stop.
+  const labels = useMemo(() => walk.stops.map((s) => bookLabel(walk.id, s.n, page)).filter((l): l is { x: number; y: number } => !!l), [walk, page]);
+  const start = useMemo(() => {
+    const visible = Math.max(220, screenH - topInset - bottomInset);
+    if (!labels.length) return 1;
+    const xs = labels.map((l) => l.x), ys = labels.map((l) => l.y);
+    const bw = (Math.max(...xs) - Math.min(...xs)) * width + 90, bh = (Math.max(...ys) - Math.min(...ys)) * height + 90;
+    return Math.min(fill, Math.max(1, Math.min(width / bw, visible / bh)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [walk.id, page, width, height]);
   const file = page === 0 ? walk.bookMap : pages[page]?.file;
   const dot = me ? bookXY(walk.id, me.lat, me.lng, page) : null;
   // Her maps are drawn mauka-up, not north-up: find which way north points on this page so the heading wedge is true.
@@ -174,16 +203,35 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
   }
 
   const scroll = useRef<ScrollViewInstance>(null);
-  const [follow, setFollow] = useState(true);
+  const [follow, setFollow] = useState(false); // opens on the stop; the locate button follows the walker
   // Track the native zoom and scroll so the + and - buttons zoom around the middle of what is showing.
-  const view = useRef({ zoom: fill, x: 0, y: 0, w: width, h: screenH });
-  useEffect(() => { view.current.zoom = fill; }, [fill, page]);
+  const view = useRef({ zoom: start, x: 0, y: 0, w: width, h: screenH });
+  useEffect(() => { view.current.zoom = start; }, [start, page]);
   const zoomBy = (dir: 1 | -1) => {
     const v = view.current;
     const z = Math.max(1, Math.min(4, v.zoom * (dir > 0 ? 1.6 : 1 / 1.6)));
     const cx = (v.x + v.w / 2) / v.zoom, cy = (v.y + v.h / 2) / v.zoom;
     scroll.current?.scrollResponderZoomTo({ x: cx - v.w / (2 * z), y: cy - v.h / (2 * z), width: v.w / z, height: v.h / z, animated: true });
   };
+  // The map view button (walk screen): follow zooms in about halfway and keeps the walker's dot in view;
+  // whole walk goes back to the opening view of her stops (Nick, 1 Dec 2026).
+  const zoomOn = (z: number, px: number, py: number) => {
+    const v = view.current, visible = screenH - topInset - bottomInset;
+    view.current.zoom = z;
+    scroll.current?.scrollResponderZoomTo({ x: Math.max(0, px * width - v.w / (2 * z)), y: Math.max(0, py * height - visible / (2 * z)), width: v.w / z, height: v.h / z, animated: true });
+  };
+  useEffect(() => {
+    if (followMode === undefined) return;
+    if (followMode === 'off') {
+      setFollow(false);
+      const xs = labels.map((l) => l.x), ys = labels.map((l) => l.y);
+      if (labels.length) zoomOn(start, (Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
+    } else if (dot) {
+      setFollow(true);
+      zoomOn(Math.min(4, (start + Math.min(4, fill * 1.6)) / 2), dot.x, dot.y);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [followMode]);
   // Keep the walker's dot in the middle of the visible map, like follow mode on a street map.
   const centerOnMe = () => {
     if (!dot) return;
@@ -194,24 +242,22 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
     if (follow) centerOnMe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dot?.x, dot?.y, follow]);
-  // When the stop changes (Next, Previous, a tap), show its printed number instead of the walker's dot.
-  const firstStop = useRef(true);
+  // On opening and when the stop changes (Next, Previous, a tap), show the stop's printed number, or the middle of her stops.
   useEffect(() => {
-    if (firstStop.current) { firstStop.current = false; return; }
-    if (curN === undefined) return;
-    const L = bookLabel(walk.id, curN, pageFor(walk.id, curN));
+    const xs = labels.map((l) => l.x), ys = labels.map((l) => l.y);
+    const L = (curN !== undefined ? bookLabel(walk.id, curN, page) : null) ?? (labels.length ? { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 } : null);
     if (!L) return;
     setFollow(false);
     const visible = screenH - topInset - bottomInset, z = view.current.zoom;
-    const t = setTimeout(() => scroll.current?.scrollTo({ x: Math.max(0, L.x * width * z - width / 2), y: Math.max(0, L.y * height * z - visible / 2), animated: true }), 50);
+    const t = setTimeout(() => scroll.current?.scrollTo({ x: Math.max(0, L.x * width * z - width / 2), y: Math.max(0, L.y * height * z - visible / 2), animated: true }), 120);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [walk.id, curN]);
+  }, [walk.id, curN, page]);
   return (
     <View style={{ flex: 1 }}>
     <ScrollView ref={scroll} onScrollBeginDrag={() => setFollow(false)} scrollEventThrottle={100}
       onScroll={(e) => { const n = e.nativeEvent; view.current = { zoom: n.zoomScale || 1, x: n.contentOffset.x, y: n.contentOffset.y, w: n.layoutMeasurement.width, h: n.layoutMeasurement.height }; }}
-      key={`${walk.id}-${page}`} zoomScale={fill}
+      key={`${walk.id}-${page}`} zoomScale={start}
       style={{ flex: 1, backgroundColor: t.dark ? t.bg : '#FBF6EC' }} maximumZoomScale={4} minimumZoomScale={1} contentContainerStyle={{ paddingTop: topInset, paddingBottom: bottomInset }} showsVerticalScrollIndicator={false}>
       <View style={{ width, height }}>
         <Image accessibilityIgnoresInvertColors source={photo(file)} style={{ width, height }} contentFit="contain" accessibilityLabel={`Walk ${walkNo(walk.id)} map ${page + 1} from the book`} />
@@ -259,7 +305,7 @@ export function BookMapPane({ walk, current, visited, finished, isLocked, me, he
       </View>
     ) : null}
     <ZoomButtons onZoom={zoomBy} bottom={bottomInset + 12}>
-      {dot ? (
+      {dot && followMode === undefined ? (
         <Pressable accessibilityLabel="Go to my position" onPress={() => { tap(); setFollow(true); centerOnMe(); }} style={[styles.btn, styles.meBtn]}>
           <Ionicons name={follow ? 'navigate' : 'navigate-outline'} size={22} color="#1A73E8" />
         </Pressable>

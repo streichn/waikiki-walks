@@ -1,36 +1,41 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus, Plumeria } from '../components/Flora';
 import { Button, IconButton, T, tap } from '../components/ui';
 import { photo, walks } from '../data';
-import { buy, formatPassEnd, isConfigured, loadPackages, passEnd, restore } from '../lib/purchases';
+import { buy, isConfigured, loadPackages, redeemCode, restore } from '../lib/purchases';
+import { walksTowardAll, type Holdings } from '../lib/passes';
 import { LINKS } from '../legal';
-import { BROWSE_PREVIEW_STOPS, LENS_LIVE, PLANS, TRIAL } from '../config';
+import { BROWSE_PREVIEW_STOPS, LENS_LIVE, MS_PER_DAY, PLANS, TRIAL, walkOfProduct, walkProductId } from '../config';
 import { useAccount } from '../store';
 import { useTheme } from '../theme';
 
 // Plan wording: say what you get, for how long, and that nothing renews (App Store guideline 3.1.2:
 // "clearly describe what the user will get for the price"). Badges must be literally true.
-const WEEK = { title: '7-day pass', note: 'All 12 walks for 7 days from purchase. Never renews.', badge: null };
-const FOREVER = { title: 'Yours forever', note: 'All 12 walks, on this trip and every visit after. One payment.', badge: 'NEVER EXPIRES' };
+const until = (ms: number) => new Date(ms).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+type Plan = { id: string; title: string; note: string; badge: string | null; ends: number };
 
-// Shown only until the store products exist; real prices always come from the store.
-const PLACEHOLDER = [
-  { id: PLANS.weekPass.productId, productId: PLANS.weekPass.productId, price: PLANS.weekPass.fallbackPrice, ...WEEK },
-  { id: PLANS.forever.productId, productId: PLANS.forever.productId, price: PLANS.forever.fallbackPrice, ...FOREVER },
-];
-
-function describe(p: PurchasesPackage) {
-  const id = p.product.identifier;
-  if (id === PLANS.weekPass.productId) return WEEK;
-  if (id === PLANS.forever.productId) return FOREVER;
-  return { title: p.product.title, note: p.product.description, badge: null };
+/** What a product gives, and until when (Nick's pricing, 3 Dec 2026). */
+function describe(id: string, now: number): Plan | null {
+  const w = walkOfProduct(id);
+  if (w) {
+    const t = walks.find((x) => x.id === w);
+    const ends = now + PLANS.walk.days * MS_PER_DAY;
+    return { id, title: `Walk ${w} for 7 days`, note: `${t?.title ?? 'This walk'}, every stop, until ${until(ends)}.`, badge: null, ends };
+  }
+  const pass = PLANS.passes.find((p) => p.productId === id);
+  if (pass) {
+    const ends = now + pass.days * MS_PER_DAY;
+    const title = pass.kind === '7d' ? 'All 12 walks for 7 days' : pass.kind === '30d' ? 'All 12 walks for 30 days' : 'All 12 walks for a year';
+    return { id, title, note: `Every walk and every stop, until ${until(ends)}.`, badge: pass.kind === '1y' ? 'Best value' : null, ends };
+  }
+  return null;
 }
 
 /** What stays free without paying, worded from the product rules in config.ts. */
@@ -52,26 +57,42 @@ export default function Paywall() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const [pkgs, setPkgs] = useState<PurchasesPackage[]>([]);
-  const [sel, setSel] = useState<string>(PLANS.forever.productId);
+  // Opened from a walk: that walk alone is offered beside the passes.
+  const { walk: walkParam } = useLocalSearchParams<{ walk?: string }>();
+  const walkUntil = useAccount((s) => s.walkUntil ?? {});
+  const passExpiry = useAccount((s) => s.passExpiry ?? 0);
+  const passKind = useAccount((s) => s.passKind ?? null);
+  const now = Date.now();
+  const h: Holdings = { allUntil: passExpiry, allKind: passExpiry > now ? passKind : null, allStart: 0, walkUntil };
+  const passRunning = passExpiry > now;
+  const offerWalk = walkParam && walks.some((w) => w.id === walkParam) && !((walkUntil[walkParam] ?? 0) > now) ? walkParam : undefined;
+  // This walk first, then the three passes. A walker with a pass running can add more time.
+  const ids: string[] = [...(offerWalk && !passRunning ? [walkProductId(offerWalk)] : []), ...PLANS.passes.map((p) => p.productId)];
+  // Toward the third walk, which opens every walk for the week.
+  const toward = walksTowardAll(h, now);
+  const [sel, setSel] = useState<string>(ids[0] ?? '');
   const [busy, setBusy] = useState(false);
-  const isPro = useAccount((s) => s.isPro);
-  const passExpiry = useAccount((s) => s.passExpiry);
-  const ownsForever = isPro && !passExpiry;
   const cover = walks.find((w) => w.id === 'V')?.cover;
 
   useEffect(() => {
-    loadPackages()
-      .then((p) => {
-        setPkgs(p);
-        const forever = p.find((x) => x.product.identifier === PLANS.forever.productId);
-        if (forever) setSel(forever.identifier);
-        else if (p[0]) setSel(p[0].identifier);
-      })
-      .catch(() => undefined);
+    loadPackages().then(setPkgs).catch(() => undefined);
   }, []);
 
+  const fallback = (id: string) =>
+    walkOfProduct(id) ? PLANS.walk.fallbackPrice : PLANS.passes.find((p) => p.productId === id)?.fallbackPrice ?? '';
+  const plans = ids
+    .map((id) => {
+      const d = describe(id, now);
+      const pkg = pkgs.find((p) => p.product.identifier === id);
+      // Once the store is connected, offer only what it actually sells.
+      if (!d || (pkgs.length && !pkg)) return null;
+      return { ...d, price: pkg?.product.priceString ?? fallback(id), pkg };
+    })
+    .filter((x): x is Plan & { price: string; pkg: PurchasesPackage | undefined } => !!x);
+  const chosen = plans.find((x) => x.id === sel) ?? plans[0];
+
   const purchase = async () => {
-    const pkg = pkgs.find((p) => p.identifier === sel);
+    const pkg = chosen?.pkg;
     if (!pkg) {
       Alert.alert('Store not connected yet', 'Purchases will work once the App Store and Google Play products are set up.');
       return;
@@ -79,7 +100,7 @@ export default function Paywall() {
     setBusy(true);
     try {
       if (await buy(pkg)) {
-        Alert.alert('Mahalo nui loa!', 'All twelve walks are open. Enjoy Waikīkī.');
+        Alert.alert('Mahalo nui loa!', `${chosen.title}: open until ${until(chosen.ends)}. Enjoy Waikīkī.`);
         router.back();
       }
     } catch (e: unknown) {
@@ -90,28 +111,8 @@ export default function Paywall() {
     }
   };
 
-  const plans = pkgs.length
-    ? pkgs.map((p) => ({
-        id: p.identifier,
-        productId: p.product.identifier,
-        price: p.product.priceString,
-        ...describe(p),
-      }))
-    : PLACEHOLDER;
-  const chosen = plans.find((x) => x.id === sel);
-
-  // The fine print under the button changes with the plan, so the walker knows exactly
-  // what one tap does: one charge, when a pass ends, and that nothing renews.
-  const finePrint = (() => {
-    if (!chosen) return 'One-time purchases. Nothing renews or charges you again.';
-    if (chosen.productId === PLANS.weekPass.productId) {
-      // Passes stack (see passEnd): a new pass starts when the current one ends.
-      const end = passExpiry ? passExpiry + PLANS.weekPass.days * 86400000 : passEnd([Date.now()]);
-      return `One charge of ${chosen.price}. ${passExpiry ? 'Adds 7 days: your pass would run' : 'Your pass would run'} until ${formatPassEnd(end ?? Date.now())}. It never renews.`;
-    }
-    if (chosen.productId === PLANS.forever.productId) return `One charge of ${chosen.price}. All walks stay open for good. Nothing renews.`;
-    return 'One-time purchases. Nothing renews or charges you again.';
-  })();
+  // The fine print under the button changes with the plan, so the walker knows exactly what one tap does.
+  const finePrint = chosen ? `One charge of ${chosen.price}. Open until ${until(chosen.ends)}. Nothing renews.` : 'One-time purchases. Nothing renews.';
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -131,21 +132,7 @@ export default function Paywall() {
           <T variant="italic" style={{ color: t.leaf }}>
             Twelve walks through a thousand years, in Veneeta's own words.
           </T>
-          {ownsForever ? (
-            <View style={[styles.note, { backgroundColor: t.accentSoft }]} accessibilityRole="text">
-              <Ionicons name="ribbon" size={18} color={t.gold} />
-              <T style={{ flex: 1, fontSize: 15 }}>All twelve walks are already yours. Nothing more to buy.</T>
-            </View>
-          ) : passExpiry ? (
-            <View style={[styles.note, { backgroundColor: t.accentSoft }]} accessibilityRole="text">
-              <Ionicons name="time-outline" size={18} color={t.accent} />
-              <T style={{ flex: 1, fontSize: 15 }}>
-                Your 7-day pass runs until {formatPassEnd(passExpiry)}. Another pass adds 7 days; Yours forever keeps every walk open for good.
-              </T>
-            </View>
-          ) : (
-            <T variant="small">{FREE_LINE}</T>
-          )}
+          <T variant="small">{FREE_LINE}</T>
           <View style={{ gap: 10, marginVertical: 6 }}>
             {PERKS.map((p) => (
               <View key={p.text} style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
@@ -157,8 +144,17 @@ export default function Paywall() {
             ))}
           </View>
           <View accessibilityRole="radiogroup" accessibilityLabel="Choose a plan" style={{ gap: 14 }}>
+          {passRunning ? (
+            <T style={{ textAlign: 'center' }}>Every walk is open until {until(passExpiry)}. A pass bought now starts when this one ends.</T>
+          ) : (
+            <T variant="small" style={{ textAlign: 'center' }}>
+              {toward === 0
+                ? `Buy ${PLANS.walksForAll} walks within a week and every walk opens for 7 days.`
+                : `You have ${toward} of ${PLANS.walksForAll} walks this week. ${PLANS.walksForAll - toward === 1 ? 'One more' : `${PLANS.walksForAll - toward} more`} and every walk opens for 7 days.`}
+            </T>
+          )}
           {plans.map((p) => {
-            const on = p.id === sel;
+            const on = p.id === chosen?.id;
             return (
               <Pressable
                 key={p.id}
@@ -191,16 +187,12 @@ export default function Paywall() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
-        {ownsForever ? (
-          <Button kind="accent" label="Back to the walks" icon="walk" onPress={() => router.back()} />
-        ) : (
-          <Button kind="accent" label={`${passExpiry && chosen?.productId === PLANS.weekPass.productId ? 'Add 7 days' : 'Unlock'} for ${chosen?.price ?? ''}`} icon="sparkles" onPress={purchase} loading={busy} />
-        )}
+        {chosen ? <Button kind="accent" label={`Unlock for ${chosen.price}`} icon="sparkles" onPress={purchase} loading={busy} /> : null}
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 18 }}>
           <Pressable
             onPress={async () => {
               const ok = await restore().catch(() => false);
-              Alert.alert(ok ? 'Purchases restored' : 'Nothing to restore', ok ? 'All walks are unlocked.' : 'No previous purchase was found for this account.');
+              Alert.alert(ok ? 'Purchases restored' : 'Nothing to restore', ok ? 'Your walks and passes are back.' : 'No previous purchase was found for this account.');
               if (ok) router.back();
             }}
           >
@@ -208,22 +200,27 @@ export default function Paywall() {
               Restore purchases
             </T>
           </Pressable>
-          <Pressable onPress={() => Linking.openURL(LINKS.terms)}>
+          {Platform.OS === 'ios' ? (
+            <Pressable onPress={() => redeemCode().catch(() => undefined)}>
+              <T variant="small" style={{ textDecorationLine: 'underline' }}>
+                Redeem a code
+              </T>
+            </Pressable>
+          ) : null}
+          <Pressable onPress={() => router.push('/legal?doc=terms')}>
             <T variant="small" style={{ textDecorationLine: 'underline' }}>
               Terms
             </T>
           </Pressable>
-          <Pressable onPress={() => Linking.openURL(LINKS.privacy)}>
+          <Pressable onPress={() => router.push('/legal?doc=privacy')}>
             <T variant="small" style={{ textDecorationLine: 'underline' }}>
               Privacy
             </T>
           </Pressable>
         </View>
-        {ownsForever ? null : (
-          <T variant="small" style={{ textAlign: 'center', fontSize: 12 }}>
-            {finePrint}
-          </T>
-        )}
+        <T variant="small" style={{ textAlign: 'center', fontSize: 12 }}>
+          {finePrint}
+        </T>
       </View>
       <IconButton icon="close" label="Close" onPress={() => router.back()} style={{ position: 'absolute', top: insets.top + 8, right: 16 }} />
     </View>

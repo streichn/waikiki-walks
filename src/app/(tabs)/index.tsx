@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Hibiscus, Monstera, Plumeria, WaveRule } from '../../components/Flora';
+import { Hibiscus, Plumeria, WaveRule } from '../../components/Flora';
 import { FunFacts } from '../../components/FunFacts';
 import { SmartCard } from '../../components/SmartCard';
 import { T, tap } from '../../components/ui';
@@ -75,15 +75,6 @@ export default function Home() {
           ))}
         </View>
 
-        <Pressable onPress={() => router.push('/about')} style={[styles.about, { backgroundColor: t.cardAlt, borderColor: t.border }]}>
-          <View style={styles.leaf}>
-            <Monstera size={130} color={t.leaf} opacity={0.22} rotate={20} />
-          </View>
-          <T variant="h2">About the book and the author</T>
-          <T variant="small" style={{ marginTop: 4, color: t.text }}>
-            How to read the directions (mauka, makai, ʻEwa, Diamond Head), the Hawaiian alphabet, and the story behind these walks.
-          </T>
-        </Pressable>
         <View style={{ alignItems: 'center', gap: 4, marginTop: 6 }}>
           <T variant="italic" style={{ color: t.leaf }}>
             {DEDICATION}
@@ -104,6 +95,4 @@ const styles = StyleSheet.create({
   flowerTL: { position: 'absolute', left: -26, top: 70, opacity: 0.95 },
   flowerTR: { position: 'absolute', right: 70, top: 120 },
   start: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 22, padding: 18 },
-  about: { borderRadius: 20, padding: 18, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
-  leaf: { position: 'absolute', right: -30, bottom: -40 },
 });

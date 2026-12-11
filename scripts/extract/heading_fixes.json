@@ -25,7 +25,8 @@
  "VIII-08": {
   "page": "p2-54",
   "subtitle": "Winam Avenue",
-  "drop_first": true
+  "drop_first": true,
+  "plain_subtitle": true
  },
  "VIII-24": {
   "page": "p2-60",
@@ -80,7 +81,7 @@
   "title": "Intersection of Ala Moana Boulevard and Kālia Road",
   "subtitle": null
  },
- "II-06": {
+ "II-07": {
   "title": "Līpe‘epe‘e Street",
   "subtitle": null
  },
@@ -266,5 +267,35 @@
    }
   ],
   "_why": "The book prints two italic lines under the heading, 'Kapua' and 'Kapua Heiau'; the PDF ran them together."
+ },
+ "XII-24": {
+  "title": "Stan Sheriff Center/ Bankoh Arena"
+ },
+ "X-07": {
+  "title": "Dole Street / Metcalf Street",
+  "subtitle": null
+ },
+ "X-10": {
+  "title": "Clement Street",
+  "subtitle": null,
+  "first_prefix": "Clement Street (mauka on Wilder "
+ },
+ "X-17": {
+  "title": "Spreckels Street",
+  "subtitle": null,
+  "first_prefix": "Spreckels Street was named for Claus "
+ },
+ "VIII-09": {
+  "title": "Waiola (‘Water of Life’) Shave Ice store",
+  "subtitle": "Mokihana Street",
+  "plain_subtitle": true
+ },
+ "VIII-15": {
+  "subtitle": "Kalaepōhaku",
+  "drop_first": true,
+  "plain_subtitle": true
+ },
+ "VIII-17": {
+  "title": "Sacred Hearts Academy and Saint Patrick Catholic Church"
  }
 }

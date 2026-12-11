@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { Hibiscus, WaveRule } from '../components/Flora';
 import { Card, T } from '../components/ui';
@@ -29,10 +30,10 @@ export default function Credits() {
       ))}
       <Card style={{ gap: 10 }}>
         <T variant="label">Legal</T>
-        <Pressable onPress={() => Linking.openURL(LINKS.privacy)}>
+        <Pressable onPress={() => router.push('/legal?doc=privacy')}>
           <T style={{ color: t.primary }}>Privacy policy</T>
         </Pressable>
-        <Pressable onPress={() => Linking.openURL(LINKS.terms)}>
+        <Pressable onPress={() => router.push('/legal?doc=terms')}>
           <T style={{ color: t.primary }}>Terms of use</T>
         </Pressable>
         <Pressable onPress={() => Linking.openURL(LINKS.appleEula)}>

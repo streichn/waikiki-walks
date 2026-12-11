@@ -78,6 +78,130 @@ TEXT_FIXES = {'I-36': [('kahuna nui', 'kuhina nui', "Veneeta's printed copy, pag
               'XII-03': [('but it was constructed in 1927.', 'but it was constructed over 100 years ago.', "Veneeta by email, 25 Nov 2026 (reply in 'Delete this in Walk III'): 'this change elsewhere - walk XII.3'")],
               'XII-11': [('Kapahulu Shopping Center, a little further up on the ‘Ewa side of Kapahulu Avenue, might be the only shopping center with a 7-foot telescope on its roof. Check dates for https://kapahulushoppingcenter.com/', '', "Veneeta by email, 25 Nov 2026 (reply in 'Delete this in Walk III'): the telescope is gone, delete")]}
 
+# Her go answers of 28 Nov 2026 (docs/MOM_REVIEW.md): her red marks in 'Go/No-Go' and in the forward of her 25 Nov reply.
+MOM_28NOV = {
+    'I-27': [('is the newly created Centennial Park', 'is Centennial Park', "Veneeta by email, 28 Nov 2026 (forward of her 25 Nov red answers in 'Delete this in Walk III'): Go")],
+    'I-28': [('is a recently created walkway', 'is a walkway, created in 2007,', "Veneeta by email, 28 Nov 2026 (forward of her 25 Nov red answers in 'Delete this in Walk III'): Go, 'created in 2007'")],
+    'III-09': [('the almost 100-year-old Banyan tree', 'the over 100-year-old Banyan tree', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 27 Nov list): Go")],
+    'IV-10': [('Makai of Kalākaua Avenue is newly named “Waikīkī Beach Walk” –', 'Makai of Kalākaua Avenue is “Waikīkī Beach Walk,” named in 2007 –', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 27 Nov list): Go")],
+    'IV-13': [('which houses Top of Waikīkī', 'which once housed Top of Waikīkī', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'IV-17': [('Federated Department Stores, which own Macy’s', 'Federated Department Stores (now Macy’s, Inc.), which owns Macy’s', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 27 Nov list): Go"), ('today known as Amfac, Inc.', 'later known as Amfac, Inc.', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 27 Nov list): Go")],
+    'IV-22': [('For years, there was a plaque on the almost 100-year-old Indian Banyan tree that stated that Robert Louis Stevenson did much of his writing there, under the tree. However, this tree and Stevenson never met: the tree was planted in 1904 and Stevenson died in Samoa in 1894! ', '', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 27 Nov list): 'Delete this completely' (the plaque sentences; the tree's size and protected status stay)")],
+    'IV-23': [(' Be sure to visit the Ho‘okela Hawaiian Heritage and Culture Center on the 2nd Floor, Diamond Head Tower (Ho‘okela means ‘excellence’). Monday through Friday 8 to 3. This the place where you will experience true Hawaiian culture.', '', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): delete the Ho‘okela lines, as in Walk III")],
+    'IV-28': [('sits St. Augustine Church and a related museum.', 'sits St. Augustine Church and a related museum (check if open).', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'V-15': [(' These kāhili are on display at Ho‘okela at the Hyatt Regency (stop 13).', '', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): delete the Ho‘okela lines, as in Walk III")],
+    'V-19': [(' If you have time to spare (if not, please do come back), visit the Ho‘okela Hawaiian Heritage and Culture Center on the 2nd Floor, Diamond Head Tower (Ho‘okela means ‘excellence’.) Monday through Friday 8 to 3. This the place where you will experience true Hawaiian culture.', '', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): delete the Ho‘okela lines, as in Walk III")],
+    'VII-01': [('Kapahulu Pier, recently renamed more picturesquely,', 'Kapahulu Pier, renamed more picturesquely,', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'VII-02': [('www.artonthezoofencehi.com', 'www.artonthezoofence.com', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'VII-05': [('open every day except Christmas Day,', 'open every day except Christmas Day and Honolulu Marathon day,', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'VII-06': [('It is a National Treasure and will someday be renovated and restored.', 'It is a National Treasure, and its future is still being decided.', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'VII-07': [('Enjoy the newly installed beach showers!', 'Enjoy the beach showers!', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'VIII-20': [('Queen Theater - with optimistic renovation plans afoot -', 'Queen Theater - whose future is uncertain -', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'IX-22': [('WAIOLA STORE open every day 12-6.', 'WAIOLA STORE (check hours).', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'X-38': [('but recently lovingly restored as housing', 'but lovingly restored as housing', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'X-39': [('Open Tuesday through Saturday 8 to 1. www.waiolikitchen.com or call', 'Check www.waiolikitchen.com for hours, or call', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go"), ('(you need a reservation for the Arboretum 808-988-0456 or go to Eventbrite)', '(Arboretum: 808-988-0456)', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go, no reservation needed, keep the phone")],
+    'X-42': [('(you need a reservation for the Arboretum: 808-988-0456 or go to Eventbrite)', '(Arboretum: 808-988-0456)', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go, no reservation needed, keep the phone")],
+    'X-44': [('our newly renovated Mānoa Marketplace', 'our Mānoa Marketplace', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go"), ('Sundays from 8 to 2.', 'Sundays from 7 to 2.', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'X-51': [('has recently been revealed', 'has been revealed', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+    'XII-24': [('go up the flight of stairs to SimpliFi Arena', 'go up the flight of stairs to Bankoh Arena', "Veneeta by email, 28 Nov 2026 ('Go/No-Go', her red answers to the 22 Nov list): Go")],
+}
+for _k, _v in MOM_28NOV.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Her answers of 7 Dec 2026 (reply to 'Good morning from Nicholas and Claude'): the library's new name goes in every place the book has it.
+_LIB = ('the Hawai‘i State Library for the Blind and the Physically Handicapped', 'the Hawai‘i State Library for the Blind and Print Disabled',
+        "Veneeta by email, 7 Dec 2026 ('Good morning from Nicholas and Claude'): 'yes! Please change' (the new library name, in Walks I, VIII, IX and XII)")
+MOM_7DEC = {k: [_LIB] for k in ('I-14', 'VIII-03', 'IX-02', 'XII-04')}
+for _k, _v in MOM_7DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Her red "Go" on the Walk X review email of 4 Dec 2026, in her reply of 7 Dec 2026 (found 8 Dec; her answers were in red on our own words).
+_X_WHY = "Veneeta by email, 7 Dec 2026 (reply to the Walk X review email of 4 Dec): red Go"
+MOM_7DEC_X = {
+    'X-43': [('is open by appointment to walk and hike', 'is open Monday through Friday, 9 to 3, to walk and hike', _X_WHY)],
+    'X-44': [('and a new keiki play structure!', 'and a keiki play structure!', _X_WHY)],
+}
+for _k, _v in MOM_7DEC_X.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026. "St." is written out because the reading voice says "street".
+_V8 = "Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: "
+MOM_7DEC_VIII = {
+    'VIII-15': [('and St. Louis High School', 'and Saint Louis High School', _V8 + "'Write out St. as Saint because the voice reads it as street'"),
+                ('which began as St. Louis Junior College', 'which began as Saint Louis Junior College', _V8 + "'Write out St. as Saint'")],
+    'VIII-16': [('battleship beige and grey', 'battleship beige and green', _V8 + "'Replace beige and grey with beige and green'"),
+                ('Chaminade/St. Louis', 'Chaminade/Saint Louis', "Veneeta by email, 7 Dec 2026 (reply 'RE: walk VIII Kaimukī'): 'yes' to Saint in stop 16 too")],
+    'VIII-17': [('stately St. Patrick Catholic Church', 'stately Saint Patrick Catholic Church', _V8 + "'Write out St. as Saint'"),
+                ('St. Patrick Catholic Church is arguably', 'Saint Patrick Catholic Church is arguably', _V8 + "'Write out St. as Saint'"),
+                ('Pālolo Valley. St. Patrick Church educates', 'Pālolo Valley. Saint Patrick Church educates', _V8 + "'Write out St. as Saint'")],
+}
+for _k, _v in MOM_7DEC_VIII.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Her answers of 29 Nov 2026 ('questions and changes').
+MOM_29NOV = {
+    'II-13': [('One plant, in particular, the ‘akia, a small leaf ground cover with tiny yellow flowers and reddish fruits is growing beautifully on the corner of the Ali‘i Tower, as well as on Kālia Avenue. The ‘akia plant is unique to Hawai‘i. The root and bark can be used to stun fish, temporarily, long enough to capture a net-full of fish!', '', "Veneeta by email, 29 Nov 2026 ('questions and changes'): 'Delete entire paragraph: One plant....fish!'")],
+    'IX-24': [('• Hawai‘i Ishizuchi Jinja Shrine (1913), which served the local Japanese who worked in the nearby Mō‘ili‘ili Quarry, reflected in the meaning of its name, ‘Rockhammer.’ (Joel Bradshaw “Midtown Places of Worship”)', '• Hawai‘i Ishizuchi Jinja Shrine served the local Japanese who worked in the nearby Mō‘ili‘ili Quarry from 1963 to 2023. The meaning of its name, Rockhammer, reflects the type of work (Joel Bradshaw “Midtown Places of Worship”).', "Veneeta by email, 29 Nov 2026 ('questions and changes'): her rewrite of the second bullet")],
+    'IX-26': [('Even if the mural is no longer up, what was posted is still of great interest.', 'Even if the mural is no longer up, what was posted is still of great interest:\n\nThe mural sign states:\n\nThe mural is a tribute to much loved Mō‘ili‘ili – the area between ‘Mānoa & Waikīkī’\n\nThe region’s history dates back to ancient times with a legendary battle between Pele’s sister Hi‘iaka, and a lizard mo‘o whom she turned into pebbles ‘ili‘ili.\n\nThe area is best known for its underground caverns, kalo cultivation, strong Japanese culture, and once being the center of local sports at Honolulu Stadium.\n\nThank you FOR YOUR KŌKUA IN KEEPING MŌ‘ILI‘ILI Beautiful.', "Veneeta by email, 29 Nov 2026 ('questions and changes'): 'Where are the words from the mural?' The words as her book prints them in Walk XI stop 4 and Walk X stop 5")],
+    'IX-28': [('The street name continue with', 'The street names continue with', "Veneeta by email, 29 Nov 2026 ('questions and changes'): 'The street names continue with'")],
+    'V-10': [('had it moved to the Wai‘oli ‘joyful water’ Tea Room in Mānoa Valley where it stands to this day.', 'had it moved to the Wai‘oli ‘joyful water’ Tea Room (today Wai‘oli Kitchen and Bake Shop) in Mānoa Valley. The original was lost to high winds in 2003; a rebuilt grass house stands there today.', "Veneeta by email, 29 Nov 2026 ('questions and changes'): Go")],
+}
+for _k, _v in MOM_29NOV.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Her answer of 30 Nov 2026 ('VI-14'), in her own words. Her 'oops... walk VI' email the same minute was an empty forward.
+MOM_30NOV = {
+    'XI-20': [("If the library is open to the public, please admire the artwork, Nana i ke Kumu (Look to the Source) at the entrance by Yvonne Cheng (who also has a large piece at the Kālia tower in the Hilton Hawaiian Village.)", "On the lobby wall is the mural Makahiki Ho‘okupu, ‘New Year Offerings’ by one of Hawai‘i’s best-known artists, Juliette May Fraser. Executed in charcoal and crayon in 1938, it was commissioned by the Hawaii Exposition Committee of the Hawaii Tourist Bureau for the lobby of the Territory of Hawaii Building at the 1939 Golden Gate International Exposition in San Francisco.", "Veneeta by email, 30 Nov 2026 ('XI stop 20'): 'Delete ... Replace with:' her paragraph; her straight apostrophes set as the book's ‘okina and quotes (Ho‘okupu, Hawai‘i’s, ‘New Year Offerings’); proper names Hawaii Exposition Committee, Hawaii Tourist Bureau, Territory of Hawaii Building kept as she wrote them")],
+    'VI-14': [('In 1928, the Honolulu Zoo received tortoises from the Galapagos. Some of those tortoises are still here today!', "Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!", "Veneeta by email, 30 Nov 2026 ('VI-14'): 'How about: Honolulu Zoo's Galapagos tortoises are the zoo's oldest residents: approaching 100 years!'")],
+}
+for _k, _v in MOM_30NOV.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Veneeta's answers by email, 3 Dec 2026: Go in red on the Walk IX review ("Go"), and "IX" (stop 17).
+_GO = "Veneeta by email, 3 Dec 2026 ('Go', in red)"
+_SPACES = _GO + ": missing spaces in the printed book, one Go for all"
+MOM_3DEC = {
+    'IX-22': [(', a comfort station, and a People’s Open Market (POM), a local farmers’ market on Wednesday mornings from 8:15 to 9:15.', ', and a comfort station.', _GO + ': end the sentence at "a comfort station."')],
+    'IX-23': [('100th/422 regiment', '100th/442nd regiment', _GO + ': "the 100th/442nd regiment"')],
+    'IX-17': [('stream,Ala Naio', 'stream, Ala Naio', _SPACES), ('meanings:‘left over taro,’ ‘a type of seaweed,’false Sandalwood', 'meanings: ‘left over taro,’ ‘a type of seaweed,’ false Sandalwood', _SPACES),
+              ("‘the Hawks ’ - na‘io)", "‘the Hawks ’ - nā ‘io)", "Veneeta by email, 3 Dec 2026 ('IX', stop 17): 'The last Hawaiian word in this paragraph should be nā 'io (space between the 2 words)'")],
+    'V-01': [('Ka‘iulaniAvenue', 'Ka‘iulani Avenue', _SPACES)],
+    'VIII-03': [('GolfCourse', 'Golf Course', _SPACES)],
+    'IX-19': [('Spring.These', 'Spring. These', _SPACES)],
+    'IX-20': [('HIROSHIMATO HONOLULU', 'HIROSHIMA TO HONOLULU', _SPACES), ('Japanese:“Peace', 'Japanese: “Peace', _SPACES)],
+}
+for _k, _v in MOM_3DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Veneeta by email 'Walk I' (second message), 3 Dec 2026. She calls it stop 2; in the app it is I-03.
+MOM_3DEC_I = {
+    'I-03': [('courses though the neighborhood', 'courses through the neighborhood', "Veneeta, 3 Dec 2026: 'Correct to through'"),
+             ('After you cross the bridge walk diagonally makai across the next field to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal. Walk along the canal, stopping at a bench to read about the canal at Stop 8.',
+              'Continue to the Ala Wai Park and canoe hale ‘house,’ located on the Ala Wai Canal, stopping at a bench to read about the canal at Stop 8.',
+              "Veneeta, 3 Dec 2026: 'Change this ... To'")],
+}
+for _k, _v in MOM_3DEC_I.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
+# Veneeta by email 'Walk II', 4 Dec 2026 (photo and paragraph moves are in PHOTO_MOVES and BLOCK_MOVES below).
+# Her "Hobraon" is set as "Hobron" and her straight quote in 'Ilikai as ‘Ilikai, as everywhere else in the book.
+MOM_4DEC = {
+    'II-01': [('On the makai side of Ala Moana Boulevard, you will go past the Hilton Hawaiian Village and the ‘Ilikai. The walk back from the Hobron Lane District will visit both hotels.',
+               # Her 6 Dec wording replaces her 4 Dec one. Her "District will visit" is set as "District, the walk will visit"
+               # and her spaced hyphen as the book's en dash; both flagged to Nick for her OK.
+               'Continue along the mauka side of Ala Moana Boulevard, passing the Hilton Hawaiian Village, the ‘Ilikai Hotel and the Prince Waikīkī Hotel – all on the makai side of the boulevard. After walking around the Hobron Lane District, the walk will visit 2 of these hotels.',
+               "Veneeta by email 'Walk II', 6 Dec 2026 (replacing her 4 Dec wording): 'At the end of stop 1, delete ... Replace with'")],
+    'II-05': [('Turn ‘Ewa onto Hobron Lane, which is Lshaped, then makai', 'At the first street, turn ‘Ewa onto Hobron Lane, which is L-shaped, then makai',
+               "Veneeta by email 'Walk II', 6 Dec 2026: 'At the end of stop 5, Replace ... With'")],
+}
+MOM_4DEC['II-15'] = [(' is pā‘ina or ‘aha‘aina, ‘feast.’', ' is pā‘ina.', "Veneeta by email 'con't walk II', 6 Dec 2026: 'Delete: or ‘aha‘aina, ‘feast.’'")]
+# Veneeta by email 'Walk X Manoa', 6 Dec 2026 (titles of stops 7, 10 and 17 are in scripts/extract/heading_fixes.json).
+MOM_4DEC['X-21'] = [('painted buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Pauahi streets,',
+                     'painted the school colors of buff (the color of sand) and blue (the ocean). If you stand on the corner of Dominis and Poki streets,',
+                     "Veneeta, 6 Dec 2026: 'Stop 21 Rewrite first paragraph as'")]
+for _k, _v in MOM_4DEC.items():
+    TEXT_FIXES.setdefault(_k, []).extend(_v)
+
 # Typos in the printed book that Veneeta confirmed by email, 22 Nov 2026 ("typos..."), applied everywhere
 # (stop text, titles, photo captions, facts). Each must still be found, or the build stops.
 BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afong'), ('Planation style', 'Plantation style'),
@@ -85,6 +209,14 @@ BOOK_CORRECTIONS = [('Makiki Sream', 'Makiki Stream'), ('Chung Afong', 'Chun Afo
                     ('Backman Hall', 'Bachman Hall'), ('Kana‘ina Stret', 'Kana‘ina Street'), ('Sherriff Center', 'Sheriff Center'),
                     ('Archeology of O‘ahu', 'Archaeology of O‘ahu')]
 BOOK_CORRECTIONS_USED = set()
+
+# Sentences the PDF split across a page or column where the next part starts with a capital letter,
+# so the lower-case rule below can't see it. Keyed by stop; the value is how the first part ends.
+# Each was checked against the printed page (pdftotext -layout), and each must still be found.
+PARA_JOINS = {'III-02': ('is Israel ‘Iz’',),  # a line break in the column: "...is Israel ‘Iz’ / Kamakawiwo‘ole’s niece."
+              'X-36': ('a local',),  # page break after p. 171: "(of Woolsey Poi Factory fame), a local / Hawaiian family, are buried"
+              'X-43': ('director Dr. Harold',)}  # column break: "first director Dr. Harold / L. Lyon, a plant pathologist"
+PARA_JOINS_USED = set()
 
 
 def book_fix(o):
@@ -122,6 +254,7 @@ TAIL_CUTS = {'I-38': {'at': 'This walk covers part of a much larger district onc
                       '_why': 'Veneeta 19 Nov 2026: Kalia text at the end of Walk I belongs to Walk II (book p40)'}}
 # Look-at stops: her map prints the number off her dotted line; you look from the line, no arrival alert (scripts/georef/look_stops.json).
 LOOK = {w: set(v['stops']) for w, v in json.load(open(f'{ROOT}/scripts/georef/look_stops.json')).items() if not w.startswith('_')}
+RENUMBER = {w: v for w, v in json.load(open(f'{ROOT}/scripts/georef/renumber.json')).items() if not w.startswith('_')}
 STOP_FIXES = json.load(open(f'{ROOT}/scripts/extract/stop_fixes.json')) if os.path.exists(f'{ROOT}/scripts/extract/stop_fixes.json') else {}
 BOOK_PINS = json.load(open(f'{ROOT}/scripts/extract/book_pins.json')) if os.path.exists(f'{ROOT}/scripts/extract/book_pins.json') else {}
 OVERLAY = json.load(open(f'{ROOT}/scripts/extract/overlay.json')) if os.path.exists(f'{ROOT}/scripts/extract/overlay.json') else {}
@@ -472,6 +605,13 @@ def apply_walk_ends(src):
 apply_walk_ends(SRC)
 
 images_used = set()
+
+# Pictures on the book's pages that the image extraction missed or dropped as too small (Nick, 1 Dec 2026).
+# The files sit in assets/book; each goes first in its stop, so the stop's caption pairs with it.
+PHOTO_ADD = {
+    'I-01': [('p1-24-ala-wai.jpg', "Part 1 p. 24: full-page photo of the Ala Wai Canal under the hau caption; pdfimages -f 24 -l 24, not in the original extraction")],
+    'I-02': [('p1-25-64.jpg', "Part 1 p. 25: the green 'Lei of Parks' sign beside its caption; 255 px wide, under the 260 px photo minimum")],
+}
 walks = []
 review = []
 for k, w in enumerate(SRC['walks']):
@@ -505,6 +645,11 @@ for k, w in enumerate(SRC['walks']):
                 continue
             cur['blocks'].append(b)
         split.append(cur)
+    # App numbers where Veneeta changed the book's order (scripts/georef/renumber.json); the book's own map is renumbered the same way.
+    _rn = {int(k): v for k, v in RENUMBER.get(wid, {}).items() if k != 'why'}
+    for x in split:
+        if x['n'] in _rn:
+            x['n'] = _rn[x['n']]
     stops_src = sorted(split, key=lambda x: x['n'])
 
     # Stops whose headings the parser missed entirely (scripts/extract/stop_fixes.json, titles from the book's bold headings).
@@ -571,12 +716,14 @@ for k, w in enumerate(SRC['walks']):
     cover = None
     for s in stops_src:
         photos = []
-        for im in s.get('images', []):
+        # Pictures the extraction missed (PHOTO_ADD): kept whatever their size.
+        added = [{'file': f, 'w': 0, 'h': 0, 'force': True} for f, _why in PHOTO_ADD.get(f"{wid}-{s['n']:02d}", [])]
+        for im in added + s.get('images', []):
             if im['file'] in PHOTO_DROP:
                 continue
             if os.path.exists(f'{ASSETS}/{im["file"]}'):  # crops change the size
                 im['w'], im['h'] = Image.open(f'{ASSETS}/{im["file"]}').size
-            if im['w'] < 260 or im['h'] < 180:
+            if (im['w'] < 260 or im['h'] < 180) and not im.get('force'):
                 continue
             im['overlay'] = OVERLAY.get(im['file'], 0)
             photos.append({'file': im['file'], 'w': im['w'], 'h': im['h']})
@@ -619,6 +766,9 @@ for k, w in enumerate(SRC['walks']):
             if not any(a in x['text'] for x in blocks):
                 raise SystemExit(f"text fix {wid}-{s['n']:02d}: '{a}' not found in {[x['text'][:200] for x in blocks]}")
             blocks = [{**x, 'text': x['text'].replace(a, b)} for x in blocks]
+            for ph in photos:  # a caption already attached to its photo gets the same fix
+                if ph.get('caption'):
+                    ph['caption'] = ph['caption'].replace(a, b)
         # A fix may empty a paragraph (delete) or add one ("\n\n" inside its text starts a new paragraph).
         blocks = [{**x, 'text': t.strip()} for x in blocks for t in x['text'].split('\n\n') if t.strip()]
         # A paragraph that stops mid-sentence and one that goes on in lower case are one paragraph
@@ -626,8 +776,11 @@ for k, w in enumerate(SRC['walks']):
         joined = []
         for b in blocks:
             a = joined[-1] if joined else None
+            pj = a and a['kind'] == b['kind'] == 'p' and any(a['text'].rstrip().endswith(t) for t in PARA_JOINS.get(f"{wid}-{s['n']:02d}", ()))
+            if pj:
+                PARA_JOINS_USED.add((f"{wid}-{s['n']:02d}", next(t for t in PARA_JOINS[f"{wid}-{s['n']:02d}"] if a['text'].rstrip().endswith(t))))
             if (a and a['kind'] == b['kind'] == 'p' and a.get('aside') == b.get('aside') and not a.get('box') and not b.get('box')
-                    and b['text'][:1].islower() and not a['text'].rstrip().endswith(('.', '!', '?', ':', '”', '’', ')', '"'))):
+                    and (pj or (b['text'][:1].islower() and not a['text'].rstrip().endswith(('.', '!', '?', ':', '”', '’', ')', '"'))))):
                 joined[-1] = {**a, 'text': join_text(a['text'], b['text'])}
             else:
                 joined.append(b)
@@ -663,7 +816,9 @@ for k, w in enumerate(SRC['walks']):
         if land:
             cover = land[0]['file']
     # Hand-picked covers where the automatic pick was a sliver or a photo with its book caption printed on it.
-    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg'}.get(wid, cover)
+    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg', 'X': 'p3-7-267.jpg'}.get(wid, cover)  # X: Veneeta, 6 Dec 2026, the intro photo goes back toward the end and photo 3 opens the walk
+    if cover:
+        images_used.add(cover)  # a hand-picked cover may be a picture no stop uses; without this it never reached the app (Walk I, 1 Dec 2026)
     # Book map page rendered as an image for the "book map" view.
     book_map = None
     if wid in MAP_PAGES:
@@ -991,6 +1146,174 @@ walks = book_fix(walks)
 _missing = [a for a, _ in BOOK_CORRECTIONS if a not in BOOK_CORRECTIONS_USED]
 if _missing:
     raise SystemExit(f'book corrections not found: {_missing}')
+_pj_missing = [(k, t) for k, ts in PARA_JOINS.items() for t in ts if (k, t) not in PARA_JOINS_USED]
+if _pj_missing:
+    raise SystemExit(f'paragraph joins not found: {_pj_missing}')
+# Where the walker passes each stop: the point on her dotted line nearest the printed number (a perpendicular
+# from the number to the line, Nick 27 Nov 2026). A number printed beside her line can sit 40 to 170 m from it,
+# so arrival alerts count this spot as well as the pin. Stored only when it is more than 10 m from the pin.
+def _spot_on_line(stops, routes, i):
+    import math
+    main = [k for k, x in enumerate(stops) if x.get('geo') == 'book' and not x.get('side')]
+    if i not in main:
+        return None
+    j = main.index(i)
+    def leg(a, b):
+        A, B = stops[a], stops[b]
+        key = str(A['n']) if b == a + 1 else f"{A['n']}>{B['n']}"
+        return routes.get(key) or []
+    cand = (leg(main[j - 1], i) if j > 0 else []) + (leg(i, main[j + 1]) if j + 1 < len(main) else [])
+    if len(cand) < 2:
+        return None
+    k = math.cos(math.radians(21.3)); P = (stops[i]['lng'] * 111320 * k, stops[i]['lat'] * 110574)
+    best = None
+    for a, b in zip(cand, cand[1:]):
+        A = (a[1] * 111320 * k, a[0] * 110574); B = (b[1] * 111320 * k, b[0] * 110574)
+        dx, dy = B[0] - A[0], B[1] - A[1]; L2 = dx * dx + dy * dy
+        t = max(0.0, min(1.0, ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / L2)) if L2 else 0.0
+        d = math.hypot(A[0] + t * dx - P[0], A[1] + t * dy - P[1])
+        if best is None or d < best[0]:
+            best = (d, (round(a[0] + t * (b[0] - a[0]), 6), round(a[1] + t * (b[1] - a[1]), 6)))
+    return best if best and best[0] > 10 else None
+# Photos Veneeta moved to another stop.
+PHOTO_MOVES = {'p2-79-254.jpg': ('IX-25', 'IX-26', "Veneeta by email, 29 Nov 2026: 'Move the photo from 25 to 26' (the Mō‘ili‘ili fence)"),
+               # Veneeta by email 'Walk II', 4 Dec 2026. A fourth item, True, puts the photo first at its new stop.
+               'p1-44-89.jpg': ('II-04', 'II-01', "Veneeta, 4 Dec 2026: 'The photo of the hula dancer at stop 4 should be moved to the beginning of the walk' (the statue is at stop 1)", True),
+               # Veneeta, 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk' (applied after the hula dancer so it comes first, as in her order).
+               'p1-43-87.jpg': ('II-02', 'II-01', "Veneeta by email 'Walk II', 6 Dec 2026: 'Move the photo of the ducks to the beginning of the walk'", True),
+               # From Hobron Lane to Līpe‘epe‘e Street. Since her 6 Dec switch (renumber.json) those are stops 6 and 7.
+               'p1-56-102.jpg': ('II-18', 'II-17', "Veneeta by email 'con't walk II', 6 Dec 2026: move the Kū images photo to stop 17 (she asked for the middle of the stop, before 'The 5 large carved'; photos sit at the top of a stop for now)"),
+               # Veneeta by email 'Walk X Manoa', 6 Dec 2026
+               'p3-7-267.jpg': ('X-03', 'X-01', "Veneeta, 6 Dec 2026: 'Photo 3 should be at the beginning of the walk' (taken as the photo at stop 3, Mānoa Valley in 1924)", True),
+               'p3-8-269.jpg': ('X-05', 'X-04', "Veneeta, 6 Dec 2026: 'move photo of Waiola store in 5 to 4'"),
+               'p3-9-272.jpg': ('X-06', 'X-05', "Veneeta, 6 Dec 2026: 'move Waikiki mural in stop 6 to stop 5' (the Mō‘ili‘ili mural sign)"),
+               'p1-45-90.jpg': ('II-06', 'II-07', "Veneeta, 4 Dec 2026: 'Photo at stop 7 should be moved to beginning of 6'; 6 Dec: 'Move the street signs to the beginning of lipe’epe’e stop'", True)}
+_by = {st['id']: st for w in walks for st in w['stops']}
+for _f, _mv in PHOTO_MOVES.items():
+    _a, _b, _why = _mv[:3]
+    _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
+    if not _ph:
+        raise SystemExit(f'PHOTO_MOVES: {_f} not found at {_a}')
+    _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
+    _by[_b]['photos'] = _ph + _by[_b].get('photos', []) if len(_mv) > 3 and _mv[3] else _by[_b].get('photos', []) + _ph
+# Photos Veneeta removed, paragraphs she deleted, and lines she added at the end of a stop.
+PHOTO_DROPS = {'p3-9-270.jpg': ('X-05', "Veneeta, 6 Dec 2026: 'delete the Hawaiian rent all sign in stop 5' (the same photo stays at stop 6)")}
+for _f, (_a, _why) in PHOTO_DROPS.items():
+    _n = len(_by[_a]['photos'])
+    _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph['file'] != _f]
+    if len(_by[_a]['photos']) != _n - 1:
+        raise SystemExit(f'PHOTO_DROPS: {_f} not at {_a}')
+BLOCK_DROPS = [('II-15', 'To reach the U.S. Army Museum, walk diagonally', "Veneeta by email 'con't walk II', 6 Dec 2026: 'Delete'")]
+for _a, _start, _why in BLOCK_DROPS:
+    _blk = [b for b in _by[_a]['blocks'] if b.get('text', '').startswith(_start)]
+    if len(_blk) != 1:
+        raise SystemExit(f'BLOCK_DROPS: {_start!r} found {len(_blk)} times at {_a}')
+    _by[_a]['blocks'].remove(_blk[0])
+BLOCK_ADDS = [('II-19', 'direction', 'Turn around here and walk ‘Ewa toward the Daniel K. Inouye Asia-Pacific Center for Security Studies.', "Veneeta by email 'con't walk II', 6 Dec 2026: 'At the end of stop 19, add'")]
+for _a, _kind, _text, _why in BLOCK_ADDS:
+    _by[_a]['blocks'].append({'kind': _kind, 'text': _text})
+# Paragraphs Veneeta moved to another stop: (from, start of the paragraph, to, 'before'/'after', start of the anchor paragraph).
+BLOCK_MOVES = [
+    ('II-09', 'Be sure to enjoy the overlook at the Ala Wai Harbor', 'II-10', 'before', 'Jules Verne, of science fiction fame', "Veneeta, 4 Dec 2026: 'Delete from 9 and place at the end of 10 ... before the Jules Verne quote'"),
+    ('II-09', 'I hope you find eternal happiness!', 'II-10', 'after', '“It will be a green ray', "Veneeta, 4 Dec 2026: 'This should go after the Jules Verne quote'"),
+    ('II-10', 'From the Duke Kahanamoku Lagoon there is a view', 'II-11', 'after', 'As you walk down the ramp, you will see a lagoon', "Veneeta, 4 Dec 2026: 'From 10 to 11, after the paragraph about the lagoon'"),
+]
+for _a, _start, _b, _where, _anchor, _why in BLOCK_MOVES:
+    _blk = [b for b in _by[_a]['blocks'] if b.get('text', '').startswith(_start)]
+    if len(_blk) != 1:
+        raise SystemExit(f'BLOCK_MOVES: {_start!r} found {len(_blk)} times at {_a}')
+    _by[_a]['blocks'].remove(_blk[0])
+    _k = [i for i, b in enumerate(_by[_b]['blocks']) if b.get('text', '').startswith(_anchor)]
+    if len(_k) != 1:
+        raise SystemExit(f'BLOCK_MOVES: anchor {_anchor!r} found {len(_k)} times at {_b}')
+    _by[_b]['blocks'].insert(_k[0] + (1 if _where == 'after' else 0), _blk[0])
+# Her red answer on "One clean list", 7 Dec 2026 (19:30Z): the Marianists sentence becomes the first paragraph of Walk VIII stop 15.
+_MAR = 'In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate.'
+_b15 = _by['VIII-15']['blocks']
+_hit = [b for b in _b15 if b.get('text', '').endswith(' ' + _MAR)]
+if len(_hit) != 1:
+    raise SystemExit(f'MARIANISTS: sentence found {len(_hit)} times at VIII-15')
+_hit[0]['text'] = _hit[0]['text'][:-len(_MAR) - 1]
+_b15.insert(0, {'kind': 'p', 'text': _MAR})
+# Veneeta by email 'walk VIII Kaimukī', 7 Dec 2026: photos to the stop they belong to, one new paragraph, plain subtitles.
+PHOTO_MOVES_VIII = {'p2-52-214.jpg': ('VIII-03', 'VIII-02', "the fire station photo, 'move to stop 2'"),
+                    'p2-54-216.jpg': ('VIII-11', 'VIII-09', "'Photo at stop 11 should be at stop 9'"),
+                    'p2-57-219.jpg': ('VIII-18', 'VIII-15', "'Move photo from 18 to stop 15'"),
+                    'p2-58-220.jpg': ('VIII-21', 'VIII-20', "'Move photo from 21 to 20'"),
+                    'p2-59-222.jpg': ('VIII-22', 'VIII-21', "'Move 2nd photo of stop 22 \"dream come true\" to stop 21'"),
+                    'p2-60-224.jpg': ('VIII-23', 'VIII-24', "'Move 2nd photo Puu o Kaimukī in stop 23 to stop 24'"),
+                    'p2-63-227.jpg': ('VIII-31', 'VIII-30', "'Move 2nd photo in 31 to stop 30'"),
+                    # Her first note said 'Move photo in stop 25 to stop 28'; her reply later the same day: 'Move 28 to 25. No photo at 28'.
+                    'p2-62-225.jpg': ('VIII-28', 'VIII-25', "reply 'RE: walk VIII Kaimukī', 7 Dec 2026: 'Move 28 to 25. No photo at 28'")}
+for _f, (_a, _b, _why) in PHOTO_MOVES_VIII.items():
+    _ph = [ph for ph in _by[_a].get('photos', []) if _f in json.dumps(ph)]
+    if not _ph:
+        raise SystemExit(f'PHOTO_MOVES_VIII: {_f} not found at {_a}')
+    _by[_a]['photos'] = [ph for ph in _by[_a]['photos'] if ph not in _ph]
+    _by[_b]['photos'] = _by[_b].get('photos', []) + _ph
+_k = [i for i, b in enumerate(_by['VIII-14']['blocks']) if b.get('text', '').startswith('May everyone, from the old men and women')]
+if len(_k) != 1:
+    raise SystemExit('VIII-14: translation paragraph not found')
+_by['VIII-14']['blocks'].insert(_k[0] + 1, {'kind': 'p', 'text': 'Take a moment to read the history of City Mill through the brightly colored mural on Wai‘alae Avenue.'})
+for _id in ('VIII-08', 'VIII-09', 'VIII-15'):
+    _by[_id]['subtitlePlain'] = True  # her 7 Dec email: Winam Avenue in regular type; Mokihana Street and Kalaepōhaku on a line of their own, regular type
+
+# Veneeta by email, 10 Dec 2026 ('Walk X Mānoa', 'Da Ono and Haili').
+_W10 = "Veneeta by email, 10 Dec 2026"
+def _one(sid, start):
+    _k = [i for i, b in enumerate(_by[sid]['blocks']) if b.get('text', '').startswith(start)]
+    if len(_k) != 1:
+        raise SystemExit(f'DEC10: {start!r} found {len(_k)} times at {sid}')
+    return _k[0]
+# Haili's is gone: its stop becomes the Hon Kau Lei Bldg., in her words (Walk VIII stop 7, Walk XII stop 10). Da ‘Ono stays.
+_HKL = 'Notice the beautifully renovated 1953 rounded pink building with the wrap-around glass windows at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues. Palani is the transliteration of Frank, a developer.'
+for _sid in ('VIII-07', 'XII-10'):
+    _by[_sid]['title'] = 'Hon Kau Lei Bldg.'
+    _by[_sid]['blocks'][_one(_sid, 'Haili’s Hawaiian food')] = {'kind': 'p', 'text': _HKL}
+# Walk X titles: each stop lists its places in the title, one per line.
+_TITLES_X = {'X-36': 'Kūka‘ō‘ō Heiau', 'X-37': 'Kawapopo Heiau\nWoolsey Poi Factory\nKa‘aipū Dairy',
+             'X-39': 'Queen Ka‘ahumanu\nPuka‘ōma‘o\nKa‘aipū'}
+for _sid, _sub in _TITLES_X.items():
+    _by[_sid]['subtitle'] = _sub
+    _by[_sid]['subtitlePlain'] = True
+    _tg = [i for i, b in enumerate(_by[_sid]['blocks']) if b.get('kind') == 'tagline' and i == 0]
+    if len(_tg) != 1:
+        raise SystemExit(f'DEC10: no tagline at top of {_sid}')
+    _by[_sid]['blocks'].pop(0)
+_by['X-44']['subtitlePlain'] = True
+# Stop 38: 'Delete "E." from the title'.
+if 'E. Mānoa Road' not in (_by['X-38'].get('subtitle') or ''):
+    raise SystemExit('DEC10: X-38 subtitle changed')
+_by['X-38']['subtitle'] = _by['X-38']['subtitle'].replace('E. Mānoa Road', 'Mānoa Road')
+# Stop 35: delete "only" in the last line.
+_b = _by['X-35']['blocks'][-1]
+if 'surrounded only the 1911 house' not in _b['text']:
+    raise SystemExit('DEC10: X-35 last line changed')
+_b['text'] = _b['text'].replace('surrounded only the 1911 house', 'surrounded the 1911 house')
+# Stop 36: the Starbucks corner photo goes to 36A.
+_ph = [ph for ph in _by['X-36']['photos'] if ph['file'] == 'p3-22-295.jpg']
+if len(_ph) != 1:
+    raise SystemExit('DEC10: Starbucks photo not at X-36')
+_by['X-36']['photos'].remove(_ph[0])
+_by['X-36']['blocks'].insert(_one('X-36', '36A Mānoa Marketplace') + 1, {'kind': 'photo', 'text': _ph[0].get('caption', ''), 'file': _ph[0]['file'], 'w': _ph[0]['w'], 'h': _ph[0]['h']})
+# "E." written out as "East" throughout Walk X, so the reader says "East".
+_EAST = re.compile(r'\bE\. (?=M[aā]noa)')
+for _st in [w for w in walks if w['id'] == 'X'][0]['stops']:
+    for _key in ('title', 'subtitle'):
+        if _st.get(_key):
+            _st[_key] = _EAST.sub('East ', _st[_key])
+    for _b in _st['blocks']:
+        _b['text'] = _EAST.sub('East ', _b['text'])
+    for _p in _st.get('photos', []):
+        if _p.get('caption'):
+            _p['caption'] = _EAST.sub('East ', _p['caption'])
+_routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
+for w in walks:
+    for i, st in enumerate(w['stops']):
+        st.pop('line', None)
+        got = _spot_on_line(w['stops'], _routes.get(w['id'], {}), i)
+        if got:
+            st['line'] = {'lat': got[1][0], 'lng': got[1][1]}
 json.dump(walks, open(f'{OUT}/walks.json', 'w'), ensure_ascii=False, indent=1)
 with open(f'{ROOT}/review/stops_review.csv', 'w', newline='') as fh:
     wr = csv.DictWriter(fh, fieldnames=list(review[0].keys()))
