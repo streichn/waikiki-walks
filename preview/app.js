@@ -76,15 +76,15 @@
   const save = (k, v) => { try { store && store.setItem('ww.' + k, JSON.stringify(v)); } catch (e) {} };
   const S = {
     tab: 'home', view: null, walkId: null, mode: 'read', focus: 0,
-    settings: (() => { const st = load('settings', { theme: 'system', autoNarrate: false, arrival: 35, rate: 1, textScale: 1, margin: 20, spacing: 1, alerts: true }); if (st.margin == null) { st.margin = 20; st.spacing = 1; } if (!st.v2) { st.autoNarrate = false; st.v2 = true; } return st; })(),
-    isPro: load('pro', false), demo: load('demo', false), realPro: load('realPro', false), profile: load('profile', null), favs: load('favs', []), progress: load('progress', {}), active: load('active', null),
+    settings: (() => { const st = load('settings', { theme: 'system', autoNarrate: false, arrival: 35, rate: 1, textScale: 1, margin: 20, spacing: 1, alerts: true }); if (st.margin == null) { st.margin = 20; st.spacing = 1; } if (!st.v2) { st.autoNarrate = false; st.v2 = true; } if (!st.audioMode) st.audioMode = st.autoNarrate ? 'gps' : 'off'; return st; })(),
+    isPro: load('pro', false), demo: false, realPro: load('realPro', false), profile: load('profile', null), favs: load('favs', []), progress: load('progress', {}), active: load('active', null),
     layout: 'split', detent: 'half', stopIdx: 0, pageAnim: '', sim: false, me: null, heading: 0, arrivedBanner: null, follow: 'follow',
   };
   const persist = () => { save('settings', S.settings); save('pro', S.isPro); save('demo', S.demo); save('realPro', S.realPro); save('profile', S.profile); save('favs', S.favs); save('progress', S.progress); save('active', S.active); };
   const walk = (id) => D.walks.find((w) => w.id === id);
   // The book numbers its walks with Roman numerals; the app shows plain numbers.
   const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 };
-  const wn = (id) => ROMAN[id] || id;
+  const wn = (id) => id; // Roman numerals, as in the book (Veneeta, 29 Nov 2026)
   const canOpen = (wid, i) => S.isPro || (wid === TRIAL.walkId ? i < TRIAL.freeStops : i < 1);
   // Before unlocking, the maps show only the stops you can open (the trial's first stops, or a locked walk's first stop),
   // and her book maps appear only once unlocked (Nick, 21 Nov 2026).
@@ -122,7 +122,7 @@
   const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’ʻ'`]/g, '').replace(/[^a-z]/g, '');
   const gloss = new Map(D.glossary.map((g) => [norm(g.word), g]));
   let richSeen = null; // when set, glossary words are underlined only on first appearance
-  const rich = (t) => esc(t).replace(/([A-Za-zĀāĒēĪīŌōŪū‘ʻ’']{3,})/g, (m) => { const g = gloss.get(norm(m)); if (g && richSeen) { if (richSeen.has(g.word)) return m; richSeen.add(g.word); } return g ? `<span class="gw" role="button" tabindex="0" data-word="${esc(g.word)}">${m}</span>` : m; });
+  const rich = (t) => esc(t).replace(/([A-Za-zĀāĒēĪīŌōŪū‘ʻ’']{3,})/g, (m) => { const g = gloss.get(norm(m)); if (g && richSeen) { if (richSeen.has(g.word)) return m; richSeen.add(g.word); } return g ? `<span class="gw" role="button" tabindex="0" data-word="${esc(g.word)}">${m}</span>` : m;  }).replace(/\s+•\s*/g, '<br>• ');
 
   // ---------- speech ----------
   const synth = window.speechSynthesis;
@@ -132,23 +132,25 @@
   function speakStop(stop) {
     if (speaking.audio) { speaking.audio.pause(); speaking.audio = null; }
     const tok = ++speakTok; if (synth) synth.cancel();
-    if (!synth && (window.WWAUDIO || {})[stop.id] === undefined) return toast('Read aloud is not available in this browser. It uses the phone voice in the app.');
     const parts = [`Stop ${stop.n}. ${stop.title}.`, ...stop.blocks.filter((b) => ['p', 'direction', 'tagline'].includes(b.kind)).map((b) => prep(b.text))];
     let i = 0;
     // Recorded narration when this stop has it; the browser voice otherwise.
-    const rec = (window.WWAUDIO || {})[stop.id] === parts.length;
-    if (rec) {
-      const wid = stop.id.split('-')[0];
-      const nextRec = () => {
+    const starts = (window.WWAUDIO || {})[stop.id], rec = Array.isArray(starts) && starts.length === parts.length;
+    if (!rec) { speaking.stopId = null; speaking.para = -1; markReading(); return toast('Narration for this stop is still being recorded.'); }
+    {
+      // One recorded file per stop; the part being read follows the playback time.
+      const a = new Audio(`audio/${stop.id.split('-')[0]}/${stop.id}.mp3`); speaking.audio = a;
+      a.playbackRate = Math.max(0.8, Math.min(1.5, S.settings.rate || 1));
+      speaking.stopId = stop.id; speaking.para = -1; markReading();
+      a.ontimeupdate = () => {
         if (tok !== speakTok) return;
-        if (i >= parts.length) { speaking.stopId = null; speaking.para = -1; speaking.audio = null; markReading(); return; }
-        speaking.stopId = stop.id; speaking.para = i - 1; markReading();
-        const a = new Audio(`audio/${wid}/${stop.id}/${String(i).padStart(2, '0')}.mp3`); speaking.audio = a;
-        a.playbackRate = Math.max(0.8, Math.min(1.5, S.settings.rate || 1));
-        a.onended = () => { i++; nextRec(); }; a.onerror = () => { i++; nextRec(); };
-        a.play().catch(() => { i++; nextRec(); });
+        let k = 0; while (k + 1 < starts.length && a.currentTime >= starts[k + 1]) k++;
+        if (speaking.para !== k - 1) { speaking.para = k - 1; markReading(); }
       };
-      return nextRec();
+      const done = () => { if (tok !== speakTok) return; speaking.stopId = null; speaking.para = -1; speaking.audio = null; markReading(); };
+      a.onended = done; a.onerror = done;
+      a.play().catch(done);
+      return;
     }
     const next = () => {
       if (tok !== speakTok) return;
@@ -165,15 +167,19 @@
   function readLabel() { return speaking.stopId ? (speaking.paused ? `${ic('play')} Resume` : `${ic('pause')} Pause`) : `${ic('volume')} Read`; }
   function pauseSpeak() { speaking.paused = true; if (speaking.audio) speaking.audio.pause(); else if (synth) synth.pause(); markReading(); }
   function resumeSpeak() { speaking.paused = false; if (speaking.audio) speaking.audio.play().catch(() => {}); else if (synth) synth.resume(); markReading(); }
+  // True whenever anything is actually being read, even if speaking.stopId was lost.
+  function isReading() {
+    return !!(speaking.stopId || (synth && (synth.speaking || synth.pending)) || (speaking.audio && !speaking.audio.paused && !speaking.audio.ended));
+  }
   function markReading() {
     document.querySelectorAll('[data-para]').forEach((el) => { el.classList.toggle('reading', el.dataset.stop === speaking.stopId && Number(el.dataset.para) === speaking.para); });
     document.querySelectorAll('[data-listen]').forEach((el) => { const on = el.dataset.listen === speaking.stopId; el.innerHTML = on ? `${ic('stop')} Stop` : `${ic('volume')} Listen`; });
     const pb = document.getElementById('playbtn'); if (pb) pb.innerHTML = readLabel();
-    const sb = document.getElementById('stopbtn'); if (sb) sb.hidden = !speaking.stopId;
+    const sb = document.getElementById('stopbtn'); if (sb) sb.hidden = !isReading();
     // A Stop button that shows on every screen whenever anything is being read aloud (Nick, 25 Nov 2026).
     let fab = document.getElementById('stopfab');
     if (!fab) { fab = document.createElement('button'); fab.id = 'stopfab'; fab.setAttribute('aria-label', 'Stop reading aloud'); fab.addEventListener('click', stopSpeak); document.body.appendChild(fab); }
-    fab.hidden = !speaking.stopId; fab.innerHTML = `${ic('stop')} Stop reading`;
+    fab.hidden = !isReading(); fab.innerHTML = `${ic('stop')} Stop reading`;
     const mb = document.querySelector('.minibar'); if (mb && !speaking.stopId) { const h = mb.querySelector('.hush'); if (h) h.outerHTML = ic('down', 'width="22" height="22" style="transform:rotate(180deg)"'); }
   }
 
@@ -205,6 +211,7 @@ function blocksHtml(blocks, stopId) {
       if (b.kind === 'info') return `<div class="info"><span style="color:var(--gold)">${ic('bus', 'width="18" height="18"')}</span><div>${linked(b.text)}</div></div>`;
       if (b.kind === 'tagline' || b.kind === 'heading') return `<p class="p italic" role="heading" aria-level="3" style="color:var(--leaf);font-size:18px" ${attrs}>${esc(b.text)}</p>`;
       if (b.kind === 'caption') return `<p class="small italic">${esc(b.text)}</p>`;
+      if (b.kind === 'photo') return `<div class="photos" style="display:block">${img(b.file, '', b.text || 'Photograph from the book')}</div>${b.text ? `<p class="small italic">${esc(b.text)}</p>` : ''}`;
       return `<p class="p" ${attrs}>${rich(b.text)}</p>`;
     };
     // Side trips from the book (its purple-line detours) sit in one highlighted box beside the main walk.
@@ -231,7 +238,6 @@ function blocksHtml(blocks, stopId) {
       html += `<div class="aside"><div class="aside-h" role="heading" aria-level="3" aria-label="Side trip">${ic('route', 'width="15" height="15"')}SIDE TRIP</div>${inner}</div>`;
     }
     // The stop's Hawaiian words as plain buttons: easier to reach with a screen reader than words inside a paragraph.
-    if (richSeen.size) html += `<div class="gwords"><div class="label" role="heading" aria-level="3">Hawaiian words on this stop</div><div class="gwrow">${[...richSeen].map((w) => `<button class="gwchip gw" data-word="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
     richSeen = null;
     return html;
   }
@@ -327,7 +333,7 @@ function blocksHtml(blocks, stopId) {
     const chips = [w.facts.distance && `<span class="chip">${ic('steps', 'width="14" height="14"')} ${esc(w.facts.distance)}</span>`, w.facts.duration && `<span class="chip">${ic('time', 'width="14" height="14"')} ${esc(w.facts.duration)}</span>`, `<span class="chip">${ic('pin', 'width="14" height="14"')} ${w.stops.length} stops</span>`, w.id === TRIAL.walkId && !S.isPro ? `<span class="chip" style="color:var(--gold)">${ic('gift', 'width="14" height="14"')} First ${TRIAL.freeStops} free</span>` : ''].filter(Boolean).join('');
     const stops = `<div class="pad stack" style="gap:8px;margin-top:22px"><h2 style="font-size:22px">The stops</h2><p class="small" style="margin:0 0 4px">Tap a stop to read it, then swipe or use Next to go through them one at a time.</p>${w.stops.map((s, i) => {
       const locked = !canOpen(w.id, i), seen = prog && prog.visited.includes(i);
-      return `<button class="stoprow" data-read="${i}"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div style="flex:1;min-width:0"><div class="srt">${esc(s.title)}</div>${s.subtitle ? `<div class="small italic">${esc(s.subtitle)}</div>` : ''}</div><span class="srmark" style="color:${locked ? 'var(--muted)' : seen ? 'var(--leaf)' : 'var(--primary)'}">${ic(locked ? 'lock' : seen ? 'check' : 'fwd', 'width="18" height="18"')}</span></button>`;
+      return `<button class="stoprow" data-read="${i}"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div style="flex:1;min-width:0"><div class="srt">${esc(s.title)}</div>${s.subtitle ? `<div class="small italic">${esc(s.subtitle).replace(/\n/g, '<br>')}</div>` : ''}</div><span class="srmark" style="color:${locked ? 'var(--muted)' : seen ? 'var(--leaf)' : 'var(--primary)'}">${ic(locked ? 'lock' : seen ? 'check' : 'fwd', 'width="18" height="18"')}</span></button>`;
     }).join('')}</div>`;
     return `<div class="screen" id="walk" style="padding-bottom:120px">
       <div id="readview" class="${S.mode === 'read' ? '' : 'hidden'}">
@@ -381,7 +387,7 @@ function blocksHtml(blocks, stopId) {
     // in a see-through blue so her map shows through (Nick, 19 Nov 2026).
     const reachedN = prog.finishedAt ? Infinity : Math.max(0, ...(prog.visited || []).map((i) => w.stops[i] ? w.stops[i].n : 0));
     const legs = Object.entries(g.legs || {}).filter(([n]) => Number(n) + 1 <= reachedN);
-    const line = (pts, id) => `<polyline ${id ? `id="${id}" ` : ''}points="${pts.map((q) => q[0] + ',' + q[1]).join(' ')}" fill="none" stroke="${BOOK_TRAIL}" stroke-width="5" stroke-opacity=".6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    const line = (pts, id) => `<polyline ${id ? `id="${id}" ` : ''}points="${pts.map((q) => q[0] + ',' + q[1]).join(' ')}" fill="none" stroke="${BOOK_TRAIL}" stroke-width="11" stroke-opacity=".45" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
     const trail = `<svg class="btrail" id="btrail" viewBox="0 0 ${g.w} ${g.h}" preserveAspectRatio="none" aria-hidden="true">${legs.map(([, pts]) => line(pts)).join('')}${line(legPart(w, g), 'btrail-cur')}</svg>`;
     return trail + hits + chk + `<span class="bme" id="bme" style="${me ? `left:${me[0]}%;top:${me[1]}%` : 'display:none'}"><span class="bcone" id="bcone" style="transform:rotate(${bookHeading(w)}deg)"></span></span>`;
   }
@@ -468,7 +474,7 @@ function blocksHtml(blocks, stopId) {
     // Open zoomed so her map fills the height between the header and the sheet (no empty band below it), until the walker zooms.
     if (!S.bookZoomUser && g) {
       const W = $app.clientWidth || 390, H = $app.clientHeight || 800, vis = H - 110;
-      S.bookZoom = Math.max(1, Math.min(5, vis / (W * g.h / g.w)));
+      S.bookZoom = bookFitZoom(vis / (W * g.h / g.w));
     }
     return `<div class="bookpane" id="bookpane"><div class="bookimg" style="width:${(S.bookZoom || 1.6) * 100}%"><div class="bookwrap">${img(g ? g.file : w.bookMap, '', 'Walk ' + wn(w.id) + ' map ' + (k + 1) + ' from the book')}${bookPins(w)}</div></div></div>${tabs}
       <button class="pinchk" data-act="pinchk" aria-pressed="${!!S.showPins}">${S.showPins ? 'Hide' : 'Check:'} app pins</button>
@@ -493,7 +499,7 @@ function blocksHtml(blocks, stopId) {
   function renderStop() {
     const w = walk(S.walkId), i = S.stopIdx, s = w.stops[i], locked = !canOpen(w.id, i), fav = S.favs.includes(s.id);
     return `<div class="screen" id="stopread" style="padding-bottom:150px"><div class="pad stack page ${S.pageAnim || ''}" style="gap:14px;padding-top:calc(env(safe-area-inset-top) + 76px)">
-      <div class="stophead"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div><div class="label">Stop ${s.n} of ${w.stops.length}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="italic small">${esc(s.subtitle)}</div>` : ''}</div></div>${wave(70, w.color)}
+      <div class="stophead"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div><div class="label">Stop ${s.n} of ${w.stops.length}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="italic small">${esc(s.subtitle).replace(/\n/g, '<br>')}</div>` : ''}</div></div>${wave(70, w.color)}
       ${locked ? teaser(s) : `<div class="actions"><button class="action" data-listen="${s.id}" data-i="${i}">${ic('volume')} Listen</button><button class="action" data-onmap="${i}">${ic('map')} On map</button><button class="action" data-fav="${s.id}" aria-label="${fav ? 'Remove from saved' : 'Save stop'}" style="color:var(--accent)">${ic(fav ? 'heartFill' : 'heart')}</button></div>
       ${photosHtml(s.photos)}${blocksHtml(s.blocks, s.id)}`}
     </div></div>
@@ -533,10 +539,36 @@ function blocksHtml(blocks, stopId) {
     return between(w, i, i + 1);
   }
   // The main route through the stops her map prints, skipping side-trip stops.
+  // A stop's spot on her line: where a perpendicular from the printed number meets her dotted line (Nick, 27 Nov 2026).
+  // Walkers stand there, the blue trail ends there, and the line stops there at a lock, so nobody is put in the water.
+  function nearestOn(path, lat, lng) {
+    const k = Math.cos(21.3 * Math.PI / 180), xy = ([la, ln]) => [ln * 111320 * k, la * 110574], P = xy([lat, lng]); let best = null;
+    for (let i = 0; i < path.length - 1; i++) {
+      const A = xy(path[i]), B = xy(path[i + 1]), dx = B[0] - A[0], dy = B[1] - A[1], L2 = dx * dx + dy * dy;
+      const t = L2 ? Math.max(0, Math.min(1, ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / L2)) : 0;
+      const d = Math.hypot(A[0] + t * dx - P[0], A[1] + t * dy - P[1]);
+      if (!best || d < best.d - 1e-6) best = { d, i, pt: [path[i][0] + t * (path[i + 1][0] - path[i][0]), path[i][1] + t * (path[i + 1][1] - path[i][1])] };
+    }
+    return best;
+  }
+  const mainIdx = (w) => w.stops.map((s, i) => (onMain(s) ? i : -1)).filter((i) => i >= 0);
+  // Her line from the start to stop `upto`'s spot on it (the whole line when upto is omitted).
   function walkPath(w, upto) {
-    const idx = w.stops.map((s, i) => (onMain(s) && (upto == null || i <= upto) ? i : -1)).filter((i) => i >= 0), out = [];
-    idx.forEach((i, k) => { const j = idx[k + 1]; if (j === undefined) out.push([w.stops[i].lat, w.stops[i].lng]); else out.push(...between(w, i, j).slice(0, -1)); });
+    const all = mainIdx(w), idx = all.filter((i) => upto == null || i <= upto), out = [];
+    if (!idx.length) return out;
+    const last = idx[idx.length - 1], next = all[all.indexOf(last) + 1];
+    idx.slice(0, -1).forEach((i, k) => { const seg = between(w, i, idx[k + 1]); out.push(...(k < idx.length - 2 ? seg.slice(0, -1) : [])); });
+    const into = idx.length > 1 ? between(w, idx[idx.length - 2], last) : [], outof = next !== undefined && upto != null ? between(w, last, next) : [];
+    if (upto == null || next === undefined) { if (into.length) out.push(...into); else out.push([w.stops[last].lat, w.stops[last].lng]); return out; }
+    const cand = into.length ? into.slice(0, -1).concat(outof) : outof;
+    const f = cand.length > 1 && nearestOn(cand, w.stops[last].lat, w.stops[last].lng);
+    if (!f) { out.push(...into); return out; }
+    out.push(...cand.slice(0, f.i + 1), f.pt);
     return out;
+  }
+  function footAt(w, i) {
+    const s = w.stops[i]; if (!onMain(s)) return { lat: s.lat, lng: s.lng };
+    const p = walkPath(w, i), q = p[p.length - 1]; return q ? { lat: q[0], lng: q[1] } : { lat: s.lat, lng: s.lng };
   }
   function sidePaths(w) {
     return w.stops.flatMap((s, i) => {
@@ -551,26 +583,27 @@ function blocksHtml(blocks, stopId) {
     const Layer = L.GridLayer.extend({ createTile(c) { const t = document.createElement('img'); const k = `${c.z}/${c.x}/${c.y}`; if (T[k]) t.src = T[k]; else { t.style.background = '#e9e5dc'; } t.alt = ''; return t; } });
     const map = L.map(el, { zoomControl: false, attributionControl: false, minZoom: 13, maxZoom: 18, touchZoom: true, bounceAtZoomLimits: false });
     new Layer({ maxNativeZoom: 16, minNativeZoom: 14, tileSize: 256 }).addTo(map);
-    map.on('dragstart', () => { if (S.follow !== 'off') { S.follow = 'off'; el.style.transform = ''; const b = document.querySelector('[data-act="locate"]'); if (b) { b.classList.remove('on'); b.innerHTML = ic('navigate'); } } });
+    map.on('dragstart', () => { if (S.follow !== 'off') { S.follow = 'off'; el.style.transform = ''; const b = document.querySelector('[data-act="locate"]'); if (b) { b.classList.remove('on'); b.innerHTML = ic(viewIcon()); b.setAttribute('aria-label', viewLabel()); } } });
     const pts = w.stops.map((s) => [s.lat, s.lng]);
     // Only stops her book map prints get a pin, so this map shows what her map shows.
     const lim = lastOpen(w);
-    const mapPts = w.stops.filter((st, i) => onMap(st) && i <= lim).map((st) => [st.lat, st.lng]);
+    const lockIdx = w.stops.findIndex((st, i) => i > lim && onMap(st));  // the first stop still locked shows as a lock; nothing past it
+    const mapPts = w.stops.filter((st, i) => onMap(st) && (i <= lim || i === lockIdx)).map((st) => [st.lat, st.lng]);
     // Her route as on her map: a dotted yellow line. The part walked fills in solid blue over it (Nick, 21 Nov 2026).
-    // Before unlocking it runs only as far as the stops you can open.
-    const route = lim >= w.stops.length - 1 ? walkPath(w) : lim > 0 ? walkPath(w, lim) : [];
-    L.polyline(route.length > 1 ? route : mapPts, { color: ROUTE_DOTS, weight: 5, dashArray: '1 9', lineCap: 'round' }).addTo(map);
+    // Free trial: the line runs the whole walk, open stops show numbers, the next one shows a lock.
+    const route = lockIdx >= 0 ? walkPath(w, lockIdx) : walkPath(w);  // her dotted line, cut at the lock when the walk is not fully open (Nick, 26 Nov 2026)
+    L.polyline(route.length > 1 ? route : mapPts, { color: ROUTE_DOTS, weight: 4, dashArray: '9 7', lineCap: 'butt' }).addTo(map);
     const sideStops = w.stops.filter((st) => st.side && onMap(st));
     sidePaths(w).forEach((p, k) => { if (w.stops.indexOf(sideStops[k]) <= lim) L.polyline(p, { color: SIDE_TRIP, weight: 3, dashArray: '4 6' }).addTo(map); });
     const markers = w.stops.map((s, i) => {
-      if (!onMap(s) || i > lim) return null;
+      if (!onMap(s) || (i > lim && i !== lockIdx)) return null;
       const m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', html: '', iconSize: [28, 28] }) }).addTo(map);
       m.on('click', () => opts.onSelect && opts.onSelect(i));
       return m;
     });
     // The part already walked, solid and bright over the dashed route, so the circuit fills in as you go.
-    const trail = L.polyline([], { color: TRAIL, weight: 6, opacity: 0.6 }).addTo(map);
-    const part = L.polyline([], { color: TRAIL, weight: 6, opacity: 0.6 }).addTo(map);  // the leg being walked, as far as the walker has come
+    const trail = L.polyline([], { color: TRAIL, weight: 10, opacity: .4, lineCap: 'round' }).addTo(map);  // solid, so it covers the orange dots under it (Nick, 26 Nov 2026)
+    const part = L.polyline([], { color: TRAIL, weight: 10, opacity: .4, lineCap: 'round' }).addTo(map);  // the leg being walked, as far as the walker has come
     const me = L.marker([0, 0], { icon: L.divIcon({ className: '', html: '<div class="me"><span class="cone"></span></div>', iconSize: [18, 18] }), interactive: false, zIndexOffset: 2000 });
     const api = {
       zoomIn() { map.zoomIn(); }, zoomOut() { map.zoomOut(); },
@@ -606,8 +639,10 @@ function blocksHtml(blocks, stopId) {
         me.setLatLng([p.lat, p.lng]);
         const c = me.getElement() && me.getElement().querySelector('.cone'); if (c) c.style.transform = `rotate(${heading || 0}deg)`;
         // Follow mode keeps the walker centered, as in Apple Maps.
-        if (S.follow !== 'off') map.setView([p.lat, p.lng], Math.max(map.getZoom(), 17), { animate: true });
-        if (S.follow === 'heading') { el.style.transform = `rotate(${-(heading || 0)}deg) scale(1.45)`; el.style.transformOrigin = '50% 50%'; } else { el.style.transform = ''; }
+        // The dot sits in the middle of the map you can see, above the bottom sheet, and the map turns around it.
+        const bot = (opts.bottom || 0) / 2;
+        if (S.follow !== 'off') { const z = Math.max(map.getZoom(), 17); map.setView(map.unproject(map.project([p.lat, p.lng], z).add([0, bot]), z), z, { animate: true }); }
+        if (S.follow === 'heading') { el.style.transform = `rotate(${-(heading || 0)}deg) scale(1.45)`; el.style.transformOrigin = `50% ${Math.round(el.clientHeight / 2 - bot)}px`; } else { el.style.transform = ''; }
       },
     };
     api.fit();
@@ -635,7 +670,7 @@ function blocksHtml(blocks, stopId) {
   function renderGo() {
     const w = walk(S.walkId), prog = S.progress[w.id], cur = prog.current, stop = w.stops[cur], visited = prog.visited, here = visited.includes(cur);
     const nextLocked = cur + 1 < w.stops.length && !canOpen(w.id, cur + 1);
-    let navLine = 'Allow location to walk for real, switch on Demo mode at the top, or tap “I’m here”.';
+    let navLine = 'Allow location to walk for real, or tap “I’m here” at each stop.';
     let rot = 0;
     if (stop.look) navLine = 'Look around as you walk on. Tap Next when you are ready.';
     else if (here) navLine = 'Read or listen below, then tap Next.';
@@ -643,18 +678,18 @@ function blocksHtml(blocks, stopId) {
     return `<div id="go" style="position:absolute;inset:0">
       <div class="mapwrap">${S.mapStyle === 'book' && bookOk(w) ? bookPane(w) : '<div class="map" id="gmap"></div><div class="attrib">© OpenStreetMap contributors</div>' + zoomBtns()}${styleSwitch(w)}${overlayCtl(w)}</div>
       <div class="gohead"><button class="iconbtn" data-act="minimize" aria-label="Minimize walk">${ic('down')}</button><div class="gopill"><div class="label">Walk ${wn(w.id)} · ${visited.length}/${w.stops.length}</div><div>${esc(w.title)}</div></div><button class="iconbtn" data-act="end" aria-label="End walk">${ic('close')}</button></div>
-      ${S.demo ? `<button class="simtoggle" data-act="sim" aria-pressed="${S.sim}">${S.sim ? '⏸ Pause demo walk' : '▶ Resume demo walk'}</button>` : ''}${true ? `<div class="simbar"><button class="mapbtn ${S.follow !== 'off' ? 'on' : ''}" data-act="locate" aria-label="Center on me">${ic(S.follow === 'heading' ? 'compass' : 'navigate')}</button><button class="mapbtn" data-act="whole" aria-label="Show whole walk">${ic('map')}</button></div>` : ''}
+      ${S.demo ? `<button class="simtoggle" data-act="sim" aria-pressed="${S.sim}">${S.sim ? '⏸ Pause demo walk' : '▶ Resume demo walk'}</button>` : ''}${true ? `<div class="simbar"><button class="mapbtn ${S.follow !== 'off' ? 'on' : ''}" data-act="locate" aria-label="${viewLabel()}">${ic(viewIcon())}</button></div>` : ''}
       ${S.arrivedBanner !== null ? `<div class="arrived" role="status">${hib(26, '#fff')}<span>You’ve arrived: ${esc(w.stops[S.arrivedBanner].title)}</span></div>` : ''}
       <div class="sheet" id="sheet">
         <div class="grab" id="grab" role="button" aria-label="Drag or tap to resize"><span class="handle"></span></div>
-        <div class="viewsw" role="tablist" aria-label="Show map, both, or text">${[['peek', 'map', 'Map'], ['half', 'split', 'Both'], ['full', 'reader', 'Text']].map(([d, icn, t]) => `<button role="tab" data-detent="${d}" aria-selected="${S.detent === d}">${ic(icn, 'width="15" height="15"')} ${t}</button>`).join('')}</div>
+        <div class="viewsw" role="tablist" aria-label="Show map, split, or text">${[['peek', 'map', 'Map'], ['half', 'split', 'Split'], ['full', 'reader', 'Text']].map(([d, icn, t]) => `<button role="tab" data-detent="${d}" aria-selected="${S.detent === d}">${ic(icn, 'width="15" height="15"')} ${t}</button>`).join('')}</div>
         <div class="pager inline"><button class="pbtn" data-act="prev" ${cur === 0 ? 'disabled' : ''} aria-label="Previous stop">${ic('prev')} Previous</button><span class="pcount">Stop ${stop.n} of ${w.stops.length}</span><button class="pbtn" data-act="skip" ${cur >= w.stops.length - 1 ? 'disabled' : ''} aria-label="Skip to next stop">Next ${ic('fwd')}</button></div>
         <div class="nav ${here ? 'here' : ''}">${here ? `<span style="color:var(--leaf)">${ic('check', 'width="34" height="34"')}</span>` : `<span class="arrow" style="transform:rotate(${rot}deg)">${ic('navigate', 'width="30" height="30"')}</span>`}
           <div style="flex:1;min-width:0"><div class="label">${stop.look ? `Look from here: stop ${stop.n}` : here ? `You’re at stop ${stop.n}` : `Heading to stop ${stop.n}`}</div><h3>${esc(stop.title)}</h3><div class="small">${navLine}</div></div>
           ${!here ? `<button class="iconbtn" style="background:var(--primary);color:var(--onprimary);border:0" data-act="directions" aria-label="Walking directions">${ic('directions')}</button>` : ''}</div>
-        <div class="readbar"><button class="readbtn stopread" id="stopbtn" data-act="stopread" aria-label="Stop reading aloud" ${speaking.stopId ? '' : 'hidden'}>${ic('stop')} Stop</button><button class="readbtn" id="playbtn" data-act="play" aria-label="Read this stop aloud, or pause">${readLabel()}</button></div>
         <div class="gobody" id="gobody">${photosHtml(stop.photos)}${blocksHtml(stop.blocks, stop.id)}${stop.geo !== 'verified' ? `<p class="small italic">Pin location is a draft (${stop.geo}). Use “I’m here” if the alert doesn’t fire.</p>` : ''}</div>
-        <div class="controls"><button class="audiomode" data-act="autoread" role="switch" aria-checked="${!!S.settings.autoNarrate}" aria-label="Audio mode: read each stop aloud when you arrive">${ic(S.settings.autoNarrate ? 'volume' : 'mute', 'width="18" height="18"')}<span>Audio mode</span></button>
+        <div class="audiobar"><div class="modeseg" role="radiogroup" aria-label="Audio mode">${[['read', 'Read aloud'], ['gps', 'GPS linked'], ['off', 'Off']].map(([m, t]) => `<button role="radio" aria-checked="${S.settings.audioMode === m}" data-act="audiomode" data-mode="${m}">${t}</button>`).join('')}</div><button class="stopread" id="stopbtn" data-act="stopread" ${isReading() ? '' : 'hidden'}>${ic('stop')} Stop reading</button></div>
+        <div class="controls">
           ${here ? `<button class="btn block ${nextLocked ? 'accent' : ''}" data-act="next">${ic(nextLocked ? 'unlock' : 'fwd')} ${cur + 1 >= w.stops.length ? 'Finish' : nextLocked ? 'Unlock next stop' : 'Next stop'}</button>` : `<button class="btn block" data-act="here">${ic('flag')} I’m here</button>`}</div>
       </div></div>`;
   }
@@ -722,7 +757,7 @@ function blocksHtml(blocks, stopId) {
     S.arrivedBanner = i; setTimeout(() => { S.arrivedBanner = null; const b = document.querySelector('.arrived'); b && b.remove(); }, 4200);
     if (navigator.vibrate) try { navigator.vibrate(120); } catch (e) {}
     render();
-    if (S.settings.autoNarrate) speakStop(w.stops[i]);
+    if (S.settings.audioMode !== 'off') speakStop(w.stops[i]);
   }
   // Next, Previous, or a tap on a pin: stop following the walker and show that stop on the map.
   function showStop(i) { S.follow = 'off'; S.bookFollow = false; S.stopFocus = true; goTo(i); }
@@ -734,23 +769,23 @@ function blocksHtml(blocks, stopId) {
     stopSpeak(); prog.current = i;
     if (w.stops[i].look && !prog.visited.includes(i)) prog.visited.push(i); // looked at from her line: nothing to walk to
     persist(); render();
+    if (S.settings.audioMode === 'read') speakStop(w.stops[i]);
   }
   // The demo follows Veneeta's red route line between stops (scripts/georef/routes.py), straight where it isn't traced.
   let simPath = null, simFor = null;
   // Where the walker stands for a stop: the end of her line into it (a look-at stop is seen from the line), else its pin.
-  function standAt(w, i) {
-    const leg = i > 0 && ((D.routes || {})[w.id] || {})[String(w.stops[i - 1].n)], s = w.stops[i];
-    return leg && leg.length ? { lat: leg[leg.length - 1][0], lng: leg[leg.length - 1][1] } : { lat: s.lat, lng: s.lng };
-  }
+  function standAt(w, i) { return footAt(w, i); }
   function tickSim() {
     const w = walk(S.walkId), prog = S.progress[w.id], target = w.stops[prog.current];
     // A stop her map doesn't print has no spot to walk to: the demo reads it and moves on.
     if (!onMap(target)) { if (!prog.visited.includes(prog.current)) { prog.visited.push(prog.current); persist(); } return; }
-    if (!S.me) { const prev = w.stops[Math.max(0, prog.current - 1)]; S.me = { lat: prev.lat - 0.0012, lng: prev.lng - 0.0009 }; }
+    if (!S.me) { const f = prog.current > 0 ? standAt(w, prog.current - 1) : null, prev = w.stops[Math.max(0, prog.current - 1)]; S.me = f || { lat: prev.lat - 0.0012, lng: prev.lng - 0.0009 }; }
     if (simFor !== w.id + ':' + prog.current) {
       simFor = w.id + ':' + prog.current;
-      const leg = prog.current > 0 && ((D.routes || {})[w.id] || {})[String(w.stops[prog.current - 1].n)];
-      simPath = (leg && dist(S.me, { lat: leg[0][0], lng: leg[0][1] }) < 80 ? leg.map(([lat, lng]) => ({ lat, lng })) : []).concat([standAt(w, prog.current)]);
+      // Walk along her line from the previous stop's spot to this one's.
+      const full = walkPath(w, prog.current), pre = prog.current > 0 ? walkPath(w, prog.current - 1) : [];
+      const tail = full.slice(Math.max(0, pre.length - 1)).map(([lat, lng]) => ({ lat, lng }));
+      simPath = (pre.length && dist(S.me, { lat: pre[pre.length - 1][0], lng: pre[pre.length - 1][1] }) < 80 ? tail : []).concat([standAt(w, prog.current)]);
     }
     if (!simPath || !simPath.length) simPath = [standAt(w, prog.current)];
     let budget = 18; // meters per tick (a brisk, sped-up walk)
@@ -768,8 +803,9 @@ function blocksHtml(blocks, stopId) {
     if (gmap) { gmap.me(S.me, S.heading); gmap.part(); }
     paintLegPart(w);
     paintBookDot(w);
-    // Arrival check, same rule as the app: within the arrival radius plus a GPS allowance.
-    if (onMap(target) && !target.look && dist(S.me, target) <= S.settings.arrival + (S.gpsAcc ? Math.min(S.gpsAcc, 30) * 0.5 : 0) && !prog.visited.includes(prog.current)) { arrive(prog.current); return; }
+    // Arrival check: within the arrival radius (plus a GPS allowance) of the pin or of the stop's spot on her line,
+    // since a number printed beside her line can sit 40 to 170 m from where the walker actually passes.
+    if (onMap(target) && !target.look && Math.min(dist(S.me, target), dist(S.me, standAt(w, prog.current))) <= S.settings.arrival + (S.gpsAcc ? Math.min(S.gpsAcc, 30) * 0.5 : 0) && !prog.visited.includes(prog.current)) { arrive(prog.current); return; }
     const nav = document.querySelector('.nav .small'); if (nav && !prog.visited.includes(prog.current)) { const dd = dist(S.me, target); nav.textContent = `${fmt(dd)} · about ${Math.max(1, Math.round(dd / 67))} min · head ${hawaiianDir(bearing(S.me, target))}`; }
     const ar = document.querySelector('.nav .arrow'); if (ar) ar.style.transform = `rotate(${S.sim ? 0 : bearing(S.me, target) - S.heading}deg)`;
   }
@@ -784,7 +820,7 @@ function blocksHtml(blocks, stopId) {
       if (p.coords.heading != null && !isNaN(p.coords.heading)) S.heading = p.coords.heading;
       const w = walk(S.walkId), prog = S.progress[w.id]; if (!prog) return;
       afterMove(w, prog, w.stops[prog.current]);
-    }, (e) => { gpsWatch = null; if (e.code === 1 && !S.sim && !S.gpsToasted) { S.gpsToasted = true; toast('Location is off for this page. Allow location to walk for real, or switch on Demo mode at the top.'); } }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
+    }, (e) => { gpsWatch = null; if (e.code === 1 && !S.sim && !S.gpsToasted) { S.gpsToasted = true; toast('Location is off for this page. Allow location to walk for real, or tap I’m here at each stop.'); } }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
   }
   function stopGps() { if (gpsWatch !== null) { navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; } }
   // Demo walk: the dot walks to each stop, pauses there a few seconds, then carries on to the next one by itself.
@@ -945,7 +981,7 @@ function blocksHtml(blocks, stopId) {
         <label class="small" for="mg">Side margins</label><input id="mg" type="range" min="6" max="28" step="2" value="${st.margin}">
         <label class="small" for="ls">Line spacing</label><input id="ls" type="range" min="0.9" max="1.4" step="0.05" value="${st.spacing}"></div>
       <div class="label">Walking</div><div class="card">${sw('alerts', 'Arrival alerts', 'Tell me when I reach a stop')}<label class="small" for="ar">Arrival distance: <span id="arv">${st.arrival}</span> m</label><input id="ar" type="range" min="15" max="80" step="5" value="${st.arrival}"></div>
-      <div class="label">Read aloud</div><div class="card">${sw('autoNarrate', 'Read each stop on arrival', 'Great with headphones')}<label class="small" for="rt">Speed: <span id="rtv">${st.rate.toFixed(2)}</span>×</label><input id="rt" type="range" min="0.7" max="1.3" step="0.05" value="${st.rate}"><p class="small">The app uses the phone’s own voices (Siri on iPhone, Google on Android). Recorded narration can replace them later.</p></div>
+      <div class="label">Read aloud</div><div class="card"><label class="small" for="rt">Speed: <span id="rtv">${st.rate.toFixed(2)}</span>×</label><input id="rt" type="range" min="0.7" max="1.3" step="0.05" value="${st.rate}"><p class="small">Narration is recorded from the book. Choose Read aloud, GPS linked, or Off on the walk screen.</p></div>
       <div class="label">Privacy</div><div class="card small">Your location is used on your phone to place you on the map and detect arrivals. It is not sent to a server.</div>
       <button class="btn outline" data-reset>Reset walk progress</button></div>`);
     m.addEventListener('click', (e) => {
@@ -1010,8 +1046,8 @@ function blocksHtml(blocks, stopId) {
   }
   function openGloss(word) {
     const g = D.glossary.find((x) => x.word === word); if (!g) return;
-    const m = modal(`<div class="stack"><h1 style="font-size:30px">${esc(g.word)}</h1><p class="p">${esc(g.meaning)}</p><div class="row"><button class="btn outline" style="flex:1" data-say>${ic('volume')} Hear it</button><button class="btn" style="flex:1" data-close>Mahalo</button></div><p class="small">As defined in the book.</p><button class="btn ghost" data-howtosay style="color:var(--primary);background:none;min-height:44px">How to say Hawaiian words</button></div>`, true);
-    m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } if (e.target.closest('[data-say]') && synth) { synth.cancel(); const u = new SpeechSynthesisUtterance(g.word); u.rate = 0.85; synth.speak(u); } });
+    const m = modal(`<div class="stack"><h1 style="font-size:30px">${esc(g.word)}</h1><p class="p">${esc(g.meaning)}</p><div class="row"><button class="btn" style="flex:1" data-close>Mahalo</button></div><p class="small">As defined in the book.</p><button class="btn ghost" data-howtosay style="color:var(--primary);background:none;min-height:44px">How to say Hawaiian words</button></div>`, true);
+    m.addEventListener('click', (e) => { if (e.target.closest('[data-howtosay]')) { m.remove(); openAbout('pronunciation'); return; } });
   }
   function openPhotos(stop, idx) {
     const p = stop.photos[idx]; if (!p) return;
@@ -1058,14 +1094,29 @@ function blocksHtml(blocks, stopId) {
 
   // Fill the pane's full height under the header with her map, measured on the real pane once it is on screen
   // (and again when the image or the window size changes), until the walker zooms by hand.
+  // How her map opens (Nick, 29 Nov 2026). Walk page: the whole map page, centered, so the walk reads at a glance.
+  // Walking: filled to the screen height and centered on the walker's dot, or on the stop being walked to before GPS has a fix.
+  // One map-view button, as in Apple Maps and Tesla (Nick, 29 Nov 2026): tap to go
+  // whole walk -> follow (zoomed in on the dot, north up) -> turns with you (heading up) -> whole walk.
+  const viewIcon = () => (S.follow === 'heading' ? 'compass' : S.follow === 'follow' ? 'navigate' : 'map');
+  const viewLabel = () => (S.follow === 'heading' ? 'Map turns with you. Tap for the whole walk' : S.follow === 'follow' ? 'Following you. Tap to turn the map with you' : 'Whole walk. Tap to follow you');
+  function bookFitZoom(fill) { return S.view === 'go' ? Math.max(1, Math.min(5, fill)) : Math.max(0.35, Math.min(1, fill)); }
+  function centerBookPage(bp) {
+    const bi = bp.querySelector('.bookimg'); if (!bi) return;
+    S.bookAuto = Date.now();
+    bp.scrollTo({ left: Math.max(0, (bi.offsetWidth - bp.clientWidth) / 2), top: Math.max(0, (bi.offsetHeight - bp.clientHeight) / 2), behavior: 'auto' });
+  }
   function fitBook(bp) {
     const bi = bp.querySelector('.bookimg'), im = bi && bi.querySelector('img'); if (!im) return;
     const fit = () => {
       if (S.bookZoomUser || !bp.isConnected) return;
       const ratio = (im.naturalHeight && im.naturalWidth) ? im.naturalHeight / im.naturalWidth : (im.offsetHeight / Math.max(1, im.offsetWidth));
       if (!ratio || !bp.clientWidth) return;
-      const z = Math.max(1, Math.min(5, (bp.clientHeight - 110) / (bp.clientWidth * ratio)));
+      const z = bookFitZoom((bp.clientHeight - 110 - (S.view === 'go' ? 0 : 60)) / (bp.clientWidth * ratio));
       if (Math.abs(z - (S.bookZoom || 0)) > 0.01) { S.bookZoom = z; bi.style.width = z * 100 + '%'; }
+      if (S.view !== 'go') centerBookPage(bp);
+      else if (S.me && document.getElementById('bme') && document.getElementById('bme').style.display !== 'none') centerBookOnMe(false);
+      else centerBookOnStop(false);
     };
     fit(); if (!im.complete) im.addEventListener('load', fit, { once: true });
     if (!window._bookFitResize) { window._bookFitResize = true; window.addEventListener('resize', () => { const p = document.getElementById('bookpane'); if (p) fitBook(p); }); }
@@ -1160,7 +1211,8 @@ function blocksHtml(blocks, stopId) {
         m.addEventListener('click', (e) => { if (!e.target.closest('[data-reset]')) return; m.remove(); if (S.active === w.id) { stopSim(); stopSpeak(); S.active = null; } delete S.progress[w.id]; persist(); toast('Walk reset. It will start from stop 1.'); render(); });
         return;
       }
-      if (a === 'autoread') { S.settings.autoNarrate = !S.settings.autoNarrate; if (!S.settings.autoNarrate) stopSpeak(); persist(); toast(S.settings.autoNarrate ? 'Audio mode on: each stop is read aloud when you arrive.' : 'Audio mode off. Tap the headphones to hear a stop.'); return render(); }
+      if (a === 'audiomode') { S.settings.audioMode = el.dataset.mode; if (el.dataset.mode === 'off') stopSpeak(); persist(); toast({ read: 'Read aloud: each stop is read as you open it.', gps: 'GPS linked: each stop is read when you arrive.', off: 'Audio off.' }[el.dataset.mode]); return render(); }
+      if (a === 'stopread') return stopSpeak();
       if (a === 'start') { if (S.active === S.walkId) { S.view = 'go'; return render(); } return startWalk(); }
       if (a === 'paywall') return openPaywall();
       if (a === 'auth') return openAuth();
@@ -1195,17 +1247,30 @@ function blocksHtml(blocks, stopId) {
         return gmap && gmap.fit();
       }
       if (a === 'locate') {
-        if (!S.me) return toast(S.sim ? 'Starting the demo walk…' : 'Waiting for your location…');
-        S.follow = S.follow === 'off' ? 'follow' : S.follow === 'follow' ? 'heading' : 'off';
-        el.classList.toggle('on', S.follow !== 'off'); el.innerHTML = ic(S.follow === 'heading' ? 'compass' : 'navigate');
-        if (S.mapStyle === 'book') { S.bookFollow = S.follow !== 'off'; if (S.bookFollow) centerBookOnMe(true); return toast(S.bookFollow ? 'Following you' : 'Free map'); }
-        if (gmap) { gmap.me(S.me, S.heading); if (S.follow === 'off') { document.getElementById('gmap').style.transform = ''; } }
-        return toast(S.follow === 'off' ? 'Free map' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
+        const next = S.follow === 'off' ? 'follow' : S.follow === 'follow' ? 'heading' : 'off';
+        if (next !== 'off' && !S.me) return toast(S.sim ? 'Starting the demo walk…' : 'Waiting for your location…');
+        S.follow = next;
+        el.classList.toggle('on', S.follow !== 'off'); el.innerHTML = ic(viewIcon()); el.setAttribute('aria-label', viewLabel());
+        if (S.mapStyle === 'book') {
+          const bp = document.getElementById('bookpane'), bi = bp && bp.querySelector('.bookimg');
+          if (S.follow === 'off') { // the whole page of her map
+            S.bookFollow = false; S.bookZoomUser = true; S.bookZoom = 1; if (bi) bi.style.width = '100%'; S.bookAuto = Date.now(); if (bp) bp.scrollTo({ left: 0, top: 0, behavior: 'smooth' });
+          } else {
+            if (S.follow === 'follow' && bi) { S.bookZoomUser = true; S.bookZoom = Math.max(S.bookZoom || 1, 2.4); bi.style.width = S.bookZoom * 100 + '%'; }
+            S.bookFollow = true; centerBookOnMe(true);
+          }
+          return toast(S.follow === 'off' ? 'Whole walk' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
+        }
+        if (gmap) {
+          if (S.follow === 'off') { document.getElementById('gmap').style.transform = ''; gmap.fit(); }
+          else { gmap.map.setZoom(18, { animate: false }); gmap.me(S.me, S.heading); }
+        }
+        return toast(S.follow === 'off' ? 'Whole walk' : S.follow === 'follow' ? 'Following you' : 'Map turns with you');
       }
       if (a === 'layers') return openLayers(w);
       if (a === 'pinchk') { S.showPins = !S.showPins; const sc = document.getElementById('bookpane').scrollTop; render(); const bp = document.getElementById('bookpane'); if (bp) { S.bookAuto = Date.now(); bp.scrollTop = sc; } return; }
       if (a === 'bookme') { S.bookFollow = true; return centerBookOnMe(true); }
-      if (a === 'here') { const p = S.progress[w.id]; simPath = null; S.me = { lat: w.stops[p.current].lat, lng: w.stops[p.current].lng }; return arrive(p.current); }
+      if (a === 'here') { const p = S.progress[w.id]; simPath = null; S.me = standAt(w, p.current); return arrive(p.current); }
       if (a === 'next') return showStop(S.progress[w.id].current + 1);
       if (a === 'prev') return showStop(S.progress[w.id].current - 1);
       if (a === 'stopread') return stopSpeak();
@@ -1231,29 +1296,14 @@ function blocksHtml(blocks, stopId) {
 
   // Demo bar: demo mode unlocks every walk and the book-map overlay and walks by itself; off is the real app
   // (free trial, the phone's GPS). Reset clears everything this preview saved in the browser (Nick, 25 Nov 2026).
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && speaking.stopId) stopSpeak(); });
-  const demoBar = document.createElement('div');
-  demoBar.id = 'demobar';
-  document.body.insertBefore(demoBar, $app);
-  let resetArmed = 0;
-  const drawBar = () => {
-    demoBar.innerHTML = `<span class="dmtag">Preview</span><button class="dmsw" role="switch" aria-checked="${S.demo}" data-dm="demo"><i></i>Demo mode</button><button class="dmreset" data-dm="reset">${resetArmed ? 'Tap again to reset' : 'Reset'}</button>`;
-  };
-  demoBar.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-dm]'); if (!b) return;
-    if (b.dataset.dm === 'demo') {
-      S.demo = !S.demo;
-      if (S.demo) { S.realPro = S.isPro; S.isPro = true; toast('Demo mode on: every walk is open and the walk moves by itself.'); }
-      else { S.isPro = S.realPro; stopSim(); if (S.view === 'go' && !canOpen(S.walkId, S.progress[S.walkId] ? S.progress[S.walkId].current : 0)) { S.view = null; S.active = null; } toast('Demo mode off: the free trial and your phone\u2019s GPS.'); }
-      persist(); drawBar(); return render();
-    }
-    if (!resetArmed) { resetArmed = setTimeout(() => { resetArmed = 0; drawBar(); }, 3000); return drawBar(); }
-    clearTimeout(resetArmed); stopSim(); stopSpeak();
-    try { Object.keys(store).filter((k) => k.indexOf('ww.') === 0).forEach((k) => store.removeItem(k)); } catch (err) {}
-    location.reload();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isReading()) stopSpeak(); });
+  // Keep the Stop button in step with real playback on every screen.
+  setInterval(() => { const fab = document.getElementById('stopfab'); if (!fab || fab.hidden === isReading()) markReading(); }, 400);
+  // Demo mode is off for now (Nick, 8 Dec 2026): this preview behaves like the app.
   drawBar();
 
+  // Test hook for end-to-end checks (only with ?test in the address).
+  if (/[?&]test\b/.test(location.search)) window.__ww = { D, S, walk, onMap, onMain, dist, walkPath, footAt, canOpen, startWalk, startSim, render };
   render();
   // Guest first: no sign-in wall on launch. Sign-in lives in Profile and the purchase sheet.
 })();
