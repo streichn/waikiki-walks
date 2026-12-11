@@ -50,6 +50,7 @@ export default function Explore() {
   const pick = (w: Walk | null) => {
     tap();
     setSel(w);
+    setCluster(null);
     setTucked(false);
     if (!w) {
       map.current?.animateToRegion(HOME, 400);
@@ -59,6 +60,19 @@ export default function Explore() {
     if (pts.length) map.current?.fitToCoordinates(pts, { edgePadding: { top: insets.top + 70, right: 50, bottom: 300, left: 50 }, animated: true });
   };
 
+  // Starts close together share one pin with a count; tapping it lists those walks (Nick, 11 Dec 2026).
+  const groups = useMemo(() => {
+    const out: { lat: number; lng: number; walks: Walk[] }[] = [];
+    for (const w of walks) {
+      const s0 = w.stops.find(onMap);
+      if (!s0) continue;
+      const g = out.find((x) => distanceM({ lat: x.lat, lng: x.lng }, s0) < 250);
+      if (g) g.walks.push(w);
+      else out.push({ lat: s0.lat, lng: s0.lng, walks: [w] });
+    }
+    return out;
+  }, []);
+  const [cluster, setCluster] = useState<Walk[] | null>(null);
   const start = sel?.stops[0];
   const d = sel ? away(sel) : null;
 
@@ -66,23 +80,29 @@ export default function Explore() {
     <View style={{ flex: 1 }}>
       <MapView ref={map} style={StyleSheet.absoluteFill} initialRegion={HOME} showsUserLocation userInterfaceStyle={t.dark ? 'dark' : 'light'} showsPointsOfInterests={false}>
         {sel ? <Polyline coordinates={walkPath(sel)} strokeColor={ROUTE_DOTS} strokeWidth={4} lineDashPattern={[2, 8]} /> : null}
-        {(sel ? [sel] : walks).flatMap((w) =>
-          (sel ? w.stops.filter(onMap) : w.stops.filter(onMap).slice(0, 1)).map((s) => {
-            const isStart = s.n === 1;
-            return (
-              <Marker key={s.id} coordinate={{ latitude: s.lat, longitude: s.lng }} onPress={() => (sel ? undefined : pick(w))} tracksViewChanges={false} zIndex={isStart ? 2 : 1}>
-                <View style={[styles.pin, { backgroundColor: w.color }, sel && isStart ? styles.startPin : null]}>
-                  <Text style={[styles.pinText, { color: readableOn(w.color) }]}>{sel ? (isStart ? 'Start' : s.n) : walkNo(w.id)}</Text>
+        {sel
+          ? sel.stops.filter(onMap).map((s) => {
+              const isStart = s.n === 1;
+              return (
+                <Marker key={s.id} coordinate={{ latitude: s.lat, longitude: s.lng }} tracksViewChanges={false} zIndex={isStart ? 2 : 1}>
+                  <View style={[styles.pin, { backgroundColor: sel.color }, isStart ? styles.startPin : null]}>
+                    <Text style={[styles.pinText, { color: readableOn(sel.color) }]}>{isStart ? 'Start' : s.n}</Text>
+                  </View>
+                </Marker>
+              );
+            })
+          : groups.map((g) => (
+              <Marker key={g.walks.map((w) => w.id).join('-')} coordinate={{ latitude: g.lat, longitude: g.lng }} onPress={() => (g.walks.length === 1 ? pick(g.walks[0]) : (tap(), setTucked(false), setCluster(g.walks), map.current?.animateToRegion({ latitude: g.lat, longitude: g.lng, latitudeDelta: 0.012, longitudeDelta: 0.012 }, 400)))} tracksViewChanges={false} accessibilityLabel={g.walks.length === 1 ? `Walk ${walkNo(g.walks[0].id)} starts here` : `${g.walks.length} walks start here`}>
+                <View style={[styles.pin, { backgroundColor: g.walks.length === 1 ? g.walks[0].color : t.primary }]}>
+                  <Text style={[styles.pinText, { color: g.walks.length === 1 ? readableOn(g.walks[0].color) : t.primaryText }]}>{g.walks.length === 1 ? walkNo(g.walks[0].id) : `${g.walks.length} walks`}</Text>
                 </View>
               </Marker>
-            );
-          }),
-        )}
+            ))}
       </MapView>
 
       <View style={[styles.top, { top: insets.top + 8, alignItems: 'center' }]}>
-        {sel ? (
-          <Pressable onPress={() => pick(null)} style={[styles.chip, { backgroundColor: t.card, flexDirection: 'row', gap: 6, alignItems: 'center' }]}>
+        {sel || cluster ? (
+          <Pressable onPress={() => { setCluster(null); pick(null); }} style={[styles.chip, { backgroundColor: t.card, flexDirection: 'row', gap: 6, alignItems: 'center' }]}>
             <Ionicons name="chevron-back" size={16} color={t.primary} />
             <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 13 }}>All walks</T>
           </Pressable>
@@ -133,11 +153,11 @@ export default function Explore() {
       ) : (
         <View style={[styles.rowWrap, { bottom: base }]}>
           <Pressable onPress={() => setTucked(true)} accessibilityRole="button" accessibilityLabel="Choose a walk. Tap to hide and show only the map" style={[styles.rowHeadBox, { backgroundColor: t.card }]}>
-            <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 13 }}>Choose a walk</T>
+            <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 13 }}>{cluster ? `${cluster.length} walks start here` : 'Choose a walk'}</T>
             <Ionicons name="chevron-down" size={16} color={t.textMuted} />
           </Pressable>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 14, gap: 10 }}>
-            {list.map((w) => {
+            {(cluster ? list.filter((w) => cluster.includes(w)) : list).map((w) => {
               const dw = away(w);
               return (
                 <Pressable key={w.id} onPress={() => pick(w)} accessibilityRole="button" accessibilityLabel={`Walk ${walkNo(w.id)}, ${w.title}${dw !== null ? `, start ${formatDistance(dw, units)} away` : ''}`} style={[styles.walkCard, { backgroundColor: t.card, borderColor: t.border }]}>
