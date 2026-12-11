@@ -101,11 +101,15 @@ export default function ActiveWalk() {
     const sub = sheetH.addListener(({ value }) => (hNow.current = value));
     return () => sheetH.removeListener(sub);
   }, [sheetH]);
+  const [restH, setRestH] = useState<number | null>(null); // where a slow drag left the panel, between Map, Split and Text
+  const panelH = restH ?? snaps[detent];
   const snapTo = (d: Detent) => {
     setDetent(d);
+    setRestH(null);
     Animated.spring(sheetH, { toValue: snapsRef.current[d], useNativeDriver: false, bounciness: 0, speed: 16 }).start();
   };
   useEffect(() => {
+    setRestH(null);
     sheetH.setValue(snaps[detent]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [snaps]);
@@ -130,6 +134,7 @@ export default function ActiveWalk() {
           else if (Math.abs(s[pick] - h) > 70) {
             const rest = Math.max(s.peek, Math.min(s.full, h));
             setDetent('half'); // anywhere in between counts as Split
+            setRestH(rest);
             sheetH.setValue(rest);
             return;
           }
@@ -396,13 +401,13 @@ export default function ActiveWalk() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <View style={StyleSheet.absoluteFill}>
         {bookMap && bookOk ? (
-          <BookMapPane walk={walk} current={current} visited={visited} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} me={pos} heading={heading} onSelect={(i) => go(i)} topInset={insets.top + 110} bottomInset={snaps[detent]} follow={follow} />
+          <BookMapPane walk={walk} current={current} visited={visited} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} me={pos} heading={heading} onSelect={(i) => go(i)} topInset={insets.top + 110} bottomInset={panelH} follow={follow} />
         ) : (
-        <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={snaps[detent]} mapType={layer} onUserPan={() => setFollow('off')} followMode={follow} heading={heading} />
+        <WalkMap ref={mapRef} limitTo={lastOpen} walk={walk} current={current} visited={visited} me={pos} isLocked={(i) => !canOpenStop(walk.id, i, isPro)} onSelect={(i) => go(i)} bottomInset={panelH} mapType={layer} onUserPan={() => setFollow('off')} followMode={follow} heading={heading} />
         )}
       </View>
       {/* Map style at the bottom left and zoom at the bottom right, so the top stays clear for the arrival banner */}
-      {detent !== 'full' && !(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={snaps[detent] + 12} /> : null}
+      {detent !== 'full' && !(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={panelH + 12} /> : null}
       {/* Map view and map layers: the same two buttons, in the same place, on the street map and her book map */}
       {detent !== 'full' ? (
         <View style={[styles.mapBtns, { top: insets.top + 64 }]}>
@@ -457,8 +462,10 @@ export default function ActiveWalk() {
       ) : null}
 
       {audioHint && stop ? (
-        <View pointerEvents="none" style={[styles.hint, { bottom: snaps[detent] + 10, backgroundColor: t.text }]}>
-          <T style={{ color: t.bg, fontFamily: t.font.bodyBold, fontSize: 13, textAlign: 'center' }}>{audioHint}</T>
+        <View pointerEvents="none" style={[styles.hintWrap, { bottom: panelH + 10 }]}>
+          <View style={[styles.hint, { backgroundColor: t.text }]}>
+            <T style={{ color: t.bg, fontFamily: t.font.bodyBold, fontSize: 13, textAlign: 'center' }}>{audioHint}</T>
+          </View>
         </View>
       ) : null}
 
@@ -602,7 +609,9 @@ const styles = StyleSheet.create({
   viewBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 3, minHeight: 30, borderRadius: 9 },
   nav: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth },
   arrowBtn: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  hint: { position: 'absolute', alignSelf: 'center', zIndex: 7, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, opacity: 0.92, maxWidth: '86%' },
+  // Left of the + and - buttons, so the two never overlap (Nick, 11 Dec 2026)
+  hintWrap: { position: 'absolute', left: 14, right: 70, alignItems: 'center', zIndex: 7 },
+  hint: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, opacity: 0.92 },
   audioBtn: { width: 52, height: 52, borderRadius: 26, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   audioBadge: { position: 'absolute', right: -2, bottom: -2, width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   controlsWrap: { paddingHorizontal: 14, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth },

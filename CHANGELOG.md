@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Nick, 11 Dec: on the walk map, the short notices (Manual, Auto, Auto + voice) sit left of the + and - buttons instead of over them, and the buttons follow the panel wherever it is left. Ending a walk or stopping the reading clears the audio card from the lock screen.
 - Nick, 11 Dec: the stop panel stays wherever it is dragged to; it only snaps to Map, Split or Text when let go close to one of them, or when flicked.
 - Nick, 11 Dec: Walk I intro no longer ends with the map legend "* Suggested reading on a bench". Before you go: time first, then buses, then the first parking place, with More parking for the rest. In Text view the stop sheet meets the top bar flush (square corners, no shadow, header on the page colour).
 - Nick, 11 Dec: Report an issue. Every stop ends with "Report an issue with this stop"; Profile and Settings have Report an issue (the app). Reports save to a new reports table (server/004_reports.sql, Nick runs it); if that fails, the same report goes by email.
