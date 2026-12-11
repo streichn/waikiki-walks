@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, type ScrollViewInstance, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,8 +21,11 @@ type AboutSection = { title: string; id?: string; blocks: AboutBlock[] };
 
 export default function About() {
   const t = useTheme();
-  const { section } = useLocalSearchParams<{ section?: string }>();
-  const sections = about as AboutSection[];
+  const { section, part } = useLocalSearchParams<{ section?: string; part?: string }>();
+  const all = about as AboutSection[];
+  // Opened from its own Profile row (Nick, 11 Dec 2026): just that part of the book.
+  const one = part !== undefined ? all[Number(part)] : undefined;
+  const sections = one ? [one] : all;
   const scroll = useRef<ScrollViewInstance>(null);
   const [tops, setTops] = useState<Record<number, number>>({});
   const jumped = useRef(false);
@@ -54,6 +57,8 @@ export default function About() {
         <WaveRule width={120} color={t.primary} />
       </View>
 
+      {one ? <Stack.Screen options={{ title: one.title }} /> : null}
+      {one ? null : (
       <Card style={{ gap: 2 }}>
         <T variant="label" style={{ marginBottom: 4 }}>
           IN THIS SECTION
@@ -71,6 +76,7 @@ export default function About() {
           </Pressable>
         ))}
       </Card>
+      )}
 
       {sections.map((s, i) => (
         <View key={s.title} onLayout={(e) => { const y = e.nativeEvent.layout.y; setTops((o) => (o[i] === y ? o : { ...o, [i]: y })); }}>

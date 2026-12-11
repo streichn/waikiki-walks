@@ -10,7 +10,7 @@ import { TRIAL } from '../../config';
 import { onMap, ROUTE_DOTS, walkNo, walkPath, walks } from '../../data';
 import type { Walk } from '../../data/types';
 import { directionsUrl, distanceM, formatDistance } from '../../lib/geo';
-import { useSettings } from '../../store';
+import { useProgress, useSettings } from '../../store';
 import { readableOn, useTheme } from '../../theme';
 
 const HOME = { latitude: 21.285, longitude: -157.82, latitudeDelta: 0.065, longitudeDelta: 0.05 };
@@ -26,6 +26,10 @@ export default function Explore() {
   const units = useSettings((s) => s.units);
   const map = useRef<MapView>(null);
   const [sel, setSel] = useState<Walk | null>(null);
+  // Nick, 11 Dec 2026: the panel sits at the bottom (above the walk bar when a walk is on) and tucks away for just the map.
+  const [tucked, setTucked] = useState(false);
+  const walking = useProgress((s) => !!s.activeWalkId);
+  const base = walking ? 84 : 12;
   // Distance to each start, only if location is already allowed (this screen never asks).
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
   useEffect(() => {
@@ -46,12 +50,13 @@ export default function Explore() {
   const pick = (w: Walk | null) => {
     tap();
     setSel(w);
+    setTucked(false);
     if (!w) {
       map.current?.animateToRegion(HOME, 400);
       return;
     }
     const pts = w.stops.filter(onMap).map((s) => ({ latitude: s.lat, longitude: s.lng }));
-    if (pts.length) map.current?.fitToCoordinates(pts, { edgePadding: { top: insets.top + 70, right: 50, bottom: 330, left: 50 }, animated: true });
+    if (pts.length) map.current?.fitToCoordinates(pts, { edgePadding: { top: insets.top + 70, right: 50, bottom: 300, left: 50 }, animated: true });
   };
 
   const start = sel?.stops[0];
@@ -89,7 +94,19 @@ export default function Explore() {
       </View>
 
       {sel && start ? (
-        <Card style={[styles.sheet, { bottom: insets.bottom + 150 }]}>
+        tucked ? (
+          <Tab label={`Walk ${walkNo(sel.id)}: ${sel.title}`} bottom={base} onPress={() => setTucked(false)} />
+        ) : (
+        <Card style={[styles.sheet, { bottom: base }]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 }}>
+            <Pressable onPress={() => pick(null)} accessibilityRole="button" accessibilityLabel="Back to all walks" hitSlop={8} style={{ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 36 }}>
+              <Ionicons name="chevron-back" size={18} color={t.primary} />
+              <T style={{ color: t.primary, fontFamily: t.font.bodyBold, fontSize: 14 }}>All walks</T>
+            </Pressable>
+            <Pressable onPress={() => setTucked(true)} accessibilityRole="button" accessibilityLabel="Hide the panel and show only the map" hitSlop={8} style={{ minHeight: 36, justifyContent: 'center' }}>
+              <Ionicons name="chevron-down" size={22} color={t.textMuted} />
+            </Pressable>
+          </View>
           <T variant="label">Walk {walkNo(sel.id)}</T>
           <T variant="title" style={{ fontSize: 22 }}>
             {sel.title}
@@ -110,9 +127,15 @@ export default function Explore() {
             </Pressable>
           ) : null}
         </Card>
+        )
+      ) : tucked ? (
+        <Tab label="Choose a walk" bottom={base} onPress={() => setTucked(false)} />
       ) : (
-        <View style={[styles.rowWrap, { bottom: insets.bottom + 140 }]}>
-          <T style={[styles.rowHead, { color: t.text, backgroundColor: t.card }]}>Choose a walk</T>
+        <View style={[styles.rowWrap, { bottom: base }]}>
+          <Pressable onPress={() => setTucked(true)} accessibilityRole="button" accessibilityLabel="Choose a walk. Tap to hide and show only the map" style={[styles.rowHeadBox, { backgroundColor: t.card }]}>
+            <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 13 }}>Choose a walk</T>
+            <Ionicons name="chevron-down" size={16} color={t.textMuted} />
+          </Pressable>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 14, gap: 10 }}>
             {list.map((w) => {
               const dw = away(w);
@@ -140,7 +163,19 @@ export default function Explore() {
   );
 }
 
+function Tab({ label, bottom, onPress }: { label: string; bottom: number; onPress: () => void }) {
+  const t = useTheme();
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}. Show the panel`} style={[styles.tab, { bottom, backgroundColor: t.card }]}>
+      <Ionicons name="chevron-up" size={18} color={t.primary} />
+      <T numberOfLines={1} style={{ flexShrink: 1, color: t.text, fontFamily: t.font.bodyBold, fontSize: 14 }}>{label}</T>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  tab: { position: 'absolute', alignSelf: 'center', maxWidth: '86%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 22, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
+  rowHeadBox: { alignSelf: 'flex-start', marginLeft: 14, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, minHeight: 32 },
   top: { position: 'absolute', left: 0, right: 0 },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 18, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
   pin: { minWidth: 30, height: 30, borderRadius: 15, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },

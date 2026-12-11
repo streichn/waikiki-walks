@@ -2,14 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Switch, TextInput, View } from 'react-native';
+import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus } from '../../components/Flora';
 import { Button, Card, T } from '../../components/ui';
 import { walks } from '../../data';
 import { signOut, updateDisplayName } from '../../lib/auth';
 import { LENS_LIVE, TRIAL } from '../../config';
-import { useAccount, useProgress } from '../../store';
+import { useAccount, useProgress, useSettings } from '../../store';
+import { APP_COPYRIGHT, CONTACT_EMAIL } from '../../legal';
+import about from '../../data/about.json';
 import { useIsPro } from '../../lib/access';
 import { useTheme } from '../../theme';
 
@@ -30,6 +33,11 @@ export default function Profile() {
   const signedIn = profile && profile.provider !== 'guest';
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState('');
+  const welcomeAtLaunch = useSettings((st) => st.welcomeAtLaunch ?? true);
+  const setSettings = useSettings((st) => st.set);
+  const parts = (about as { title: string; id?: string }[]).map((x, i) => ({ ...x, i }));
+  const ver = Constants.expoConfig?.version ?? '';
+  const build = Constants.expoConfig?.ios?.buildNumber ?? '';
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 140, gap: 16 }}>
@@ -90,17 +98,53 @@ export default function Profile() {
         {passKind === '1y' && isPro ? null : <Button kind="accent" icon="sparkles" label={isPro ? 'Add more time' : openWalks.length ? 'Add walks' : 'Unlock walks'} onPress={() => router.push('/paywall')} />}
       </Card>
 
+      {/* Nick, 11 Dec 2026: separate rows, grouped; welcome on/off right here; version and copyright at the bottom. */}
+      <T variant="label">The book</T>
       <Card style={{ paddingVertical: 4 }}>
-        <Row icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />
-        <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
-        <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
-        <Row icon="images-outline" label="Show the introduction" onPress={() => router.push('/welcome')} />
-        <Row icon="book-outline" label="About the book and the author" onPress={() => router.push('/about')} />
-        <Row icon="language-outline" label="How to say Hawaiian words" onPress={() => router.push({ pathname: '/about', params: { section: 'pronunciation' } })} />
-        <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} />
-        <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL('mailto:?subject=Waik%C4%AB%C4%AB%20Walks%20feedback')} last={!signedIn} />
-        {signedIn ? <Row icon="log-out-outline" label="Sign out" onPress={signOut} last /> : null}
+        {parts.map((x, k) => (
+          <Row
+            key={x.title}
+            icon={x.id === 'pronunciation' ? 'language-outline' : 'book-outline'}
+            label={x.id === 'pronunciation' ? 'How to say Hawaiian words' : x.title}
+            onPress={() => router.push({ pathname: '/about', params: { part: String(x.i) } })}
+            last={k === parts.length - 1}
+          />
+        ))}
       </Card>
+
+      <T variant="label">The app</T>
+      <Card style={{ paddingVertical: 4 }}>
+        <View style={[styles.row, { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border }]}>
+          <Ionicons name="images-outline" size={22} color={t.primary} />
+          <T style={{ flex: 1 }}>Show the welcome when the app opens</T>
+          <Switch value={welcomeAtLaunch} onValueChange={(v) => setSettings({ welcomeAtLaunch: v })} accessibilityLabel="Show the welcome when the app opens" />
+        </View>
+        <Row icon="play-circle-outline" label="See the welcome now" onPress={() => router.push('/welcome')} />
+        <Row icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />
+        <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
+        <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
+        <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Waikīkī Walks feedback')}`)} last />
+      </Card>
+
+      <T variant="label">Legal</T>
+      <Card style={{ paddingVertical: 4 }}>
+        <Row icon="document-text-outline" label="Terms of Use" onPress={() => router.push('/legal?doc=terms')} />
+        <Row icon="shield-checkmark-outline" label="Privacy Policy" onPress={() => router.push('/legal?doc=privacy')} />
+        <Row icon="ribbon-outline" label="Credits and copyright" onPress={() => router.push('/credits')} last />
+      </Card>
+
+      {signedIn ? (
+        <Card style={{ paddingVertical: 4 }}>
+          <Row icon="log-out-outline" label="Sign out" onPress={signOut} />
+          <Row icon="trash-outline" label="Delete account" onPress={() => router.push('/settings')} last />
+        </Card>
+      ) : null}
+
+      <T variant="small" style={{ textAlign: 'center', marginTop: 4 }}>
+        Waikīkī Walks{ver ? ` · version ${ver}` : ''}{build ? ` (${build})` : ''}
+        {'\n'}{APP_COPYRIGHT}
+        {'\n'}App by Nicholas Streicher
+      </T>
     </ScrollView>
   );
 }

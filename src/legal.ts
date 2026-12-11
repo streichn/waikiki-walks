@@ -51,7 +51,8 @@ export const CREDITS: { title: string; lines: string[] }[] = [
 
 /** Who publishes the app and where people write for their data (Privacy Policy, Terms, deletion). Nick to fill in. */
 export const PUBLISHER = 'Veneeta Acson';
-export const CONTACT_EMAIL = '[contact email]';
+// Nick, 11 Dec 2026: Veneeta's address for now; ask her later whether she wants a separate address or in-app feedback.
+export const CONTACT_EMAIL = 'acson99@gmail.com';
 /** Raise when either text changes in a way that matters: signed-in people are asked to agree again. */
 export const LEGAL_VERSION = 1;
 export const LEGAL_DATE = 'December 2026';

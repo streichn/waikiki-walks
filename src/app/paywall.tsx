@@ -112,7 +112,8 @@ export default function Paywall() {
   };
 
   // The fine print under the button changes with the plan, so the walker knows exactly what one tap does.
-  const finePrint = chosen ? `One charge of ${chosen.price}. Open until ${until(chosen.ends)}. Nothing renews.` : 'One-time purchases. Nothing renews.';
+  // The notice names the button and says what tapping it means, next to the button (Godun v. JustAnswer, 9th Cir. 2025; Berman, 9th Cir. 2022).
+  const finePrint = chosen ? `One-time charge of ${chosen.price}, open until ${until(chosen.ends)}. Nothing renews. By tapping "Unlock for ${chosen.price}" you agree to the Terms of Use.` : 'One-time purchases. Nothing renews.';
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -188,6 +189,9 @@ export default function Paywall() {
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
         {chosen ? <Button kind="accent" label={`Unlock for ${chosen.price}`} icon="sparkles" onPress={purchase} loading={busy} /> : null}
+        <T variant="small" style={{ textAlign: 'center', fontSize: 13, color: t.text }}>
+          {finePrint}
+        </T>
         <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 18 }}>
           <Pressable
             onPress={async () => {
@@ -208,19 +212,16 @@ export default function Paywall() {
             </Pressable>
           ) : null}
           <Pressable onPress={() => router.push('/legal?doc=terms')}>
-            <T variant="small" style={{ textDecorationLine: 'underline' }}>
-              Terms
+            <T variant="small" style={{ textDecorationLine: 'underline', color: t.primary }}>
+              Terms of Use
             </T>
           </Pressable>
           <Pressable onPress={() => router.push('/legal?doc=privacy')}>
-            <T variant="small" style={{ textDecorationLine: 'underline' }}>
-              Privacy
+            <T variant="small" style={{ textDecorationLine: 'underline', color: t.primary }}>
+              Privacy Policy
             </T>
           </Pressable>
         </View>
-        <T variant="small" style={{ textAlign: 'center', fontSize: 12 }}>
-          {finePrint}
-        </T>
       </View>
       <IconButton icon="close" label="Close" onPress={() => router.back()} style={{ position: 'absolute', top: insets.top + 8, right: 16 }} />
     </View>

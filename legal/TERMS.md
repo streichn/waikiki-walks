@@ -2,7 +2,7 @@
 
 Effective date: {DATE}
 
-By creating an account you agree to these terms and to the Privacy Policy. You can use the free part of the app as a guest without agreeing to anything.
+By creating an account, or by buying a walk or pass, you agree to these terms and to the Privacy Policy. You can use the free part of the app as a guest without agreeing to anything.
 
 **The app and the book.** The app and its content are licensed to you, not sold, for personal, non-commercial use. Text and photographs from "Waikīkī: Twelve Walks Through Time" are © 2023 Island Heritage and used with permission. The app is © 2026 Veneeta Acson. Please do not copy or republish its content.
 
