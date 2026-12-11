@@ -139,3 +139,6 @@ Walk X stop 43: "is open by appointment to walk and hike" is now "is open Monday
 
 ## Her answers on "One clean list" (reply of 7 Dec 2026, 19:30Z)
 Walk VIII stop 15: the Marianists sentence ("In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ...") is now the first paragraph of the stop, as she asked. Still open: Walk X item 2 (which stops go on her line), Walk II item 4 (where the Hobron Lane direction lines go), Walk X "Photo 3", Walk VIII stops 6 and 7, Jason's maps, Look or Walk for the other walks.
+
+## Veneeta's emails of 10 Dec 2026
+Haili's closed: Walk VIII stop 7 and Walk XII stop 10 replaced with her Hon Kau Lei Bldg. paragraph. Walk X: E. to East throughout; stop 35 'only' deleted; titles of 36, 37, 38, 39 as she listed; Starbucks photo to 36A. Her spelling 'Kūka‘o‘o' for the stop 36 title kept as the book's 'Kūka‘ō‘ō' (asked). Still open: Walk II Hobron directions placement.

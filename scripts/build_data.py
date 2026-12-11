@@ -1258,6 +1258,55 @@ _by['VIII-14']['blocks'].insert(_k[0] + 1, {'kind': 'p', 'text': 'Take a moment 
 for _id in ('VIII-08', 'VIII-09', 'VIII-15'):
     _by[_id]['subtitlePlain'] = True  # her 7 Dec email: Winam Avenue in regular type; Mokihana Street and Kalaepōhaku on a line of their own, regular type
 
+# Veneeta by email, 10 Dec 2026 ('Walk X Mānoa', 'Da Ono and Haili').
+_W10 = "Veneeta by email, 10 Dec 2026"
+def _one(sid, start):
+    _k = [i for i, b in enumerate(_by[sid]['blocks']) if b.get('text', '').startswith(start)]
+    if len(_k) != 1:
+        raise SystemExit(f'DEC10: {start!r} found {len(_k)} times at {sid}')
+    return _k[0]
+# Haili's is gone: its stop becomes the Hon Kau Lei Bldg., in her words (Walk VIII stop 7, Walk XII stop 10). Da ‘Ono stays.
+_HKL = 'Notice the beautifully renovated 1953 rounded pink building with the wrap-around glass windows at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues. Palani is the transliteration of Frank, a developer.'
+for _sid in ('VIII-07', 'XII-10'):
+    _by[_sid]['title'] = 'Hon Kau Lei Bldg.'
+    _by[_sid]['blocks'][_one(_sid, 'Haili’s Hawaiian food')] = {'kind': 'p', 'text': _HKL}
+# Walk X titles: each stop lists its places in the title, one per line.
+_TITLES_X = {'X-36': 'Kūka‘ō‘ō Heiau', 'X-37': 'Kawapopo Heiau\nWoolsey Poi Factory\nKa‘aipū Dairy',
+             'X-39': 'Queen Ka‘ahumanu\nPuka‘ōma‘o\nKa‘aipū'}
+for _sid, _sub in _TITLES_X.items():
+    _by[_sid]['subtitle'] = _sub
+    _by[_sid]['subtitlePlain'] = True
+    _tg = [i for i, b in enumerate(_by[_sid]['blocks']) if b.get('kind') == 'tagline' and i == 0]
+    if len(_tg) != 1:
+        raise SystemExit(f'DEC10: no tagline at top of {_sid}')
+    _by[_sid]['blocks'].pop(0)
+_by['X-44']['subtitlePlain'] = True
+# Stop 38: 'Delete "E." from the title'.
+if 'E. Mānoa Road' not in (_by['X-38'].get('subtitle') or ''):
+    raise SystemExit('DEC10: X-38 subtitle changed')
+_by['X-38']['subtitle'] = _by['X-38']['subtitle'].replace('E. Mānoa Road', 'Mānoa Road')
+# Stop 35: delete "only" in the last line.
+_b = _by['X-35']['blocks'][-1]
+if 'surrounded only the 1911 house' not in _b['text']:
+    raise SystemExit('DEC10: X-35 last line changed')
+_b['text'] = _b['text'].replace('surrounded only the 1911 house', 'surrounded the 1911 house')
+# Stop 36: the Starbucks corner photo goes to 36A.
+_ph = [ph for ph in _by['X-36']['photos'] if ph['file'] == 'p3-22-295.jpg']
+if len(_ph) != 1:
+    raise SystemExit('DEC10: Starbucks photo not at X-36')
+_by['X-36']['photos'].remove(_ph[0])
+_by['X-36']['blocks'].insert(_one('X-36', '36A Mānoa Marketplace') + 1, {'kind': 'photo', 'text': _ph[0].get('caption', ''), 'file': _ph[0]['file'], 'w': _ph[0]['w'], 'h': _ph[0]['h']})
+# "E." written out as "East" throughout Walk X, so the reader says "East".
+_EAST = re.compile(r'\bE\. (?=M[aā]noa)')
+for _st in [w for w in walks if w['id'] == 'X'][0]['stops']:
+    for _key in ('title', 'subtitle'):
+        if _st.get(_key):
+            _st[_key] = _EAST.sub('East ', _st[_key])
+    for _b in _st['blocks']:
+        _b['text'] = _EAST.sub('East ', _b['text'])
+    for _p in _st.get('photos', []):
+        if _p.get('caption'):
+            _p['caption'] = _EAST.sub('East ', _p['caption'])
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

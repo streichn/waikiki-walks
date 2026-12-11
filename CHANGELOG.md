@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Veneeta's emails of 10 Dec: Haili's is gone, so Walk VIII stop 7 and Walk XII stop 10 become the Hon Kau Lei Bldg. in her words (Da ‘Ono stays). Walk X: "E. Mānoa" written out as "East Mānoa" throughout so the reader says East; stop 35 drops "only"; stops 36, 37 and 39 list their places under the title; stop 38's title drops "E."; the Starbucks corner photo moves into 36A (new inline photo in stop text).
 - Large iPhone text sizes (Veneeta's phone, 10 Dec): the welcome words scroll and the photo shrinks instead of the text running under Next; the tick-box label wraps; app text grows up to 1.8x the normal size (titles 1.4x) so layouts stay readable.
 - Her answer on "One clean list" (7 Dec, 19:30Z): Walk VIII stop 15 now opens with "In 1922, the Marianists acquired the ‘ili of Kalaepōhaku ‘the stone protrusion,’ from the Princess Bernice Pauahi Bishop Estate." It was the last sentence of the Chaminade paragraph.
 - Her red Go on the Walk X review email (reply of 7 Dec, found 8 Dec): stop 43 says Lyon Arboretum "is open Monday through Friday, 9 to 3, to walk and hike"; stop 44 drops "new" before "keiki play structure". We had asked her again by mistake because her red Go sat on our own words.

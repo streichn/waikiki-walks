@@ -7461,11 +7461,11 @@
    {
     "id": "VIII-07",
     "n": 7,
-    "title": "Haili’s Hawaiian food",
+    "title": "Hon Kau Lei Bldg.",
     "blocks": [
      {
       "kind": "p",
-      "text": "Haili’s Hawaiian food is located at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues. Palani is the Hawaiianized form of Frank, a developer in this area."
+      "text": "Notice the beautifully renovated 1953 rounded pink building with the wrap-around glass windows at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues. Palani is the transliteration of Frank, a developer."
      },
      {
       "kind": "p",
@@ -10494,7 +10494,7 @@
     "blocks": [
      {
       "kind": "direction",
-      "text": "At the first street and signal light, Diamond Head side, cross Lanihuli (turning royal chief) Drive with a huge Hala, aka walking tree, across the way. Continue walking mauka along Mānoa Road (which after a few blocks will split into Mānoa Road and E. Mānoa road); however, after 2 blocks, turn Diamond Head to Kamehameha Avenue, a broad street with wider grassy sidewalks."
+      "text": "At the first street and signal light, Diamond Head side, cross Lanihuli (turning royal chief) Drive with a huge Hala, aka walking tree, across the way. Continue walking mauka along Mānoa Road (which after a few blocks will split into Mānoa Road and East Mānoa road); however, after 2 blocks, turn Diamond Head to Kamehameha Avenue, a broad street with wider grassy sidewalks."
      },
      {
       "kind": "p",
@@ -10517,12 +10517,12 @@
      },
      {
       "kind": "direction",
-      "text": "For the more adventuresome among you, after you exit this “secret” passage and look at the beautiful homes around you, walk mauka to the end of the street, turn ‘Ewa up Ventura Street, then walk either way on Sonoma Street, which dead ends on both ends. Look for the houses with tramways up to the front door. (Hint: both houses are on the mauka side of Sonoma). Comeback down the hill to cross (carefully) both Mānoa Road and E. Mānoa Road to Kamehameha Avenue.",
+      "text": "For the more adventuresome among you, after you exit this “secret” passage and look at the beautiful homes around you, walk mauka to the end of the street, turn ‘Ewa up Ventura Street, then walk either way on Sonoma Street, which dead ends on both ends. Look for the houses with tramways up to the front door. (Hint: both houses are on the mauka side of Sonoma). Comeback down the hill to cross (carefully) both Mānoa Road and East Mānoa Road to Kamehameha Avenue.",
       "aside": true
      },
      {
       "kind": "p",
-      "text": "Walking along Kamehameha Avenue, notice the “Exceptional” Earpod Tree on the mauka side, just past the turn off E. Mānoa Road. You’ll cross McKinley (under whose presidency Hawai‘i passed from Hawaiian to American hands) Street and Beckwith (Rev. Beckwith was a past president of Punahou School) Street. After 2 blocks, Kamehameha Avenue veers makai for one block. Just before the turn, notice 9 stately Palm trees on the mauka side signifying an important and impressive house. Continue to the University of Hawai‘i ’s President’s House up on the hill.",
+      "text": "Walking along Kamehameha Avenue, notice the “Exceptional” Earpod Tree on the mauka side, just past the turn off East Mānoa Road. You’ll cross McKinley (under whose presidency Hawai‘i passed from Hawaiian to American hands) Street and Beckwith (Rev. Beckwith was a past president of Punahou School) Street. After 2 blocks, Kamehameha Avenue veers makai for one block. Just before the turn, notice 9 stately Palm trees on the mauka side signifying an important and impressive house. Continue to the University of Hawai‘i ’s President’s House up on the hill.",
       "aside": true
      }
     ],
@@ -10742,7 +10742,7 @@
      },
      {
       "kind": "direction",
-      "text": "Cross E. Mānoa Road on the ‘Ewa side, where University Avenue ends, to continue mauka on O‘ahu Avenue."
+      "text": "Cross East Mānoa Road on the ‘Ewa side, where University Avenue ends, to continue mauka on O‘ahu Avenue."
      }
     ],
     "photos": [],
@@ -10856,7 +10856,7 @@
      },
      {
       "kind": "p",
-      "text": "After Cooper Road, follow the lava wall to the Mānoa Heritage Center. This interesting lichen-encrusted lava wall, which extends up and around to Mānoa Road, at one time surrounded only the 1911 house and the heiau at the Mānoa Heritage Center."
+      "text": "After Cooper Road, follow the lava wall to the Mānoa Heritage Center. This interesting lichen-encrusted lava wall, which extends up and around to Mānoa Road, at one time surrounded the 1911 house and the heiau at the Mānoa Heritage Center."
      }
     ],
     "photos": [],
@@ -10871,10 +10871,6 @@
     "title": "Mānoa Heritage Center at 2856 O‘ahu Avenue",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Kūka‘ō‘ō Heiau"
-     },
-     {
       "kind": "p",
       "text": "You have arrived at a Wahi Pana, a sacred place, certainly one of the most important places in Mānoa Valley: the Mānoa Heritage Center, where you will be able to visit the only restored heiau in the ahupua‘a of Waikīkī."
      },
@@ -10888,7 +10884,7 @@
      },
      {
       "kind": "p",
-      "text": "Two buses take you out of the valley: the 5 and 6. The 5 runs along O‘ahu Avenue, then out makai on Mānoa Road. The 6 runs along E. Mānoa Road, a few blocks Diamond Head, which you can catch after a side trip to Mānoa Marketplace (Stop 36A )."
+      "text": "Two buses take you out of the valley: the 5 and 6. The 5 runs along O‘ahu Avenue, then out makai on Mānoa Road. The 6 runs along East Mānoa Road, a few blocks Diamond Head, which you can catch after a side trip to Mānoa Marketplace (Stop 36A )."
      },
      {
       "kind": "p",
@@ -10960,7 +10956,7 @@
      },
      {
       "kind": "direction",
-      "text": "From Ānuenue Street, walk mauka on Kahawai (‘stream, ditch’) Street –where there are great views of the valley mountains – then turn Diamond Head on Huapala (‘ornamental vine; sweetheart; pretty’) Street, directly to Mānoa Marketplace on E. Mānoa Road with loads of stores and restaurants."
+      "text": "From Ānuenue Street, walk mauka on Kahawai (‘stream, ditch’) Street –where there are great views of the valley mountains – then turn Diamond Head on Huapala (‘ornamental vine; sweetheart; pretty’) Street, directly to Mānoa Marketplace on East Mānoa Road with loads of stores and restaurants."
      },
      {
       "kind": "heading",
@@ -10968,13 +10964,20 @@
       "aside": true
      },
      {
+      "kind": "photo",
+      "text": "This often-photographed corner is our local gathering place.",
+      "file": "p3-22-295.jpg",
+      "w": 386,
+      "h": 591
+     },
+     {
       "kind": "p",
-      "text": "On the mauka -‘Ewa corner of E. Mānoa Road and Huapala Street you will pass a lovely 1930s building that is often featured in Japanese magazines; hence, the frequent photo ops by our visitors from Japan.",
+      "text": "On the mauka -‘Ewa corner of East Mānoa Road and Huapala Street you will pass a lovely 1930s building that is often featured in Japanese magazines; hence, the frequent photo ops by our visitors from Japan.",
       "aside": true
      },
      {
       "kind": "p",
-      "text": "Across E. Mānoa Road, you’ll see the Safeway façade of sandstone blocks. The Bottle Brush and Monkey Pod trees provide welcomed shade. At one point the fate of these gorgeous Monkey Pod trees was in balance: the owners of the marketplace wanted to cut down the Monkey Pod trees because of the roots popping up in the parking areas and the shedding of the flowers and leaves; however, thanks to neighborhood outcry, the trees survived! Here’s to Neighborhood Power!",
+      "text": "Across East Mānoa Road, you’ll see the Safeway façade of sandstone blocks. The Bottle Brush and Monkey Pod trees provide welcomed shade. At one point the fate of these gorgeous Monkey Pod trees was in balance: the owners of the marketplace wanted to cut down the Monkey Pod trees because of the roots popping up in the parking areas and the shedding of the flowers and leaves; however, thanks to neighborhood outcry, the trees survived! Here’s to Neighborhood Power!",
       "aside": true
      },
      {
@@ -10984,7 +10987,7 @@
      },
      {
       "kind": "direction",
-      "text": "Follow the purple line on the map for a side trip. Walk makai-‘Ewa on E. Mānoa Road to a few interesting places. This area was once owned by Queen Lili‘uokalani! Today we see a theater, banks, stores, and schools.",
+      "text": "Follow the purple line on the map for a side trip. Walk makai-‘Ewa on East Mānoa Road to a few interesting places. This area was once owned by Queen Lili‘uokalani! Today we see a theater, banks, stores, and schools.",
       "aside": true
      },
      {
@@ -10994,7 +10997,7 @@
      },
      {
       "kind": "p",
-      "text": "Mānoa Valley Theater is a half block makai of Mānoa Marketplace on E. Mānoa Road. Mānoa Church was established here – as evidenced by the tombstones, many engraved in Hawaiian –only to be replaced by a theater in 1987. Dating back to 1823, there are only 37 headstones in the cemetery; however, there are over 100 burial plots, some marked with natural features known only to the family. Descendants of the Woolsey family (of Woolsey Poi Factory fame), a local Hawaiian family, are buried on the makai side of the entrance walkway. The original sign to the factory is still visible on O‘ahu Avenue (Stop 37 ).",
+      "text": "Mānoa Valley Theater is a half block makai of Mānoa Marketplace on East Mānoa Road. Mānoa Church was established here – as evidenced by the tombstones, many engraved in Hawaiian –only to be replaced by a theater in 1987. Dating back to 1823, there are only 37 headstones in the cemetery; however, there are over 100 burial plots, some marked with natural features known only to the family. Descendants of the Woolsey family (of Woolsey Poi Factory fame), a local Hawaiian family, are buried on the makai side of the entrance walkway. The original sign to the factory is still visible on O‘ahu Avenue (Stop 37 ).",
       "aside": true
      },
      {
@@ -11049,12 +11052,6 @@
       "caption": "Kūka‘ō‘ō Heiau is the only intact reconstructed heiau in the ahupua‘a of Waikīkī."
      },
      {
-      "file": "p3-22-295.jpg",
-      "w": 386,
-      "h": 591,
-      "caption": "This often-photographed corner is our local gathering place."
-     },
-     {
       "file": "p3-23-296.jpg",
       "w": 882,
       "h": 497
@@ -11065,6 +11062,8 @@
     "geo": "book",
     "page": "p3-20",
     "radius": 74,
+    "subtitle": "Kūka‘ō‘ō Heiau",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.311411,
      "lng": -157.813686
@@ -11075,10 +11074,6 @@
     "n": 37,
     "title": "Koganji Temple",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Kawapopo Heiau Woolsey Poi Factory Ka‘aipū Dairy"
-     },
      {
       "kind": "p",
       "text": "Across from Mānoa Heritage Center is Koganji Temple, in honor of the Jizo Bodhissattva. It was dedicated in 1981 after expanding to the street below."
@@ -11122,6 +11117,8 @@
     "page": "p3-23",
     "radius": 90,
     "look": true,
+    "subtitle": "Kawapopo Heiau\nWoolsey Poi Factory\nKa‘aipū Dairy",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.311671,
      "lng": -157.813581
@@ -11131,7 +11128,7 @@
     "id": "X-38",
     "n": 38,
     "title": "Five Corners",
-    "subtitle": "The intersection of O‘ahu Avenue, E. Mānoa Road, and Lowrey Avenue",
+    "subtitle": "The intersection of O‘ahu Avenue, Mānoa Road, and Lowrey Avenue",
     "blocks": [
      {
       "kind": "p",
@@ -11157,12 +11154,8 @@
     "id": "X-39",
     "n": 39,
     "title": "Wai‘oli Kitchen and Bake Shop",
-    "subtitle": "Queen Ka‘ahumanu",
+    "subtitle": "Queen Ka‘ahumanu\nPuka‘ōma‘o\nKa‘aipū",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Puka‘ōma‘o Ka‘aipū"
-     },
      {
       "kind": "p",
       "text": "If you would like to take a break from walking along O‘ahu Avenue, you can drop in at the Wai‘oli (‘joyful water’) Kitchen and Bake Shop (affectionately known as Wai‘oli Tea Room), mauka-‘Ewa of the intersection at O’ahu Avenue and Mānoa Road."
@@ -11300,6 +11293,7 @@
     "geo": "book",
     "page": "p3-24",
     "radius": 63,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.315277,
      "lng": -157.812844
@@ -11320,7 +11314,7 @@
      },
      {
       "kind": "p",
-      "text": "Enjoy the Rainbow Shower trees, which were crossbred in Hawai‘i. Mānoa Elementary School was established in 1854 originally on E. Mānoa Road near the fire station. It was one of the first English speaking schools in Hawai‘i."
+      "text": "Enjoy the Rainbow Shower trees, which were crossbred in Hawai‘i. Mānoa Elementary School was established in 1854 originally on East Mānoa Road near the fire station. It was one of the first English speaking schools in Hawai‘i."
      },
      {
       "kind": "direction",
@@ -11336,7 +11330,7 @@
      },
      {
       "kind": "direction",
-      "text": "Notice the miniature amphitheater on the ‘Ewa side of Mānoa Stream before crossing over to E. Mānoa Road. Sit for a while, relax, enjoy the peace of this place under the Monkey Pod and Hala trees."
+      "text": "Notice the miniature amphitheater on the ‘Ewa side of Mānoa Stream before crossing over to East Mānoa Road. Sit for a while, relax, enjoy the peace of this place under the Monkey Pod and Hala trees."
      },
      {
       "kind": "p",
@@ -11344,7 +11338,7 @@
      },
      {
       "kind": "direction",
-      "text": "Walk to the traffic lights, turn mauka. It’s less than a half-mile along E. Mānoa Road to Mānoa Chinese Cemetery."
+      "text": "Walk to the traffic lights, turn mauka. It’s less than a half-mile along East Mānoa Road to Mānoa Chinese Cemetery."
      }
     ],
     "photos": [
@@ -11395,7 +11389,7 @@
      },
      {
       "kind": "direction",
-      "text": "To leave the Valley from the Chinese Cemetery, walk makai the way you came, but continue along E. Mānoa Road and cross Lowrey Avenue."
+      "text": "To leave the Valley from the Chinese Cemetery, walk makai the way you came, but continue along East Mānoa Road and cross Lowrey Avenue."
      },
      {
       "kind": "p",
@@ -11575,15 +11569,15 @@
      },
      {
       "kind": "direction",
-      "text": "Continue on Pāwaina Street as it curves makai-Diamond Head around to Pakanu ‘garden, planting field’ Street, the street that leads to Mānoa Chinese Cemetery and E. Mānoa Road."
+      "text": "Continue on Pāwaina Street as it curves makai-Diamond Head around to Pakanu ‘garden, planting field’ Street, the street that leads to Mānoa Chinese Cemetery and East Mānoa Road."
      },
      {
       "kind": "direction",
-      "text": "After visiting the cemetery (Stop 41 ), you can walk out on E. Mānoa Road:"
+      "text": "After visiting the cemetery (Stop 41 ), you can walk out on East Mānoa Road:"
      },
      {
       "kind": "p",
-      "text": "Along E. Mānoa road you will pass streets associated with the kalo fields that once were abundant here. Also notice the long driveway on the ‘Ewa side leading down to Mānoa Stream."
+      "text": "Along East Mānoa road you will pass streets associated with the kalo fields that once were abundant here. Also notice the long driveway on the ‘Ewa side leading down to Mānoa Stream."
      },
      {
       "kind": "p",
@@ -11639,11 +11633,11 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "(Check out Stop 36A for more information about Mānoa Marketplace and the area along E. Mānoa Road.)"
+      "text": "(Check out Stop 36A for more information about Mānoa Marketplace and the area along East Mānoa Road.)"
      },
      {
       "kind": "p",
-      "text": "Take a break at our Mānoa Marketplace on E. Mānoa Road where you will find stores and restaurants, and a keiki play structure! Look for our two anchor stores: Longs and Safeway."
+      "text": "Take a break at our Mānoa Marketplace on East Mānoa Road where you will find stores and restaurants, and a keiki play structure! Look for our two anchor stores: Longs and Safeway."
      },
      {
       "kind": "p",
@@ -11673,6 +11667,7 @@
     "page": "p3-32",
     "radius": 88,
     "look": true,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.308715,
      "lng": -157.809806
@@ -11781,7 +11776,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "As you round the corner of Kolowalu Street toward E. Mānoa Road you will pass the University of Hawai‘i Press, which publishes first class academic books and journals. Its motto is “Bringing the world books on Asia, Hawai‘i, and the Pacific.”"
+      "text": "As you round the corner of Kolowalu Street toward East Mānoa Road you will pass the University of Hawai‘i Press, which publishes first class academic books and journals. Its motto is “Bringing the world books on Asia, Hawai‘i, and the Pacific.”"
      }
     ],
     "photos": [],
@@ -11798,11 +11793,11 @@
    {
     "id": "X-49",
     "n": 49,
-    "title": "To E. Mānoa Road",
+    "title": "To East Mānoa Road",
     "blocks": [
      {
       "kind": "direction",
-      "text": "Cross Pāmoa Road, then turn makai on E. Mānoa Road past a home with a Historic"
+      "text": "Cross Pāmoa Road, then turn makai on East Mānoa Road past a home with a Historic"
      },
      {
       "kind": "p",
@@ -11810,11 +11805,11 @@
      },
      {
       "kind": "p",
-      "text": "Up the hill, where E. Mānoa Road curves, across from a 10-foot lava block wall, notice an unusual house with a metal Westeel wheel, in its former life a gear at a sugar mill now a garden decoration, and former lava curbstones installed in the driveway."
+      "text": "Up the hill, where East Mānoa Road curves, across from a 10-foot lava block wall, notice an unusual house with a metal Westeel wheel, in its former life a gear at a sugar mill now a garden decoration, and former lava curbstones installed in the driveway."
      },
      {
       "kind": "direction",
-      "text": "At the intersection of E. Manoa Road and O‘ahu Avenue, at the over-arching Monkey Pod tree, turn makai-Diamond Head for one block. Cross Alaula (‘early dawn light’) Way – very carefully – to University Avenue. (Do you recognize this corner? Across the way, you walked mauka on O‘ahu Avenue into the Valley.)"
+      "text": "At the intersection of East Manoa Road and O‘ahu Avenue, at the over-arching Monkey Pod tree, turn makai-Diamond Head for one block. Cross Alaula (‘early dawn light’) Way – very carefully – to University Avenue. (Do you recognize this corner? Across the way, you walked mauka on O‘ahu Avenue into the Valley.)"
      },
      {
       "kind": "direction",
@@ -14041,11 +14036,11 @@
    {
     "id": "XII-10",
     "n": 10,
-    "title": "Haili’s Hawaiian food",
+    "title": "Hon Kau Lei Bldg.",
     "blocks": [
      {
       "kind": "p",
-      "text": "Haili’s Hawaiian food is at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues. Palani is the transliteration of Frank, a developer in this area."
+      "text": "Notice the beautifully renovated 1953 rounded pink building with the wrap-around glass windows at the ‘Ewa intersection of Kapahulu, Winam, and Palani avenues. Palani is the transliteration of Frank, a developer."
      },
      {
       "kind": "p",

@@ -3,7 +3,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { lookupWord } from '../data';
+import { Image } from 'expo-image';
+import { lookupWord, photo } from '../data';
 import type { Block, GlossaryEntry } from '../data/types';
 import { useNarration } from '../lib/narration';
 import { useSettings } from '../store';
@@ -53,6 +54,15 @@ export function StopText({ blocks, stopId, onReadFrom }: { blocks: Block[]; stop
               <View style={{ flex: 1 }}>
                 <LinkedText text={b.text} color={t.text} linkColor={t.primary} font={t.font.body} />
               </View>
+            </View>
+          );
+        }
+        if (b.kind === 'photo' && b.file) {
+          // A photo Veneeta placed inside a stop, at a sub-stop such as 36A (her email, 10 Dec 2026).
+          return (
+            <View key={i} style={{ gap: 4 }}>
+              <Image accessibilityIgnoresInvertColors source={photo(b.file)} style={{ width: '100%', aspectRatio: b.w && b.h ? b.w / b.h : 1.5, borderRadius: 12 }} contentFit="cover" />
+              {b.text ? <T variant="small" style={{ fontStyle: 'italic', fontSize: 14 * scale, lineHeight: 19 * scale * ls }}>{b.text}</T> : null}
             </View>
           );
         }
