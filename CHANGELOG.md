@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Veneeta's email 'Walk V ‘Āinahau and Hamohamo' (10 Dec): intro says ‘Au‘aukai once; stop 2 drops the carved peacock paragraph; stop 7 drops the John Cummins Mebane paragraph; Hamohamo under the stop 11 title, with her new "pretty seaside cottage" sentence; Kuekaunahi Stream under stop 12's title, mountain-views line gone; stop 13 loses the cottage clause and its first two paragraphs are one; photos 10 to 13, 15 to 14, 18 to 17, Kūhiō 20 to 19; stop 20 lists Uluniu and Līloa (Ka Paepae Kapu a Līloa) under its title. Open: stop 5 street signs photo, Kūhiō statue "full size", stop 1 audio.
 - Nick, 11 Dec: Map tab: walks that start close together share one pin ("3 walks"); tapping it zooms in and lists just those walks in the panel; "All walks" goes back. Opening a walk while a different one is still running stops the other's reading and lock screen card first.
 - Nick, 11 Dec: on a walk's first screen, the + and - buttons sit just above the bottom card (stop cards, or Stop 1 with Directions) however tall it is, instead of at a fixed height where they overlapped.
 - Nick, 11 Dec: on the walk map, the short notices (Manual, Auto, Auto + voice) sit left of the + and - buttons instead of over them, and the buttons follow the panel wherever it is left. Ending a walk or stopping the reading clears the audio card from the lock screen.

@@ -4492,7 +4492,7 @@
    },
    {
     "kind": "p",
-    "text": "Hawaiians called this area ‘Au‘aukai, ‘Au‘aukai, meaning ‘to bathe in the sea,’ in the ahupua‘a of Waikīkī."
+    "text": "Hawaiians called this area ‘Au‘aukai, meaning ‘to bathe in the sea,’ in the ahupua‘a of Waikīkī."
    },
    {
     "kind": "p",
@@ -4647,10 +4647,6 @@
      {
       "kind": "p",
       "text": "The plants surrounding the pool are particularly attractive: flowering Plumeria trees (the most popular flower for lei); Ficus trees with their large, round leaves; Coconut Palm trees, and Money Plants with long leaves - all exotics or non-native plants that grow beautifully in the Hawaiian climate. Notice the lava stone bench, which was once in front of a Banyan tree at ‘Āinahau, is now poolside at the Princess Ka‘iulani Hotel."
-     },
-     {
-      "kind": "p",
-      "text": "Look up into the trees to see if you can spot the carved peacock. It is carved into an old coconut tree! What a great recycling concept!"
      },
      {
       "kind": "direction",
@@ -4896,10 +4892,6 @@
      },
      {
       "kind": "p",
-      "text": "John Cummins Mebane in his novel, The April of Her Age (1994), sets forth a different interpretation of the relationship between Princess Ka‘iulani and Stevenson, referred to as Victoria and Louis."
-     },
-     {
-      "kind": "p",
       "text": "A children’s book, His Majesty’s Goldfish (2015), by Leslie Hayashi is the retelling of a true story between Stevenson’s step-grandson and King Kalākaua."
      },
      {
@@ -5034,14 +5026,7 @@
       "text": "Walk Diamond Head on Cleghorn Street, passing Kapuni ‘the surrounding’ Street, then mauka on Lili‘uokalani Avenue."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-11-165.jpg",
-      "w": 347,
-      "h": 478,
-      "caption": "Queen Lili‘uokalani’s Waikīkī residence, Paoakalani (‘the royal perfume’)"
-     }
-    ],
+    "photos": [],
     "lat": 21.276588,
     "lng": -157.822214,
     "geo": "book",
@@ -5052,10 +5037,6 @@
     "n": 11,
     "title": "Lili‘uokalani Avenue",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Hamohamo"
-     },
      {
       "kind": "p",
       "text": "This street is clearly named for Queen Lili‘uokalani, who lived from 1838 to 1917 and reigned from 1891 to 1893. Her birth name is Lili‘u Loloku Walania Wewehi Kamaka‘eha, ‘smarting of the high born one.’ This queen was so named, legend tells us, because on the day of her birth, her hanai (foster) mother’s aunt was suffering from eye pain. Her baptismal name was Lydia. Her brother, Kalākaua, granted her the name Lili‘uokalani “heavenly” when he became king."
@@ -5070,7 +5051,7 @@
      },
      {
       "kind": "p",
-      "text": "One of Queen Lili‘uokalani’s houses, Paoakalani (‘the royal perfume’), was most likely located near here, between Paoakalani Street and Wai Nani (‘beautiful water’) Way. The Queen owned a large tract of land extending from just mauka of today’s Ala Wai Canal to the beachfront (today’s Kūhiō Beach), the location of her second home, Kealohilani (the royal brightness). Queen Lili‘uokalani gave a portion of her estate to Prince Kūhiō – more about him, later."
+      "text": "One of Queen Lili‘uokalani’s houses, Paoakalani (‘the royal perfume’), was most likely located near here, between Paoakalani Street and Wai Nani (‘beautiful water’) Way. The Queen referred to this, her principal home, as her “pretty seaside cottage.” The Queen owned a large tract of land extending from just mauka of today’s Ala Wai Canal to the beachfront (today’s Kūhiō Beach), the location of her second home, Kealohilani (the royal brightness). Queen Lili‘uokalani gave a portion of her estate to Prince Kūhiō – more about him, later."
      },
      {
       "kind": "p",
@@ -5085,7 +5066,9 @@
     "lat": 21.276246,
     "lng": -157.821374,
     "geo": "book",
-    "page": "p2-12"
+    "page": "p2-12",
+    "subtitle": "Hamohamo",
+    "subtitlePlain": true
    },
    {
     "id": "V-12",
@@ -5093,20 +5076,12 @@
     "title": "‘Ōhua Avenue",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Kuekaunahi Stream"
-     },
-     {
       "kind": "p",
       "text": "‘Ōhua means ‘retainer’ or ‘servant’ and refers to the retainers of Queen Lili‘uokalani who were housed along this street."
      },
      {
       "kind": "p",
       "text": "Kuekaunahi Stream, the eastern branch of the 3 streams that came off Mānoa-Palolo Stream just mauka of the Cleghorn property, turned Diamond Head to flow through Hamohamo to the Pacific Ocean near today’s Kapahulu Avenue. A probable meaning for Kuekaunahi is ‘to remove scales from fish.’ All the streams were diverted to the Ala Wai Canal in the 1920s."
-     },
-     {
-      "kind": "p",
-      "text": "Paoakalani and ‘Ōhua have unobstructed mountain views."
      }
     ],
     "photos": [],
@@ -5115,6 +5090,8 @@
     "geo": "book",
     "page": "p2-12",
     "radius": 46,
+    "subtitle": "Kuekaunahi Stream",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.276525,
      "lng": -157.819889
@@ -5127,11 +5104,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Paoakalani, ‘royal perfume,’ was the name of Queen Lili‘uokalani’s principal home, which she referred to as her “pretty seaside cottage.”"
-     },
-     {
-      "kind": "p",
-      "text": "Paoakalani is memorialized in two songs written by the Queen. “Ku‘u Pua I Paoakalani” recalls the wistful days when the flowers bloomed at her home; “Paoakalani” tends to express her anguish of love for her former home."
+      "text": "Paoakalani, ‘royal perfume,’ was the name of Queen Lili‘uokalani’s principal home. Paoakalani is memorialized in two songs written by the Queen. “Ku‘u Pua I Paoakalani” recalls the wistful days when the flowers bloomed at her home; “Paoakalani” tends to express her anguish of love for her former home."
      },
      {
       "kind": "p",
@@ -5146,7 +5119,14 @@
       "text": "Turn makai on Wai Nani Way to the entrance of Lili‘uokalani Gardens."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-11-165.jpg",
+      "w": 347,
+      "h": 478,
+      "caption": "Queen Lili‘uokalani’s Waikīkī residence, Paoakalani (‘the royal perfume’)"
+     }
+    ],
     "lat": 21.275903,
     "lng": -157.819338,
     "geo": "book",
@@ -5179,7 +5159,14 @@
       "text": "Enjoy walking makai in the cool of the shade of the trees along Wai Nani Way, crossing Pualani Way, which means ‘flower of heaven,’ and may refer, figuratively, to the royalty who once lived here. Turn ‘Ewa on Kāneloa Road to Paoakalani Avenue."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-13-167.jpg",
+      "w": 375,
+      "h": 561,
+      "caption": "The Towers of Lili‘uokalani Gardens are modeled after the royal kāhili. The photo is of Princess Bernice Bishop Pauahi."
+     }
+    ],
     "lat": 21.275382,
     "lng": -157.818704,
     "geo": "book",
@@ -5223,14 +5210,7 @@
       "text": "First, Waikīkī Beach Marriot Hotel across the way, then Prince Kūhiō (Hilton) Hotel at the corner of Lili‘uokalani Avenue."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-13-167.jpg",
-      "w": 375,
-      "h": 561,
-      "caption": "The Towers of Lili‘uokalani Gardens are modeled after the royal kāhili. The photo is of Princess Bernice Bishop Pauahi."
-     }
-    ],
+    "photos": [],
     "lat": 21.274102,
     "lng": -157.820508,
     "geo": "book",
@@ -5283,7 +5263,14 @@
       "text": "Kealohilani was the name of members of the royal family as well as the name of a star that rises in the night of Mauli, during the month of Welo (a spring month) and sets in the night of Muku in the month of Māhoe-mua (a summer month). A ring around this star is said to portend revolution, and indeed a ring did appear around the star Kealohilani before the overthrow of the monarchy in 1893."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-14-169.jpg",
+      "w": 337,
+      "h": 358,
+      "caption": "Kealohilani – the royal brightness – Avenue refers to one of the houses owned by Queen Lili‘uokalani."
+     }
+    ],
     "lat": 21.275023,
     "lng": -157.8221,
     "geo": "book",
@@ -5303,14 +5290,7 @@
       "text": "Walk back to Kealohilani Avenue, turning makai to where Kūhiō Beach Park begins. Continuing along the beach side to the statue of Prince Kūhiō."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-14-169.jpg",
-      "w": 337,
-      "h": 358,
-      "caption": "Kealohilani – the royal brightness – Avenue refers to one of the houses owned by Queen Lili‘uokalani."
-     }
-    ],
+    "photos": [],
     "lat": 21.275165,
     "lng": -157.821587,
     "geo": "book",
@@ -5356,7 +5336,14 @@
       "text": "Walk one block ‘Ewa of Lili‘uokalani Avenue to Uluniu Avenue"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-15-170.jpg",
+      "w": 372,
+      "h": 472,
+      "caption": "Prince Kūhiō Day is celebrated on March 26, a state holiday."
+     }
+    ],
     "lat": 21.273495,
     "lng": -157.824068,
     "geo": "book",
@@ -5374,10 +5361,6 @@
     "title": "Uluniu Avenue",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Uluniu Līloa (Ka Paepae Kapu a Līloa)"
-     },
-     {
       "kind": "p",
       "text": "Uluniu, ‘coconut grove,’ refers to a grove of thousands of coconut trees that once presided here along with the monarchy and surrounded the royal residences from this area to the ocean. The coconut trees along the beach today are descendants of trees from the time of the Hawaiian monarchs."
      },
@@ -5386,12 +5369,8 @@
       "text": "Uluniu, later known as Pualeilani was the summer residence of King Kalākaua and Queen Kapi‘olani; in fact, the Queen died here at Pualeilani, her Waikīkī home, in the summer of 1899."
      },
      {
-      "kind": "tagline",
-      "text": "Ka Paepae Kapu a Līloa is the sacred/"
-     },
-     {
       "kind": "p",
-      "text": "forbidden threshold that King Kalākaua brought to his home, Pualeilani. The ‘Sacred Stone of Līloa’ now resides at the Hawai‘i State Archives near ‘Iolani Palace. The stone and legend are from Waipi‘o (‘curved water’) Valley on the north part of Hawai‘i Island. Waipi‘o was home to the rulers of Hawai‘i Island, including Chief Līloa, before Kamehameha the Great."
+      "text": "Ka Paepae Kapu a Līloa is the sacred/forbidden threshold that King Kalākaua brought to his home, Pualeilani. The ‘Sacred Stone of Līloa’ now resides at the Hawai‘i State Archives near ‘Iolani Palace. The stone and legend are from Waipi‘o (‘curved water’) Valley on the north part of Hawai‘i Island. Waipi‘o was home to the rulers of Hawai‘i Island, including Chief Līloa, before Kamehameha the Great."
      },
      {
       "kind": "p",
@@ -5399,12 +5378,6 @@
      }
     ],
     "photos": [
-     {
-      "file": "p2-15-170.jpg",
-      "w": 372,
-      "h": 472,
-      "caption": "Prince Kūhiō Day is celebrated on March 26, a state holiday."
-     },
      {
       "file": "p2-16-171.jpg",
       "w": 437,
@@ -5416,7 +5389,9 @@
     "lng": -157.824778,
     "geo": "book",
     "page": "p2-15",
-    "radius": 51
+    "radius": 51,
+    "subtitle": "Uluniu\nLīloa (Ka Paepae Kapu a Līloa)",
+    "subtitlePlain": true
    }
   ]
  },

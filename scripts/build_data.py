@@ -1313,6 +1313,45 @@ _hit = [b for b in _wI['intro'] if b['text'].endswith(' * Suggested reading on a
 if len(_hit) != 1:
     raise SystemExit('BENCH: legend not found in Walk I intro')
 _hit[0]['text'] = _hit[0]['text'][:-len(' * Suggested reading on a bench')]
+# Veneeta by email 'Walk V ‘Āinahau and Hamohamo', 10 Dec 2026.
+_wV = [w for w in walks if w['id'] == 'V'][0]
+def _fix(blocks, old, new, where):
+    _h = [b for b in blocks if old in b.get('text', '')]
+    if len(_h) != 1:
+        raise SystemExit(f'WALK V: {old[:40]!r} found {len(_h)} times at {where}')
+    _h[0]['text'] = _h[0]['text'].replace(old, new)
+def _drop(sid, start):
+    _by[sid]['blocks'].pop(_one(sid, start))
+def _move_photo(f, a, b):
+    _ph = [ph for ph in _by[a].get('photos', []) if ph['file'] == f]
+    if len(_ph) != 1:
+        raise SystemExit(f'WALK V: photo {f} not at {a}')
+    _by[a]['photos'].remove(_ph[0])
+    _by[b]['photos'] = _by[b].get('photos', []) + _ph
+def _title_from_tagline(sid, sub):
+    if _by[sid]['blocks'][0].get('kind') != 'tagline':
+        raise SystemExit(f'WALK V: no tagline at top of {sid}')
+    _by[sid]['blocks'].pop(0)
+    _by[sid]['subtitle'] = sub
+    _by[sid]['subtitlePlain'] = True
+_fix(_wV['intro'], 'Hawaiians called this area ‘Au‘aukai, ‘Au‘aukai, meaning', 'Hawaiians called this area ‘Au‘aukai, meaning', 'V intro')
+_drop('V-02', 'Look up into the trees to see if you can spot the carved peacock.')
+_drop('V-07', 'John Cummins Mebane in his novel')
+_move_photo('p2-11-165.jpg', 'V-10', 'V-13')
+_title_from_tagline('V-11', 'Hamohamo')
+_fix(_by['V-11']['blocks'], 'between Paoakalani Street and Wai Nani (‘beautiful water’) Way.', 'between Paoakalani Street and Wai Nani (‘beautiful water’) Way. The Queen referred to this, her principal home, as her “pretty seaside cottage.”', 'V-11')
+_title_from_tagline('V-12', 'Kuekaunahi Stream')
+_drop('V-12', 'Paoakalani and ‘Ōhua have unobstructed mountain views.')
+_fix(_by['V-13']['blocks'], ' principal home, which she referred to as her “pretty seaside cottage.”', ' principal home.', 'V-13')
+_b13 = _by['V-13']['blocks']
+_b13[0]['text'] = _b13[0]['text'] + ' ' + _b13.pop(1)['text']  # "close up the two paragraphs"
+_move_photo('p2-13-167.jpg', 'V-15', 'V-14')
+_move_photo('p2-14-169.jpg', 'V-18', 'V-17')
+_move_photo('p2-15-170.jpg', 'V-20', 'V-19')
+_title_from_tagline('V-20', 'Uluniu\nLīloa (Ka Paepae Kapu a Līloa)')
+_k = _one('V-20', 'Ka Paepae Kapu a Līloa is the sacred/')
+_b20 = _by['V-20']['blocks']
+_b20[_k] = {'kind': 'p', 'text': 'Ka Paepae Kapu a Līloa is the sacred/' + _b20.pop(_k + 1)['text']}  # one paragraph, as in the book
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):
