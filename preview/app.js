@@ -1300,7 +1300,7 @@ function blocksHtml(blocks, stopId) {
   // Keep the Stop button in step with real playback on every screen.
   setInterval(() => { const fab = document.getElementById('stopfab'); if (!fab || fab.hidden === isReading()) markReading(); }, 400);
   // Demo mode is off for now (Nick, 8 Dec 2026): this preview behaves like the app.
-  drawBar();
+  
 
   // Test hook for end-to-end checks (only with ?test in the address).
   if (/[?&]test\b/.test(location.search)) window.__ww = { D, S, walk, onMap, onMain, dist, walkPath, footAt, canOpen, startWalk, startSim, render };
