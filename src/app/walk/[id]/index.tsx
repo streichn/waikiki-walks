@@ -30,6 +30,8 @@ export default function WalkOverview() {
   const walk = getWalk(id)!;
   const t = useTheme();
   const insets = useSafeAreaInsets();
+  // The + and - buttons sit just above whatever card is at the bottom, however tall large text makes it (Nick, 11 Dec 2026).
+  const [overlayH, setOverlayH] = useState(130);
   const { width } = useWindowDimensions();
   const isPro = useIsPro();
   // Her book map shows for the free walk and any walk that is open: a pass, or the walk bought on its own (Nick, 30 Nov 2026).
@@ -194,9 +196,9 @@ export default function WalkOverview() {
               <MapLayerButton book={bookMap} onChange={setBookMap} />
             </View>
           ) : null}
-          {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={242} /> : null}
+          {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={insets.bottom + 96 + overlayH + 12} /> : null}
           {approaching && startOnMap ? (
-            <View style={[styles.approach, { bottom: insets.bottom + 96, backgroundColor: atStart ? t.leaf : t.card, borderColor: t.border }]}>
+            <View onLayout={(e) => setOverlayH(Math.round(e.nativeEvent.layout.height))} style={[styles.approach, { bottom: insets.bottom + 96, backgroundColor: atStart ? t.leaf : t.card, borderColor: t.border }]}>
               <Ionicons name={atStart ? 'checkmark-circle' : 'flag'} size={26} color={atStart ? '#fff' : t.primary} />
               <View style={{ flex: 1 }} accessible accessibilityLiveRegion="polite">
                 <T style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: atStart ? '#fff' : t.text }} numberOfLines={2}>
@@ -217,6 +219,7 @@ export default function WalkOverview() {
             snapToInterval={width * 0.78 + 12}
             decelerationRate="fast"
             showsHorizontalScrollIndicator={false}
+            onLayout={(e) => setOverlayH(Math.round(e.nativeEvent.layout.height))}
             style={[styles.cardRail, { bottom: insets.bottom + 96 }]}
             contentContainerStyle={{ paddingHorizontal: width * 0.11, gap: 12 }}
             getItemLayout={(_, i) => ({ length: width * 0.78 + 12, offset: (width * 0.78 + 12) * i, index: i })}
