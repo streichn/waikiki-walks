@@ -95,7 +95,8 @@
             ]
           }
         ]
-      }
+      },
+      "buildNumber": "40"
     },
     "android": {
       "package": "com.streicherneurology.waikikiwalks",
