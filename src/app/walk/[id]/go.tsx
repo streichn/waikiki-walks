@@ -196,6 +196,14 @@ export default function ActiveWalk() {
   };
 
   useEffect(() => {
+    // One walk at a time, however this screen was opened (a link, the lock screen): a different walk
+    // still running is ended first, keeping its place, so its alerts, tracking and reading stop.
+    const prevId = useProgress.getState().activeWalkId;
+    const prev = prevId && prevId !== walk.id ? getWalk(prevId) : undefined;
+    if (prev) {
+      stopSpeech();
+      LiveActivity.end(prev);
+    }
     startWalk(walk.id, stopParam ? Number(stopParam) : undefined);
     live.current.unmounted = false;
     (async () => {
