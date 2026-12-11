@@ -126,6 +126,13 @@ export default function ActiveWalk() {
           let pick: Detent = (['peek', 'half', 'full'] as Detent[]).reduce((a, k) => (Math.abs(s[k] - h) < Math.abs(s[a] - h) ? k : a), 'half');
           if (g.vy > 0.6) pick = h > s.half ? 'half' : 'peek';
           else if (g.vy < -0.6) pick = h < s.half ? 'half' : 'full';
+          // Nick, 11 Dec 2026: a slow drag stays where it is let go, unless it is close to Map, Split or Text.
+          else if (Math.abs(s[pick] - h) > 70) {
+            const rest = Math.max(s.peek, Math.min(s.full, h));
+            setDetent('half'); // anywhere in between counts as Split
+            sheetH.setValue(rest);
+            return;
+          }
           snapTo(pick);
         },
       }),

@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Nick, 11 Dec: the stop panel stays wherever it is dragged to; it only snaps to Map, Split or Text when let go close to one of them, or when flicked.
 - Nick, 11 Dec: Walk I intro no longer ends with the map legend "* Suggested reading on a bench". Before you go: time first, then buses, then the first parking place, with More parking for the rest. In Text view the stop sheet meets the top bar flush (square corners, no shadow, header on the page colour).
 - Nick, 11 Dec: Report an issue. Every stop ends with "Report an issue with this stop"; Profile and Settings have Report an issue (the app). Reports save to a new reports table (server/004_reports.sql, Nick runs it); if that fails, the same report goes by email.
 - Nick, 11 Dec: Map tab panel sits at the bottom and tucks away for just the map, with "‹ All walks" on the walk card as well as at the top. Profile in groups (The book, one row per part; The app, with a welcome on/off switch; Legal: Terms, Privacy, Credits; account), version and copyright at the bottom; feedback goes to acson99@gmail.com for now. Help is searchable: the questions asked most, then groups that open; no prices. Purchase notice under the buy button names the button and the Terms of Use; Terms say buying also means agreeing.
