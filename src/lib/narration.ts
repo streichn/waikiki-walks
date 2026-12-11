@@ -35,6 +35,12 @@ export function hasRecording(stop: Stop | undefined): boolean {
 }
 
 function clear() {
+  // Take the reading off the lock screen too (Nick, 11 Dec 2026: ending a walk left the audio card there).
+  try {
+    player?.clearLockScreenControls();
+  } catch {
+    // older builds without lock screen controls
+  }
   player?.remove();
   player = null;
   starts = [];
