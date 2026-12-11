@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { InfoRow } from '../data/types';
 import { useTheme } from '../theme';
 import { T } from './ui';
@@ -53,11 +54,19 @@ export function LinkedText({ text, color, linkColor, font }: { text: string; col
  */
 export function WalkInfoBox({ rows }: { rows: InfoRow[] }) {
   const t = useTheme();
+  const [moreParking, setMoreParking] = useState(false);
   if (!rows.length) return null;
+  // Nick, 11 Dec 2026: time first, then buses, then parking; only the first parking place shows, the rest under More parking.
+  const RANK: Record<string, number> = { time: 0, route: 1, bus: 2, parking: 3 };
+  const plain = !rows.some((r) => r.kind === 'heading');
+  const ordered = plain ? rows.map((r, i) => ({ r, i })).sort((a, b) => (RANK[a.r.kind] ?? 9) - (RANK[b.r.kind] ?? 9) || a.i - b.i).map((x) => x.r) : rows;
+  const firstPark = ordered.findIndex((r) => r.kind === 'parking');
+  const extraPark = ordered.filter((r, i) => r.kind === 'parking' && i !== firstPark).length;
+  const shown = ordered.filter((r, i) => moreParking || r.kind !== 'parking' || i === firstPark);
   return (
     <View style={[styles.box, { backgroundColor: t.cardAlt, borderColor: t.border }]}>
       <T variant="label" style={{ color: t.textMuted }}>Before you go</T>
-      {rows.map((r, i) =>
+      {shown.map((r, i) =>
         r.kind === 'heading' ? (
           <Text key={i} accessibilityRole="header" style={[styles.text, { fontFamily: t.font.bodyBold, color: t.text, marginTop: 4 }]}>
             {r.text}
@@ -72,6 +81,12 @@ export function WalkInfoBox({ rows }: { rows: InfoRow[] }) {
           </View>
         ),
       )}
+      {extraPark ? (
+        <Pressable onPress={() => setMoreParking((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: moreParking }} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingLeft: 28 }}>
+          <T style={{ color: t.primary, fontFamily: t.font.bodySemi, fontSize: 15 }}>{moreParking ? 'Less parking' : `More parking (${extraPark})`}</T>
+          <Ionicons name={moreParking ? 'chevron-up' : 'chevron-down'} size={16} color={t.primary} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }

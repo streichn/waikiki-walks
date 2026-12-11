@@ -1307,6 +1307,12 @@ for _st in [w for w in walks if w['id'] == 'X'][0]['stops']:
     for _p in _st.get('photos', []):
         if _p.get('caption'):
             _p['caption'] = _EAST.sub('East ', _p['caption'])
+# Nick, 11 Dec 2026: the book map's legend ("* Suggested reading on a bench") had run onto the end of Walk I's introduction.
+_wI = [w for w in walks if w['id'] == 'I'][0]
+_hit = [b for b in _wI['intro'] if b['text'].endswith(' * Suggested reading on a bench')]
+if len(_hit) != 1:
+    raise SystemExit('BENCH: legend not found in Walk I intro')
+_hit[0]['text'] = _hit[0]['text'][:-len(' * Suggested reading on a bench')]
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

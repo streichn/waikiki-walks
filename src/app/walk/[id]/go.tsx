@@ -414,7 +414,7 @@ export default function ActiveWalk() {
       ) : null}
 
       {/* Header */}
-      <View style={[styles.header, { paddingTop: insets.top + 6 }]}>
+      <View style={[styles.header, { paddingTop: insets.top + 6, minHeight: headerBottom }, detent === 'full' && { backgroundColor: t.bg }]}>
         {/* Back to the walks while this one keeps going: alerts stay on and the bar at the bottom shows the stop */}
         <IconButton icon="chevron-back" label="Back, the walk keeps going" onPress={() => router.back()} />
         <View style={[styles.headerPill, { backgroundColor: t.card }]}>
@@ -457,7 +457,8 @@ export default function ActiveWalk() {
 
       {/* Stop sheet: drag the top part, or tap the handle, to resize. The text scrolls on its own. */}
       {stop ? (
-        <Animated.View style={[styles.sheet, { backgroundColor: t.bg, height: sheetH }]}>
+        {/* In Text view the sheet meets the header with square corners and no shadow, so the page reads as one (Nick, 11 Dec 2026). */}
+        <Animated.View style={[styles.sheet, { backgroundColor: t.bg, height: sheetH }, detent === 'full' && { borderTopLeftRadius: 0, borderTopRightRadius: 0, shadowOpacity: 0, elevation: 0 }]}>
           <View {...pan.panHandlers} onLayout={(e) => setTopBlockH(Math.round(e.nativeEvent.layout.height))}>
             <Pressable
               onPress={cycleSheet}
