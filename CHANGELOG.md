@@ -2,6 +2,7 @@
 
 ## 2026-12-05, not yet sent to phones
 
+- Nick, 11 Dec: Report an issue. Every stop ends with "Report an issue with this stop"; Profile and Settings have Report an issue (the app). Reports save to a new reports table (server/004_reports.sql, Nick runs it); if that fails, the same report goes by email.
 - Nick, 11 Dec: Map tab panel sits at the bottom and tucks away for just the map, with "‹ All walks" on the walk card as well as at the top. Profile in groups (The book, one row per part; The app, with a welcome on/off switch; Legal: Terms, Privacy, Credits; account), version and copyright at the bottom; feedback goes to acson99@gmail.com for now. Help is searchable: the questions asked most, then groups that open; no prices. Purchase notice under the buy button names the button and the Terms of Use; Terms say buying also means agreeing.
 - Veneeta's emails of 10 Dec: Haili's is gone, so Walk VIII stop 7 and Walk XII stop 10 become the Hon Kau Lei Bldg. in her words (Da ‘Ono stays). Walk X: "E. Mānoa" written out as "East Mānoa" throughout so the reader says East; stop 35 drops "only"; stops 36, 37 and 39 list their places under the title; stop 38's title drops "E."; the Starbucks corner photo moves into 36A (new inline photo in stop text).
 - Large iPhone text sizes (Veneeta's phone, 10 Dec): the welcome words scroll and the photo shrinks instead of the text running under Next; the tick-box label wraps; app text grows up to 1.8x the normal size (titles 1.4x) so layouts stay readable.

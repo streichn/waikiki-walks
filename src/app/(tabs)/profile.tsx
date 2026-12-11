@@ -123,6 +123,7 @@ export default function Profile() {
         <Row icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />
         <Row icon="help-circle-outline" label="Help: how the app works" onPress={() => router.push('/help')} />
         <Row icon="scan-outline" label="What am I looking at?" note={LENS_LIVE ? undefined : 'Coming soon'} onPress={LENS_LIVE ? () => router.push('/lens') : undefined} />
+        <Row icon="flag-outline" label="Report an issue" onPress={() => router.push('/report')} />
         <Row icon="mail-outline" label="Send feedback" onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Waikīkī Walks feedback')}`)} last />
       </Card>
 

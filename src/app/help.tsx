@@ -47,6 +47,7 @@ const GROUPS: Group[] = [
     icon: 'walk',
     items: [
       { q: 'How do I stop a walk?', a: 'The back arrow takes you to the other screens while the walk keeps going. The X ends it: keep your place for next time, or start over next time.' },
+      { q: 'I found a mistake. How do I tell you?', a: 'At the bottom of every stop, tap Report an issue with this stop. For a problem with the app itself, use Report an issue on Profile or in Settings.' },
       { q: 'Can I make the text bigger?', a: 'Yes. The app follows your phone\'s text size, and Settings has its own text size too.' },
     ],
   },

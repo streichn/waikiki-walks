@@ -56,6 +56,11 @@ export function StopSection({ stop, index, locked, walkColor, onMap, width }: { 
           </View>
           <PhotoStrip photos={stop.photos} height={width > 400 ? 200 : 170} />
           <StopText blocks={stop.blocks} stopId={stop.id} />
+          {/* Nick, 11 Dec 2026: anyone can flag something wrong or out of date on this stop. */}
+          <Pressable onPress={() => router.push({ pathname: '/report', params: { stop: stop.id } })} accessibilityRole="button" accessibilityLabel="Report an issue with this stop" hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44, marginTop: 4 }}>
+            <Ionicons name="flag-outline" size={16} color={t.textMuted} />
+            <T variant="small" style={{ textDecorationLine: 'underline' }}>Report an issue with this stop</T>
+          </Pressable>
         </>
       )}
     </View>
