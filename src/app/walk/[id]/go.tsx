@@ -457,7 +457,6 @@ export default function ActiveWalk() {
 
       {/* Stop sheet: drag the top part, or tap the handle, to resize. The text scrolls on its own. */}
       {stop ? (
-        {/* In Text view the sheet meets the header with square corners and no shadow, so the page reads as one (Nick, 11 Dec 2026). */}
         <Animated.View style={[styles.sheet, { backgroundColor: t.bg, height: sheetH }, detent === 'full' && { borderTopLeftRadius: 0, borderTopRightRadius: 0, shadowOpacity: 0, elevation: 0 }]}>
           <View {...pan.panHandlers} onLayout={(e) => setTopBlockH(Math.round(e.nativeEvent.layout.height))}>
             <Pressable
