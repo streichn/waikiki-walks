@@ -151,12 +151,13 @@ export default function Profile() {
 }
 
 // Three equal columns; a label may take two lines rather than run into its neighbor (Nick, 5 Dec 2026).
+// Number and label shrink to fit the column with large text (Veneeta's phone, 12 Dec 2026).
 function Stat({ n, label }: { n: string; label: string }) {
   const t = useTheme();
   return (
     <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 4 }}>
-      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }} numberOfLines={1}>{n}</T>
-      <T variant="small" style={{ textAlign: 'center' }} numberOfLines={2}>{label}</T>
+      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }} numberOfLines={1} fit>{n}</T>
+      <T variant="small" style={{ textAlign: 'center' }} numberOfLines={2} fit>{label}</T>
     </View>
   );
 }

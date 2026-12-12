@@ -438,10 +438,10 @@ export default function ActiveWalk() {
         {/* Back to the walks while this one keeps going: alerts stay on and the bar at the bottom shows the stop */}
         <IconButton icon="chevron-back" label="Back, the walk keeps going" onPress={() => router.back()} />
         <View style={[styles.headerPill, { backgroundColor: t.card }]}>
-          <T variant="label" numberOfLines={1}>
+          <T variant="label" numberOfLines={1} fit maxScale={1.3}>
             Walk {walkNo(walk.id)} · {visited.length}/{walk.stops.length}
           </T>
-          <T style={{ fontFamily: t.font.display, fontSize: 15 }} numberOfLines={1}>
+          <T style={{ fontFamily: t.font.display, fontSize: 15 }} numberOfLines={1} fit maxScale={1.3}>
             {walk.title}
           </T>
         </View>
