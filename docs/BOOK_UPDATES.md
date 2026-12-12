@@ -142,3 +142,8 @@ Walk VIII stop 15: the Marianists sentence ("In 1922, the Marianists acquired th
 
 ## Veneeta's emails of 10 Dec 2026
 Haili's closed: Walk VIII stop 7 and Walk XII stop 10 replaced with her Hon Kau Lei Bldg. paragraph. Walk X: E. to East throughout; stop 35 'only' deleted; titles of 36, 37, 38, 39 as she listed; Starbucks photo to 36A. Her spelling 'Kūka‘o‘o' for the stop 36 title kept as the book's 'Kūka‘ō‘ō' (asked). Still open: Walk II Hobron directions placement.
+
+## Veneeta, 12 Dec 2026
+- Foreword opening line: book title corrected to "Waikīkī: Twelve Walks Through Time".
+- Walk I photos (her numbers are stop numbers): stop 3 duplicate removed (kept the ‘Āpuakēhau Stream one); 6→4, 8→6, 10→9, 11→12, 20→17, 22→9, 27→23 (street-names photo; Gabby photo stays at 27), 31→32, 34→38; stop 14 photo deleted.
+- Walk II photos: stop 1 duck-pond photo deleted; 14→15, 20→14. Stop 7 sign photo stays. Titles question sent back to her.

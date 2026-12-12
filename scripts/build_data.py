@@ -1024,6 +1024,8 @@ for sec in about:
         sec['paragraphs'] = [x for x in sec['paragraphs'] if x.startswith(('To my', 'This book is dedicated', 'In memory'))]
     if sec['title'] == 'Foreword':
         sec['paragraphs'] = [('T' + x if x.startswith('he history') else x) for x in sec['paragraphs']]
+        # Veneeta 12 Dec 2026: correct the book title on the opening page.
+        sec['paragraphs'] = [('Waikīkī: Twelve Walks Through Time' if x == 'Waikīkī and Neighborhoods: An Urban Walking Guide into History' else x) for x in sec['paragraphs']]
 for sec in about:
     sec['blocks'] = [{'k': 'p', 't': x} for x in sec['paragraphs']]
 
@@ -1352,6 +1354,23 @@ _title_from_tagline('V-20', 'Uluniu\nLīloa (Ka Paepae Kapu a Līloa)')
 _k = _one('V-20', 'Ka Paepae Kapu a Līloa is the sacred/')
 _b20 = _by['V-20']['blocks']
 _b20[_k] = {'kind': 'p', 'text': 'Ka Paepae Kapu a Līloa is the sacred/' + _b20.pop(_k + 1)['text']}  # one paragraph, as in the book
+
+# Veneeta 12 Dec 2026: Walk I and Walk II photo moves (her numbers are stop numbers).
+def _del_photo(f, sid):
+    _ph = [ph for ph in _by[sid].get('photos', []) if ph['file'] == f]
+    if len(_ph) != 1:
+        raise SystemExit(f'DEC12: photo {f} not at {sid}')
+    _by[sid]['photos'].remove(_ph[0])
+_del_photo('p1-26-66.jpg', 'I-03')  # same picture twice; keep the one captioned ‘Āpuakēhau Stream
+for _f, _a, _b in [('p1-27-68.jpg', 'I-06', 'I-04'), ('p1-28-69.jpg', 'I-08', 'I-06'),
+                   ('p1-29-70.jpg', 'I-10', 'I-09'), ('p1-30-72.jpg', 'I-11', 'I-12'),
+                   ('p1-34-75.jpg', 'I-20', 'I-17'), ('p1-35-76.jpg', 'I-22', 'I-09'),
+                   ('p1-36-77.jpg', 'I-27', 'I-23'), ('p1-37-79.jpg', 'I-31', 'I-32'),
+                   ('p1-38-80.jpg', 'I-34', 'I-38'),
+                   ('p1-52-98.jpg', 'II-14', 'II-15'), ('p1-57-103.jpg', 'II-20', 'II-14')]:
+    _move_photo(_f, _a, _b)
+_del_photo('p1-32-73.jpg', 'I-14')
+_del_photo('p1-43-87.jpg', 'II-01')  # duck ponds
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

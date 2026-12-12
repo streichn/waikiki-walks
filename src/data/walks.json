@@ -226,12 +226,6 @@
     ],
     "photos": [
      {
-      "file": "p1-26-66.jpg",
-      "w": 371,
-      "h": 272,
-      "caption": "Fishermen on “horses” in the Ala Wai Canal (1930s) sitting on the makai side of the canal. Notice the Ko‘olau mountains in the background. (Hawai‘i State Archives)"
-     },
-     {
       "file": "p1-26-67.jpg",
       "w": 372,
       "h": 272,
@@ -259,7 +253,14 @@
       "text": "The Mālia, a sacred 6-person outrigger racing canoe, is housed at the Waikīkī Surf Club’s canoe hale. The Mālia was carved from a single koa log in 1933. The Mālia, on the National Historic Register of Historic Places, was used as a model for today’s fiberglass canoes."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-27-68.jpg",
+      "w": 1050,
+      "h": 558,
+      "caption": "Wouldn’t it be lovely to learn how to paddle an outrigger canoe?"
+     }
+    ],
     "lat": 21.285426,
     "lng": -157.828308,
     "geo": "book",
@@ -324,10 +325,10 @@
     ],
     "photos": [
      {
-      "file": "p1-27-68.jpg",
+      "file": "p1-28-69.jpg",
       "w": 1050,
-      "h": 558,
-      "caption": "Wouldn’t it be lovely to learn how to paddle an outrigger canoe?"
+      "h": 813,
+      "caption": "Feel free to walk around the Ala Wai Garden, but please do not help yourself to any of the vegetation. Each garden is privately tended."
      }
     ],
     "lat": 21.284313,
@@ -378,14 +379,7 @@
       "text": "As you turn away from the Ala Wai Canal to walk mauka along the Mānoa-Pālolo Drainage Canal, you’ll be walking around the Ala Wai Golf Course to Date Street (then to Kapahulu Avenue, and back to the makai side of the canal and Waikīkī)."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-28-69.jpg",
-      "w": 1050,
-      "h": 813,
-      "caption": "Feel free to walk around the Ala Wai Garden, but please do not help yourself to any of the vegetation. Each garden is privately tended."
-     }
-    ],
+    "photos": [],
     "lat": 21.284684,
     "lng": -157.820413,
     "geo": "book",
@@ -426,7 +420,20 @@
       "text": "This walk along the mauka side of the Mānoa-Pālolo Drainage Canal ends at Date Street, where you will turn Diamond Head to walk across the 1937 WPA bridge to Kapahulu Avenue. This is another great place to view the Ko‘olau mountain range."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-29-70.jpg",
+      "w": 514,
+      "h": 447,
+      "caption": "The tallest mountain in the Ko‘olau range is Konahuanui at just over 3,000 feet in Mānoa Valley."
+     },
+     {
+      "file": "p1-35-76.jpg",
+      "w": 420,
+      "h": 330,
+      "caption": "Across the plains to the Ko‘olau Mountains. (Hawai‘i State Archives)"
+     }
+    ],
     "lat": 21.284453,
     "lng": -157.820117,
     "geo": "book",
@@ -452,14 +459,7 @@
       "text": "WALKING BACK TO WAIKĪKĪ"
      }
     ],
-    "photos": [
-     {
-      "file": "p1-29-70.jpg",
-      "w": 514,
-      "h": 447,
-      "caption": "The tallest mountain in the Ko‘olau range is Konahuanui at just over 3,000 feet in Mānoa Valley."
-     }
-    ],
+    "photos": [],
     "lat": 21.284256,
     "lng": -157.819663,
     "geo": "book",
@@ -496,14 +496,7 @@
       "text": "Local lore relates that the origin of the golf course dates to the early 1920s when two local men sank a can where hole number 6 is now located for their on-thespot golf course! However, another story recounts that local caretakers of the Territorial Fairgrounds set up their own course, charging 25 cents a hole! At one time, this golf course was reputed to have been the busiest golf course in the United States!"
      }
     ],
-    "photos": [
-     {
-      "file": "p1-30-72.jpg",
-      "w": 822,
-      "h": 562,
-      "caption": "Notice the incised WPA and 1937 on the bridge, a time when the federally-funded Works Progress Administration provided work and services."
-     }
-    ],
+    "photos": [],
     "lat": 21.283548,
     "lng": -157.818723,
     "geo": "book",
@@ -568,7 +561,14 @@
       "text": "The original intent of the configuration for the Ala Wai Canal was to have another exit to the ocean at this end, but (thankfully) the developers ran out of money; hence, the canal ends at ‘Āinakea Way."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-30-72.jpg",
+      "w": 822,
+      "h": 562,
+      "caption": "Notice the incised WPA and 1937 on the bridge, a time when the federally-funded Works Progress Administration provided work and services."
+     }
+    ],
     "lat": 21.282442,
     "lng": -157.817781,
     "geo": "book",
@@ -641,14 +641,7 @@
       "text": "As you walk along this side of the canal you will notice small bridges, drainage holes, and drainage canals on the mauka side. Some of the streams still follow their earlier courses as shown on the accompanying map, but many have been diverted or altered. Both sides of the canal are lined with Palm trees and Hau trees, once abundant in Waikīkī. The trees with the large leaves are Hau."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-32-73.jpg",
-      "w": 1050,
-      "h": 382,
-      "caption": "Walking on the makai side of the canal."
-     }
-    ],
+    "photos": [],
     "lat": 21.274526,
     "lng": -157.816875,
     "geo": "book",
@@ -718,7 +711,14 @@
       "text": "Wai Nani means ‘beautiful water’ and most likely refers to the beautiful Kuekaunahi Stream that flowed through the Queen’s land. The Lili‘uokalani Garden Towers on the makai side of Ala Moana Boulevard are situated on or near her Paoakalani home."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-34-75.jpg",
+      "w": 1048,
+      "h": 702,
+      "caption": "“Beautiful Water” meets Ala Wai Boulevard, the “way to the water”"
+     }
+    ],
     "lat": 21.27549,
     "lng": -157.818521,
     "geo": "book",
@@ -782,14 +782,7 @@
       "text": "‘Āpuakēhau Stream and the next street recall the life of Princess Ka‘iulani."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-34-75.jpg",
-      "w": 1048,
-      "h": 702,
-      "caption": "“Beautiful Water” meets Ala Wai Boulevard, the “way to the water”"
-     }
-    ],
+    "photos": [],
     "lat": 21.277202,
     "lng": -157.820549,
     "geo": "book",
@@ -842,14 +835,7 @@
       "text": "Ka‘iulani means ‘the sacred height’ and is named in honor of Princess Ka‘iulani who lived near here with her parents who called this area ‘Āinahau, ‘land of the Hau tree.’ It is said that Princess Ka‘iulani traveled downstream on ‘Āpuakēhau Stream in a small boat to the ocean, possibly following the course of present-day meandering Ka‘iulani Avenue! For more information about Princess Ka‘iulani and her home in ‘Āinahau, stroll the streets on the ‘Āinahau-Hamohamo Walk III."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-35-76.jpg",
-      "w": 420,
-      "h": 330,
-      "caption": "Across the plains to the Ko‘olau Mountains. (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.278869,
     "lng": -157.822462,
     "geo": "book",
@@ -865,7 +851,14 @@
       "text": "Kānekapōlei means ‘man of the thick flower lei.’ This street was named for Marion Kānekapōlei Guerrero Diamond, resident of this area in the 1930s, who was named for an uncle of a wife of King Kamehameha I."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-36-77.jpg",
+      "w": 1050,
+      "h": 598,
+      "caption": "One of many streets along the Ala Wai named for associates and family of Kamehameha the Great."
+     }
+    ],
     "lat": 21.27939,
     "lng": -157.823106,
     "geo": "book",
@@ -961,12 +954,6 @@
     ],
     "photos": [
      {
-      "file": "p1-36-77.jpg",
-      "w": 1050,
-      "h": 598,
-      "caption": "One of many streets along the Ala Wai named for associates and family of Kamehameha the Great."
-     },
-     {
       "file": "p1-36-78.jpg",
       "w": 308,
       "h": 553,
@@ -1057,14 +1044,7 @@
       "text": "Looking directly across the canal from Kālaimoku Street is University Avenue, which leads into Mānoa Valley and the University of Hawai‘i."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-37-79.jpg",
-      "w": 402,
-      "h": 319,
-      "caption": "John Young, advisor to Kamehameha the Great, is remembered in this street sign ‘Olohana."
-     }
-    ],
+    "photos": [],
     "lat": 21.284374,
     "lng": -157.828912,
     "geo": "book",
@@ -1084,7 +1064,14 @@
       "text": "The name ‘Olohana is said to be a transliterated Hawaiian borrowing of the English phrase, ‘All hands!’ which Young reportedly shouted at his fellow sailors. Interestingly, the verb ‘olohani means ‘to strike’ or ‘to mutiny’."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-37-79.jpg",
+      "w": 402,
+      "h": 319,
+      "caption": "John Young, advisor to Kamehameha the Great, is remembered in this street sign ‘Olohana."
+     }
+    ],
     "lat": 21.284814,
     "lng": -157.829396,
     "geo": "book",
@@ -1124,14 +1111,7 @@
       "text": "Kohala Kuamo‘o: Nae‘ole’s Race to Save a King (2011) is a bilingual (yes, Hawaiian-English) oral tradition children’s book about a family name written by-then 12 year old Kekauleleanae‘ole Kawai‘ae‘a (Lele to his family and friends but notice Nae‘ole in his full Hawaiian name.). The story, about Kamehameha I and how Lele’s name is relevant, takes place not far from Kuamo‘o on Hawai‘i Island."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-38-80.jpg",
-      "w": 1050,
-      "h": 771,
-      "caption": "Ala Wai Boulevard leaves Lē‘ahi behind but continues ‘Ewa around the canal to Ala Moana Boulevard."
-     }
-    ],
+    "photos": [],
     "lat": 21.285788,
     "lng": -157.83051,
     "geo": "book",
@@ -1248,7 +1228,14 @@
       "text": "Bus routes and times www.thebus.org or call 808-848-5555 - option 2 for a live operator."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-38-80.jpg",
+      "w": 1050,
+      "h": 771,
+      "caption": "Ala Wai Boulevard leaves Lē‘ahi behind but continues ‘Ewa around the canal to Ala Moana Boulevard."
+     }
+    ],
     "lat": 21.287137,
     "lng": -157.832089,
     "geo": "book",
@@ -1398,12 +1385,6 @@
      }
     ],
     "photos": [
-     {
-      "file": "p1-43-87.jpg",
-      "w": 595,
-      "h": 503,
-      "caption": "Duck ponds behind Waikīkī 1908 photo (Hawai‘i State Archives)"
-     },
      {
       "file": "p1-44-89.jpg",
       "w": 1050,
@@ -2031,10 +2012,10 @@
     ],
     "photos": [
      {
-      "file": "p1-52-98.jpg",
-      "w": 394,
-      "h": 432,
-      "caption": "The view from the Hale Koa beach presents the grandeur of Lē‘ahi and condominium row."
+      "file": "p1-57-103.jpg",
+      "w": 416,
+      "h": 520,
+      "caption": "Kalo loko in Waikīkī. (Hawai‘i State Archives)"
      }
     ],
     "lat": 21.281931,
@@ -2065,7 +2046,14 @@
       "text": "If the pathway between the two Hale Koa buildings is open, walk around enjoying the excellent landscaping, and then come back to the beach to walk to the Army Museum."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-52-98.jpg",
+      "w": 394,
+      "h": 432,
+      "caption": "The view from the Hale Koa beach presents the grandeur of Lē‘ahi and condominium row."
+     }
+    ],
     "lat": 21.280097,
     "lng": -157.836376,
     "geo": "book",
@@ -2319,14 +2307,7 @@
       "text": "Or walk up to Kalākaua Avenue for the Kalākaua Avenue Walk IV. Bus routes and times www.thebus.org or call 808-848-5555 - option 2 for live operator."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-57-103.jpg",
-      "w": 416,
-      "h": 520,
-      "caption": "Kalo loko in Waikīkī. (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.284308,
     "lng": -157.833602,
     "geo": "book",
