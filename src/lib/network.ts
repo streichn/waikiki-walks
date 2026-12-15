@@ -12,3 +12,7 @@ export function useOnline(): boolean {
   if (s.isInternetReachable === false) return false;
   return true;
 }
+
+/** Shown when something that needs the internet cannot be done offline (Nick, 15 Dec 2026). */
+export const OFFLINE_TITLE = 'No connection';
+export const OFFLINE_TEXT = 'Please try again when your connection has been reestablished.';

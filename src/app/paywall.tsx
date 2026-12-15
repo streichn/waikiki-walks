@@ -13,6 +13,7 @@ import { buy, isConfigured, loadPackages, redeemCode, restore } from '../lib/pur
 import { walksTowardAll, type Holdings } from '../lib/passes';
 import { LINKS } from '../legal';
 import { BROWSE_PREVIEW_STOPS, LENS_LIVE, MS_PER_DAY, PLANS, TRIAL, walkOfProduct, walkProductId } from '../config';
+import { OFFLINE_TEXT, OFFLINE_TITLE, useOnline } from '../lib/network';
 import { useAccount } from '../store';
 import { useTheme } from '../theme';
 
@@ -54,6 +55,7 @@ const PERKS: { icon: keyof typeof Ionicons.glyphMap; text: string }[] = [
 ];
 
 export default function Paywall() {
+  const online = useOnline();
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const [pkgs, setPkgs] = useState<PurchasesPackage[]>([]);
@@ -105,7 +107,7 @@ export default function Paywall() {
       }
     } catch (e: unknown) {
       const cancelled = typeof e === 'object' && e && 'userCancelled' in e && (e as { userCancelled: boolean }).userCancelled;
-      if (!cancelled) Alert.alert('Purchase did not go through', String((e as Error)?.message ?? e));
+      if (!cancelled) { if (!online) Alert.alert(OFFLINE_TITLE, OFFLINE_TEXT); else Alert.alert('Purchase did not go through', String((e as Error)?.message ?? e)); }
     } finally {
       setBusy(false);
     }

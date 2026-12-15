@@ -7,6 +7,7 @@ import { Alert, Platform, Pressable, ScrollView, TextInput, View } from 'react-n
 import { Button, Card, T } from '../components/ui';
 import { getWalk, walkNo } from '../data';
 import { supabase } from '../lib/auth';
+import { OFFLINE_TEXT, OFFLINE_TITLE, useOnline } from '../lib/network';
 import { useTheme } from '../theme';
 
 /**
@@ -23,6 +24,7 @@ export default function Report() {
   const [contact, setContact] = useState('');
   const [busy, setBusy] = useState(false);
   const [withLoc, setWithLoc] = useState(true);
+  const online = useOnline();
   const w = stop ? getWalk(stop.split('-')[0]) : undefined;
   const st = w?.stops.find((s) => s.id === stop);
   const where = st && w ? `Walk ${walkNo(w.id)}, stop ${st.n}: ${st.title}` : '';
@@ -31,6 +33,10 @@ export default function Report() {
   const send = async () => {
     if (message.trim().length < 3) {
       Alert.alert('Please say a little more', 'Tell us what you noticed.');
+      return;
+    }
+    if (!online) {
+      Alert.alert(OFFLINE_TITLE, `${OFFLINE_TEXT} What you typed is still here.`);
       return;
     }
     setBusy(true);

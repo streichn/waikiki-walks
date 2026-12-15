@@ -7,12 +7,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus, Monstera } from '../components/Flora';
 import { Button, IconButton, T } from '../components/ui';
 import { authReady, continueAsGuest, sendEmailLink, signInWithApple, signInWithGoogle, verifyEmailCode } from '../lib/auth';
+import { OFFLINE_TEXT, OFFLINE_TITLE, useOnline } from '../lib/network';
 import { useTheme } from '../theme';
 import { LEGAL_VERSION } from '../legal';
 import { useSettings } from '../store';
 import { GOOGLE } from '../config';
 
 export default function Auth() {
+  const online = useOnline();
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const [email, setEmail] = useState('');
@@ -35,7 +37,8 @@ export default function Auth() {
       const r = await fn();
       if (r) router.back();
     } catch (e: unknown) {
-      Alert.alert('Sign-in problem', String((e as Error)?.message ?? e));
+      if (!online) Alert.alert(OFFLINE_TITLE, OFFLINE_TEXT);
+      else Alert.alert('Sign-in problem', String((e as Error)?.message ?? e));
     } finally {
       setBusy(null);
     }

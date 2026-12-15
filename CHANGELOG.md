@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15 (not yet sent to phones)
+- Offline: sending a report, signing in and buying now say "Please try again when your connection has been reestablished." instead of a raw error.
 - Reports: no email fallback. A failed send says to try again and keeps the text. New tick box "Include where I am" (on by default) saves latitude and longitude if location is already allowed. Help feedback opens the report screen. server/004_reports.sql gains lat and lng columns.
 - Map tab: a pin that holds several walk starts lists their numbers in order (II · V · VII) and splits when you zoom in. Removed the "Each pin" chip; the walk row and its tab are arrows only.
 - Walk screen: first-walk tips (4 bubbles over the real controls, shown once in welcome mode) replace the welcome page about the walk screen. Welcome version back to 3.
