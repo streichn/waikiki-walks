@@ -11,7 +11,7 @@ export const BROWSE_PREVIEW_STOPS = 1;
 
 /**
  * Pricing (Nick, 1 Dec 2026), as Waikīkī tour apps sell (Shaka Guide, GuideAlong): buy once, keep for good.
- * One walk $3.99; all 12 walks $19.99. No passes, no subscriptions, no credits.
+ * (Superseded 3 Dec; see below.) One walk $3.99; all 12 walks $19.99.
  * No free trial: the free part of Walk IV is the trial.
  * These are display fallbacks only; real prices come from the App Store / Google Play.
  */
@@ -22,7 +22,7 @@ export const BROWSE_PREVIEW_STOPS = 1;
 // Connect, never a raised "was" price. Free one-week walks are App Store offer codes on the walk products.
 const DAY = 24 * 60 * 60 * 1000;
 export const PLANS = {
-  walk: { productPrefix: 'ww_walk_', suffix: '_7d', days: 7, fallbackPrice: '$3.99' }, // ww_walk_i_7d ... ww_walk_xii_7d
+  walk: { productPrefix: 'ww_walk_', suffix: '_7d', days: 7, fallbackPrice: '$2.99' }, // ww_walk_i_7d ... ww_walk_xii_7d
   passes: [
     { productId: 'ww_all_7d', kind: '7d', days: 7, fallbackPrice: '$9.99' },
     { productId: 'ww_all_30d', kind: '30d', days: 30, fallbackPrice: '$19.99' },

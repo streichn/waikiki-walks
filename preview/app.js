@@ -952,10 +952,12 @@ function blocksHtml(blocks, stopId) {
   });
   function modal(html, center) { const m = document.createElement('div'); m.className = 'modal' + (center ? ' center' : ''); m.innerHTML = `<div class="panel" role="dialog" aria-modal="true">${html}<button class="iconbtn close" data-close aria-label="Close">${ic('close')}</button></div>`; m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.remove(); }); $app.appendChild(m); return m; }
   function openPaywall() {
-    let sel = 'forever';
-    const plans = [['week', '7-day pass', '$9.99', 'All 12 walks for 7 days from purchase. Never renews.', ''], ['forever', 'Yours forever', '$34.99', 'All 12 walks, on this trip and every visit after. One payment.', 'NEVER EXPIRES']];
-    const endStr = () => new Date(Date.now() + 7 * 86400000).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-    const fine = (id) => id === 'week' ? `One charge of ${priceOf(id)}. Your pass would run until ${endStr()}. It never renews.` : `One charge of ${priceOf(id)}. All walks stay open for good. Nothing renews.`;
+    let sel = 'week';
+    // Mirrors src/config.ts PLANS (Nick, 3 Dec; walk $2.99 per Veneeta, 13 Dec 2026). One charge each, nothing renews.
+    const plans = [['walk', 'One walk, 7 days', '$2.99', 'Open this walk for 7 days. Buy 3 walks in a week and every walk opens for 7 days.', ''], ['week', 'All walks, 7 days', '$9.99', 'All 12 walks for 7 days from purchase.', ''], ['month', 'All walks, 30 days', '$19.99', 'All 12 walks for 30 days.', ''], ['year', 'All walks, 1 year', '$29.99', 'All 12 walks for a year.', '']];
+    const days = { walk: 7, week: 7, month: 30, year: 365 };
+    const endStr = (id) => new Date(Date.now() + days[id] * 86400000).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    const fine = (id) => `One charge of ${priceOf(id)}, open until ${endStr(id)}. Nothing renews.`;
     const priceOf = (id) => plans.find((p) => p[0] === id)[2];
     const perks = [['map', 'All 12 walks and every stop, from Kālia to Mānoa Falls'], ['headset', 'Read-aloud narration, hands free with headphones'], ['pin', 'Arrival alerts, even with your phone in your pocket'], ['book', 'Historic photographs from the book'], ['scan', '“What am I looking at?” for landmarks along the way (coming soon)'], ['book', 'Stories, photos and the book maps are stored on your phone, so they work without signal']];
     const m = modal(`<div class="stack"><div class="row">${hib(64, '#D6336C', -15)}${plum(40, 20)}</div><h1 style="font-size:30px">Walk all of Waikīkī</h1><div class="italic" style="color:var(--leaf)">Twelve walks through a thousand years, in Veneeta’s own words.</div><div class="small">Free without paying: Walk IV, stops 1 to 5, plus the overview, map and first stop of every walk.</div>

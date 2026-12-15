@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14, not yet sent to phones
+
+- One walk for 7 days is now $2.99 (Veneeta, 13 Dec). Passes unchanged: $9.99 week, $19.99 30 days, $29.99 year. The App Store Connect price must match before launch.
+- Web preview paywall now mirrors the app's plans (it still showed an old $34.99 forever option).
+
 ## 2026-12-05, not yet sent to phones
 
 - Veneeta's email 'Walk V ‘Āinahau and Hamohamo' (10 Dec): intro says ‘Au‘aukai once; stop 2 drops the carved peacock paragraph; stop 7 drops the John Cummins Mebane paragraph; Hamohamo under the stop 11 title, with her new "pretty seaside cottage" sentence; Kuekaunahi Stream under stop 12's title, mountain-views line gone; stop 13 loses the cottage clause and its first two paragraphs are one; photos 10 to 13, 15 to 14, 18 to 17, Kūhiō 20 to 19; stop 20 lists Uluniu and Līloa (Ka Paepae Kapu a Līloa) under its title. Open: stop 5 street signs photo, Kūhiō statue "full size", stop 1 audio.

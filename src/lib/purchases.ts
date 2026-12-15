@@ -10,7 +10,7 @@ import { holdings, liveWalks } from './passes';
  *
  * Products (App Store Connect type "non-renewing subscription", each added to RevenueCat's current offering);
  * the list and prices live in PLANS in config.ts, and the rules for what they open in lib/passes.ts:
- *   ww_walk_i_7d ... ww_walk_xii_7d   one walk for 7 days ($3.99)
+ *   ww_walk_i_7d ... ww_walk_xii_7d   one walk for 7 days ($2.99)
  *   ww_all_7d / ww_all_30d / ww_all_1y  every walk for 7 days, 30 days, a year ($9.99 / $19.99 / $29.99)
  * Three walks bought within a week open every walk for 7 days (no extra product; see passes.ts).
  * Refunds are Apple's (reportaproblem.apple.com); a refunded purchase drops out of the transactions and its access with it.
