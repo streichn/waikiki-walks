@@ -2,18 +2,18 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import * as Location from 'expo-location';
+import { Alert, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { Button, Card, T } from '../components/ui';
 import { getWalk, walkNo } from '../data';
-import { CONTACT_EMAIL } from '../legal';
 import { supabase } from '../lib/auth';
 import { useTheme } from '../theme';
 
 /**
  * Report an issue (Nick, 11 Dec 2026): a problem with the app, or something on a walk that is
  * wrong or out of date. Opened from the bottom of every stop (with that stop filled in), from
- * Settings and from Profile. Saved to the reports table (server/004_reports.sql); if that fails
- * or the phone is offline, it offers to send the same report by email instead.
+ * Settings and from Profile. Saved to the reports table (server/004_reports.sql): phones can only add rows.
+ * No email fallback (Nick, 15 Dec 2026). Optional location, on by default, can be unticked.
  */
 export default function Report() {
   const t = useTheme();
@@ -22,15 +22,11 @@ export default function Report() {
   const [message, setMessage] = useState('');
   const [contact, setContact] = useState('');
   const [busy, setBusy] = useState(false);
+  const [withLoc, setWithLoc] = useState(true);
   const w = stop ? getWalk(stop.split('-')[0]) : undefined;
   const st = w?.stops.find((s) => s.id === stop);
   const where = st && w ? `Walk ${walkNo(w.id)}, stop ${st.n}: ${st.title}` : '';
   const version = `${Constants.expoConfig?.version ?? ''} (${Constants.expoConfig?.ios?.buildNumber ?? ''})`;
-
-  const email = () => {
-    const body = `${kind === 'walk' ? `Something on a walk${where ? `\n${where}` : ''}` : 'A problem with the app'}\n\n${message}\n\nApp ${version}, ${Platform.OS}`;
-    Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Waikīkī Walks: report')}&body=${encodeURIComponent(body)}`).catch(() => undefined);
-  };
 
   const send = async () => {
     if (message.trim().length < 3) {
@@ -38,15 +34,25 @@ export default function Report() {
       return;
     }
     setBusy(true);
+    // Where they are, only if ticked and already allowed: never a permission prompt just for a report
+    let lat: number | null = null;
+    let lng: number | null = null;
+    if (withLoc) {
+      try {
+        const perm = await Location.getForegroundPermissionsAsync();
+        if (perm.granted) {
+          const p = (await Location.getLastKnownPositionAsync()) ?? (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }));
+          lat = p.coords.latitude;
+          lng = p.coords.longitude;
+        }
+      } catch {}
+    }
     const { error } = supabase
-      ? await supabase.from('reports').insert({ kind, stop_id: kind === 'walk' ? stop ?? null : null, message: message.trim().slice(0, 4000), contact: contact.trim() || null, app_version: version, platform: Platform.OS })
+      ? await supabase.from('reports').insert({ kind, stop_id: kind === 'walk' ? stop ?? null : null, message: message.trim().slice(0, 4000), contact: contact.trim() || null, app_version: version, platform: Platform.OS, lat, lng })
       : { error: new Error('offline') };
     setBusy(false);
     if (error) {
-      Alert.alert('Could not send it here', 'Would you like to send it by email instead?', [
-        { text: 'Not now', style: 'cancel' },
-        { text: 'Email', onPress: email },
-      ]);
+      Alert.alert('Could not send it', 'Please check your connection and try again. What you typed is still here.');
       return;
     }
     Alert.alert('Mahalo!', 'Thank you. We read every report.');
@@ -79,10 +85,11 @@ export default function Report() {
       <TextInput value={message} onChangeText={setMessage} multiline maxLength={4000} placeholder="Type here" placeholderTextColor={t.textMuted} style={[box, { minHeight: 140, textAlignVertical: 'top' }]} accessibilityLabel="Your report" />
       <T variant="small">Your email, if you would like a reply (optional)</T>
       <TextInput value={contact} onChangeText={setContact} maxLength={200} keyboardType="email-address" autoCapitalize="none" autoComplete="email" placeholder="you@example.com" placeholderTextColor={t.textMuted} style={box} accessibilityLabel="Your email, optional" />
-      <Button label="Send" icon="send" onPress={send} loading={busy} />
-      <Pressable onPress={email} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}>
-        <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>Or send it by email</T>
+      <Pressable onPress={() => setWithLoc(!withLoc)} accessibilityRole="checkbox" accessibilityState={{ checked: withLoc }} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 }}>
+        <Ionicons name={withLoc ? 'checkbox' : 'square-outline'} size={26} color={withLoc ? t.primary : t.textMuted} />
+        <T style={{ flex: 1, fontSize: 15 }}>Include where I am, so we can see where this happened</T>
       </Pressable>
+      <Button label="Send" icon="send" onPress={send} loading={busy} />
     </ScrollView>
   );
 }

@@ -1,9 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { Card, T } from '../components/ui';
-import { CONTACT_EMAIL } from '../legal';
 import { useTheme } from '../theme';
 
 /**
@@ -107,7 +106,7 @@ export default function Help() {
         </>
       )}
 
-      <Pressable onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Waikīkī Walks feedback')}`)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center', marginTop: 8 }}>
+      <Pressable onPress={() => router.push('/report')} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center', marginTop: 8 }}>
         <T style={{ color: t.primary, fontFamily: t.font.bodySemi }}>Questions? Send feedback</T>
       </Pressable>
       <Pressable onPress={() => router.push('/legal?doc=terms')} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
