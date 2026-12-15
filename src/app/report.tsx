@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as Location from 'expo-location';
-import { Alert, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Alert, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { Button, Card, T } from '../components/ui';
 import { getWalk, walkNo } from '../data';
 import { supabase } from '../lib/auth';
@@ -25,6 +25,12 @@ export default function Report() {
   const [busy, setBusy] = useState(false);
   const [withLoc, setWithLoc] = useState(true);
   const online = useOnline();
+  const [kb, setKb] = useState(false);
+  useEffect(() => {
+    const a = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', () => setKb(true));
+    const b = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setKb(false));
+    return () => { a.remove(); b.remove(); };
+  }, []);
   const w = stop ? getWalk(stop.split('-')[0]) : undefined;
   const st = w?.stops.find((s) => s.id === stop);
   const where = st && w ? `Walk ${walkNo(w.id)}, stop ${st.n}: ${st.title}` : '';
@@ -74,8 +80,10 @@ export default function Report() {
 
   const box = { borderWidth: 1, borderColor: t.border, backgroundColor: t.card, borderRadius: 14, padding: 12, color: t.text, fontFamily: t.font.body, fontSize: 16 } as const;
 
+  // The keyboard pushes the form up and the form keeps scrolling, with a Done bar to put the keyboard away (Nick, 15 Dec 2026)
   return (
-    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={{ padding: 20, gap: 14, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: t.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, gap: 14, paddingBottom: 120 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" automaticallyAdjustKeyboardInsets>
       <Stack.Screen options={{ title: 'Report an issue' }} />
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Choice k="walk" icon="book-outline" label="Something on a walk" />
@@ -97,5 +105,12 @@ export default function Report() {
       </Pressable>
       <Button label="Send" icon="send" onPress={send} loading={busy} />
     </ScrollView>
+    {kb ? (
+      <Pressable onPress={Keyboard.dismiss} accessibilityRole="button" accessibilityLabel="Hide the keyboard" style={{ alignSelf: 'flex-end', flexDirection: 'row', alignItems: 'center', gap: 6, margin: 8, paddingHorizontal: 16, minHeight: 44, borderRadius: 22, backgroundColor: t.card, borderWidth: 1, borderColor: t.border }}>
+        <Ionicons name="chevron-down" size={22} color={t.primary} />
+        <T style={{ fontFamily: t.font.bodySemi, fontSize: 15 }} maxScale={1.4}>Done</T>
+      </Pressable>
+    ) : null}
+    </KeyboardAvoidingView>
   );
 }

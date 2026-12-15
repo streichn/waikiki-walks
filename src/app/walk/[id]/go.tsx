@@ -567,7 +567,7 @@ export default function ActiveWalk() {
 
           {/* Map view shows only where you are; the stop text appears at Both and Text. */}
           {detent === 'peek' ? <View style={{ height: 14 }} /> : (
-          <ScrollView ref={textRef} style={{ flex: 1, marginTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: 12, paddingBottom: 28, gap: 14 }}>
+          <ScrollView ref={textRef} style={{ flex: 1, marginTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border }} contentContainerStyle={{ paddingHorizontal: margin, paddingTop: 12, paddingBottom: 48, gap: 14 }}>
             <PhotoStrip photos={stop.photos} height={170} />
             <StopText blocks={stop.blocks} stopId={stop.id} onReadFrom={(n) => readFrom(n + 1)} />
             {stop.geo !== 'verified' && stop.geo !== 'book' ? (
@@ -575,6 +575,11 @@ export default function ActiveWalk() {
                 Pin location is a draft ({stop.geo}). Use "I'm here" if the alert doesn't fire.
               </T>
             ) : null}
+            {/* Anyone can flag something wrong or out of date on this stop (Nick, 15 Dec 2026) */}
+            <Pressable onPress={() => router.push({ pathname: '/report', params: { stop: stop.id } })} accessibilityRole="button" accessibilityLabel="Report an issue with this stop" hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44 }}>
+              <Ionicons name="flag-outline" size={16} color={t.textMuted} />
+              <T variant="small" style={{ textDecorationLine: 'underline' }}>Report an issue with this stop</T>
+            </Pressable>
           </ScrollView>
           )}
 
