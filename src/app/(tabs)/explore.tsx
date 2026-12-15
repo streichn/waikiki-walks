@@ -60,25 +60,29 @@ export default function Explore() {
     if (pts.length) map.current?.fitToCoordinates(pts, { edgePadding: { top: insets.top + 70, right: 50, bottom: 300, left: 50 }, animated: true });
   };
 
-  // Starts close together share one pin with a count; tapping it lists those walks (Nick, 11 Dec 2026).
+  // Starts that would sit on top of each other at this zoom share one pin, listing their walk numbers in order;
+  // zoom in and they separate (Nick, 11 and 15 Dec 2026).
+  const [span, setSpan] = useState(HOME.latitudeDelta);
   const groups = useMemo(() => {
+    const near = span * 111000 * (44 / 700); // about one pin's width, in metres, at this zoom
     const out: { lat: number; lng: number; walks: Walk[] }[] = [];
     for (const w of walks) {
       const s0 = w.stops.find(onMap);
       if (!s0) continue;
-      const g = out.find((x) => distanceM({ lat: x.lat, lng: x.lng }, s0) < 250);
+      const g = out.find((x) => distanceM({ lat: x.lat, lng: x.lng }, s0) < near);
       if (g) g.walks.push(w);
       else out.push({ lat: s0.lat, lng: s0.lng, walks: [w] });
     }
     return out;
-  }, []);
+  }, [span]);
+  const groupLabel = (ws: Walk[]) => ws.map((w) => walkNo(w.id)).join(' · ');
   const [cluster, setCluster] = useState<Walk[] | null>(null);
   const start = sel?.stops[0];
   const d = sel ? away(sel) : null;
 
   return (
     <View style={{ flex: 1 }}>
-      <MapView ref={map} style={StyleSheet.absoluteFill} initialRegion={HOME} showsUserLocation userInterfaceStyle={t.dark ? 'dark' : 'light'} showsPointsOfInterests={false}>
+      <MapView ref={map} style={StyleSheet.absoluteFill} initialRegion={HOME} onRegionChangeComplete={(r) => setSpan(r.latitudeDelta)} showsUserLocation userInterfaceStyle={t.dark ? 'dark' : 'light'} showsPointsOfInterests={false}>
         {sel ? <Polyline coordinates={walkPath(sel)} strokeColor={ROUTE_DOTS} strokeWidth={4} lineDashPattern={[2, 8]} /> : null}
         {sel
           ? sel.stops.filter(onMap).map((s) => {
@@ -92,9 +96,9 @@ export default function Explore() {
               );
             })
           : groups.map((g) => (
-              <Marker key={g.walks.map((w) => w.id).join('-')} coordinate={{ latitude: g.lat, longitude: g.lng }} onPress={() => (g.walks.length === 1 ? pick(g.walks[0]) : (tap(), setTucked(false), setCluster(g.walks), map.current?.animateToRegion({ latitude: g.lat, longitude: g.lng, latitudeDelta: 0.012, longitudeDelta: 0.012 }, 400)))} tracksViewChanges={false} accessibilityLabel={g.walks.length === 1 ? `Walk ${walkNo(g.walks[0].id)} starts here` : `${g.walks.length} walks start here`}>
+              <Marker key={g.walks.map((w) => w.id).join('-')} coordinate={{ latitude: g.lat, longitude: g.lng }} onPress={() => (g.walks.length === 1 ? pick(g.walks[0]) : (tap(), setTucked(false), setCluster(g.walks), map.current?.animateToRegion({ latitude: g.lat, longitude: g.lng, latitudeDelta: Math.min(0.012, span / 4), longitudeDelta: Math.min(0.012, span / 4) }, 400)))} tracksViewChanges={false} accessibilityLabel={g.walks.length === 1 ? `Walk ${walkNo(g.walks[0].id)} starts here` : `Walks ${groupLabel(g.walks)} start here`}>
                 <View style={[styles.pin, { backgroundColor: g.walks.length === 1 ? g.walks[0].color : t.primary }]}>
-                  <Text style={[styles.pinText, { color: g.walks.length === 1 ? readableOn(g.walks[0].color) : t.primaryText }]}>{g.walks.length === 1 ? walkNo(g.walks[0].id) : `${g.walks.length} walks`}</Text>
+                  <Text style={[styles.pinText, { color: g.walks.length === 1 ? readableOn(g.walks[0].color) : t.primaryText }]}>{g.walks.length === 1 ? walkNo(g.walks[0].id) : groupLabel(g.walks)}</Text>
                 </View>
               </Marker>
             ))}
@@ -106,11 +110,7 @@ export default function Explore() {
             <Ionicons name="chevron-back" size={16} color={t.primary} />
             <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 13 }}>All walks</T>
           </Pressable>
-        ) : (
-          <View style={[styles.chip, { backgroundColor: t.card }]}>
-            <T style={{ color: t.text, fontFamily: t.font.bodySemi, fontSize: 13 }}>Each pin is where a walk starts</T>
-          </View>
-        )}
+        ) : null}
       </View>
 
       {sel && start ? (
@@ -152,9 +152,9 @@ export default function Explore() {
         <Tab label="Choose a walk" bottom={base} onPress={() => setTucked(false)} />
       ) : (
         <View style={[styles.rowWrap, { bottom: base }]}>
-          <Pressable onPress={() => setTucked(true)} accessibilityRole="button" accessibilityLabel="Choose a walk. Tap to hide and show only the map" style={[styles.rowHeadBox, { backgroundColor: t.card }]}>
-            <T style={{ color: t.text, fontFamily: t.font.bodyBold, fontSize: 13 }}>{cluster ? `${cluster.length} walks start here` : 'Choose a walk'}</T>
-            <Ionicons name="chevron-down" size={16} color={t.textMuted} />
+          {/* Just a down arrow on the right to tuck the row away (Nick, 15 Dec 2026) */}
+          <Pressable onPress={() => setTucked(true)} accessibilityRole="button" accessibilityLabel="Hide the walks and show only the map" hitSlop={8} style={[styles.rowHeadBox, { backgroundColor: t.card }]}>
+            <Ionicons name="chevron-down" size={20} color={t.textMuted} />
           </Pressable>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 14, gap: 10 }}>
             {(cluster ? list.filter((w) => cluster.includes(w)) : list).map((w) => {
@@ -187,15 +187,14 @@ function Tab({ label, bottom, onPress }: { label: string; bottom: number; onPres
   const t = useTheme();
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${label}. Show the panel`} style={[styles.tab, { bottom, backgroundColor: t.card }]}>
-      <Ionicons name="chevron-up" size={18} color={t.primary} />
-      <T numberOfLines={1} style={{ flexShrink: 1, color: t.text, fontFamily: t.font.bodyBold, fontSize: 14 }}>{label}</T>
+      <Ionicons name="chevron-up" size={22} color={t.primary} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  tab: { position: 'absolute', alignSelf: 'center', maxWidth: '86%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 22, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
-  rowHeadBox: { alignSelf: 'flex-start', marginLeft: 14, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, minHeight: 32 },
+  tab: { position: 'absolute', alignSelf: 'center', maxWidth: '86%', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minWidth: 64, minHeight: 40, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 22, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 4 },
+  rowHeadBox: { alignSelf: 'flex-end', marginRight: 14, justifyContent: 'center', minWidth: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, minHeight: 32 },
   top: { position: 'absolute', left: 0, right: 0 },
   chip: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 18, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
   pin: { minWidth: 30, height: 30, borderRadius: 15, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },

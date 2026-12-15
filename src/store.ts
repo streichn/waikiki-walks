@@ -22,6 +22,7 @@ type SettingsState = {
   onboarded: boolean;
   welcomeAtLaunch: boolean; // show the welcome each time the app opens, until unticked on the welcome itself or in Settings
   legalAccepted?: number; // the LEGAL_VERSION agreed to on the sign-in screen
+  coachSeen?: boolean; // the first-walk tips (WalkCoach) have been shown or skipped
   introVersion: number; // the welcome slides last seen; a new INTRO_VERSION shows them once more
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 };

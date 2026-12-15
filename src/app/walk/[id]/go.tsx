@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import * as Location from 'expo-location';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, AppState, Linking, PanResponder, Platform, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OfflineNote } from '../../../components/OfflineNote';
@@ -11,6 +11,7 @@ import { LocationPrimer } from '../../../components/LocationPrimer';
 import { PhotoStrip } from '../../../components/Photos';
 import { StopText } from '../../../components/StopText';
 import { Button, IconButton, T, tap } from '../../../components/ui';
+import { WalkCoach, type CoachStep } from '../../../components/WalkCoach';
 import { WalkMap, type WalkMapHandle } from '../../../components/WalkMap';
 import { getWalk, walkNo, onMap } from '../../../data';
 import { advance, buildRoute } from '../../../lib/route';
@@ -157,6 +158,24 @@ export default function ActiveWalk() {
   // Start or resume the walk, then switch on location, background alerts, and the Live Activity.
   // The first time, a short explanation comes before the phone's prompt (LocationPrimer).
   const [primer, setPrimer] = useState(false);
+  // First walk in welcome mode: a few tips over the real controls (Nick and Veneeta, 15 Dec 2026)
+  const welcomeOn = useSettings((st) => st.welcomeAtLaunch ?? true);
+  const coachSeen = useSettings((st) => st.coachSeen ?? false);
+  const setSettings = useSettings((st) => st.set);
+  const [coach, setCoach] = useState(false);
+  useEffect(() => {
+    if (welcomeOn && !coachSeen) { const id = setTimeout(() => setCoach(true), 900); return () => clearTimeout(id); }
+  }, [welcomeOn, coachSeen]);
+  const speakRef = useRef<ComponentRef<typeof View>>(null);
+  const panelRef = useRef<ComponentRef<typeof View>>(null);
+  const ctrlRef = useRef<ComponentRef<typeof View>>(null);
+  const mapBtnRef = useRef<ComponentRef<typeof View>>(null);
+  const coachSteps: CoachStep[] = [
+    { ref: speakRef, title: 'Hear it read', body: 'Tap the speaker and the stop is read to you. Tap again to pause.' },
+    { ref: panelRef, title: 'Slide the panel', body: 'Drag this bar up for more text, or down for more map. The Map, Split and Text buttons do the same.' },
+    { ref: ctrlRef, title: 'Getting to the next stop', body: 'The round button chooses what happens when you arrive: wait for you, open the stop, or open it and read it. Then tap I’m here, or Next stop, to move on.' },
+    { ref: mapBtnRef, title: 'Maps', body: 'The top button follows you. The one under it switches between her book map and the street map.' },
+  ];
   const live = useRef<{ started: boolean; unmounted: boolean; watch?: Location.LocationSubscription; head?: Location.LocationSubscription }>({ started: false, unmounted: false });
   const gpsRef = useRef(gps);
   gpsRef.current = gps;
@@ -418,7 +437,7 @@ export default function ActiveWalk() {
       {detent !== 'full' && !(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={panelH + 12} /> : null}
       {/* Map view and map layers: the same two buttons, in the same place, on the street map and her book map */}
       {detent !== 'full' ? (
-        <View style={[styles.mapBtns, { top: insets.top + 64 }]}>
+        <View ref={mapBtnRef} collapsable={false} style={[styles.mapBtns, { top: insets.top + 64 }]}>
           {/* One button on both maps, in the same place, as in Apple Maps: whole walk, then follow me, then turn with me (Nick, 30 Nov and 1 Dec 2026) */}
           <LocateButton
             mode={follow}
@@ -481,6 +500,7 @@ export default function ActiveWalk() {
       {stop ? (
         <Animated.View style={[styles.sheet, { backgroundColor: t.bg, height: sheetH }, detent === 'full' && { borderTopLeftRadius: 0, borderTopRightRadius: 0, shadowOpacity: 0, elevation: 0 }]}>
           <View {...pan.panHandlers} onLayout={(e) => setTopBlockH(Math.round(e.nativeEvent.layout.height))}>
+            <View ref={panelRef} collapsable={false}>
             <Pressable
               onPress={cycleSheet}
               accessibilityRole="adjustable"
@@ -505,6 +525,7 @@ export default function ActiveWalk() {
                 </Pressable>
               ))}
             </View>
+            </View>
             {/* The stop on one card: previous and next on either side, the stop and where it is in two lines (Nick, 30 Nov 2026) */}
             <View style={[styles.nav, { backgroundColor: arrivedHere ? (t.dark ? '#163D27' : '#E6F4E8') : t.card, borderColor: t.border }]}>
               <Pressable accessibilityRole="button" accessibilityLabel="Previous stop" disabled={current === 0} onPress={() => go(current - 1)} hitSlop={6} style={[styles.arrowBtn, { backgroundColor: t.cardAlt, opacity: current === 0 ? 0.35 : 1 }]}>
@@ -512,7 +533,7 @@ export default function ActiveWalk() {
               </Pressable>
               {/* Read aloud this stop, or stop whatever is playing */}
               {/* Read aloud; while this stop is loaded it is Pause and Resume (Nick, 1 Dec 2026). Tap a paragraph to start from there. */}
-              <Pressable accessibilityRole="button" accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'} onPress={() => (speakingId === stop.id ? (tap(), togglePause()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId === stop.id ? t.text : voiceOn ? t.accent : t.cardAlt }]}>
+              <Pressable ref={speakRef} collapsable={false} accessibilityRole="button" accessibilityLabel={speakingId === stop.id ? (paused ? 'Resume reading' : 'Pause reading') : 'Read this stop aloud'} onPress={() => (speakingId === stop.id ? (tap(), togglePause()) : readFrom(0))} hitSlop={4} style={[styles.arrowBtn, { backgroundColor: speakingId === stop.id ? t.text : voiceOn ? t.accent : t.cardAlt }]}>
                 <Ionicons name={speakingId === stop.id ? (paused ? 'play' : 'pause') : 'volume-high'} size={18} color={speakingId === stop.id ? t.bg : voiceOn ? '#fff' : t.accent} />
               </Pressable>
               <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={`Stop ${stop.n} of ${walk.stops.length}: ${stop.title}`}>
@@ -559,7 +580,7 @@ export default function ActiveWalk() {
 
           {/* Controls */}
           <View onLayout={(e) => setControlsH(Math.round(e.nativeEvent.layout.height))} style={[styles.controlsWrap, { paddingBottom: insets.bottom + 8, backgroundColor: t.bg, borderTopColor: t.border }]}>
-            <View style={styles.controls}>
+            <View ref={ctrlRef} collapsable={false} style={styles.controls}>
             {/* What happens on arrival: Manual, Auto, Auto + voice (Nick, 2 Dec 2026) */}
             {/* Quiet icon button: the icon says the mode, a thin tinted ring marks Auto and Auto + voice (Nick, 7 Dec 2026) */}
             <Pressable
@@ -592,6 +613,7 @@ export default function ActiveWalk() {
           </View>
         </Animated.View>
       ) : null}
+      {coach && !primer ? <WalkCoach steps={coachSteps} onDone={() => { setCoach(false); setSettings({ coachSeen: true }); }} /> : null}
       <LocationPrimer
         visible={primer}
         onContinue={() => {

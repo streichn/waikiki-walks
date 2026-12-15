@@ -155,8 +155,8 @@ export default function Profile() {
 function Stat({ n, label }: { n: string; label: string }) {
   const t = useTheme();
   return (
-    <View style={{ flex: 1, alignItems: 'center', paddingHorizontal: 4 }}>
-      <T style={{ fontFamily: t.font.display, fontSize: 28, color: t.primary }} numberOfLines={1} fit>{n}</T>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, paddingVertical: 4 }}>
+      <T style={{ fontFamily: t.font.display, fontSize: 28, lineHeight: 38, color: t.primary, textAlign: 'center' }} numberOfLines={1} fit>{n}</T>
       <T variant="small" style={{ textAlign: 'center' }} numberOfLines={2} fit>{label}</T>
     </View>
   );

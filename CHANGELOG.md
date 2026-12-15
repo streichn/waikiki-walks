@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 (not yet sent to phones)
+- Map tab: a pin that holds several walk starts lists their numbers in order (II · V · VII) and splits when you zoom in. Removed the "Each pin" chip; the walk row and its tab are arrows only.
+- Walk screen: first-walk tips (4 bubbles over the real controls, shown once in welcome mode) replace the welcome page about the walk screen. Welcome version back to 3.
+- Profile numbers no longer cut off at large text sizes.
+
 ## 2026-12-14, not yet sent to phones
 
 - One walk for 7 days is now $2.99 (Veneeta, 13 Dec). Passes unchanged: $9.99 week, $19.99 30 days, $29.99 year. The App Store Connect price must match before launch.

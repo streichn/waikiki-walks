@@ -884,7 +884,7 @@ function blocksHtml(blocks, stopId) {
       ${signed ? '' : `<button class="btn block" data-act="auth">${ic('person')} Sign in or create account</button>`}
       <div class="card row" style="justify-content:space-around;text-align:center">${[[fin, 'Walks finished'], [vis, 'Stops visited'], [Math.round((vis / tot) * 100), '% of the book']].map(([n, l]) => `<div><div style="font-family:var(--display);font-size:28px;color:var(--primary)">${n}</div><div class="small">${l}</div></div>`).join('')}</div>
       <div class="card stack" style="gap:10px"><div class="row" style="font-weight:800">${ic(S.isPro ? 'sparkles' : 'unlock', 'width="20" height="20"')} ${S.isPro ? 'All twelve walks unlocked' : 'Free preview'}</div><div class="small">${S.isPro ? 'All twelve walks are yours for good. Mahalo for supporting the book.' : 'Walk IV, stops 1 to 5, is free. Unlock every walk and every stop with a one-time purchase.'}</div>${S.isPro ? `<button class="btn outline" data-act="unpro">Reset preview purchase</button>` : `<button class="btn accent" data-act="paywall">${ic('sparkles')} Unlock all walks</button>`}</div>
-      <div class="card" style="padding:4px 16px">${row('settings', 'Settings', 'settings')}<div class="setrow" aria-disabled="true" style="width:100%;border-bottom:1px solid var(--line);opacity:.55"><span>${ic('scan', 'width="22" height="22"')}</span><span style="flex:1">What am I looking at?</span><span class="small">Coming soon</span></div>${row('walk', 'How the walk screen works', 'tour')}${row('book', 'About the book', 'about')}${row('sparkles', 'Credits and copyright', 'credits')}${signed ? row('back', 'Sign out', 'signout') : ''}</div>
+      <div class="card" style="padding:4px 16px">${row('settings', 'Settings', 'settings')}<div class="setrow" aria-disabled="true" style="width:100%;border-bottom:1px solid var(--line);opacity:.55"><span>${ic('scan', 'width="22" height="22"')}</span><span style="flex:1">What am I looking at?</span><span class="small">Coming soon</span></div>${row('book', 'About the book', 'about')}${row('sparkles', 'Credits and copyright', 'credits')}${signed ? row('back', 'Sign out', 'signout') : ''}</div>
       <p class="small" style="text-align:center">Web preview of the iPhone and Android app. Purchases and sign-in are simulated here.</p></div></div>`;
   }
 
@@ -914,7 +914,7 @@ function blocksHtml(blocks, stopId) {
 
   function renderExplore() {
     return `<div class="screen" style="padding:0"><div class="map" id="emap"></div><div class="attrib" style="bottom:70px">© OpenStreetMap contributors</div>
-      <div style="position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);z-index:900;display:flex;justify-content:center"><div id="ehint" class="chip" style="background:var(--card);box-shadow:0 2px 4px rgba(0,0,0,.15);padding:8px 14px">Tap a walk to see its stops</div></div>
+      <div style="position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);z-index:900;display:flex;justify-content:center"><div id="ehint" class="chip" style="background:var(--card);box-shadow:0 2px 4px rgba(0,0,0,.15);padding:8px 14px;display:none"></div></div>
       <div id="ecard" class="card hidden" style="position:absolute;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:900"></div></div>`;
   }
   function mountExplore() {
@@ -924,20 +924,34 @@ function blocksHtml(blocks, stopId) {
     const map = L.map(el, { zoomControl: false, attributionControl: false, minZoom: 13, maxZoom: 18, touchZoom: true, bounceAtZoomLimits: false }).setView([21.283, -157.825], 14);
     new Layer({ maxNativeZoom: 16, minNativeZoom: 14 }).addTo(map);
     const group = L.layerGroup().addTo(map);
-    const showAll = () => {
+    const mapState = { walk: null };
+    // Starts that would overlap at this zoom share one pin listing their walk numbers in order; zoom in and they separate.
+    const drawStarts = () => {
       group.clearLayers();
-      D.walks.forEach((w) => { const s = w.stops[0]; L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', html: `<div class="pin" style="background:${w.color};min-width:32px;height:32px">${w.id}</div>`, iconSize: [32, 32], iconAnchor: [16, 16] }) }).addTo(group).on('click', () => showWalk(w)); });
-      document.getElementById('ehint').innerHTML = 'Tap a walk to see its stops';
+      const px = 44, groups = [];
+      D.walks.forEach((w) => { const s = w.stops[0], pt = map.latLngToContainerPoint([s.lat, s.lng]); const g = groups.find((x) => Math.hypot(x.pt.x - pt.x, x.pt.y - pt.y) < px); if (g) g.walks.push(w); else groups.push({ pt, s, walks: [w] }); });
+      groups.forEach((g) => {
+        const one = g.walks.length === 1, label = g.walks.map((w) => wn(w.id)).join(' · ');
+        L.marker([g.s.lat, g.s.lng], { icon: L.divIcon({ className: '', html: `<div class="pin" style="background:${one ? g.walks[0].color : 'var(--primary)'};min-width:32px;height:32px;padding:0 8px;white-space:nowrap;margin-left:-${one ? 0 : 0}px">${label}</div>`, iconSize: null, iconAnchor: [16, 16] }) }).addTo(group)
+          .on('click', () => (one ? showWalk(g.walks[0]) : map.setView([g.s.lat, g.s.lng], Math.min(18, map.getZoom() + 2))));
+      });
+    };
+    const showAll = () => {
+      mapState.walk = null;
+      drawStarts();
+      document.getElementById('ehint').style.display = 'none';
       document.getElementById('ecard').classList.add('hidden');
       map.setView([21.283, -157.825], 14);
     };
+    map.on('zoomend', () => { if (!mapState.walk) drawStarts(); });
     const showWalk = (w) => {
+      mapState.walk = w;
       group.clearLayers();
       const pts = w.stops.filter(onMap).map((s) => [s.lat, s.lng]);
       L.polyline(walkPath(w).length > 1 ? walkPath(w) : pts, { color: w.color, weight: 4, dashArray: '8 6' }).addTo(group);
       w.stops.forEach((s, i) => onMap(s) && L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', html: `<div class="pin" style="background:${canOpen(w.id, i) ? w.color : '#8A9A9B'}">${canOpen(w.id, i) ? s.n : ic('lock', 'width="11" height="11"')}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(group).on('click', () => openWalk(w.id, i)));
       map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, 70], paddingBottomRight: [30, 200] });
-      const h = document.getElementById('ehint'); h.innerHTML = `${ic('back', 'width="14" height="14"')} All walks`; h.setAttribute('role', 'button'); h.onclick = showAll;
+      const h = document.getElementById('ehint'); h.style.display = ''; h.innerHTML = `${ic('back', 'width="14" height="14"')} All walks`; h.setAttribute('role', 'button'); h.onclick = showAll;
       const c = document.getElementById('ecard'); c.classList.remove('hidden');
       c.innerHTML = `<div class="label">Walk ${wn(w.id)}</div><h2 style="font-size:22px">${esc(w.title)}</h2><div class="small">${esc(w.theme)}</div><button class="btn block" style="margin-top:10px" data-walk="${w.id}">Open walk ${ic('fwd')}</button>`;
     };
@@ -951,44 +965,36 @@ function blocksHtml(blocks, stopId) {
     [wmap, gmap].forEach((m) => m && m.overlay && m.overlay.setOpacity(S.overlay / 100));
   });
   function modal(html, center) { const m = document.createElement('div'); m.className = 'modal' + (center ? ' center' : ''); m.innerHTML = `<div class="panel" role="dialog" aria-modal="true">${html}<button class="iconbtn close" data-close aria-label="Close">${ic('close')}</button></div>`; m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.remove(); }); $app.appendChild(m); return m; }
-  // Walk screen tour (Nick and Veneeta, 14 Dec 2026): mirrors src/components/WalkTour.tsx. Each tap rings one control.
-  const TOUR = [
-    ['back', 'Back arrow', 'Goes back to the walks. Your walk keeps going, and a bar at the bottom of the screen brings you back to it.'],
-    ['end', 'End walk', 'The X ends the walk. Your place is saved, so you can pick it up another day.'],
-    ['switch', 'Map, Split, Text', 'Choose how much of the screen shows the map and how much shows the stop’s story and photos.'],
-    ['drag', 'Slide the panel', 'You can also drag the panel up or down with your finger. The story scrolls up and down inside it.'],
-    ['arrows', 'Previous and next stop', 'The arrows on either side move to the stop before or after, any time you like.'],
-    ['speaker', 'Read aloud', 'Tap the speaker to hear the stop read. Tap again to pause or go on. You can also tap a paragraph to start reading from there.'],
-    ['arrival', 'When you reach a stop', 'Tap to switch. Hand: nothing happens until you tap I’m here. Pin: the stop opens when you arrive. Pin with speaker: you also hear it read.'],
-    ['here', 'I’m here', 'If your phone has not noticed you arrived, tap I’m here. Once you are there it becomes Next stop.'],
+  // First-walk coach marks (Nick and Veneeta, 15 Dec 2026): mirrors src/components/WalkCoach.tsx. A few bubbles over the real walk screen, once, in welcome mode.
+  const COACH = [
+    ['.audiobar', 'Hear it read', 'Read aloud reads the stop to you. GPS linked reads it when you arrive. Off keeps it quiet.'],
+    ['#grab', 'Slide the panel', 'Drag this bar up for more text, or down for more map.'],
+    ['.controls', 'Getting to the next stop', 'Choose what happens when you arrive: wait for you, open the stop, or open it and read it. Then tap I’m here, or Next stop, to move on.'],
+    ['.simbar', 'Maps', 'The top button follows you. The one under it switches between her book map and the street map.'],
   ];
-  function openTour() {
+  let coachUp = false;
+  function openCoach() {
+    if (coachUp || S.view !== 'go') return;
+    coachUp = true;
     let k = 0;
-    const m = modal(`<div class="stack" style="gap:12px"><h1 style="font-size:26px">The walk screen</h1><div id="tourpic"></div><div id="tourtxt" aria-live="polite"></div><button class="btn block" data-tournext></button></div>`, true);
-    const spot = (id, inner, st = '') => `<span class="tspot" data-t="${id}" style="display:inline-flex;align-items:center;justify-content:center;transition:all .25s;${st}">${inner}</span>`;
+    const host = document.createElement('div');
+    host.style.cssText = 'position:absolute;inset:0;z-index:2000';
+    $app.appendChild(host);
+    const done = () => { save('tourSeen', true); coachUp = false; host.remove(); };
     const draw = () => {
-      const [at, title, body] = TOUR[k];
-      const dots = [0, 1, 2, 3, 4, 5, 6].map((i) => `<i style="position:absolute;left:${40 + i * 22}px;top:${70 - i * 6}px;width:5px;height:5px;border-radius:3px;background:#E8B931"></i>`).join('');
-      const round = 'width:28px;height:28px;border-radius:14px;background:var(--card)';
-      const small = 'width:24px;height:24px;border-radius:12px;background:var(--cardalt, var(--line))';
-      m.querySelector('#tourpic').innerHTML = `<button data-tournext aria-label="Show the next tip" style="display:block;margin:0 auto;width:230px;height:300px;border-radius:26px;border:4px solid var(--line);overflow:hidden;background:var(--bg);padding:0;text-align:left;position:relative;cursor:pointer">
-        <div style="height:120px;position:relative;background:#D9ECE8">${dots}<i style="position:absolute;left:32px;top:64px;width:12px;height:12px;border-radius:6px;border:2px solid #fff;background:var(--primary)"></i><i style="position:absolute;left:178px;top:28px;width:12px;height:12px;border-radius:6px;border:2px solid #fff;background:#D64545"></i>
-          <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:6px">${spot('back', ic('back', 'width="16" height="16"'), round)}<div style="flex:1;text-align:center;background:var(--card);border-radius:12px;padding:3px 6px;opacity:.35;font-size:10px;line-height:1.2"><b style="font-size:8px;color:var(--muted)">WALK IV · 2/20</b><br>Kalākaua Avenue</div>${spot('end', ic('close', 'width="16" height="16"'), round)}</div></div>
-        <div style="position:relative;margin-top:-12px;background:var(--bg);border-radius:16px 16px 0 0;height:192px;display:flex;flex-direction:column">
-          <div style="text-align:center;padding-top:4px">${spot('drag', '<i style="display:block;width:28px;height:4px;border-radius:2px;background:var(--muted)"></i>', 'padding:4px 10px')}</div>
-          <div style="margin:2px 10px 6px">${spot('switch', ['Map', 'Split', 'Text'].map((l, i) => `<span style="flex:1;text-align:center;font-size:9px;font-weight:700;padding:2px;border-radius:7px;${i === 1 ? 'background:var(--card);color:var(--primary)' : 'color:var(--muted)'}">${l}</span>`).join(''), 'width:100%;gap:2px;padding:2px;border-radius:9px;background:var(--line)')}</div>
-          <div style="display:flex;align-items:center;gap:5px;margin:0 8px;padding:5px;border-radius:11px;background:var(--card);border:1px solid var(--line)">${spot('arrows', ic('back', 'width="13" height="13" style="color:var(--primary)"'), small)}${spot('speaker', ic('volume', 'width="12" height="12" style="color:var(--accent)"'), small)}<div style="flex:1;opacity:.35;font-size:10px;line-height:1.2"><b>2 · Moana Hotel</b><br><span style="font-size:8px">120 m · 2 min</span></div>${spot('arrows', ic('fwd', 'width="13" height="13" style="color:var(--primary)"'), small)}</div>
-          <div style="flex:1;padding:8px 12px;opacity:.35">${[100, 92, 97, 60].map((w) => `<i style="display:block;height:5px;width:${w}%;border-radius:3px;background:var(--line);margin-bottom:5px"></i>`).join('')}</div>
-          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line)">${spot('arrival', ic('pin', 'width="15" height="15" style="color:var(--primary)"'), 'width:32px;height:32px;border-radius:16px;border:1.5px solid var(--primary);background:var(--card)')}${spot('here', `${ic('flag', 'width="11" height="11"')}<b style="font-size:11px">I'm here</b>`, 'flex:1;height:30px;gap:4px;border-radius:14px;background:var(--primary);color:#fff')}</div>
-        </div></button>`;
-      m.querySelectorAll('.tspot').forEach((e) => { const on = e.dataset.t === at; e.style.opacity = on ? 1 : 0.35; e.style.boxShadow = on ? '0 0 0 3px var(--accent)' : 'none'; });
-      m.querySelector('#tourtxt').innerHTML = `<p style="font-weight:800;font-size:17px;margin:0">${k + 1}. ${title}</p><p style="color:var(--muted);font-size:16px;line-height:1.45;margin:4px 0">${body}</p><p class="small" style="margin:0">Tap the picture or Next tip (${k + 1} of ${TOUR.length}).</p>`;
-      m.querySelector('.btn[data-tournext]').textContent = k + 1 < TOUR.length ? 'Next tip' : 'Done';
+      const [sel, title, body] = COACH[k];
+      const el = [...document.querySelectorAll(sel)].find((e) => e.offsetWidth > 0);
+      if (!el) { if (k + 1 < COACH.length) { k++; return draw(); } return done(); }
+      const r = el.getBoundingClientRect(), a = $app.getBoundingClientRect(), p = 6;
+      const x = r.left - a.left - p, y = r.top - a.top - p, w = r.width + p * 2, h = r.height + p * 2, below = y + h / 2 < a.height / 2;
+      host.innerHTML = `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:18px;border:3px solid var(--accent);box-shadow:0 0 0 2000px rgba(0,0,0,.62)"></div>
+        <div role="dialog" aria-label="Tip ${k + 1} of ${COACH.length}: ${title}" style="position:absolute;left:14px;right:14px;${below ? 'bottom:24px' : 'top:70px'};background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.3)">
+          <b style="font-size:18px;line-height:1.3">${title}</b><span style="font-size:16px;line-height:1.4">${body}</span>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><button class="btn" data-skip style="background:transparent;color:var(--muted);min-width:56px">Skip</button><span class="small" style="flex:1;text-align:center">${k + 1} of ${COACH.length}</span><button class="btn" data-next>${k + 1 < COACH.length ? 'Next tip' : 'Got it'}</button></div></div>`;
     };
-    m.addEventListener('click', (e) => {
-      if (!e.target.closest('[data-tournext]')) return;
-      if (e.target.closest('.btn') && k + 1 >= TOUR.length) { save('tourSeen', true); return m.remove(); }
-      k = (k + 1) % TOUR.length; draw();
+    host.addEventListener('click', (e) => {
+      if (e.target.closest('[data-skip]')) return done();
+      if (e.target.closest('[data-next]')) { if (k + 1 >= COACH.length) return done(); k++; draw(); }
     });
     draw();
   }
@@ -1198,7 +1204,7 @@ function blocksHtml(blocks, stopId) {
     else html = (S.tab === 'home' ? renderHome() : S.tab === 'explore' ? renderExplore() : S.tab === 'saved' ? renderSaved() : renderProfile()) + minibar() + tabs();
     $app.innerHTML = html;
     if (S.view === 'walk' && S.mode === 'map') mountWalkMap();
-    if (S.view === 'go') { mountSheet(); mountGoMap(); startGps(); } else stopGps();
+    if (S.view === 'go') { mountSheet(); mountGoMap(); startGps(); if (!load('tourSeen', false) && !/[?&]test\b/.test(location.search)) setTimeout(openCoach, 900); } else stopGps();
     const bp = document.getElementById('bookpane');
     if (bp && keep && keep.view === S.view && keep.walk === S.walkId) { S.bookAuto = Date.now(); bp.scrollTop = keep.top; bp.scrollLeft = keep.left; }
     if (bp) {
@@ -1261,7 +1267,6 @@ function blocksHtml(blocks, stopId) {
       if (a === 'auth') return openAuth();
       if (a === 'settings') return openSettings();
       if (a === 'about') return openAbout();
-      if (a === 'tour') return openTour();
       if (a === 'credits') return openCredits();
       if (a === 'lens') return openLens();
       if (a === 'pretend') { S.pretendHere = !S.pretendHere; return render(); }
@@ -1349,6 +1354,5 @@ function blocksHtml(blocks, stopId) {
   // Test hook for end-to-end checks (only with ?test in the address).
   if (/[?&]test\b/.test(location.search)) window.__ww = { D, S, walk, onMap, onMain, dist, walkPath, footAt, canOpen, startWalk, startSim, render };
   render();
-  if (!load('tourSeen', false) && !/[?&]test\b/.test(location.search)) { save('tourSeen', true); openTour(); }
   // Guest first: no sign-in wall on launch. Sign-in lives in Profile and the purchase sheet.
 })();

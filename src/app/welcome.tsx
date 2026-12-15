@@ -9,7 +9,6 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hibiscus, Plumeria } from '../components/Flora';
 import { Button, T } from '../components/ui';
-import { TOUR_STEPS, WalkTour } from '../components/WalkTour';
 import { photo, walks } from '../data';
 import { TRIAL } from '../config';
 import { useSettings } from '../store';
@@ -22,10 +21,9 @@ import { session } from '../lib/session';
 
 // Pages (Nick, 2 and 5 Dec 2026): welcome and the book, how a walk works, getting to the start, settings, signing in,
 // and last, choosing a walk, so the welcome ends on a walk. Settings can show it each time the app opens.
-const SLIDES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: string; walk: string; choose?: boolean; tour?: boolean }[] = [
+const SLIDES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: string; walk: string; choose?: boolean }[] = [
   { icon: 'flower', title: 'Welcome to Waikīkī Walks', body: `Twelve walks through Waikīkī’s past, from the book Waikīkī: Twelve Walks Through Time by ${AUTHOR} Her stories, photographs and maps go with you.`, walk: 'III' },
   { icon: 'walk', title: 'How a walk works', body: 'Tap Begin walk and follow the dotted line from the book’s map. Your phone tells you when you reach a stop and opens its story. Tap the speaker to hear it read, or set the button at the bottom to Auto + voice to hear each stop as you arrive.', walk: 'IV' },
-  { icon: 'phone-portrait', title: 'The walk screen', body: '', walk: 'IV', tour: true },
   { icon: 'navigate', title: 'Getting to the start', body: 'Open a walk and tap Get to the start. The map shows you and stop 1, and Directions hands off to your maps app. When you get there, tap Begin walk.', walk: 'VI' },
   { icon: 'options', title: 'Settings and help', body: 'Change the text size, arrival alerts and reading aloud in Settings. Help explains every button. You will find both on the Profile tab.', walk: 'VII' },
   { icon: 'person-circle', title: 'Keep your walks', body: 'Sign in to keep your place, saved stops and purchases on every phone. It is optional: you can sign in later from Profile.', walk: 'I' },
@@ -43,7 +41,6 @@ export default function Welcome() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [i, setI] = useState(0);
-  const [tip, setTip] = useState(0);
   const list = useRef<FlatList>(null);
   const set = useSettings((s) => s.set);
   const units = useSettings((s) => s.units);
@@ -75,10 +72,7 @@ export default function Welcome() {
   };
 
   const last = i === SLIDES.length - 1;
-  const onTour = !!SLIDES[i]?.tour;
   const next = () => {
-    // On the walk screen page, Next walks through the tips first (Nick, 14 Dec 2026).
-    if (onTour && tip + 1 < TOUR_STEPS.length) return setTip(tip + 1);
     const k = i + 1;
     // With Reduce Motion the page changes without sliding; set the page here because no scroll event follows.
     list.current?.scrollToIndex({ index: k, animated: !reduceMotion });
@@ -109,14 +103,6 @@ export default function Welcome() {
         onMomentumScrollEnd={(e) => setI(Math.round(e.nativeEvent.contentOffset.x / width))}
         keyExtractor={(s) => s.title}
         renderItem={({ item }) => {
-          if (item.tour)
-            return (
-              <ScrollView style={{ width }} contentContainerStyle={{ paddingTop: insets.top + 60, paddingHorizontal: 24, gap: 10, paddingBottom: 12 }}>
-                <Ionicons name={item.icon} size={30} color={t.accent} />
-                <T variant="display">{item.title}</T>
-                <WalkTour step={tip} onStep={setTip} />
-              </ScrollView>
-            );
           if (item.choose)
             return (
               <View style={{ width, paddingTop: insets.top + 60, paddingHorizontal: 20, flex: 1 }}>
@@ -208,7 +194,7 @@ export default function Welcome() {
         ) : last ? (
           <Button kind="outline" label="Just browse. E hele kākou!" onPress={() => done()} />
         ) : (
-          <Button label={onTour && tip + 1 < TOUR_STEPS.length ? 'Next tip' : 'Next'} onPress={next} />
+          <Button label="Next" onPress={next} />
         )}
       </View>
     </View>
