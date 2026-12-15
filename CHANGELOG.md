@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15 (not yet sent to phones)
+- Walk overview, Map mode: the stop cards, the + and - buttons and the arrival banner now sit above the real height of the Continue walk and Start this walk over buttons, so nothing is covered.
 - Report screen: the form moves up with the keyboard and keeps scrolling, with a Done arrow to hide the keyboard so Send is reachable. The walk screen now has "Report an issue with this stop" under every stop. The stop page leaves room for the real height of the Previous and Next bar, so the last lines (stop 38) scroll fully into view.
 - Offline: sending a report, signing in and buying now say "Please try again when your connection has been reestablished." instead of a raw error.
 - Reports: no email fallback. A failed send says to try again and keeps the text. New tick box "Include where I am" (on by default) saves latitude and longitude if location is already allowed. Help feedback opens the report screen. server/004_reports.sql gains lat and lng columns.

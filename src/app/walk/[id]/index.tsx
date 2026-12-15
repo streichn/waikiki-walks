@@ -30,6 +30,9 @@ export default function WalkOverview() {
   const walk = getWalk(id)!;
   const t = useTheme();
   const insets = useSafeAreaInsets();
+  // The cards, the + and - buttons and the arrival banner sit above the real height of the button area, which grows with
+  // a second button (Start this walk over) and with large text (Nick, 15 Dec 2026).
+  const [ctaH, setCtaH] = useState(insets.bottom + 96);
   // The + and - buttons sit just above whatever card is at the bottom, however tall large text makes it (Nick, 11 Dec 2026).
   const [overlayH, setOverlayH] = useState(130);
   const { width } = useWindowDimensions();
@@ -196,9 +199,9 @@ export default function WalkOverview() {
               <MapLayerButton book={bookMap} onChange={setBookMap} />
             </View>
           ) : null}
-          {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={insets.bottom + 96 + overlayH + 12} /> : null}
+          {!(bookMap && bookOk) ? <ZoomButtons onZoom={(d) => mapRef.current?.zoomBy(d)} bottom={ctaH + 4 + overlayH + 12} /> : null}
           {approaching && startOnMap ? (
-            <View onLayout={(e) => setOverlayH(Math.round(e.nativeEvent.layout.height))} style={[styles.approach, { bottom: insets.bottom + 96, backgroundColor: atStart ? t.leaf : t.card, borderColor: t.border }]}>
+            <View onLayout={(e) => setOverlayH(Math.round(e.nativeEvent.layout.height))} style={[styles.approach, { bottom: ctaH + 4, backgroundColor: atStart ? t.leaf : t.card, borderColor: t.border }]}>
               <Ionicons name={atStart ? 'checkmark-circle' : 'flag'} size={26} color={atStart ? '#fff' : t.primary} />
               <View style={{ flex: 1 }} accessible accessibilityLiveRegion="polite">
                 <T style={{ fontFamily: t.font.bodyBold, fontSize: 16, color: atStart ? '#fff' : t.text }} numberOfLines={2}>
@@ -220,7 +223,7 @@ export default function WalkOverview() {
             decelerationRate="fast"
             showsHorizontalScrollIndicator={false}
             onLayout={(e) => setOverlayH(Math.round(e.nativeEvent.layout.height))}
-            style={[styles.cardRail, { bottom: insets.bottom + 96 }]}
+            style={[styles.cardRail, { bottom: ctaH + 4 }]}
             contentContainerStyle={{ paddingHorizontal: width * 0.11, gap: 12 }}
             getItemLayout={(_, i) => ({ length: width * 0.78 + 12, offset: (width * 0.78 + 12) * i, index: i })}
             initialScrollIndex={focus}
@@ -264,7 +267,7 @@ export default function WalkOverview() {
         {mode === 'map' ? <IconButton icon="scan-outline" label="Show all stops" onPress={() => mapRef.current?.fitAll()} /> : null}
       </View>
 
-      <View style={[styles.cta, { paddingBottom: insets.bottom + 12, backgroundColor: mode === 'read' ? t.bg : 'transparent' }]}>
+      <View onLayout={(e) => setCtaH(Math.round(e.nativeEvent.layout.height))} style={[styles.cta, { paddingBottom: insets.bottom + 12, backgroundColor: mode === 'read' ? t.bg : 'transparent' }]}>
         {farFromStart && !(approaching && mode === 'map') ? (
           <>
             <Button kind="primary" icon="flag" label={`Get to the start · ${formatDistance(toStart!, units)}`} onPress={approach} />
