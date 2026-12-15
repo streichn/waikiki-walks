@@ -123,7 +123,7 @@ export default function WalkOverview() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       {mode === 'read' ? (
-        <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: 130 }}>
+        <ScrollView ref={scroll} contentContainerStyle={{ paddingBottom: ctaH + 24 }}>
           <View style={styles.hero}>
             {walk.cover ? <Image accessibilityIgnoresInvertColors source={photo(walk.cover)} style={StyleSheet.absoluteFill} contentFit="cover" /> : <View style={[StyleSheet.absoluteFill, { backgroundColor: walk.color }]} />}
             <LinearGradient colors={['rgba(0,0,0,0.35)', 'transparent', t.bg]} locations={[0, 0.4, 1]} style={StyleSheet.absoluteFill} />

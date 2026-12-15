@@ -56,6 +56,7 @@ const PERKS: { icon: keyof typeof Ionicons.glyphMap; text: string }[] = [
 
 export default function Paywall() {
   const online = useOnline();
+  const [footerH, setFooterH] = useState(170); // the buy bar's real height, so the plans scroll clear of it
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const [pkgs, setPkgs] = useState<PurchasesPackage[]>([]);
@@ -119,7 +120,7 @@ export default function Paywall() {
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 140 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: footerH + 24 }}>
         <View style={{ height: 260 }}>
           {cover ? <Image source={photo(cover)} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
           <LinearGradient colors={['rgba(0,0,0,0.2)', t.bg]} style={StyleSheet.absoluteFill} />
@@ -189,7 +190,7 @@ export default function Paywall() {
         </View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
+      <View onLayout={(e) => setFooterH(Math.round(e.nativeEvent.layout.height))} style={[styles.footer, { paddingBottom: insets.bottom + 10, backgroundColor: t.bg, borderTopColor: t.border }]}>
         {chosen ? <Button kind="accent" label={`Unlock for ${chosen.price}`} icon="sparkles" onPress={purchase} loading={busy} /> : null}
         <T variant="small" style={{ textAlign: 'center', fontSize: 13, color: t.text }}>
           {finePrint}
