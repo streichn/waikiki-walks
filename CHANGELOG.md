@@ -3,6 +3,8 @@
 ## 2026-12-14, not yet sent to phones
 
 - One walk for 7 days is now $2.99 (Veneeta, 13 Dec). Passes unchanged: $9.99 week, $19.99 30 days, $29.99 year. The App Store Connect price must match before launch.
+- Welcome: new page "The walk screen" after "How a walk works". A drawing of the walk screen (the app's own icons, not a screenshot) rings one control per tap: back, end walk, Map/Split/Text, dragging the panel, previous and next, read aloud, arrival mode, I'm here. Next steps through the 8 tips, then moves on. INTRO_VERSION 4, so the welcome shows once more on phones that saw version 3 (Veneeta was unsure of the buttons).
+- Web preview: the same tour opens on the first visit and from Profile, "How the walk screen works".
 - Web preview paywall now mirrors the app's plans (it still showed an old $34.99 forever option).
 
 ## 2026-12-05, not yet sent to phones

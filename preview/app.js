@@ -884,7 +884,7 @@ function blocksHtml(blocks, stopId) {
       ${signed ? '' : `<button class="btn block" data-act="auth">${ic('person')} Sign in or create account</button>`}
       <div class="card row" style="justify-content:space-around;text-align:center">${[[fin, 'Walks finished'], [vis, 'Stops visited'], [Math.round((vis / tot) * 100), '% of the book']].map(([n, l]) => `<div><div style="font-family:var(--display);font-size:28px;color:var(--primary)">${n}</div><div class="small">${l}</div></div>`).join('')}</div>
       <div class="card stack" style="gap:10px"><div class="row" style="font-weight:800">${ic(S.isPro ? 'sparkles' : 'unlock', 'width="20" height="20"')} ${S.isPro ? 'All twelve walks unlocked' : 'Free preview'}</div><div class="small">${S.isPro ? 'All twelve walks are yours for good. Mahalo for supporting the book.' : 'Walk IV, stops 1 to 5, is free. Unlock every walk and every stop with a one-time purchase.'}</div>${S.isPro ? `<button class="btn outline" data-act="unpro">Reset preview purchase</button>` : `<button class="btn accent" data-act="paywall">${ic('sparkles')} Unlock all walks</button>`}</div>
-      <div class="card" style="padding:4px 16px">${row('settings', 'Settings', 'settings')}<div class="setrow" aria-disabled="true" style="width:100%;border-bottom:1px solid var(--line);opacity:.55"><span>${ic('scan', 'width="22" height="22"')}</span><span style="flex:1">What am I looking at?</span><span class="small">Coming soon</span></div>${row('book', 'About the book', 'about')}${row('sparkles', 'Credits and copyright', 'credits')}${signed ? row('back', 'Sign out', 'signout') : ''}</div>
+      <div class="card" style="padding:4px 16px">${row('settings', 'Settings', 'settings')}<div class="setrow" aria-disabled="true" style="width:100%;border-bottom:1px solid var(--line);opacity:.55"><span>${ic('scan', 'width="22" height="22"')}</span><span style="flex:1">What am I looking at?</span><span class="small">Coming soon</span></div>${row('walk', 'How the walk screen works', 'tour')}${row('book', 'About the book', 'about')}${row('sparkles', 'Credits and copyright', 'credits')}${signed ? row('back', 'Sign out', 'signout') : ''}</div>
       <p class="small" style="text-align:center">Web preview of the iPhone and Android app. Purchases and sign-in are simulated here.</p></div></div>`;
   }
 
@@ -951,6 +951,47 @@ function blocksHtml(blocks, stopId) {
     [wmap, gmap].forEach((m) => m && m.overlay && m.overlay.setOpacity(S.overlay / 100));
   });
   function modal(html, center) { const m = document.createElement('div'); m.className = 'modal' + (center ? ' center' : ''); m.innerHTML = `<div class="panel" role="dialog" aria-modal="true">${html}<button class="iconbtn close" data-close aria-label="Close">${ic('close')}</button></div>`; m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-close]')) m.remove(); }); $app.appendChild(m); return m; }
+  // Walk screen tour (Nick and Veneeta, 14 Dec 2026): mirrors src/components/WalkTour.tsx. Each tap rings one control.
+  const TOUR = [
+    ['back', 'Back arrow', 'Goes back to the walks. Your walk keeps going, and a bar at the bottom of the screen brings you back to it.'],
+    ['end', 'End walk', 'The X ends the walk. Your place is saved, so you can pick it up another day.'],
+    ['switch', 'Map, Split, Text', 'Choose how much of the screen shows the map and how much shows the stop’s story and photos.'],
+    ['drag', 'Slide the panel', 'You can also drag the panel up or down with your finger. The story scrolls up and down inside it.'],
+    ['arrows', 'Previous and next stop', 'The arrows on either side move to the stop before or after, any time you like.'],
+    ['speaker', 'Read aloud', 'Tap the speaker to hear the stop read. Tap again to pause or go on. You can also tap a paragraph to start reading from there.'],
+    ['arrival', 'When you reach a stop', 'Tap to switch. Hand: nothing happens until you tap I’m here. Pin: the stop opens when you arrive. Pin with speaker: you also hear it read.'],
+    ['here', 'I’m here', 'If your phone has not noticed you arrived, tap I’m here. Once you are there it becomes Next stop.'],
+  ];
+  function openTour() {
+    let k = 0;
+    const m = modal(`<div class="stack" style="gap:12px"><h1 style="font-size:26px">The walk screen</h1><div id="tourpic"></div><div id="tourtxt" aria-live="polite"></div><button class="btn block" data-tournext></button></div>`, true);
+    const spot = (id, inner, st = '') => `<span class="tspot" data-t="${id}" style="display:inline-flex;align-items:center;justify-content:center;transition:all .25s;${st}">${inner}</span>`;
+    const draw = () => {
+      const [at, title, body] = TOUR[k];
+      const dots = [0, 1, 2, 3, 4, 5, 6].map((i) => `<i style="position:absolute;left:${40 + i * 22}px;top:${70 - i * 6}px;width:5px;height:5px;border-radius:3px;background:#E8B931"></i>`).join('');
+      const round = 'width:28px;height:28px;border-radius:14px;background:var(--card)';
+      const small = 'width:24px;height:24px;border-radius:12px;background:var(--cardalt, var(--line))';
+      m.querySelector('#tourpic').innerHTML = `<button data-tournext aria-label="Show the next tip" style="display:block;margin:0 auto;width:230px;height:300px;border-radius:26px;border:4px solid var(--line);overflow:hidden;background:var(--bg);padding:0;text-align:left;position:relative;cursor:pointer">
+        <div style="height:120px;position:relative;background:#D9ECE8">${dots}<i style="position:absolute;left:32px;top:64px;width:12px;height:12px;border-radius:6px;border:2px solid #fff;background:var(--primary)"></i><i style="position:absolute;left:178px;top:28px;width:12px;height:12px;border-radius:6px;border:2px solid #fff;background:#D64545"></i>
+          <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:6px">${spot('back', ic('back', 'width="16" height="16"'), round)}<div style="flex:1;text-align:center;background:var(--card);border-radius:12px;padding:3px 6px;opacity:.35;font-size:10px;line-height:1.2"><b style="font-size:8px;color:var(--muted)">WALK IV · 2/20</b><br>Kalākaua Avenue</div>${spot('end', ic('close', 'width="16" height="16"'), round)}</div></div>
+        <div style="position:relative;margin-top:-12px;background:var(--bg);border-radius:16px 16px 0 0;height:192px;display:flex;flex-direction:column">
+          <div style="text-align:center;padding-top:4px">${spot('drag', '<i style="display:block;width:28px;height:4px;border-radius:2px;background:var(--muted)"></i>', 'padding:4px 10px')}</div>
+          <div style="margin:2px 10px 6px">${spot('switch', ['Map', 'Split', 'Text'].map((l, i) => `<span style="flex:1;text-align:center;font-size:9px;font-weight:700;padding:2px;border-radius:7px;${i === 1 ? 'background:var(--card);color:var(--primary)' : 'color:var(--muted)'}">${l}</span>`).join(''), 'width:100%;gap:2px;padding:2px;border-radius:9px;background:var(--line)')}</div>
+          <div style="display:flex;align-items:center;gap:5px;margin:0 8px;padding:5px;border-radius:11px;background:var(--card);border:1px solid var(--line)">${spot('arrows', ic('back', 'width="13" height="13" style="color:var(--primary)"'), small)}${spot('speaker', ic('volume', 'width="12" height="12" style="color:var(--accent)"'), small)}<div style="flex:1;opacity:.35;font-size:10px;line-height:1.2"><b>2 · Moana Hotel</b><br><span style="font-size:8px">120 m · 2 min</span></div>${spot('arrows', ic('fwd', 'width="13" height="13" style="color:var(--primary)"'), small)}</div>
+          <div style="flex:1;padding:8px 12px;opacity:.35">${[100, 92, 97, 60].map((w) => `<i style="display:block;height:5px;width:${w}%;border-radius:3px;background:var(--line);margin-bottom:5px"></i>`).join('')}</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line)">${spot('arrival', ic('pin', 'width="15" height="15" style="color:var(--primary)"'), 'width:32px;height:32px;border-radius:16px;border:1.5px solid var(--primary);background:var(--card)')}${spot('here', `${ic('flag', 'width="11" height="11"')}<b style="font-size:11px">I'm here</b>`, 'flex:1;height:30px;gap:4px;border-radius:14px;background:var(--primary);color:#fff')}</div>
+        </div></button>`;
+      m.querySelectorAll('.tspot').forEach((e) => { const on = e.dataset.t === at; e.style.opacity = on ? 1 : 0.35; e.style.boxShadow = on ? '0 0 0 3px var(--accent)' : 'none'; });
+      m.querySelector('#tourtxt').innerHTML = `<p style="font-weight:800;font-size:17px;margin:0">${k + 1}. ${title}</p><p style="color:var(--muted);font-size:16px;line-height:1.45;margin:4px 0">${body}</p><p class="small" style="margin:0">Tap the picture or Next tip (${k + 1} of ${TOUR.length}).</p>`;
+      m.querySelector('.btn[data-tournext]').textContent = k + 1 < TOUR.length ? 'Next tip' : 'Done';
+    };
+    m.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-tournext]')) return;
+      if (e.target.closest('.btn') && k + 1 >= TOUR.length) { save('tourSeen', true); return m.remove(); }
+      k = (k + 1) % TOUR.length; draw();
+    });
+    draw();
+  }
   function openPaywall() {
     let sel = 'week';
     // Mirrors src/config.ts PLANS (Nick, 3 Dec; walk $2.99 per Veneeta, 13 Dec 2026). One charge each, nothing renews.
@@ -1220,6 +1261,7 @@ function blocksHtml(blocks, stopId) {
       if (a === 'auth') return openAuth();
       if (a === 'settings') return openSettings();
       if (a === 'about') return openAbout();
+      if (a === 'tour') return openTour();
       if (a === 'credits') return openCredits();
       if (a === 'lens') return openLens();
       if (a === 'pretend') { S.pretendHere = !S.pretendHere; return render(); }
@@ -1307,5 +1349,6 @@ function blocksHtml(blocks, stopId) {
   // Test hook for end-to-end checks (only with ?test in the address).
   if (/[?&]test\b/.test(location.search)) window.__ww = { D, S, walk, onMap, onMain, dist, walkPath, footAt, canOpen, startWalk, startSim, render };
   render();
+  if (!load('tourSeen', false) && !/[?&]test\b/.test(location.search)) { save('tourSeen', true); openTour(); }
   // Guest first: no sign-in wall on launch. Sign-in lives in Profile and the purchase sheet.
 })();
