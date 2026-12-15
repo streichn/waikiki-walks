@@ -41,7 +41,7 @@ export function StopSection({ stop, index, locked, walkColor, onMap, width }: { 
         <LockedTeaser stop={stop} />
       ) : (
         <>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
             <Pressable hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel={speaking ? 'Stop reading' : 'Listen to this stop'} onPress={() => { tap(); speaking ? stopSpeech() : listen(stop); }} style={[styles.action, { backgroundColor: t.cardAlt }]}>
               <Ionicons name={speaking ? 'stop-circle' : 'volume-high'} size={18} color={t.primary} />
               <T style={{ fontFamily: t.font.bodySemi, fontSize: 14 }}>{speaking ? 'Stop' : 'Listen'}</T>
@@ -53,14 +53,13 @@ export function StopSection({ stop, index, locked, walkColor, onMap, width }: { 
             <Pressable hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel={fav ? 'Remove from saved' : 'Save stop'} accessibilityState={{ selected: fav }} onPress={() => { tap(); toggleFav(stop.id); }} style={[styles.action, { backgroundColor: t.cardAlt }]}>
               <Ionicons name={fav ? 'heart' : 'heart-outline'} size={18} color={t.accent} />
             </Pressable>
+            {/* A little flag to report something wrong or out of date on this stop (Nick, 15 Dec 2026) */}
+            <Pressable hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="Report an issue with this stop" onPress={() => { tap(); router.push({ pathname: '/report', params: { stop: stop.id } }); }} style={[styles.action, { backgroundColor: t.cardAlt }]}>
+              <Ionicons name="flag-outline" size={18} color={t.textMuted} />
+            </Pressable>
           </View>
           <PhotoStrip photos={stop.photos} height={width > 400 ? 200 : 170} />
           <StopText blocks={stop.blocks} stopId={stop.id} />
-          {/* Nick, 11 Dec 2026: anyone can flag something wrong or out of date on this stop. */}
-          <Pressable onPress={() => router.push({ pathname: '/report', params: { stop: stop.id } })} accessibilityRole="button" accessibilityLabel="Report an issue with this stop" hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44, marginTop: 4 }}>
-            <Ionicons name="flag-outline" size={16} color={t.textMuted} />
-            <T variant="small" style={{ textDecorationLine: 'underline' }}>Report an issue with this stop</T>
-          </Pressable>
         </>
       )}
     </View>

@@ -575,10 +575,9 @@ export default function ActiveWalk() {
                 Pin location is a draft ({stop.geo}). Use "I'm here" if the alert doesn't fire.
               </T>
             ) : null}
-            {/* Anyone can flag something wrong or out of date on this stop (Nick, 15 Dec 2026) */}
-            <Pressable onPress={() => router.push({ pathname: '/report', params: { stop: stop.id } })} accessibilityRole="button" accessibilityLabel="Report an issue with this stop" hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44 }}>
-              <Ionicons name="flag-outline" size={16} color={t.textMuted} />
-              <T variant="small" style={{ textDecorationLine: 'underline' }}>Report an issue with this stop</T>
+            {/* A little flag to report something wrong or out of date on this stop (Nick, 15 Dec 2026) */}
+            <Pressable onPress={() => router.push({ pathname: '/report', params: { stop: stop.id } })} accessibilityRole="button" accessibilityLabel="Report an issue with this stop" hitSlop={8} style={{ alignSelf: 'flex-end', width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="flag-outline" size={22} color={t.textMuted} />
             </Pressable>
           </ScrollView>
           )}

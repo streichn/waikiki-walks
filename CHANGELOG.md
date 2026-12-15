@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15 (not yet sent to phones)
+- Reporting: a little flag replaces the "Report an issue with this stop" text, next to Listen, On map and Save on the stop page and at the end of the text on the walk screen. The welcome (Settings and help page) and Help tell walkers about the flag.
 - Walk overview Read mode and the buy screen: the scrolling content now leaves room for the real height of the buttons at the bottom.
 - Walk overview, Map mode: the stop cards, the + and - buttons and the arrival banner now sit above the real height of the Continue walk and Start this walk over buttons, so nothing is covered.
 - Report screen: the form moves up with the keyboard and keeps scrolling, with a Done arrow to hide the keyboard so Send is reachable. The walk screen now has "Report an issue with this stop" under every stop. The stop page leaves room for the real height of the Previous and Next bar, so the last lines (stop 38) scroll fully into view.
