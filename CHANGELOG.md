@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-12-15 (not yet sent to phones)
+- Veneeta, 15 Dec ("Walk VIII Kaimukī", "Walk XI photos and titles"): Walk VIII: stop 21 is titled 12th Avenue with her Bakery Row text, "3617 • 3613" and a new Goodwill paragraph; stop 22 opens with her new school paragraph; stop 23 loses the vent sentence; stop 24 gains the Solomon Enos paragraph; stop 25 says Kāhala; stop 31 loses its second photo; 8, 16 and 28 are look stops, and 7, 8, 15, 16, 22 and 28 sit on her line. Walk XI: photo moves (4 to 6, 6 to 4, 5 and 7, 9 to 10, 18 to 15, 20 to 18, 25 to 23, 29 to 27, 39 to 35, 45 to 40), photos deleted at 12 and 23, titles in regular type at 10, 25, 26, 33 and 40, "Mō‘ili‘ili Fence" at 4, ‘Ili of Pilipili at 19, and the Energy House side trip (22A) and its paragraphs removed from stop 22.
+- Reader: "St." before a name is spoken as Saint, not Street (scripts/audio). The recordings of stops whose text changed, or that say "St." before a name, are removed until re-recorded; those stops are read by the phone's voice meanwhile.
 - Reporting: a little flag replaces the "Report an issue with this stop" text, next to Listen, On map and Save on the stop page and at the end of the text on the walk screen. The welcome (Settings and help page) and Help tell walkers about the flag.
 - Walk overview Read mode and the buy screen: the scrolling content now leaves room for the real height of the buttons at the bottom.
 - Walk overview, Map mode: the stop cards, the + and - buttons and the arrival banner now sit above the real height of the Continue walk and Start this walk over buttons, so nothing is covered.

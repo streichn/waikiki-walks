@@ -147,3 +147,6 @@ Haili's closed: Walk VIII stop 7 and Walk XII stop 10 replaced with her Hon Kau 
 - Foreword opening line: book title corrected to "Waikīkī: Twelve Walks Through Time".
 - Walk I photos (her numbers are stop numbers): stop 3 duplicate removed (kept the ‘Āpuakēhau Stream one); 6→4, 8→6, 10→9, 11→12, 20→17, 22→9, 27→23 (street-names photo; Gabby photo stays at 27), 31→32, 34→38; stop 14 photo deleted.
 - Walk II photos: stop 1 duck-pond photo deleted; 14→15, 20→14. Stop 7 sign photo stays. Titles question sent back to her.
+
+## Veneeta, 15 Dec 2026 (Walk VIII Kaimukī; Walk XI photos and titles)
+Applied as listed in CHANGELOG.md. Questions sent back to her: Walk VIII stop 21 now has her new first paragraph, so the line "return to Wai‘alae Avenue ... turning makai at Koko Head Avenue" is gone; Walk XI stop 22 still has two directions to the Energy House ("Continue across Maile Way ...", "John Plant Science Laboratory building ...") and the sentence "(Stop 22A)" in the second paragraph, which were not on her delete list; stop 4's photo moved to stop 6 was taken to be the 1917 College of Hawai‘i aerial (the gate photo stays); "Photo 25" moved to 23 was taken to be the baby white tern; stop 24's new paragraph ends with "…" as she wrote it and "individual start patterns" was set as "star".

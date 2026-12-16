@@ -127,7 +127,7 @@
   // ---------- speech ----------
   const synth = window.speechSynthesis;
   let speakTok = 0;
-  const prep = (t) => t.replace(/\bSt\./g, 'Street').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/[*•]/g, '');
+  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/[*•]/g, '');
   const speaking = { stopId: null, para: -1 };
   function speakStop(stop) {
     if (speaking.audio) { speaking.audio.pause(); speaking.audio = null; }

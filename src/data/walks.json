@@ -7429,15 +7429,11 @@
      }
     ],
     "photos": [],
-    "lat": 21.281711,
-    "lng": -157.814863,
+    "lat": 21.281691,
+    "lng": -157.814189,
     "geo": "book",
     "page": "p2-53",
-    "radius": 90,
-    "line": {
-     "lat": 21.281691,
-     "lng": -157.814189
-    }
+    "radius": 90
    },
    {
     "id": "VIII-08",
@@ -7451,16 +7447,13 @@
      }
     ],
     "photos": [],
-    "lat": 21.281059,
-    "lng": -157.813913,
+    "lat": 21.281062,
+    "lng": -157.814112,
     "geo": "book",
     "page": "p2-54",
     "radius": 53,
-    "subtitlePlain": true,
-    "line": {
-     "lat": 21.281062,
-     "lng": -157.814112
-    }
+    "look": true,
+    "subtitlePlain": true
    },
    {
     "id": "VIII-09",
@@ -7738,17 +7731,13 @@
       "caption": "In this 1930 photo of the Castle mansion in Waikīkī, the buildings of Chaminade / St. Louis School are clearly visible in the hills behind Waikīkī. (Hawai‘i State Archives)"
      }
     ],
-    "lat": 21.289205,
-    "lng": -157.808403,
+    "lat": 21.287885,
+    "lng": -157.809141,
     "geo": "book",
     "page": "p2-56",
     "radius": 90,
     "look": true,
-    "subtitlePlain": true,
-    "line": {
-     "lat": 21.287885,
-     "lng": -157.809141
-    }
+    "subtitlePlain": true
    },
    {
     "id": "VIII-16",
@@ -7778,15 +7767,12 @@
      }
     ],
     "photos": [],
-    "lat": 21.287714,
-    "lng": -157.807162,
+    "lat": 21.287084,
+    "lng": -157.807514,
     "geo": "book",
     "page": "p2-56",
     "radius": 90,
-    "line": {
-     "lat": 21.287084,
-     "lng": -157.807514
-    }
+    "look": true
    },
    {
     "id": "VIII-17",
@@ -7911,11 +7897,11 @@
    {
     "id": "VIII-21",
     "n": 21,
-    "title": "Non-descript 12th Avenue",
+    "title": "12th Avenue",
     "blocks": [
      {
       "kind": "p",
-      "text": "Non-descript 12th Avenue is bakery row. Stop in for a locally baked goodie, then return to Wai‘alae Avenue to continue one more block before turning makai at Koko Head Avenue to the crater."
+      "text": "Once known as “Bakery Row,” 12th Avenue’s bakery shops are slowly being replaced with restaurants."
      },
      {
       "kind": "p",
@@ -7923,7 +7909,11 @@
      },
      {
       "kind": "p",
-      "text": "At 3613-3617 Wai‘alae Avenue look down to see a 1938 thank you note from Tuck Yee Yap who was able to rebuild his burnt-out supermarket thanks to Mayor C.S. Crane."
+      "text": "At 3617 • 3613 Wai‘alae Avenue look down to see a 1938 thank you note from Tuck Yee Yap who was able to rebuild his burnt-out supermarket thanks to Mayor C.S. Crane."
+     },
+     {
+      "kind": "p",
+      "text": "Diagonally across is a goodwill store, chockfull of Hawaiian fashions. Try on a mu’umu’u or Aloha shirt."
      }
     ],
     "photos": [
@@ -7952,7 +7942,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "As you turn makai on Koko Head Avenue, notice the school across the way: this is Queen Lydia Lili‘uokalani Elementary School, which was dedicated by Queen Lili‘uokalani on April 12, 1912 (she passed away in 1917). If you are able (or interested in) going on the grounds, check out the larger-than-life ceramic mural of Queen Lili‘uokalani. Notice the lovely cutout of leaves on the fence. This leaf was a typical pattern that the Queen used on her quilting, a design still used by quilters today."
+      "text": "As you turn makai on Koko Head Avenue, observe Queen Lydia Lili‘uokalani Elementary School, which, due to changing demographics, no longer functions as a school. On April 12, 1912, the Queen dedicated the school herself! Sadly, 5 years later, she passed away. If you are able (or interested in) going on the grounds, check out the larger-than-life ceramic mural of Queen Lili‘uokalani. Notice the lovely cutout of leaves on the fence. This leaf was a typical pattern that the Queen used on her quilting, a design still used by quilters today."
      },
      {
       "kind": "p",
@@ -7996,16 +7986,12 @@
       "caption": "Queen Lili‘uokalani presided at the opening of her namesake school 5 years before she died - in 1917. The ceramic tile mosaic portraying the queen was hand painted by the children and staff."
      }
     ],
-    "lat": 21.281608,
-    "lng": -157.797827,
+    "lat": 21.281763,
+    "lng": -157.798435,
     "geo": "book",
     "page": "p2-59",
     "radius": 88,
-    "look": true,
-    "line": {
-     "lat": 21.281763,
-     "lng": -157.798435
-    }
+    "look": true
    },
    {
     "id": "VIII-23",
@@ -8015,7 +8001,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The orange tiled roofed Kaimukī Fire Station 5, built in 1924 with extensive renovations in the 1990s, is nestled into the base of the crater’s outer wall. The building is listed on the National Historic Registry. The vent for the lava cone that built up the area and Kaimukī Hill is clearly visible behind the fire station on the Koko Head side."
+      "text": "The orange tiled roofed Kaimukī Fire Station 5, built in 1924 with extensive renovations in the 1990s, is nestled into the base of the crater’s outer wall. The building is listed on the National Historic Registry."
      },
      {
       "kind": "p",
@@ -8087,6 +8073,10 @@
      },
      {
       "kind": "p",
+      "text": "In 2021, Hawai‘i’s artist, Solomon Enos painted Navigation and Stargazing themed designs in honor of this Pu‘u’s history: starlight, star movements, individual star patterns…"
+     },
+     {
+      "kind": "p",
       "text": "Pu‘u o Kaimukī is the center of a series of secondary eruptions in a row, known as the Kaimukī Rift (cracks) mauka from Ka‘au Crater, Mau‘umae Cone, Kaimukī Lava Cone (the only pit dome on O‘ahu) to Lē‘ahi cone. Secondary means that they were formed after the main formation of the Ko‘olau Range, which erupted 3 to 1.5 million years ago. The Kaimukī series formed 500,000 to 200,000 years ago."
      },
      {
@@ -8142,7 +8132,7 @@
      },
      {
       "kind": "p",
-      "text": "There was once a heiau (an open-air religious structure) in the area toward Kahala."
+      "text": "There was once a heiau (an open-air religious structure) in the area toward Kāhala."
      }
     ],
     "photos": [
@@ -8221,15 +8211,12 @@
      }
     ],
     "photos": [],
-    "lat": 21.273041,
-    "lng": -157.802003,
+    "lat": 21.272653,
+    "lng": -157.80141,
     "geo": "book",
     "page": "p2-62",
     "radius": 90,
-    "line": {
-     "lat": 21.272653,
-     "lng": -157.80141
-    }
+    "look": true
    },
    {
     "id": "VIII-29",
@@ -8329,11 +8316,6 @@
       "w": 391,
       "h": 330,
       "caption": "The “gates” at the entryway to Ft. Ruger."
-     },
-     {
-      "file": "p2-63-228.jpg",
-      "w": 746,
-      "h": 456
      }
     ],
     "lat": 21.269054,
@@ -12034,7 +12016,7 @@
     "id": "XI-04",
     "n": 4,
     "title": "Algaroba Street",
-    "subtitle": "Mō‘ili‘ili fence",
+    "subtitle": "Mō‘ili‘ili Fence",
     "blocks": [
      {
       "kind": "p",
@@ -12071,16 +12053,16 @@
     ],
     "photos": [
      {
-      "file": "p3-40-329.jpg",
-      "w": 737,
-      "h": 390,
-      "caption": "The College of Hawai‘i, as it was known in 1917, 5 years after moving to Mānoa. Notice all the surrounding agricultural fields and the University Farm, fittingly since the school was founded as an agricultural college. Facing ‘Ewa, Hawai‘i Hall, built in 1912, is without steps! (University Archives)"
-     },
-     {
       "file": "p3-41-331.jpg",
       "w": 355,
       "h": 233,
       "caption": "Judge Lawrence McCully (1831 - 1892) meets Queen Kapi‘olani (1834 – 1899)!"
+     },
+     {
+      "file": "p3-41-332.jpg",
+      "w": 363,
+      "h": 265,
+      "caption": "Welcome to Mō‘ili‘ili !"
      }
     ],
     "lat": 21.294008,
@@ -12089,6 +12071,7 @@
     "page": "p3-40",
     "radius": 80,
     "look": true,
+    "subtitlePlain": false,
     "line": {
      "lat": 21.294167,
      "lng": -157.830517
@@ -12108,7 +12091,14 @@
       "text": "The downtown Honolulu portion of the H1 freeway was known as Mauka Arterial in 1953, when it was first built. After Hawai‘i became a state in 1959, it became part of the Interstate system. Several extensions were added over the years."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-41-333.jpg",
+      "w": 343,
+      "h": 238,
+      "caption": "Sometimes inappropriate, but always funny!"
+     }
+    ],
     "lat": 21.295759,
     "lng": -157.829838,
     "geo": "book",
@@ -12162,22 +12152,10 @@
     ],
     "photos": [
      {
-      "file": "p3-41-332.jpg",
-      "w": 363,
-      "h": 265,
-      "caption": "Welcome to Mō‘ili‘ili !"
-     },
-     {
-      "file": "p3-41-333.jpg",
-      "w": 343,
-      "h": 238,
-      "caption": "Sometimes inappropriate, but always funny!"
-     },
-     {
-      "file": "p3-41-334.jpg",
-      "w": 356,
-      "h": 234,
-      "caption": "On old maps, Kapa‘akea is the original name for Dole Street."
+      "file": "p3-40-329.jpg",
+      "w": 737,
+      "h": 390,
+      "caption": "The College of Hawai‘i, as it was known in 1917, 5 years after moving to Mānoa. Notice all the surrounding agricultural fields and the University Farm, fittingly since the school was founded as an agricultural college. Facing ‘Ewa, Hawai‘i Hall, built in 1912, is without steps! (University Archives)"
      }
     ],
     "lat": 21.298383,
@@ -12228,7 +12206,14 @@
       "text": "As you walk mauka on University Avenue, enjoy the shade of the stately Monkey Pod trees."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-41-334.jpg",
+      "w": 356,
+      "h": 234,
+      "caption": "On old maps, Kapa‘akea is the original name for Dole Street."
+     }
+    ],
     "lat": 21.296989,
     "lng": -157.820971,
     "geo": "book",
@@ -12307,12 +12292,6 @@
     ],
     "photos": [
      {
-      "file": "p3-44-342.jpg",
-      "w": 387,
-      "h": 314,
-      "caption": "1932 photo. Originally Teachers’ College Building (left center, the dark building). It was renamed Wist Hall after Wist’s death. (University Archives)"
-     },
-     {
       "file": "p3-44-343.jpg",
       "w": 386,
       "h": 261,
@@ -12376,13 +12355,21 @@
       "text": "Check out www.whiteterns.org"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-44-342.jpg",
+      "w": 387,
+      "h": 314,
+      "caption": "1932 photo. Originally Teachers’ College Building (left center, the dark building). It was renamed Wist Hall after Wist’s death. (University Archives)"
+     }
+    ],
     "lat": 21.298923,
     "lng": -157.820629,
     "geo": "book",
     "page": "p3-45",
     "radius": 59,
     "look": true,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.299166,
      "lng": -157.820771
@@ -12471,12 +12458,6 @@
       "w": 774,
       "h": 489,
       "caption": "1843 photo of undergrads posing at the bomb shelter near Hawai‘i Hall (University Archives)(University Archives)"
-     },
-     {
-      "file": "p3-46-348.jpg",
-      "w": 355,
-      "h": 224,
-      "caption": "In the Shidler courtyard, can you find the State of Hawai‘i on the wall map?"
      }
     ],
     "lat": 21.299945,
@@ -12571,6 +12552,12 @@
       "w": 363,
       "h": 474,
       "caption": "This sacred ahu commemorates Kamaka‘eha - Queen Lili‘uokalani."
+     },
+     {
+      "file": "p3-48-352.jpg",
+      "w": 385,
+      "h": 289,
+      "caption": "This marker in front of the Queen Lili‘uokalani Center is the second sign of 30 for the mile fitness walk on campus. The first marker is on the mall – try find it!"
      }
     ],
     "lat": 21.300497,
@@ -12657,16 +12644,16 @@
     ],
     "photos": [
      {
-      "file": "p3-48-352.jpg",
-      "w": 385,
-      "h": 289,
-      "caption": "This marker in front of the Queen Lili‘uokalani Center is the second sign of 30 for the mile fitness walk on campus. The first marker is on the mall – try find it!"
-     },
-     {
       "file": "p3-48-353.jpg",
       "w": 360,
       "h": 335,
       "caption": "Are you able to find this sculpture in the atrium of the art building. You might also find sculpted ears and mouths!"
+     },
+     {
+      "file": "p3-49-355.jpg",
+      "w": 336,
+      "h": 459,
+      "caption": "Do these two crossed beams look like chopsticks?!?"
      }
     ],
     "lat": 21.299275,
@@ -12684,10 +12671,6 @@
     "n": 19,
     "title": "Bilger Hall",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "‘Ili of Pilipili"
-     },
      {
       "kind": "p",
       "text": "Next to the Art Building is Bilger Hall, the chemistry building, planned in 1951 by the local architect, Mark Potter. He also designed Castle Memorial Hall on the College of Education campus across University Avenue. The building has no inner hallways, thereby taking advantage of the cooling Hawaiian breezes –lanai style. Step inside – you’ll see. Pause a moment at the entryway to read the chiseled names of chemists and their achievements (Except for John Ruskin who was an art critic!)."
@@ -12715,6 +12698,8 @@
     "geo": "book",
     "page": "p3-49",
     "radius": 90,
+    "subtitle": "‘Ili of Pilipili",
+    "subtitlePlain": false,
     "line": {
      "lat": 21.298757,
      "lng": -157.816242
@@ -12742,14 +12727,7 @@
       "text": "The library addition houses an informative exhibit and portrait of Alice Ball who found a cure for leprosy. There is also a plaque in her honor at the Chaulmoogra tree near Bachman Hall, which you will visit at the end of this campus tour."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-49-355.jpg",
-      "w": 336,
-      "h": 459,
-      "caption": "Do these two crossed beams look like chopsticks?!?"
-     }
-    ],
+    "photos": [],
     "lat": 21.300724,
     "lng": -157.816288,
     "geo": "book",
@@ -12823,42 +12801,12 @@
       "text": "Hipawai Heiau, ‘water foolishness’! was located mauka of this area near Mānoa Stream, on the former St. Francis campus, in the ‘ili of Kauwala‘a. A heiau is an open air religious structure. The lava building stones of the heiau are still there, repurposed as walls. Another campus heiau was most likely located where the Music buildings are, near University Avenue and Dole Street (For more information follow the Lower Campus Walk XII)"
      },
      {
-      "kind": "p",
-      "text": "Follow the purple line Energy House. Beyond Maile Way is a section of the University campus that you might want to return to another day: the Energy House, designed by architect Jim Pearson and constructed by the University of Hawai‘i School of Architecture in 1976. Pearson and his family lived in the home for a while, demonstrating its energy-saving aspects. Notice especially the tank collecting rainwater for reuse, skylights admitting natural light, sliding shoji-like walls to capture cross breezes, and a lānai around the house.",
-      "aside": true
-     },
-     {
-      "kind": "p",
-      "text": "In 2010, the Energy House was lovingly restored by Professor Mary Martini and friends. It is not a straight path to the reach the Energy House, but it is worth it – perhaps for another trip back here.",
-      "aside": true
-     },
-     {
-      "kind": "p",
-      "text": "When you arrive, you will see why it is called the Energy House: a “green” house, off the grid with an urban plant garden."
-     },
-     {
       "kind": "direction",
       "text": "Continue across Maile Way between the one-story Agricultural Engineering building (‘Ewa) and the 6-story Harold St."
      },
      {
       "kind": "direction",
       "text": "John Plant Science Laboratory building (Diamond Head). Then continue straight ahead to the pathway shrubs of ‘akia (‘Ewa) and pohinahina (Diamond Head) on the walkway between the ditch and fence on the Mid-Pacific Institute property, and the UH Dance Studio. Mid-Pacific Institute, a college preparatory K-through 12 private school, was established in 1908."
-     },
-     {
-      "kind": "p",
-      "text": "Follow the pathway to the Diamond Head side of the small building in front of you where you will see a sign “To Biomed Building.” Go through to the Biomed Building parking lot."
-     },
-     {
-      "kind": "p",
-      "text": "Walk mauka through for the Biomedical Science Building. Continue, snaking past several older parking lot single story frame structures until you reach the reddish-colored Energy House."
-     },
-     {
-      "kind": "direction",
-      "text": "Please don’t pick any of the vegetation."
-     },
-     {
-      "kind": "p",
-      "text": "To return to the main walk, take the road Diamond Head of the Energy House and just before the gardens to the intersection of Maile Way and East-West Road."
      },
      {
       "kind": "p",
@@ -12909,15 +12857,15 @@
     ],
     "photos": [
      {
-      "file": "p3-51-358.jpg",
-      "w": 380,
-      "h": 275,
-      "caption": "Can you find the legendary Energy House behind all that greenery?"
-     },
-     {
       "file": "p3-52-359.jpg",
       "w": 279,
       "h": 230
+     },
+     {
+      "file": "p3-52-360.jpg",
+      "w": 360,
+      "h": 236,
+      "caption": "This fluffy baby White Tern is waiting patiently for a parent to bring back food from the ocean. They do not eat worms!"
      }
     ],
     "lat": 21.303591,
@@ -12988,12 +12936,6 @@
     ],
     "photos": [
      {
-      "file": "p3-52-360.jpg",
-      "w": 360,
-      "h": 236,
-      "caption": "This fluffy baby White Tern is waiting patiently for a parent to bring back food from the ocean. They do not eat worms!"
-     },
-     {
       "file": "p3-52-361.jpg",
       "w": 291,
       "h": 332,
@@ -13005,6 +12947,7 @@
     "geo": "book",
     "page": "p3-52",
     "radius": 87,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.301028,
      "lng": -157.814657
@@ -13014,12 +12957,8 @@
     "id": "XI-26",
     "n": 26,
     "title": "East-West Road",
-    "subtitle": "East-West Center",
+    "subtitle": "East-West Center\n‘Ili of Puahia",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "‘Ili of Puahia"
-     },
      {
       "kind": "p",
       "text": "East-West Road is home to the East-West Center and cuts through the ‘ili of Puahia, with two meanings: ‘swift,’ as in the neighboring swift moving Mānoa Stream and ‘hazy, gray,’ as in the Mānoa rains."
@@ -13041,7 +12980,8 @@
     "lat": 21.300291,
     "lng": -157.81462,
     "geo": "book",
-    "page": "p3-53"
+    "page": "p3-53",
+    "subtitlePlain": true
    },
    {
     "id": "XI-27",
@@ -13089,7 +13029,14 @@
       "text": "Pu‘u Kākea (the name of a stormy Mānoa wind), informally known as Sugar Loaf, which produced lava approximately 70,000 years ago flowed down into the valley resulting in the floor of Mānoa Valley. The lava flow pushed Mānoa Stream from the ‘Ewa side to the Diamond Head side of the valley and behind the University of Hawai‘i. The lower edge of the flow created the beautiful basalt lava found in Mō‘ili‘ili Quarry, now the lower campus. This basalt lava is the basic building block for many houses and buildings in Honolulu. The 50-foot-high wall, separating the lower campus from the upper campus is visible from the parking structure."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-54-364.jpg",
+      "w": 1050,
+      "h": 540,
+      "caption": "Have a snack while you sit in the glorious Thai Pavilion presiding over the campus."
+     }
+    ],
     "lat": 21.299418,
     "lng": -157.814195,
     "geo": "book",
@@ -13143,14 +13090,7 @@
       "text": "The Japanese Garden behind the Imin Center is tranquility personified."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-54-364.jpg",
-      "w": 1050,
-      "h": 540,
-      "caption": "Have a snack while you sit in the glorious Thai Pavilion presiding over the campus."
-     }
-    ],
+    "photos": [],
     "lat": 21.298933,
     "lng": -157.814979,
     "geo": "book",
@@ -13277,6 +13217,7 @@
     "geo": "book",
     "page": "p3-56",
     "radius": 54,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.296351,
      "lng": -157.815639
@@ -13321,7 +13262,14 @@
       "text": "However, what stand out is the bronze sculpture by George Segal entitled “Chance Meeting,” with the requisite local directionals. If only these models were dressed for Hawaiian weather in T-shirts, shorts, and slippahs (our local word for the ubiquitous flip-flops)! Students often decorate the figures with lei, especially on Lei Day/ May Day, May 1st, and graduation."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-57-367.jpg",
+      "w": 372,
+      "h": 375,
+      "caption": "A “Chance Meeting” is often festooned with lei."
+     }
+    ],
     "lat": 21.296396,
     "lng": -157.818329,
     "geo": "book",
@@ -13422,14 +13370,7 @@
       "text": "Notice the logo on the buildings: triple Cs (for Campus Center Complex) as a rainbow and back-to-back Cs as a stylized Hala tree."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-57-367.jpg",
-      "w": 372,
-      "h": 375,
-      "caption": "A “Chance Meeting” is often festooned with lei."
-     }
-    ],
+    "photos": [],
     "lat": 21.29854,
     "lng": -157.819134,
     "geo": "book",
@@ -13446,10 +13387,6 @@
     "title": "Warrior Recreation Center",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Former Engineering Buildings"
-     },
-     {
       "kind": "p",
       "text": "The gym, Warrior Recreation Center, which opened in 2014 bathes its athletes in natural light."
      },
@@ -13458,12 +13395,21 @@
       "text": "The architects ingeniously incorporated one of the early campus buildings, repurposing it into a weight room. The one-story attached building on the Diamond Head side of the building was one of 5 1920sengineering buildings that formed Young Engineering Quadrangle. This one building was fortunate enough to have been saved. The engineering department is now in Holmes Hall with the giant red-orange sculpture that you passed on Dole Street."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-59-370.jpg",
+      "w": 364,
+      "h": 348,
+      "caption": "1929 photo. The original engineering buildings – Young Engineering Quadrangle – is the H-shaped complex in the center. That facility was replaced by the Campus Center and the Rec Center, with one of the 5 engineering buildings attached to the gym. The University Farms have been replaced by Webster Hall, Art Building, and Kuykendall Hall. (University Archives)"
+     }
+    ],
     "lat": 21.29898,
     "lng": -157.818747,
     "geo": "book",
     "page": "p3-58",
     "radius": 59,
+    "subtitle": "Former Engineering Buildings",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.298794,
      "lng": -157.818942
@@ -13624,14 +13570,7 @@
       "text": "Courtyard at the Campus Center - unusually tranquil"
      }
     ],
-    "photos": [
-     {
-      "file": "p3-59-370.jpg",
-      "w": 364,
-      "h": 348,
-      "caption": "1929 photo. The original engineering buildings – Young Engineering Quadrangle – is the H-shaped complex in the center. That facility was replaced by the Campus Center and the Rec Center, with one of the 5 engineering buildings attached to the gym. The University Farms have been replaced by Webster Hall, Art Building, and Kuykendall Hall. (University Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.296542,
     "lng": -157.820787,
     "geo": "book",

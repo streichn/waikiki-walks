@@ -1371,11 +1371,69 @@ for _f, _a, _b in [('p1-27-68.jpg', 'I-06', 'I-04'), ('p1-28-69.jpg', 'I-08', 'I
     _move_photo(_f, _a, _b)
 _del_photo('p1-32-73.jpg', 'I-14')
 _del_photo('p1-43-87.jpg', 'II-01')  # duck ponds
+
+# Veneeta 15 Dec 2026: emails 'Walk VIII Kaimukī' and 'RE: App update: a tour of the walk screen and walk XI' (stop numbers are app numbers).
+def _sub(sid, sub, plain):
+    _by[sid]['subtitle'] = sub
+    _by[sid]['subtitlePlain'] = plain
+def _tag_to_sub(sid, sub, plain):
+    if _by[sid]['blocks'][0].get('kind') != 'tagline':
+        raise SystemExit(f'DEC15: no tagline at top of {sid}')
+    _by[sid]['blocks'].pop(0)
+    _sub(sid, sub, plain)
+def _cut(sid, start):
+    _k = [i for i, b in enumerate(_by[sid]['blocks']) if b.get('text', '').startswith(start)]
+    if len(_k) != 1:
+        raise SystemExit(f'DEC15: {start[:40]!r} found {len(_k)} times at {sid}')
+    _by[sid]['blocks'].pop(_k[0])
+# Walk VIII
+_by['VIII-21']['title'] = '12th Avenue'
+_by['VIII-21']['blocks'][_one('VIII-21', 'Non-descript 12th Avenue')]['text'] = 'Once known as “Bakery Row,” 12th Avenue’s bakery shops are slowly being replaced with restaurants.'
+_fix(_by['VIII-21']['blocks'], 'At 3613-3617 Wai‘alae', 'At 3617 • 3613 Wai‘alae', 'VIII-21')
+_by['VIII-21']['blocks'].append({'kind': 'p', 'text': 'Diagonally across is a goodwill store, chockfull of Hawaiian fashions. Try on a mu’umu’u or Aloha shirt.'})
+_b = _by['VIII-22']['blocks'][0]
+_i = _b['text'].index('If you are able')
+_b['text'] = 'As you turn makai on Koko Head Avenue, observe Queen Lydia Lili‘uokalani Elementary School, which, due to changing demographics, no longer functions as a school. On April 12, 1912, the Queen dedicated the school herself! Sadly, 5 years later, she passed away. ' + _b['text'][_i:]
+_fix(_by['VIII-23']['blocks'], ' The vent for the lava cone that built up the area and Kaimukī Hill is clearly visible behind the fire station on the Koko Head side.', '', 'VIII-23')
+_k = _one('VIII-24', '• Telegraph Hill')
+_by['VIII-24']['blocks'].insert(_k + 1, {'kind': 'p', 'text': 'In 2021, Hawai‘i’s artist, Solomon Enos painted Navigation and Stargazing themed designs in honor of this Pu‘u’s history: starlight, star movements, individual star patterns…'})
+_fix(_by['VIII-25']['blocks'], 'toward Kahala.', 'toward Kāhala.', 'VIII-25')
+_del_photo('p2-63-228.jpg', 'VIII-31')
+# Walk XI photos
+_move_photo('p3-40-329.jpg', 'XI-04', 'XI-06')
+_move_photo('p3-41-332.jpg', 'XI-06', 'XI-04')
+_move_photo('p3-41-333.jpg', 'XI-06', 'XI-05')
+_move_photo('p3-41-334.jpg', 'XI-06', 'XI-07')
+_move_photo('p3-44-342.jpg', 'XI-09', 'XI-10')
+_del_photo('p3-46-348.jpg', 'XI-12')
+_move_photo('p3-48-352.jpg', 'XI-18', 'XI-15')
+_move_photo('p3-49-355.jpg', 'XI-20', 'XI-18')
+_del_photo('p3-51-358.jpg', 'XI-23')
+_move_photo('p3-52-360.jpg', 'XI-25', 'XI-23')
+_move_photo('p3-54-364.jpg', 'XI-29', 'XI-27')
+_move_photo('p3-57-367.jpg', 'XI-39', 'XI-35')
+_move_photo('p3-59-370.jpg', 'XI-45', 'XI-40')
+# Walk XI titles
+_sub('XI-04', 'Mō‘ili‘ili Fence', False)
+_sub('XI-10', 'Theophilus Metcalf', True)
+_tag_to_sub('XI-19', '‘Ili of Pilipili', False)
+_sub('XI-25', 'Life Sciences Building', True)
+_tag_to_sub('XI-26', 'East-West Center\n‘Ili of Puahia', True)
+_sub('XI-33', 'Gate of Hope', True)
+_tag_to_sub('XI-40', 'Former Engineering Buildings', True)
+# Walk XI stop 22: the Energy House side trip (22A) comes out
+for _st in ['Follow the purple line Energy House.', 'In 2010, the Energy House was lovingly restored', 'When you arrive, you will see why it is called the Energy House',
+            'Follow the pathway to the Diamond Head side of the small building', 'Walk mauka through for the Biomedical Science Building. Continue, snaking',
+            'Please don’t pick any of the vegetation.', 'To return to the main walk, take the road Diamond Head of the Energy House']:
+    _cut('XI-22', _st)
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):
         st.pop('line', None)
         got = _spot_on_line(w['stops'], _routes.get(w['id'], {}), i)
+        if got and w['id'] == 'VIII' and st['n'] in (7, 8, 15, 16, 22, 28):  # Veneeta, 15 Dec 2026: these sit on her line
+            st['lat'], st['lng'] = got[1]
+            got = None
         if got:
             st['line'] = {'lat': got[1][0], 'lng': got[1][1]}
 json.dump(walks, open(f'{OUT}/walks.json', 'w'), ensure_ascii=False, indent=1)

@@ -8,7 +8,7 @@ KEY = open(os.path.expanduser('~/.config/waikiki/gemini.key')).read().strip()
 MODEL = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')
 
 def prepare(t):  # mirror of narration.ts prepare()
-    t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
+    t = re.sub(r'\bSt\.(?=\s+[A-Z‘’])', 'Saint', t); t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
     t = re.sub(r'\bRd\.', 'Road', t); t = re.sub(r'\bft\b', 'feet', t); t = re.sub(r'[*•]', '', t)
     t = t.replace(' – ', ', ').replace(' - ', ', ')
     return re.sub(r'\s+', ' ', t).strip()
