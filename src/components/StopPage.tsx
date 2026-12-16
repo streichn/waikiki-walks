@@ -26,11 +26,12 @@ export function StopSection({ stop, index, locked, walkColor, onMap, width }: { 
           <T style={{ color: locked ? '#FFFFFF' : readableOn(walkColor), fontFamily: t.font.bodyBold }}>{stop.n}</T>
         </View>
         <View style={{ flex: 1 }}>
-          <T variant="title" style={{ fontSize: 22, lineHeight: 27 }}>
+          {/* Every title line is one size (Veneeta, 16 Dec 2026); "regular" subtitles use the title's own type, the others are italic. */}
+          <T variant="title" style={{ fontSize: 20, lineHeight: 25 }}>
             {stop.title}
           </T>
           {stop.subtitle ? (
-            <T variant={stop.subtitlePlain ? 'body' : 'italic'} style={{ color: t.textMuted }}>
+            <T variant={stop.subtitlePlain ? 'title' : 'italic'} style={{ fontSize: 20, lineHeight: 25, color: stop.subtitlePlain ? t.text : t.textMuted }}>
               {stop.subtitle}
             </T>
           ) : null}

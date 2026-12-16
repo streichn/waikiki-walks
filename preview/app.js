@@ -127,7 +127,7 @@
   // ---------- speech ----------
   const synth = window.speechSynthesis;
   let speakTok = 0;
-  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/[*•]/g, '');
+  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bE\.(?=\s+[A-Z‘’])/g, 'East').replace(/\bCo\./g, 'company').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/(^|[^\p{L}])[‘’']Ewa\b/gu, '$1Eh vah').replace(/\bPu[‘’']u\b/g, 'Pou ou').replace(/\bpu[‘’']u\b/g, 'pou ou').replace(/\s*•\s*/g, '. ').replace(/^\.\s+/, '').replace(/([.!?])\s*\.\s/g, '$1 ');
   const speaking = { stopId: null, para: -1 };
   function speakStop(stop) {
     if (speaking.audio) { speaking.audio.pause(); speaking.audio = null; }
@@ -499,7 +499,7 @@ function blocksHtml(blocks, stopId) {
   function renderStop() {
     const w = walk(S.walkId), i = S.stopIdx, s = w.stops[i], locked = !canOpen(w.id, i), fav = S.favs.includes(s.id);
     return `<div class="screen" id="stopread" style="padding-bottom:150px"><div class="pad stack page ${S.pageAnim || ''}" style="gap:14px;padding-top:calc(env(safe-area-inset-top) + 76px)">
-      <div class="stophead"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div><div class="label">Stop ${s.n} of ${w.stops.length}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="italic small">${esc(s.subtitle).replace(/\n/g, '<br>')}</div>` : ''}</div></div>${wave(70, w.color)}
+      <div class="stophead"><span class="num" style="background:${locked ? '#8A9A9B' : w.color}">${s.n}</span><div><div class="label">Stop ${s.n} of ${w.stops.length}</div><h2>${esc(s.title)}</h2>${s.subtitle ? `<div class="stsub ${s.subtitlePlain ? 'plain' : 'italic'}">${esc(s.subtitle).replace(/\n/g, '<br>')}</div>` : ''}</div></div>${wave(70, w.color)}
       ${locked ? teaser(s) : `<div class="actions"><button class="action" data-listen="${s.id}" data-i="${i}">${ic('volume')} Listen</button><button class="action" data-onmap="${i}">${ic('map')} On map</button><button class="action" data-fav="${s.id}" aria-label="${fav ? 'Remove from saved' : 'Save stop'}" style="color:var(--accent)">${ic(fav ? 'heartFill' : 'heart')}</button></div>
       ${photosHtml(s.photos)}${blocksHtml(s.blocks, s.id)}`}
     </div></div>

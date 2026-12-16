@@ -150,3 +150,9 @@ Haili's closed: Walk VIII stop 7 and Walk XII stop 10 replaced with her Hon Kau 
 
 ## Veneeta, 15 Dec 2026 (Walk VIII Kaimukī; Walk XI photos and titles)
 Applied as listed in CHANGELOG.md. Questions sent back to her: Walk VIII stop 21 now has her new first paragraph, so the line "return to Wai‘alae Avenue ... turning makai at Koko Head Avenue" is gone; Walk XI stop 22 still has two directions to the Energy House ("Continue across Maile Way ...", "John Plant Science Laboratory building ...") and the sentence "(Stop 22A)" in the second paragraph, which were not on her delete list; stop 4's photo moved to stop 6 was taken to be the 1917 College of Hawai‘i aerial (the gate photo stays); "Photo 25" moved to 23 was taken to be the baby white tern; stop 24's new paragraph ends with "…" as she wrote it and "individual start patterns" was set as "star".
+
+## Veneeta, 16 Dec 2026 (answers; Walk XI UH; X Mānoa)
+Answers: stop 4 photo (aerial moved to 6) right; photo 25 is the tern, right; stop 22 Maile Way directions and "Stop 22A" deleted (only "(Stop 22A )" removed from the Wailele Spring sentence, which still says "on the way to the Energy House"); Walk VIII stop 21 Koko Head Avenue line restored after her first paragraph; stop 24: she said the sentence continues but gave no more words, so it still ends "…".
+Walk XI: stop 11 photo p3-45-345 (1926 quad) moved to 40 after the 1929 photo; stops 25, 26, 33, 40 subtitles now use the title's type; 35, 39, 40 photo moves were already in the 15 Dec build (her phone had the older one).
+Walk X: see CHANGELOG. X-39 captions were one place off after the duplicate sepia picture (p3-25-301 and 303 are the same); the duplicate p3-25-303 is not used, each caption is back with its picture.
+Open: stop 43 paragraph placed after the Sinclair paragraph; "Terrance Drive" kept as printed in the book (the text says Terrace Drive).

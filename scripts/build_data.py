@@ -1426,6 +1426,34 @@ for _st in ['Follow the purple line Energy House.', 'In 2010, the Energy House w
             'Follow the pathway to the Diamond Head side of the small building', 'Walk mauka through for the Biomedical Science Building. Continue, snaking',
             'Please don’t pick any of the vegetation.', 'To return to the main walk, take the road Diamond Head of the Energy House']:
     _cut('XI-22', _st)
+# Veneeta 16 Dec 2026: emails 'ANSWERS TO YOUR QUESTIONS...', 'walk XI UH' and 'X Mānoa' (stop numbers are app numbers).
+# Her answers: stop 4 photo = the aerial (right), 'photo 25' = the tern (right), delete the leftover Maile Way directions and "Stop 22A",
+# bring back the Koko Head Avenue line at VIII-21, the VIII-24 sentence continues (she did not say how; left with her "…").
+_fix(_by['VIII-21']['blocks'], 'being replaced with restaurants.', 'being replaced with restaurants. Stop in for a locally baked goodie, then return to Wai‘alae Avenue to continue one more block before turning makai at Koko Head Avenue to the crater.', 'VIII-21')
+_cut('XI-22', 'Continue across Maile Way')
+_cut('XI-22', 'John Plant Science Laboratory building')
+for _b in _by['XI-22']['blocks']:
+    if '(Stop 22A )' in _b.get('text', ''):
+        _b['text'] = _b['text'].replace(' (Stop 22A )', '')
+# Walk XI
+_move_photo('p3-45-345.jpg', 'XI-11', 'XI-40')  # old campus photo (the "quad" in 1926) and its caption
+_by['XI-16']['blocks'].append({'kind': 'p', 'text': 'The mall has undergone major renovations since 2025.'})
+_by['XI-43']['blocks'].insert(_one('XI-43', 'The building on the ‘Ewa side of the path is Sinclair') + 1, {'kind': 'p', 'text': 'Kūlia I ka Nu‘u (Strive for the Highest) Student Success Center is a student-centered study and gathering place, offering academic support. Historically, this was Queen Kapi‘olani’s personal motto.'})
+# Walk X
+_by['X-16']['title'] = 'Halekula Way'
+_del_photo('p3-16-284.jpg', 'X-25')  # the house photo
+_sub('X-27', 'Mānoa Valley Inn\nSeaview Tract', False)
+_fix(_by['X-27']['blocks'], ' – one of his orchid houses is still on the property.', '', 'X-27')
+_fix(_by['X-27']['blocks'], 'After the curve Diamond Head, notice the native Cotton, ma‘o, tree on the mauka side. You will pass these interestingly named streets:', 'After the curve Diamond Head direction, you will pass these interestingly named streets:', 'X-27')
+_sub('X-31', 'Harold St. John residence', True)
+_tag_to_sub('X-33', 'Terrance Drive\nGhost golf course', True)
+_del_photo('p3-23-296.jpg', 'X-36')
+# X-39: the sepia valley picture is in the book twice, which pushed the captions one place off. One copy goes; each caption goes back with its picture.
+_p39 = {p['file']: p for p in _by['X-39']['photos']}
+_cap39 = {f: p.get('caption') for f, p in _p39.items()}
+_by['X-39']['photos'] = [_p39['p3-24-299.jpg'], _p39['p3-24-300.jpg'], _p39['p3-25-302.jpg'], _p39['p3-25-301.jpg'], _p39['p3-25-304.jpg'], _p39['p3-26-306.jpg']]
+for _ph, _c in zip(_by['X-39']['photos'], [_cap39['p3-24-299.jpg'], _cap39['p3-24-300.jpg'], _cap39['p3-25-301.jpg'], _cap39['p3-25-302.jpg'], _cap39['p3-25-303.jpg'], _cap39['p3-25-304.jpg']]):
+    _ph['caption'] = _c
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

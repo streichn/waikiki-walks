@@ -7901,7 +7901,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "Once known as “Bakery Row,” 12th Avenue’s bakery shops are slowly being replaced with restaurants."
+      "text": "Once known as “Bakery Row,” 12th Avenue’s bakery shops are slowly being replaced with restaurants. Stop in for a locally baked goodie, then return to Wai‘alae Avenue to continue one more block before turning makai at Koko Head Avenue to the crater."
      },
      {
       "kind": "p",
@@ -10154,7 +10154,7 @@
    {
     "id": "X-16",
     "n": 16,
-    "title": "Halekula (schoolhouse) Way",
+    "title": "Halekula Way",
     "blocks": [
      {
       "kind": "p",
@@ -10464,13 +10464,7 @@
       "aside": true
      }
     ],
-    "photos": [
-     {
-      "file": "p3-16-284.jpg",
-      "w": 813,
-      "h": 354
-     }
-    ],
+    "photos": [],
     "lat": 21.305839,
     "lng": -157.825316,
     "geo": "book",
@@ -10505,7 +10499,7 @@
      },
      {
       "kind": "p",
-      "text": "College Hills, the first suburban development in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i. Frank and Eleanor Atherton lived in this stately house from 1902 and donated it to the University of Hawai‘i in 1964. Mr. Atherton was an astute businessman whose vocations included corporate secretary for the Bank of Hawai‘i, president of Castle and Cooke, and president of Honolulu Star-Bulletin newspaper (now the Star-Advertiser). He was involved in many philanthropic associations, especially the (former) YMCA, a few blocks makai of here on University Avenue, which he financed for low-income University of Hawai‘i students. Mr. Atherton was also an avid gardener – one of his orchid houses is still on the property."
+      "text": "College Hills, the first suburban development in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i. Frank and Eleanor Atherton lived in this stately house from 1902 and donated it to the University of Hawai‘i in 1964. Mr. Atherton was an astute businessman whose vocations included corporate secretary for the Bank of Hawai‘i, president of Castle and Cooke, and president of Honolulu Star-Bulletin newspaper (now the Star-Advertiser). He was involved in many philanthropic associations, especially the (former) YMCA, a few blocks makai of here on University Avenue, which he financed for low-income University of Hawai‘i students. Mr. Atherton was also an avid gardener"
      },
      {
       "kind": "p",
@@ -10518,7 +10512,7 @@
      },
      {
       "kind": "direction",
-      "text": "Walk makai on Hunnewell – businessman and a founder of Brewer and Co (1794-1869) – Street. After the curve Diamond Head, notice the native Cotton, ma‘o, tree on the mauka side. You will pass these interestingly named streets:",
+      "text": "Walk makai on Hunnewell – businessman and a founder of Brewer and Co (1794-1869) – Street. After the curve Diamond Head direction, you will pass these interestingly named streets:",
       "aside": true
      },
      {
@@ -10552,7 +10546,9 @@
     "geo": "book",
     "page": "p3-16",
     "radius": 60,
-    "look": true
+    "look": true,
+    "subtitle": "Mānoa Valley Inn\nSeaview Tract",
+    "subtitlePlain": false
    },
    {
     "id": "X-28",
@@ -10664,6 +10660,7 @@
     "geo": "book",
     "page": "p3-18",
     "radius": 63,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.305736,
      "lng": -157.819177
@@ -10698,12 +10695,8 @@
     "id": "X-33",
     "n": 33,
     "title": "Steps",
-    "subtitle": "Terrance Drive",
+    "subtitle": "Terrance Drive\nGhost golf course",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Ghost golf course"
-     },
      {
       "kind": "p",
       "text": "After 6 houses, between 2 lava walls, you will see 5 broad lava steps to an asphalt paved walkway up to more steps hewn out of lava - as are many street curbs, in case you haven’t noticed. Most likely, all this lava came from the Mō‘ili‘ili Quarry just below the main campus of the University of Hawai‘i, now known as its lower campus. The UH campus Walk XI visits the quarry."
@@ -10741,6 +10734,7 @@
     "geo": "book",
     "page": "p3-19",
     "radius": 64,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.308837,
      "lng": -157.815536
@@ -10988,11 +10982,6 @@
       "w": 1050,
       "h": 661,
       "caption": "Kūka‘ō‘ō Heiau is the only intact reconstructed heiau in the ahupua‘a of Waikīkī."
-     },
-     {
-      "file": "p3-23-296.jpg",
-      "w": 882,
-      "h": 497
      }
     ],
     "lat": 21.311568,
@@ -11197,33 +11186,28 @@
       "caption": "1898 photo - Mānoa residence of the Montano family, owners of Ka‘aipū Dairy. (Hawai‘i State Archives)"
      },
      {
-      "file": "p3-25-301.jpg",
-      "w": 429,
-      "h": 269,
-      "caption": "Queen Ka‘ahumanu came back to her home in the hills of Mānoa to die. (Hawai‘i State Archives)"
-     },
-     {
       "file": "p3-25-302.jpg",
       "w": 330,
       "h": 239,
-      "caption": "Mānoa Valley, across the plains to the Ko‘olau mountains, veiled in the fine rain of Ua Tuahine. (Hawai‘i State Archives)"
+      "caption": "Queen Ka‘ahumanu came back to her home in the hills of Mānoa to die. (Hawai‘i State Archives)"
      },
      {
-      "file": "p3-25-303.jpg",
-      "w": 435,
-      "h": 271,
-      "caption": "The name Ka‘aipū has a strong historic significance in the lives of the Hawaiians."
+      "file": "p3-25-301.jpg",
+      "w": 429,
+      "h": 269,
+      "caption": "Mānoa Valley, across the plains to the Ko‘olau mountains, veiled in the fine rain of Ua Tuahine. (Hawai‘i State Archives)"
      },
      {
       "file": "p3-25-304.jpg",
       "w": 361,
       "h": 298,
-      "caption": "According to a modern mo‘olelo, the mountains in the eastern side of the Ko‘olau Mountains form a profile of a face. Notice the Palm tree grove under the dip between the hills."
+      "caption": "The name Ka‘aipū has a strong historic significance in the lives of the Hawaiians."
      },
      {
       "file": "p3-26-306.jpg",
       "w": 397,
-      "h": 281
+      "h": 281,
+      "caption": "According to a modern mo‘olelo, the mountains in the eastern side of the Ko‘olau Mountains form a profile of a face. Notice the Palm tree grove under the dip between the hills."
      }
     ],
     "lat": 21.315502,
@@ -12399,12 +12383,6 @@
     ],
     "photos": [
      {
-      "file": "p3-45-345.jpg",
-      "w": 380,
-      "h": 327,
-      "caption": "The “quad” in 1926 with the original Cooke Field. Today this is location of Sinclair Library, Hemenway Hall, and the Campus Center. (University Archives)"
-     },
-     {
       "file": "p3-46-346.jpg",
       "w": 355,
       "h": 224
@@ -12578,6 +12556,10 @@
      {
       "kind": "p",
       "text": "As you leave Campus Drive and Varney Circle, you will embark on the “Mall,” originally McCarthy Road. McCarthy Mall was named in 1962 after Charles McCarthy, governor of the Territory of Hawai‘i from 1918 to 1921. Enjoy the shade of the fabulous flowering Monkey Pod/Rain trees (Albizia saman), native to Central and South America."
+     },
+     {
+      "kind": "p",
+      "text": "The mall has undergone major renovations since 2025."
      }
     ],
     "photos": [],
@@ -12786,7 +12768,7 @@
      },
      {
       "kind": "p",
-      "text": "Wailele Spring is located on the campus of Mid-Pacific Institute, which you can pass on the way to the Energy House (Stop 22A ). Wailele Spring is one of 3 Mānoa Valley springs around which mo‘olelo (legends) spin. The other two are Punahou Spring, on the Punahou School campus, and Kānewai, located near the lo‘i at Kānewai."
+      "text": "Wailele Spring is located on the campus of Mid-Pacific Institute, which you can pass on the way to the Energy House. Wailele Spring is one of 3 Mānoa Valley springs around which mo‘olelo (legends) spin. The other two are Punahou Spring, on the Punahou School campus, and Kānewai, located near the lo‘i at Kānewai."
      },
      {
       "kind": "p",
@@ -12799,14 +12781,6 @@
      {
       "kind": "p",
       "text": "Hipawai Heiau, ‘water foolishness’! was located mauka of this area near Mānoa Stream, on the former St. Francis campus, in the ‘ili of Kauwala‘a. A heiau is an open air religious structure. The lava building stones of the heiau are still there, repurposed as walls. Another campus heiau was most likely located where the Music buildings are, near University Avenue and Dole Street (For more information follow the Lower Campus Walk XII)"
-     },
-     {
-      "kind": "direction",
-      "text": "Continue across Maile Way between the one-story Agricultural Engineering building (‘Ewa) and the 6-story Harold St."
-     },
-     {
-      "kind": "direction",
-      "text": "John Plant Science Laboratory building (Diamond Head). Then continue straight ahead to the pathway shrubs of ‘akia (‘Ewa) and pohinahina (Diamond Head) on the walkway between the ditch and fence on the Mid-Pacific Institute property, and the UH Dance Studio. Mid-Pacific Institute, a college preparatory K-through 12 private school, was established in 1908."
      },
      {
       "kind": "p",
@@ -13401,6 +13375,12 @@
       "w": 364,
       "h": 348,
       "caption": "1929 photo. The original engineering buildings – Young Engineering Quadrangle – is the H-shaped complex in the center. That facility was replaced by the Campus Center and the Rec Center, with one of the 5 engineering buildings attached to the gym. The University Farms have been replaced by Webster Hall, Art Building, and Kuykendall Hall. (University Archives)"
+     },
+     {
+      "file": "p3-45-345.jpg",
+      "w": 380,
+      "h": 327,
+      "caption": "The “quad” in 1926 with the original Cooke Field. Today this is location of Sinclair Library, Hemenway Hall, and the Campus Center. (University Archives)"
      }
     ],
     "lat": 21.29898,
@@ -13473,6 +13453,10 @@
      {
       "kind": "p",
       "text": "The building on the ‘Ewa side of the path is Sinclair (former) Library, built of local Wai‘anae sandstone in 1956, and was named for Gregg M. Sinclair, the 4th university president. Sinclair, now the Student Success Center, was the undergraduate library from 1956 to 2019."
+     },
+     {
+      "kind": "p",
+      "text": "Kūlia I ka Nu‘u (Strive for the Highest) Student Success Center is a student-centered study and gathering place, offering academic support. Historically, this was Queen Kapi‘olani’s personal motto."
      },
      {
       "kind": "direction",
