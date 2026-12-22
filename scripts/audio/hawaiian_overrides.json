@@ -1,7 +1,13 @@
 {
-  "_note": "Spoken respellings for Hawaiian words the voice gets wrong when given the book spelling. Default is the book spelling. Veneeta 18 Dec 2026: clip C (plain spellings) was best except these two. ‘Ewa and Pu‘u are from the reader rules.",
-  "haukulu": "How KOO loo",
-  "kalehuawehe": "kah leh hoo ah VEH heh",
-  "‘ewa": "eh vah",
-  "pu‘u": "pou ou"
+ "_note": "Spoken respellings for Hawaiian words the voice gets wrong when given the book spelling. Default is the book spelling. Veneeta 18 Dec 2026: clip C (plain spellings) was best except these two. ‘Ewa and Pu‘u are from the reader rules. Veneeta 22 Dec 2026 ('Walk IV Kalākaua Ave'): Honolulu, Kalākaua, Hope (Nānā Hope), DeRussy, Kālia, Helumoa.",
+ "haukulu": "How KOO loo",
+ "kalehuawehe": "kah leh hoo ah VEH heh",
+ "‘ewa": "eh vah",
+ "pu‘u": "pou ou",
+ "honolulu": "Hoh noh LOU lou",
+ "kalākaua": "Kah lah COW ah",
+ "nānā hope": "Nānā Hoe pay",
+ "derussy": "Deh Ru see",
+ "kālia": "Kah LEE ah",
+ "helumoa": "Heh loo MOH ah"
 }

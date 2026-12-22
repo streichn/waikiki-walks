@@ -122,12 +122,12 @@
   const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[‘’ʻ'`]/g, '').replace(/[^a-z]/g, '');
   const gloss = new Map(D.glossary.map((g) => [norm(g.word), g]));
   let richSeen = null; // when set, glossary words are underlined only on first appearance
-  const rich = (t) => esc(t).replace(/([A-Za-zĀāĒēĪīŌōŪū‘ʻ’']{3,})/g, (m) => { const g = gloss.get(norm(m)); if (g && richSeen) { if (richSeen.has(g.word)) return m; richSeen.add(g.word); } return g ? `<span class="gw" role="button" tabindex="0" data-word="${esc(g.word)}">${m}</span>` : m;  }).replace(/\s+•\s*/g, '<br>• ');
+  const rich = (t) => esc(t).replace(/([A-Za-zĀāĒēĪīŌōŪū‘ʻ’']{3,})/g, (m) => { const g = gloss.get(norm(m)); if (g && richSeen) { if (richSeen.has(g.word)) return m; richSeen.add(g.word); } return g ? `<span class="gw" role="button" tabindex="0" data-word="${esc(g.word)}">${m}</span>` : m;  }).replace(/\s+•\s*/g, '<br>• ').replace(/\n/g, '<br>');
 
   // ---------- speech ----------
   const synth = window.speechSynthesis;
   let speakTok = 0;
-  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bE\.(?=\s+[A-Z‘’])/g, 'East').replace(/\bCo\./g, 'company').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/(^|[^\p{L}])[‘’']Ewa\b/gu, '$1Eh vah').replace(/\bPu[‘’']u\b/g, 'Pou ou').replace(/\bpu[‘’']u\b/g, 'pou ou').replace(/\bHaukulu\b/g, 'How KOO loo').replace(/\bKalehuawehe\b/g, 'kah leh hoo ah VEH heh').replace(/\s*•\s*/g, '. ').replace(/^\.\s+/, '').replace(/([.!?])\s*\.\s/g, '$1 ');
+  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bE\.(?=\s+[A-Z‘’])/g, 'East').replace(/\bCo\./g, 'company').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/(^|[^\p{L}])[‘’']Ewa\b/gu, '$1Eh vah').replace(/\bPu[‘’']u\b/g, 'Pou ou').replace(/\bpu[‘’']u\b/g, 'pou ou').replace(/\bHaukulu\b/g, 'How KOO loo').replace(/\bKalehuawehe\b/g, 'kah leh hoo ah VEH heh').replace(/\bHonolulu\b/g, 'Hoh noh LOU lou').replace(/\bKal[aā]kaua\b/g, 'Kah lah COW ah').replace(/\bN[aā]n[aā] Hope\b/g, 'Nānā Hoe pay').replace(/\bDe ?Russy\b/g, 'Deh Ru see').replace(/\bK[aā]lia\b/g, 'Kah LEE ah').replace(/\bHelumoa\b/g, 'Heh loo MOH ah').replace(/\s*•\s*/g, '. ').replace(/^\.\s+/, '').replace(/([.!?])\s*\.\s/g, '$1 ');
   const speaking = { stopId: null, para: -1 };
   function speakStop(stop) {
     if (speaking.audio) { speaking.audio.pause(); speaking.audio = null; }

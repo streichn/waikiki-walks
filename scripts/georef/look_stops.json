@@ -27,7 +27,6 @@
  "IV": {
   "stops": [
    5,
-   7,
    9,
    10,
    11,
@@ -39,7 +38,7 @@
    23,
    24
   ],
-  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Nāmāhana Street (street); 7 Kālaimoku Street (street); 9 Gump Building (text:across,diagonally); 10 Lewers Street (street); 11 Helumoa (far); 13 Princess Bernice Pauahi Bishop sta (text:look for,was once); 14 Seaside Avenue (street); 15 Former Waikīkī Theater (text:closed in,demolished); 16 Duke’s Lane/ Duke’s Marketplace (street); 21 Outrigger Hotel (text:across,former); 23 Hyatt Regency Waikīkī Hotel (text:across); 24 Honolulu Police Department Waikīkī (text:once owned,was located); Veneeta 29 Nov 2026 ('look/walk'): stop 5 Look; stops 3, 4, 17, 18, 20, 22, 25, 26, 27, 28 Walk (3 removed from this list)"
+  "why": "Claude, 22 Nov 2026, for Veneeta to confirm: 3 Nāmāhana Street (street); 7 Kālaimoku Street (street); 9 Gump Building (text:across,diagonally); 10 Lewers Street (street); 11 Helumoa (far); 13 Princess Bernice Pauahi Bishop sta (text:look for,was once); 14 Seaside Avenue (street); 15 Former Waikīkī Theater (text:closed in,demolished); 16 Duke’s Lane/ Duke’s Marketplace (street); 21 Outrigger Hotel (text:across,former); 23 Hyatt Regency Waikīkī Hotel (text:across); 24 Honolulu Police Department Waikīkī (text:once owned,was located); Veneeta 29 Nov 2026 ('look/walk'): stop 5 Look; stops 3, 4, 17, 18, 20, 22, 25, 26, 27, 28 Walk (3 removed from this list) Veneeta 22 Dec 2026 ('Walk IV Kalākaua Ave'): 5, 10 and 11 Look; Kālaimoku Street (printed 7, app 6 since her switch) 'should be on the line', so it is a walk-to stop."
  },
  "V": {
   "stops": [

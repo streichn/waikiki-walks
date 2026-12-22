@@ -1454,6 +1454,81 @@ _cap39 = {f: p.get('caption') for f, p in _p39.items()}
 _by['X-39']['photos'] = [_p39['p3-24-299.jpg'], _p39['p3-24-300.jpg'], _p39['p3-25-302.jpg'], _p39['p3-25-301.jpg'], _p39['p3-25-304.jpg'], _p39['p3-26-306.jpg']]
 for _ph, _c in zip(_by['X-39']['photos'], [_cap39['p3-24-299.jpg'], _cap39['p3-24-300.jpg'], _cap39['p3-25-301.jpg'], _cap39['p3-25-302.jpg'], _cap39['p3-25-303.jpg'], _cap39['p3-25-304.jpg']]):
     _ph['caption'] = _c
+# Veneeta 22 Dec 2026: email 'Walk IV Kalākaua Ave'. Her stop numbers are the numbers before her switches
+# (renumber.json: printed 2 and 3, 6 and 7 trade places), so Great Streets is app stop 3, Nāmāhana 2, Kālaimoku 6, Storyteller 7.
+_wIV = [w for w in walks if w['id'] == 'IV'][0]
+def _iv_photo(f):
+    _h = [(st, ph) for st in _wIV['stops'] for ph in st.get('photos', []) if ph['file'] == f]
+    if len(_h) != 1:
+        raise SystemExit(f'DEC22: photo {f} found {len(_h)} times in Walk IV')
+    return _h[0]
+def _iv_move(f, sid, caption=None):
+    st, ph = _iv_photo(f)
+    st['photos'].remove(ph)
+    if caption is not None:
+        ph['caption'] = caption
+    _by[sid]['photos'] = _by[sid].get('photos', []) + [ph]
+def _iv_del(f):
+    st, ph = _iv_photo(f)
+    st['photos'].remove(ph)
+def _iv_kind(sid, start, kind):
+    _by[sid]['blocks'][_one(sid, start)]['kind'] = kind
+# Photos
+_iv_del('p1-75-130.jpg'); _wIV['cover'] = 'p1-75-130.jpg'  # streetcar on Waikīkī Road opens the walk
+_iv_move('p1-82-139.jpg', 'IV-15')  # Waikīkī Theater courtyard: was the walk's opening picture and at Macy's
+_iv_move('p1-75-129.jpg', 'IV-04')  # ‘Olohana
+_iv_move('p1-76-131.jpg', 'IV-05')  # Brothers in Valor
+_iv_move('p1-77-132.jpg', 'IV-06'); _iv_move('p1-77-133.jpg', 'IV-06')  # Kālaimoku Street, ‘Ōpala
+_iv_move('p1-78-134.jpg', 'IV-09'); _iv_move('p1-78-135.jpg', 'IV-09')  # Gump Building
+_iv_move('p1-79-136.jpg', 'IV-22')  # ‘Āpuakēhau Stream
+_iv_del('p1-81-138.jpg')
+_iv_move('p1-90-147.jpg', 'IV-23', 'Pualeilani’s luxurious grounds rivaled that of ‘Āinahau (Walk V). King Kalākaua and Queen Kapi‘olani lived at Pualeilani I. (Hawai‘i State Archives)')
+# Text
+_by['IV-03']['blocks'].append({'kind': 'p', 'text': 'On the makai side of Kalākaua Avenue is the Kālia Theater, home of an open air, authentic Lū‘au.'})
+_fix(_by['IV-05']['blocks'], 'This very moving sculpture by Honolulu artist Bumpei Akaji, a 442nd Infantry veteran, honors World War II veterans.', 'On the makai side of Kalākaua Avenue sits a very moving sculpture by Honolulu artist Bumpei Akaji, a 442nd Infantry veteran, that honors World War II veterans.', 'IV-05')
+_b = _by['IV-07']['blocks'][_one('IV-07', 'On the mauka corner of Kalākaua Avenue and Kālaimoku Street')]
+_b['text'] = _b['text'].rstrip() + ' Notice her ‘ilima lei.'
+_fix(_by['IV-09']['blocks'], ' roof diagonally across on the mauka', ' roof on the mauka', 'IV-09')
+_by['IV-10']['subtitlePlain'] = True
+_fix(_by['IV-13']['blocks'], 'Three smaller shopping areas', 'Two smaller shopping areas', 'IV-13')
+_fix(_by['IV-13']['blocks'], '• Waikīkī Galleria Tower • Waikīkī Shopping Plaza', '• Waikīkī Shopping Plaza', 'IV-13')
+_cut('IV-14', 'As you walk, admire the stylized crosswalk')
+_cut('IV-14', 'Once you cross over diagonally at Seaside Avenue')
+_k = _one('IV-14', 'Follow the purple line if you are interested in pre-war architecture.')
+_by['IV-14']['blocks'][_k:_k + 2] = [
+    {'kind': 'p', 'text': 'Follow the purple line if you are interested in architecture.'},
+    {'kind': 'p', 'text': 'Cross Kūhiō Avenue.'},
+    {'kind': 'p', 'text': '• On the ‘Ewa side is a beautiful pre-war building at 334 Seaside Avenue. '
+                          '• Continue mauka to 413 Seaside Avenue, with the Moongate entryway. This 1938 Art Deco building, which is listed on the Historic Register, was built of concrete bricks and Philippine mahogany. '
+                          '• Along the way, you will pass Lau‘ula ‘red leaf’ Street and '
+                          '• Waikolu ‘3 waterways’ Way. Waikolu Way commemorate the 3 rivers that historically entered Waikīkī Beach but were lost to history when the Ala Wai Canal was built in the 1920s. '
+                          '• Centennial park at Aloha Drive, lovingly reimagined by our local Rotary Club. It is an “oasis of tropical beauty” that includes many local plants, such as Ti plants and Queen Emma spider lily plants.'}]
+if not _by['IV-14']['blocks'][_k + 3]['text'].startswith('Return to walk Diamond Head'):
+    raise SystemExit('DEC22: IV-14 side trip end moved')
+_tag_to_sub('IV-18', 'Kaluaokau', True)
+_by['IV-20']['subtitlePlain'] = True
+_fix(_by['IV-21']['blocks'], 'to revive the ancient Hawaiian sport', 'to revive the Hawaiian sport', 'IV-21')
+_cut('IV-23', 'The hotel lobby and second floor complete the Hawaiian connection')
+_fix(_by['IV-24']['blocks'], 'The royal home, Pualeilani, was located nearby.', 'Prince Kūhiō’s home, Pualeilani II was located nearby.', 'IV-24')
+_iv_kind('IV-27', 'Paoakalani Avenue - Paoakalani', 'p')
+_tag_to_sub('IV-28', 'Pualeilani', False)
+_iv_kind('IV-28', 'Kūhiō Beach Park is named for Prince Kūhiō', 'p')
+_by['IV-29']['subtitlePlain'] = True
+_b29 = _by['IV-29']['blocks']
+for _st in ('Pualeilani’s luxurious grounds rivaled', 'King Kalākaua and Queen Kapi‘olani, as well as Prince Kūhiō,', 'lived at Pualeilani. (Hawai‘i State Archives)'):
+    _cut('IV-29', _st)
+_iv_kind('IV-29', 'Makai side of Kalākaua Avenue, starting at the Saratoga Road', 'p')
+for _st in ('MAUKA - mountain side', 'PAU - finished'):  # one word under another
+    _b = _b29[_one('IV-29', _st)]
+    _t = _b['text']
+    _tail = ''
+    if '*Mahalo' in _t:
+        _t, _tail = _t.split(' *Mahalo', 1)
+        _tail = '*Mahalo' + _tail
+    _items = re.split(r'\s+(?=[A-Z‘ĀĒĪŌŪ][A-Z‘ĀĒĪŌŪ‘]+\s+[-–])', _t.strip())
+    _b['text'] = '\n'.join(_items)
+    if _tail:
+        _b29.insert(_b29.index(_b) + 1, {'kind': 'p', 'text': _tail})
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

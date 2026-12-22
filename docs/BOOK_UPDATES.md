@@ -159,3 +159,6 @@ Open: stop 43 paragraph placed after the Sinclair paragraph; "Terrance Drive" ke
 
 ## Veneeta, 18 Dec 2026 (Hawaiian word voice)
 Clip C (plain book spellings, flowing list) is best. Overrides: Haukulu "How KOO loo"; Kalehuawehe "kah leh hoo ah VEH heh". Her 8 clips (words-1-C to 8-C) went to her 19 Dec; waiting for her list of wrong words and for a copy of her own recordings.
+
+## Veneeta, 22 Dec 2026 (Walk IV Kalākaua Ave)
+Applied as listed in CHANGELOG.md. Her stop numbers were read as the numbers before her switches (so "7 photo move to 5" is the Brothers in Valor memorial photo, and "8 photos move to 7" go to Kālaimoku Street, app stop 6). "Move photo at intro to stop 15" and "17 move photo to 15" were taken as the same Waikīkī Theater courtyard picture. Lū‘au is written with the ‘okina. To ask her: "7 should be on the line" was applied to Kālaimoku Street (her 7), which is now a walk-to stop; and only the Makai heading at 29 left its box (the Mauka heading is still boxed).

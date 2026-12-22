@@ -3177,7 +3177,7 @@
     "text": "Walking times: 2 miles; 45 minutes to 1 hour; 6,000 steps"
    }
   ],
-  "cover": "p1-82-139.jpg",
+  "cover": "p1-75-130.jpg",
   "bookMap": "map-IV-c.jpg",
   "color": "#6A4C93",
   "stops": [
@@ -3261,30 +3261,6 @@
    {
     "id": "IV-02",
     "n": 2,
-    "title": "Kalakaua Avenue – one of America’s Great Streets",
-    "blocks": [
-     {
-      "kind": "p",
-      "text": "The 2013 plaque recognizing Kalākaua Avenue as one of America’s “Great Streets” by the American Planning Association is embedded in a lava rock at the end of the park. The APA was founded in 1978 to represent the field of urban planning in the United States."
-     },
-     {
-      "kind": "p",
-      "text": "As you walk along Kalākaua Avenue, notice the elegant Victorian street lamps and splendid Rainbow Shower trees. The Rainbow Shower tree, the official tree of Honolulu and conceived in Hawai‘i, is a cross between the Golden Shower tree from India and the Pink and White Shower tree from Indonesia."
-     },
-     {
-      "kind": "p",
-      "text": "Look up and revel in Honolulu’s official bird, the White Tern, flitting around in the trees overhead. If you see a blue ribbon around the trunk of a tree, that could mean that the Terns are nesting. However, they do not make nests; rather, they lay the egg on the Y of a tree branch!"
-     }
-    ],
-    "photos": [],
-    "lat": 21.283436,
-    "lng": -157.83165,
-    "geo": "book",
-    "page": "p1-75"
-   },
-   {
-    "id": "IV-03",
-    "n": 3,
     "title": "Nāmāhana Street",
     "blocks": [
      {
@@ -3300,25 +3276,40 @@
       "text": "Continue walking Diamond Head. Cross Kalākaua Avenue makai at ‘Olohana Street to visit the Brothers in Valor Memorial Park."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-75-129.jpg",
-      "w": 377,
-      "h": 372,
-      "caption": "‘Olohana was part of Kamehameha the Great’s entourage."
-     },
-     {
-      "file": "p1-75-130.jpg",
-      "w": 405,
-      "h": 329,
-      "caption": "Streetcar on Waikīkī Road, today’s Kalākaua Avenue. (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.28344,
     "lng": -157.831633,
     "geo": "book",
     "page": "p1-75",
     "radius": 60
+   },
+   {
+    "id": "IV-03",
+    "n": 3,
+    "title": "Kalakaua Avenue – one of America’s Great Streets",
+    "blocks": [
+     {
+      "kind": "p",
+      "text": "The 2013 plaque recognizing Kalākaua Avenue as one of America’s “Great Streets” by the American Planning Association is embedded in a lava rock at the end of the park. The APA was founded in 1978 to represent the field of urban planning in the United States."
+     },
+     {
+      "kind": "p",
+      "text": "As you walk along Kalākaua Avenue, notice the elegant Victorian street lamps and splendid Rainbow Shower trees. The Rainbow Shower tree, the official tree of Honolulu and conceived in Hawai‘i, is a cross between the Golden Shower tree from India and the Pink and White Shower tree from Indonesia."
+     },
+     {
+      "kind": "p",
+      "text": "Look up and revel in Honolulu’s official bird, the White Tern, flitting around in the trees overhead. If you see a blue ribbon around the trunk of a tree, that could mean that the Terns are nesting. However, they do not make nests; rather, they lay the egg on the Y of a tree branch!"
+     },
+     {
+      "kind": "p",
+      "text": "On the makai side of Kalākaua Avenue is the Kālia Theater, home of an open air, authentic Lū‘au."
+     }
+    ],
+    "photos": [],
+    "lat": 21.283436,
+    "lng": -157.83165,
+    "geo": "book",
+    "page": "p1-75"
    },
    {
     "id": "IV-04",
@@ -3334,7 +3325,14 @@
       "text": "The name ‘Olohana is said to be a transliterated Hawaiian borrowing of the English phrase, “All hands!” which Young reportedly shouted at his fellow sailors. Interestingly, the verb ‘olohani means ‘to strike’ or ‘to mutiny’."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-75-129.jpg",
+      "w": 377,
+      "h": 372,
+      "caption": "‘Olohana was part of Kamehameha the Great’s entourage."
+     }
+    ],
     "lat": 21.283156,
     "lng": -157.831461,
     "geo": "book",
@@ -3348,7 +3346,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "This very moving sculpture by Honolulu artist Bumpei Akaji, a 442nd Infantry veteran, honors World War II veterans. Akaji, who was born on Kaua‘i, has sculptures across Hawai‘i, notably “The Eternal Flame” at the state capitol."
+      "text": "On the makai side of Kalākaua Avenue sits a very moving sculpture by Honolulu artist Bumpei Akaji, a 442nd Infantry veteran, that honors World War II veterans. Akaji, who was born on Kaua‘i, has sculptures across Hawai‘i, notably “The Eternal Flame” at the state capitol."
      },
      {
       "kind": "p",
@@ -3363,7 +3361,14 @@
       "text": "This memorial is aptly situated here: This is Fort De Russy land. The U.S. Army Museum of Hawai‘i is located makai and is open to the public. (The Kālia Walk II visits these places.)"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-76-131.jpg",
+      "w": 426,
+      "h": 615,
+      "caption": "Memorial to Hawaiian Brothers in Valor"
+     }
+    ],
     "lat": 21.282312,
     "lng": -157.831418,
     "geo": "book",
@@ -3371,34 +3376,13 @@
     "radius": 62,
     "look": true,
     "line": {
-     "lat": 21.282461,
-     "lng": -157.831096
+     "lat": 21.282479,
+     "lng": -157.83108
     }
    },
    {
     "id": "IV-06",
     "n": 6,
-    "title": "Storyteller",
-    "blocks": [
-     {
-      "kind": "p",
-      "text": "On the mauka corner of Kalākaua Avenue and Kālaimoku Street is a sculpture of a Hawaiian lady as “Storyteller,” a bronze statue by local artist, Shige Yamada."
-     }
-    ],
-    "photos": [],
-    "lat": 21.282253,
-    "lng": -157.830707,
-    "geo": "book",
-    "page": "p1-76",
-    "radius": 53,
-    "line": {
-     "lat": 21.282151,
-     "lng": -157.830892
-    }
-   },
-   {
-    "id": "IV-07",
-    "n": 7,
     "title": "Kālaimoku Street",
     "blocks": [
      {
@@ -3416,35 +3400,6 @@
     ],
     "photos": [
      {
-      "file": "p1-76-131.jpg",
-      "w": 426,
-      "h": 615,
-      "caption": "Memorial to Hawaiian Brothers in Valor"
-     }
-    ],
-    "lat": 21.282592,
-    "lng": -157.830656,
-    "geo": "book",
-    "page": "p1-76",
-    "radius": 75,
-    "look": true,
-    "line": {
-     "lat": 21.282151,
-     "lng": -157.830892
-    }
-   },
-   {
-    "id": "IV-08",
-    "n": 8,
-    "title": "ABC stores",
-    "blocks": [
-     {
-      "kind": "p",
-      "text": "A block further - at 2138 Kalākaua Avenue at the ABC store - is a plaque honoring the founding parents of the ABC stores, Sidney and Minnie Kosasa. The 50 years mentioned on the plaque, back to 1949, refer to their first store in Kaimukī (mauka of Waikīkī)."
-     }
-    ],
-    "photos": [
-     {
       "file": "p1-77-132.jpg",
       "w": 750,
       "h": 622,
@@ -3457,6 +3412,48 @@
       "caption": "‘Ōpala means ‘trash’ in Hawaiian."
      }
     ],
+    "lat": 21.282592,
+    "lng": -157.830656,
+    "geo": "book",
+    "page": "p1-76",
+    "radius": 75,
+    "line": {
+     "lat": 21.282404,
+     "lng": -157.831035
+    }
+   },
+   {
+    "id": "IV-07",
+    "n": 7,
+    "title": "Storyteller",
+    "blocks": [
+     {
+      "kind": "p",
+      "text": "On the mauka corner of Kalākaua Avenue and Kālaimoku Street is a sculpture of a Hawaiian lady as “Storyteller,” a bronze statue by local artist, Shige Yamada. Notice her ‘ilima lei."
+     }
+    ],
+    "photos": [],
+    "lat": 21.282253,
+    "lng": -157.830707,
+    "geo": "book",
+    "page": "p1-76",
+    "radius": 53,
+    "line": {
+     "lat": 21.282159,
+     "lng": -157.830896
+    }
+   },
+   {
+    "id": "IV-08",
+    "n": 8,
+    "title": "ABC stores",
+    "blocks": [
+     {
+      "kind": "p",
+      "text": "A block further - at 2138 Kalākaua Avenue at the ABC store - is a plaque honoring the founding parents of the ABC stores, Sidney and Minnie Kosasa. The 50 years mentioned on the plaque, back to 1949, refer to their first store in Kaimukī (mauka of Waikīkī)."
+     }
+    ],
+    "photos": [],
     "lat": 21.281285,
     "lng": -157.830201,
     "geo": "book",
@@ -3475,14 +3472,27 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The white building with the stunning and glistening, blue-tiled roof diagonally across on the mauka-Diamond Head corner of Lewers Street and Kalākaua Avenue housed one of Waikīkī’s earliest retail stores. Though rarely noticed, it remains the most beautiful building in Waikīkī. This stately and elegant structure by the local architect, Hart Wood, dates to 1929 when it first opened its doors as a branch of the San Francisco art dealer S. & G. Gump, a firm itself dating to 1861. Today this spectacular building houses a popular retail store."
+      "text": "The white building with the stunning and glistening, blue-tiled roof on the mauka-Diamond Head corner of Lewers Street and Kalākaua Avenue housed one of Waikīkī’s earliest retail stores. Though rarely noticed, it remains the most beautiful building in Waikīkī. This stately and elegant structure by the local architect, Hart Wood, dates to 1929 when it first opened its doors as a branch of the San Francisco art dealer S. & G. Gump, a firm itself dating to 1861. Today this spectacular building houses a popular retail store."
      },
      {
       "kind": "p",
       "text": "Notice the fine building features: imperial, blue-tiled roof, dark-stained imported teak wood exterior, antique copper gutters and window frames, and iron railing. When Gump’s opened to its “steamboat set” clientele in the late 1920s, the interior walls were carpeted."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-78-134.jpg",
+      "w": 387,
+      "h": 547,
+      "caption": "The fine details on this almost 100-year-old building should not be overlooked! Intricate metal work on the side staircase at the Gump Building"
+     },
+     {
+      "file": "p1-78-135.jpg",
+      "w": 388,
+      "h": 539,
+      "caption": "Elegant roofline on the Gump Building"
+     }
+    ],
     "lat": 21.28013,
     "lng": -157.829408,
     "geo": "book",
@@ -3509,26 +3519,14 @@
       "text": "The main attraction on “Waikīkī Beach Walk” is the statue at the end of the “walk,” that of Gabby “Pops” Pahinui, labeled Kanikapila, ‘let’s play music’ by Kim Duffett. Pahinui (1921-1980) was one of Hawai‘i’s greatest musicians. Duffett also created the beautiful hula sculptures at the Hilton Hawaiian Village."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-78-134.jpg",
-      "w": 387,
-      "h": 547,
-      "caption": "The fine details on this almost 100-year-old building should not be overlooked! Intricate metal work on the side staircase at the Gump Building"
-     },
-     {
-      "file": "p1-78-135.jpg",
-      "w": 388,
-      "h": 539,
-      "caption": "Elegant roofline on the Gump Building"
-     }
-    ],
+    "photos": [],
     "lat": 21.280039,
     "lng": -157.830246,
     "geo": "book",
     "page": "p1-78",
     "radius": 71,
     "look": true,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.279972,
      "lng": -157.829683
@@ -3594,14 +3592,7 @@
       "text": "• Seaside Avenue leads to a lovely outdoor space with a facsimile of ‘Āpuakēhau Stream with kalo (taro) plants."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-79-136.jpg",
-      "w": 1050,
-      "h": 515,
-      "caption": "‘Āpuakēhau Stream, from the Ko‘olau mountains, emptied into the ocean next to the Moana Hotel. It was diverted into the Ala Wai Canal in the 1920s (Hawai‘i State Archives)"
-     }
-    ],
+    "photos": [],
     "lat": 21.277925,
     "lng": -157.828204,
     "geo": "book",
@@ -3667,11 +3658,11 @@
      },
      {
       "kind": "p",
-      "text": "Three smaller shopping areas are located across from this stretch of the Royal Hawaiian Shopping Center:"
+      "text": "Two smaller shopping areas are located across from this stretch of the Royal Hawaiian Shopping Center:"
      },
      {
       "kind": "p",
-      "text": "• Waikīkī Galleria Tower • Waikīkī Shopping Plaza, which has multi-level stores and restaurants • Waikīkī Business Plaza, which once housed Top of Waikīkī, a revolving restaurant, on its 21st floor."
+      "text": "• Waikīkī Shopping Plaza, which has multi-level stores and restaurants • Waikīkī Business Plaza, which once housed Top of Waikīkī, a revolving restaurant, on its 21st floor."
      }
     ],
     "photos": [
@@ -3707,35 +3698,23 @@
       "text": "Cross Kalākaua Avenue mauka at Seaside Avenue, named for the Waikīkī Seaside Hotel that stood on the site of the Royal Hawaiian Hotel from 1894 to 1927."
      },
      {
-      "kind": "direction",
-      "text": "As you walk, admire the stylized crosswalk (chicken scratches). This design is based on the Mo‘olelo Kaha (‘story about the scratches’). Refer to Stop 11 to read the mo‘olelo."
+      "kind": "p",
+      "text": "Follow the purple line if you are interested in architecture."
      },
      {
       "kind": "p",
-      "text": "Once you cross over diagonally at Seaside Avenue with the lovely crosswalk markings, look up at the overhangs with the Hawaiian design cutouts on Seaside Avenue."
+      "text": "Cross Kūhiō Avenue."
      },
      {
       "kind": "p",
-      "text": "Follow the purple line if you are interested in pre-war architecture. Continue mauka past Kūhiō Avenue to 413 Seaside Avenue, with the Moongate entryway. This 1938 Art Deco building, which is listed on the Historic Register, was built of concrete bricks and Philippine mahogany.",
-      "aside": true
-     },
-     {
-      "kind": "p",
-      "text": "Along the way, you will pass Lau‘ula ‘red leaf ’ Street and Waikolu ‘3 waterways’ Way. Waikolu Way commemorate the 3 rivers that historically entered Waikīkī Beach but were lost to history when the Ala Wai Canal was built in the 1920s.",
-      "aside": true
+      "text": "• On the ‘Ewa side is a beautiful pre-war building at 334 Seaside Avenue. • Continue mauka to 413 Seaside Avenue, with the Moongate entryway. This 1938 Art Deco building, which is listed on the Historic Register, was built of concrete bricks and Philippine mahogany. • Along the way, you will pass Lau‘ula ‘red leaf’ Street and • Waikolu ‘3 waterways’ Way. Waikolu Way commemorate the 3 rivers that historically entered Waikīkī Beach but were lost to history when the Ala Wai Canal was built in the 1920s. • Centennial park at Aloha Drive, lovingly reimagined by our local Rotary Club. It is an “oasis of tropical beauty” that includes many local plants, such as Ti plants and Queen Emma spider lily plants."
      },
      {
       "kind": "direction",
       "text": "Return to walk Diamond Head along the mauka side of Kalākaua Avenue."
      }
     ],
-    "photos": [
-     {
-      "file": "p1-81-138.jpg",
-      "w": 388,
-      "h": 288
-     }
-    ],
+    "photos": [],
     "lat": 21.279362,
     "lng": -157.828061,
     "geo": "book",
@@ -3769,7 +3748,14 @@
       "text": "Continue along Kalākaua Avenue, passing Duke’s Lane -- so narrow that it’s easy to miss."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-82-139.jpg",
+      "w": 635,
+      "h": 303,
+      "caption": "The garden courtyard of the Waikīkī Theater was decorated with The Fountain of Stars and 150 actors’ autographs engraved on plaques. (Lowell Angell Collection)"
+     }
+    ],
     "lat": 21.278665,
     "lng": -157.828042,
     "geo": "book",
@@ -3831,12 +3817,6 @@
     ],
     "photos": [
      {
-      "file": "p1-82-139.jpg",
-      "w": 635,
-      "h": 303,
-      "caption": "The garden courtyard of the Waikīkī Theater was decorated with The Fountain of Stars and 150 actors’ autographs engraved on plaques. (Lowell Angell Collection)"
-     },
-     {
       "file": "p1-82-140.jpg",
       "w": 635,
       "h": 303
@@ -3857,10 +3837,6 @@
     "n": 18,
     "title": "International Market Place",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Kaluaokau"
-     },
      {
       "kind": "p",
       "text": "The land of the International Market Place was once a summer retreat for Hawaiian royalty."
@@ -3892,6 +3868,8 @@
     "geo": "book",
     "page": "p1-83",
     "radius": 90,
+    "subtitle": "Kaluaokau",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.277275,
      "lng": -157.826979
@@ -3934,7 +3912,8 @@
     "lng": -157.826057,
     "geo": "book",
     "page": "p1-83",
-    "radius": 60
+    "radius": 60,
+    "subtitlePlain": true
    },
    {
     "id": "IV-21",
@@ -3952,7 +3931,7 @@
      },
      {
       "kind": "p",
-      "text": "The Outrigger Canoe Club, organized by Alexander Hume Ford with 150 male members, was founded in order to revive the ancient Hawaiian sport of surfing. Within a year, a women’s counterpart was formed, the Uluniu Swim Club, named for the King’s Coconut Grove. In 1916, the first official lifesaving course in the United States was taught at the Outrigger Canoe Club. The club relocated in 1963 to the foot of Lē‘ahi (Kapua, Walk VII)"
+      "text": "The Outrigger Canoe Club, organized by Alexander Hume Ford with 150 male members, was founded in order to revive the Hawaiian sport of surfing. Within a year, a women’s counterpart was formed, the Uluniu Swim Club, named for the King’s Coconut Grove. In 1916, the first official lifesaving course in the United States was taught at the Outrigger Canoe Club. The club relocated in 1963 to the foot of Lē‘ahi (Kapua, Walk VII)"
      },
      {
       "kind": "p",
@@ -4033,7 +4012,14 @@
       "text": "This Banyan tree, over 75 feet tall and 150 feet across, is listed on Hawai‘i‘s Rare and Exceptional Tree list, giving it protection under state law."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-79-136.jpg",
+      "w": 1050,
+      "h": 515,
+      "caption": "‘Āpuakēhau Stream, from the Ko‘olau mountains, emptied into the ocean next to the Moana Hotel. It was diverted into the Ala Wai Canal in the 1920s (Hawai‘i State Archives)"
+     }
+    ],
     "lat": 21.276423,
     "lng": -157.826578,
     "geo": "book",
@@ -4070,15 +4056,18 @@
       "text": "The Pualeilani lobby atrium is particularly restful with its massive waterfalls and plants."
      },
      {
-      "kind": "p",
-      "text": "The hotel lobby and second floor complete the Hawaiian connection with fascinating old photos."
-     },
-     {
       "kind": "direction",
       "text": "Cross Uluniu ‘coconut grove’ Avenue."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-90-147.jpg",
+      "w": 594,
+      "h": 433,
+      "caption": "Pualeilani’s luxurious grounds rivaled that of ‘Āinahau (Walk V). King Kalākaua and Queen Kapi‘olani lived at Pualeilani I. (Hawai‘i State Archives)"
+     }
+    ],
     "lat": 21.275785,
     "lng": -157.824983,
     "geo": "book",
@@ -4097,7 +4086,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The area between the police station and the main Moana building was land once owned by King Kamehameha IV, who deeded the land to a missionary physician, who in turn, leased the land to various homeowners and businesses. The royal home, Pualeilani, was located nearby."
+      "text": "The area between the police station and the main Moana building was land once owned by King Kamehameha IV, who deeded the land to a missionary physician, who in turn, leased the land to various homeowners and businesses. Prince Kūhiō’s home, Pualeilani II was located nearby."
      }
     ],
     "photos": [],
@@ -4262,7 +4251,7 @@
       "text": "‘Ōhua Avenue -‘Ōhua means ‘retainer’ or ‘servant’ and refers to a residence of the retainers of King Kalākaua and of Queen Lili‘uokalani. Kuekaunahi Stream may have coursed along here, through Hamohamo."
      },
      {
-      "kind": "direction",
+      "kind": "p",
       "text": "Paoakalani Avenue - Paoakalani, means the ‘royal perfume.’ This was the name of the main house where Queen Lili‘uokalani lived in Waikīkī, which was located between Paoakalani Avenue and Wai Nani way, mauka of the main beach area. (None of those streets was in existence at the time)."
      }
     ],
@@ -4279,11 +4268,7 @@
     "title": "Prince Kūhiō Statue",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Pualeilani"
-     },
-     {
-      "kind": "direction",
+      "kind": "p",
       "text": "Kūhiō Beach Park is named for Prince Kūhiō Kalaniana‘ole Pi‘ikoi (1871-1922) whose home, Pualeilani, was nearby. The statue is by Sean Kekamakūpa’aikapono Ka‘ōnohiokalani Lee Loy Browne (sound familiar?). Prince Kūhiō’s mother was sister to Queen Kapi‘olani; his father was heir to the last ruling chief of Kaua‘i. When Kūhiō’s mother died shortly after his birth in 1871, he and his brothers were hanai (adopted) by their aunt, Queen Kapi‘olani. When Kalākaua became king in 1874, he gave royal titles to his sisters, Lili‘uokalani and Miriam Likelike, and to his hanai (foster) child, Kūhiō."
      },
      {
@@ -4336,6 +4321,8 @@
     "geo": "book",
     "page": "p1-89",
     "radius": 69,
+    "subtitle": "Pualeilani",
+    "subtitlePlain": false,
     "line": {
      "lat": 21.273431,
      "lng": -157.823786
@@ -4350,18 +4337,6 @@
      {
       "kind": "p",
       "text": "Saint Damien, who was born Joseph De Veuster in Belgium in 1840, served as minister in Hawai‘i from 1864 until his death in 1889. He cared for Hawaiians afflicted with leprosy, known as Hansen’s disease, on the island of Moloka‘i until he succumbed to leprosy himself in 1884. A stylized bronze statue of Father Damien stands in front of the Hawai‘i State Capitol on S. Beretania Street. This statue, by Marisol Escobar, is one of two Hawai‘i statues in the U.S. Capitol in Washington, D.C.; the other statue is of King Kamehameha the Great. The statue of Father Damien presents him as human – a great human replete with the scars from leprosy on his face and his arm in a sling holding a cane."
-     },
-     {
-      "kind": "caption",
-      "text": "Pualeilani’s luxurious grounds rivaled that of ‘Āinahau (Walk V)"
-     },
-     {
-      "kind": "p",
-      "text": "King Kalākaua and Queen Kapi‘olani, as well as Prince Kūhiō,"
-     },
-     {
-      "kind": "caption",
-      "text": "lived at Pualeilani. (Hawai‘i State Archives)"
      },
      {
       "kind": "p",
@@ -4413,30 +4388,28 @@
      },
      {
       "kind": "p",
-      "text": "MAUKA - mountain side ‘ĀINA - land KĀNE – man, male WAHINE – woman, female KEIKI - child HALE - house WAIKĪKĪ – spurting fresh water HONOLULU – sheltered bay ALOHA - love WIKI – fast (as in Wikipedia!) KAMA‘ĀINA – longtime resident"
+      "text": "MAUKA - mountain side\n‘ĀINA - land\nKĀNE – man, male\nWAHINE – woman, female\nKEIKI - child\nHALE - house\nWAIKĪKĪ – spurting fresh water\nHONOLULU – sheltered bay\nALOHA - love\nWIKI – fast (as in Wikipedia!)\nKAMA‘ĀINA – longtime resident"
      },
      {
-      "kind": "direction",
+      "kind": "p",
       "text": "Makai side of Kalākaua Avenue, starting at the Saratoga Road triangle (and only for a few blocks):"
      },
      {
       "kind": "p",
-      "text": "PAU - finished ‘ŌPALA - trash MALIHINI - newcomer MAHALO – thank you MAKAI – ocean side *Mahalo nui loa to my scribe, Alice Honigman!"
-     }
-    ],
-    "photos": [
+      "text": "PAU - finished\n‘ŌPALA - trash\nMALIHINI - newcomer\nMAHALO – thank you\nMAKAI – ocean side"
+     },
      {
-      "file": "p1-90-147.jpg",
-      "w": 594,
-      "h": 433,
-      "caption": "Pualeilani’s luxurious grounds rivaled that of ‘Āinahau (Walk V)"
+      "kind": "p",
+      "text": "*Mahalo nui loa to my scribe, Alice Honigman!"
      }
     ],
+    "photos": [],
     "lat": 21.273631,
     "lng": -157.823416,
     "geo": "book",
     "page": "p1-90",
-    "radius": 53
+    "radius": 53,
+    "subtitlePlain": true
    }
   ]
  },

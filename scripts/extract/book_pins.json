@@ -688,7 +688,7 @@
    "page": "map-IV-c.jpg",
    "route_offset_m": 31
   },
-  "2": {
+  "3": {
    "lat": 21.283436,
    "lng": -157.83165,
    "px": [
@@ -698,11 +698,11 @@
    "page": "map-IV-c.jpg",
    "route_offset_m": 3
   },
-  "3": {
+  "2": {
    "lat": 21.28344,
    "lng": -157.831633,
    "route_offset_m": 30,
-   "place": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line"
+   "place": "Veneeta by email, 29 Nov 2026 ('look/walk'): a walk-to stop that 'should be on the walk line'; moved to where a perpendicular from her printed number meets her dotted line; N\u0101m\u0101hana Street is app stop 2 since her 22 Dec switch"
   },
   "4": {
    "lat": 21.283156,
@@ -720,7 +720,7 @@
    "page": "map-IV-c.jpg",
    "route_offset_m": 32
   },
-  "6": {
+  "7": {
    "lat": 21.282253,
    "lng": -157.830707,
    "px": [
@@ -730,7 +730,7 @@
    "page": "map-IV-c.jpg",
    "route_offset_m": 23
   },
-  "7": {
+  "6": {
    "lat": 21.282592,
    "lng": -157.830656,
    "px": [
@@ -1153,8 +1153,8 @@
  },
  "VI": {
   "1": {
-   "lat": 21.271878,
-   "lng": -157.822578,
+   "lat": 21.271824,
+   "lng": -157.822557,
    "px": [
     109,
     675
@@ -1163,8 +1163,8 @@
    "route_offset_m": 25
   },
   "2": {
-   "lat": 21.271446,
-   "lng": -157.822184,
+   "lat": 21.271394,
+   "lng": -157.822164,
    "px": [
     160,
     648
@@ -1173,8 +1173,8 @@
    "route_offset_m": 3
   },
   "3": {
-   "lat": 21.268755,
-   "lng": -157.821605,
+   "lat": 21.268692,
+   "lng": -157.821587,
    "px": [
     456,
     658
@@ -1183,8 +1183,8 @@
    "route_offset_m": 5
   },
   "4": {
-   "lat": 21.26677,
-   "lng": -157.819649,
+   "lat": 21.266721,
+   "lng": -157.819637,
    "px": [
     692,
     520
@@ -1193,8 +1193,8 @@
    "route_offset_m": 72
   },
   "5": {
-   "lat": 21.269528,
-   "lng": -157.821507,
+   "lat": 21.269473,
+   "lng": -157.821489,
    "px": [
     374,
     630
@@ -1203,8 +1203,8 @@
    "route_offset_m": 10
   },
   "6": {
-   "lat": 21.269609,
-   "lng": -157.820928,
+   "lat": 21.269562,
+   "lng": -157.820912,
    "px": [
     372,
     573
@@ -1213,8 +1213,8 @@
    "route_offset_m": 15
   },
   "7": {
-   "lat": 21.268898,
-   "lng": -157.821053,
+   "lat": 21.268844,
+   "lng": -157.821036,
    "px": [
     447,
     602
@@ -1223,8 +1223,8 @@
    "route_offset_m": 3
   },
   "8": {
-   "lat": 21.268081,
-   "lng": -157.820782,
+   "lat": 21.268025,
+   "lng": -157.820766,
    "px": [
     538,
     596
@@ -1233,8 +1233,8 @@
    "route_offset_m": 4
   },
   "9": {
-   "lat": 21.267529,
-   "lng": -157.821252,
+   "lat": 21.267462,
+   "lng": -157.821234,
    "px": [
     592,
     654
@@ -1243,8 +1243,8 @@
    "route_offset_m": 7
   },
   "10": {
-   "lat": 21.265912,
-   "lng": -157.82063,
+   "lat": 21.265842,
+   "lng": -157.820614,
    "px": [
     773,
     634
@@ -1253,8 +1253,8 @@
    "route_offset_m": 8
   },
   "11": {
-   "lat": 21.268179,
-   "lng": -157.818471,
+   "lat": 21.268157,
+   "lng": -157.818463,
    "px": [
     554,
     374
@@ -1263,8 +1263,8 @@
    "route_offset_m": 92
   },
   "12": {
-   "lat": 21.26931,
-   "lng": -157.815444,
+   "lat": 21.269341,
+   "lng": -157.815448,
    "px": [
     467,
     59
@@ -1273,8 +1273,8 @@
    "route_offset_m": 22
   },
   "13": {
-   "lat": 21.269872,
-   "lng": -157.81907,
+   "lat": 21.269854,
+   "lng": -157.819061,
    "px": [
     365,
     390
@@ -1283,8 +1283,8 @@
    "route_offset_m": 25
   },
   "14": {
-   "lat": 21.27154,
-   "lng": -157.819557,
+   "lat": 21.271528,
+   "lng": -157.819547,
    "px": [
     180,
     396
@@ -2506,7 +2506,7 @@
    "lat": 21.3187517,
    "lng": -157.8071211,
    "route_offset_m": 30,
-   "place": "Mānoa Road at Pāwaina Street, where the route to the falls and arboretum continues. Kept with the cartographer's map (19 Nov 2026): its top edge squeezes upper Mānoa, so the printed 42 sits about 250 m off Mānoa Road"
+   "place": "M\u0101noa Road at P\u0101waina Street, where the route to the falls and arboretum continues. Kept with the cartographer's map (19 Nov 2026): its top edge squeezes upper M\u0101noa, so the printed 42 sits about 250 m off M\u0101noa Road"
   },
   "43": {
    "lat": 21.3333815,
