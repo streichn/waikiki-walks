@@ -156,3 +156,6 @@ Answers: stop 4 photo (aerial moved to 6) right; photo 25 is the tern, right; st
 Walk XI: stop 11 photo p3-45-345 (1926 quad) moved to 40 after the 1929 photo; stops 25, 26, 33, 40 subtitles now use the title's type; 35, 39, 40 photo moves were already in the 15 Dec build (her phone had the older one).
 Walk X: see CHANGELOG. X-39 captions were one place off after the duplicate sepia picture (p3-25-301 and 303 are the same); the duplicate p3-25-303 is not used, each caption is back with its picture.
 Open: stop 43 paragraph placed after the Sinclair paragraph; "Terrance Drive" kept as printed in the book (the text says Terrace Drive).
+
+## Veneeta, 18 Dec 2026 (Hawaiian word voice)
+Clip C (plain book spellings, flowing list) is best. Overrides: Haukulu "How KOO loo"; Kalehuawehe "kah leh hoo ah VEH heh". Her 8 clips (words-1-C to 8-C) went to her 19 Dec; waiting for her list of wrong words and for a copy of her own recordings.

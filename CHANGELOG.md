@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-15 (not yet sent to phones)
+- Narration reader (preview and next recordings): Hawaiian words are read from the book spelling; Veneeta's 18 Dec choice (clip C) with two overrides, Haukulu ("How KOO loo") and Kalehuawehe ("kah leh hoo ah VEH heh"). Recordings are not redone yet.
 - Veneeta, 16 Dec ("ANSWERS TO YOUR QUESTIONS...", "walk XI UH", "X Mānoa"): her answers applied: Walk XI stop 22 loses the Maile Way directions and "(Stop 22A)"; Walk VIII stop 21 gets the Koko Head Avenue line back. Walk XI: 1926 "quad" photo and caption move from stop 11 to 40; stop 16 gains the mall renovation sentence; stop 43 gains the Kūlia I ka Nu‘u paragraph. Walk X: stop 16 title is Halekula Way; stop 25 house photo and stop 36 second photo deleted; stop 27 shows Mānoa Valley Inn and Seaview Tract under its title, loses the orchid-house clause and has the Hunnewell sentence rewritten; stop 31 and 33 subtitles in regular type; stop 39 loses the duplicate valley photo and each caption is back with its own picture.
 - Every stop title is now one size (20) and a regular-type subtitle uses the title's own type, in the app and the preview.
 - Reader rules (scripts/audio, preview): bullets are now separate sentences so "Way", "Street" and "Road" no longer run into the next street; E. is East, Co. is company, ‘Ewa is "Eh vah", Pu‘u is "Pou ou". Recordings made before this still read the old way; they are replaced when the narration is re-recorded.

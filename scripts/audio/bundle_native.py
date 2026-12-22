@@ -17,7 +17,7 @@ voice = man.get('voice', 'Sulafat')
 
 
 def prep(t):  # mirror of make_narration.py prepare()
-    t = re.sub(r'\bSt\.(?=\s+[A-Z‘’])', 'Saint', t); t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bE\.(?=\s+[A-Z‘’])', 'East', t); t = re.sub(r'\bCo\.', 'company', t); t = re.sub(r'(?<![^\W_])[‘’\']Ewa\b', 'Eh vah', t); t = re.sub(r'\bPu[‘’\']u\b', 'Pou ou', t); t = re.sub(r'\bpu[‘’\']u\b', 'pou ou', t); t = re.sub(r'\s*•\s*', '. ', t).lstrip('. '); t = re.sub(r'([.!?])\s*\.\s', r'\1 ', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
+    t = re.sub(r'\bSt\.(?=\s+[A-Z‘’])', 'Saint', t); t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bE\.(?=\s+[A-Z‘’])', 'East', t); t = re.sub(r'\bCo\.', 'company', t); t = re.sub(r'(?<![^\W_])[‘’\']Ewa\b', 'Eh vah', t); t = re.sub(r'\bPu[‘’\']u\b', 'Pou ou', t); t = re.sub(r'\bpu[‘’\']u\b', 'pou ou', t); t = re.sub(r'\bHaukulu\b', 'How KOO loo', t); t = re.sub(r'\bKalehuawehe\b', 'kah leh hoo ah VEH heh', t); t = re.sub(r'\s*•\s*', '. ', t).lstrip('. '); t = re.sub(r'([.!?])\s*\.\s', r'\1 ', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
     t = re.sub(r'\bRd\.', 'Road', t); t = re.sub(r'\bft\b', 'feet', t); t = re.sub(r'[*•]', '', t)
     t = t.replace(' – ', ', ').replace(' - ', ', ')
     return re.sub(r'\s+', ' ', t).strip()

@@ -127,7 +127,7 @@
   // ---------- speech ----------
   const synth = window.speechSynthesis;
   let speakTok = 0;
-  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bE\.(?=\s+[A-Z‘’])/g, 'East').replace(/\bCo\./g, 'company').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/(^|[^\p{L}])[‘’']Ewa\b/gu, '$1Eh vah').replace(/\bPu[‘’']u\b/g, 'Pou ou').replace(/\bpu[‘’']u\b/g, 'pou ou').replace(/\s*•\s*/g, '. ').replace(/^\.\s+/, '').replace(/([.!?])\s*\.\s/g, '$1 ');
+  const prep = (t) => t.replace(/\bSt\.(?=\s+[A-Z‘’])/g, 'Saint').replace(/\bSt\./g, 'Street').replace(/\bE\.(?=\s+[A-Z‘’])/g, 'East').replace(/\bCo\./g, 'company').replace(/\bAve\./g, 'Avenue').replace(/\bBlvd\./g, 'Boulevard').replace(/\bRd\./g, 'Road').replace(/(^|[^\p{L}])[‘’']Ewa\b/gu, '$1Eh vah').replace(/\bPu[‘’']u\b/g, 'Pou ou').replace(/\bpu[‘’']u\b/g, 'pou ou').replace(/\bHaukulu\b/g, 'How KOO loo').replace(/\bKalehuawehe\b/g, 'kah leh hoo ah VEH heh').replace(/\s*•\s*/g, '. ').replace(/^\.\s+/, '').replace(/([.!?])\s*\.\s/g, '$1 ');
   const speaking = { stopId: null, para: -1 };
   function speakStop(stop) {
     if (speaking.audio) { speaking.audio.pause(); speaking.audio = null; }

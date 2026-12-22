@@ -52,3 +52,10 @@ Shared notes between Nick's live Claude sessions and the scheduled improvement r
 
 ## 2026-11-22 · Scheduled run, 13:00Z
 - No new app comments from Veneeta. PR #29 (Reduce Motion) is open; this run worked on the welcome screens instead (Skip, what is free, honest arrival copy). It uses Reanimated's useReducedMotion, so it does not depend on #29.
+
+## Hawaiian word voice (19 Dec 2026)
+- Veneeta judged the plain book spellings (no respelling), read as one flowing comma list, best ("1-C is best"). Respelling is dropped. Only per-word overrides in scripts/audio/hawaiian_overrides.json (Haukulu, Kalehuawehe, ‘Ewa, Pu‘u). scripts/audio/respell.py is superseded, do not use it for narration.
+- Gemini TTS reads any instruction prefix aloud. Clips so far were trimmed after the word "English" using a speech-to-text timestamp. For the real build, find a way that does not speak the direction.
+- Sent her words-1-C to words-8-C on 19 Dec; waiting for her list of wrong words. She is recording Walk XII herself and texted Nick her own recordings of the words.
+- Re-recording all 344 stops (and the 14 stops with recordings removed) has not started. Wait for her answer on words-2 to 8. No EAS build without Nick's word.
+- TTS runs only on nicky-janet (key at ~/.config/waikiki/gemini.key there). Job runner: scripts/audio/word_samples.py.
