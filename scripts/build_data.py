@@ -1529,6 +1529,18 @@ for _st in ('MAUKA - mountain side', 'PAU - finished'):  # one word under anothe
     _b['text'] = '\n'.join(_items)
     if _tail:
         _b29.insert(_b29.index(_b) + 1, {'kind': 'p', 'text': _tail})
+# Same email, checked again 22 Dec evening: the book prints the Waikīkī Theater picture once (page 60);
+# p1-82-140 at Macy's is a second copy from the PDF, so "17 move photo to 15" leaves Macy's without it.
+_iv_del('p1-82-140.jpg')
+# The crosswalk caption belonged to the stop 14 photo she deleted, and it split the theater paragraph in two.
+_cut('IV-15', 'This crosswalk design is based on the Mo‘olelo Kaha')
+_b15 = _by['IV-15']['blocks']; _a = _one('IV-15', 'The Art Deco movie theater was designed')
+if not _b15[_a + 1]['text'].startswith('Theater held the world premiere'):
+    raise SystemExit('DEC22b: IV-15 paragraph order changed')
+_b15[_a]['text'] = _b15[_a]['text'].rstrip() + ' ' + _b15[_a + 1]['text'].lstrip(); del _b15[_a + 1]
+# Caption lines that repeat the caption already under their photo.
+_cut('IV-13', 'The opening lines of a dance chant')
+_cut('IV-28', 'Prince Kūhiō in Waikīkī (Hawai‘i State Archives)')
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

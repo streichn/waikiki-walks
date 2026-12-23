@@ -71,7 +71,7 @@ export const NARRATION: Record<string, { file: number; starts: number[] }> = {
   'IV-10': { file: require('../../assets/narration/IV/IV-10.mp3'), starts: [0.0, 2.78, 32.06] },
   'IV-11': { file: require('../../assets/narration/IV/IV-11.mp3'), starts: [0.0, 3.22, 26.54, 68.23, 84.29, 90.74] },
   'IV-12': { file: require('../../assets/narration/IV/IV-12.mp3'), starts: [0.0, 3.38, 43.27, 47.76, 63.58] },
-  'IV-15': { file: require('../../assets/narration/IV/IV-15.mp3'), starts: [0.0, 3.43, 16.97, 44.98] },
+  'IV-15': { file: require('../../assets/narration/IV/IV-15.mp3'), starts: [0.0, 3.43, 44.98] },
   'IV-16': { file: require('../../assets/narration/IV/IV-16.mp3'), starts: [0.0, 4.15, 32.4, 52.42] },
   'IV-17': { file: require('../../assets/narration/IV/IV-17.mp3'), starts: [0.0, 3.22, 5.14, 22.25] },
   'IV-19': { file: require('../../assets/narration/IV/IV-19.mp3'), starts: [0.0, 3.77] },
