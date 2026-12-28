@@ -35,3 +35,27 @@ Walk III. Her stop numbers.
 - Stop 11: "3 titles, lined up, in regular font:" / "Kāhuna Stones" / "Nā Pōhaku Ola Kapaemāhū ā Kapuni" / "The Stones of Life"
 - Stop 14: "3 titles, lined up, in regular font:" / "Uluniu Street" / "Uluniu" / "King’s Coconut Grove"
 - Stop 14: "change the 4th paragraph to read:" / "King Kalākaua and Queen Kapi‘olani’s home, known as Pualeilani ‘heavenly flower lei,’ was left to Prince Kūhiō. Prince Kūhiō, the last royal to live here until his death in 1922, also called his home Pualeilani. In turn, the land was left to Kapi‘olani Medical Center for Women and Children, named in memory and in honor of Queen Kapi‘olani."
+
+## 2026-12-27 (HST), "RE: A few photos to check, and two small updates" (Gmail thread 1a2aa3fc182ad9d7)
+
+Her red answer to the one question in our 26 Dec reply ("For the Hale photo, does your Go mean move it to stop 18, Kamakakūokalani Center for Hawaiian Studies?"): "YES"
+
+- Walk XII: move the "Hale at the Center for Hawaiian Studies" photo from stop 1 to stop 18, Kamakakūokalani Center for Hawaiian Studies. This settles the open question on Item 6 above.
+
+## 2026-12-27 (HST), "Walk VI Titles and photos  and wording for stops 10 and 11" (Gmail thread 1a2ba690ca8a5816)
+
+Walk VI. Her stop numbers.
+
+- Intro: "Intro photo should be deleted and replace with photo 4 of stop 4"
+- Stop 1: "Kāhi Hāli‘a Aloha is regular font under the other title"
+- Stop 2: "Move 1st photo to stop 1"
+- Stop 4: "Move 2nd photo of queen to stop 3"
+- Stop 4: "Move 3rd photo to stop 5"
+- Stop 4: "(Photo 4 is a duplicate of 3)"
+- Stop 6: "Move photo to stop 7"
+- Stop 8: "Move photo to stop 10" (same move she gave a Go to in Item 4 above)
+- Stop 9: "Trolley Stop and shelter – regular font"
+- Stop 10: "Change last (directional ) paragraph to :" / "Stroll away from the beach, diagonally across the park toward the back of Waikīkī shell, taking pleasure watching the picnickers, athletes, and strollers as they enjoy the park with you!" / "Although the entrance to the amphitheater is on Monsarrat Avenue, which we will visit, a little bit of history awaits you on the way there."
+- Stop 11: "Begin this section with:" / "In the area behind the theater, is a long forgotten remnant of the streams that once flowed through Waikīkī. In the late 1990s, loving hands turned this vestige into Kāneloa natural habitat and cultural gardens. This nearly two-acre site served as a living view of the past with native Hawaiian coastal and wetland plants, including Hawaiian sedge, ‘ākulikuli, and ‘ae‘ae. Perhaps someone else will take up the gauntlet and revive this well-deserved site." / "Continue next paragraph text as is…"
+- Stop 11: "Delete:" / "Walk around the back of the Waikīkī Shell to see a remnant of the streams that once flowed through Waikīkī. Then walk ‘Ewa on Paki Avenue to the garden on the corner at Monsarrat Avenue." / "Replace with:" / "Now walk ‘Ewa on Paki Avenue to the garden on the corner at Monsarrat Avenue."
+- Zoo caption (she does not give a stop): "This caption has no photo! It is a very large page photo on p. 94. If we cannot use it, please just delete the caption:" / "In fact, this IS the largest and best zoo, with over 1200 mammals, birds, and reptiles, for 2300 miles around!" / "If you can find it and use it, we can use it as the intro photo instead of the one from stop 4."
