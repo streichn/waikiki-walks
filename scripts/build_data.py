@@ -816,7 +816,7 @@ for k, w in enumerate(SRC['walks']):
         if land:
             cover = land[0]['file']
     # Hand-picked covers where the automatic pick was a sliver or a photo with its book caption printed on it.
-    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg', 'X': 'p3-7-267.jpg'}.get(wid, cover)  # X: Veneeta, 6 Dec 2026, the intro photo goes back toward the end and photo 3 opens the walk
+    cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg', 'VI': 'p2-25-zoo.jpg', 'X': 'p3-7-267.jpg'}.get(wid, cover)  # X: Veneeta, 6 Dec 2026, the intro photo goes back toward the end and photo 3 opens the walk. VI: Veneeta, 27 Dec 2026, the zoo signpost (printed page 94) opens the walk
     if cover:
         images_used.add(cover)  # a hand-picked cover may be a picture no stop uses; without this it never reached the app (Walk I, 1 Dec 2026)
     # Book map page rendered as an image for the "book map" view.
@@ -1541,6 +1541,79 @@ _b15[_a]['text'] = _b15[_a]['text'].rstrip() + ' ' + _b15[_a + 1]['text'].lstrip
 # Caption lines that repeat the caption already under their photo.
 _cut('IV-13', 'The opening lines of a dance chant')
 _cut('IV-28', 'Prince Kūhiō in Waikīkī (Hawai‘i State Archives)')
+# Veneeta 25 and 27 Dec 2026, collected in docs/MOM_PENDING.md while Nick was away; applied 29 Dec at Nick's word.
+# Emails: 'RE: A few photos to check, and two small updates' (25 and 27 Dec), 'walk III' (25 Dec),
+# 'Walk VI Titles and photos and wording for stops 10 and 11' (27 Dec). Her stop numbers are app numbers.
+def _cap(f, sid):
+    _h = [ph for ph in _by[sid].get('photos', []) if ph['file'] == f]
+    if len(_h) != 1:
+        raise SystemExit(f'DEC25: photo {f} not at {sid}')
+    return _h[0]
+def _cap_from_block(f, sid, start):
+    _by_ph = [(s2, ph) for s2 in _by for ph in _by[s2].get('photos', []) if ph['file'] == f]
+    if len(_by_ph) != 1:
+        raise SystemExit(f'DEC25: photo {f} found {len(_by_ph)} times')
+    _k = _one(sid, start)
+    if _by[sid]['blocks'][_k].get('kind') != 'caption':
+        raise SystemExit(f'DEC25: {start!r} at {sid} is not a caption')
+    _by_ph[0][1]['caption'] = _by[sid]['blocks'].pop(_k)['text']
+# Walk VIII: "The photos are fine: the captions need to be switched. Nothing to stop 1."
+_c214, _c215 = _cap('p2-52-214.jpg', 'VIII-02'), _cap('p2-52-215.jpg', 'VIII-03')
+_c214['caption'], _c215['caption'] = _c215['caption'], _c214['caption']
+# Walk XII
+_move_photo('p3-64-379.jpg', 'XII-03', 'XII-02')  # E Pluribus Unum
+_del_photo('p3-64-377.jpg', 'XII-01')  # the same sculpture, cut off at the top (the whole one is now at stop 2)
+_del_photo('p3-64-378.jpg', 'XII-03')  # 1939 quarry photo: it already opens the walk
+_move_photo('p3-63-376.jpg', 'XII-01', 'XII-18')  # Hale at the Center for Hawaiian Studies (her YES, 27 Dec)
+_move_photo('p3-73-398.jpg', 'XII-22', 'XII-23')  # garden, lower level of the Athletic Center
+# Walk VII
+_move_photo('p2-40-202.jpg', 'VII-11', 'VII-10')  # Castle Estate pilings: "2 photos at stop 10"
+# Walk X: delete the 1924 valley photo from stop 1 (it still opens the walk); Wa‘ahila Ridge, now whole, to stop 28
+_del_photo('p3-7-267.jpg', 'X-01')
+_move_photo('p3-1-257.jpg', 'X-01', 'X-28')
+# Walk XI
+_fix(_by['XI-39']['blocks'], 'The bottom portion of the counter is from the Ficus that once grew where the Rec Center stands today! (Read the artwork in the store).',
+     'The outside counter is from the Ficus that once grew where the Rec Center stands today! (Read the artwork next to it).', 'XI-39')
+_fix(_by['XI-10']['blocks'], 'the pink brick sandstone building, which might be undergoing renovations.', 'the pink brick sandstone building.', 'XI-10')
+# Walk III
+_tag_to_sub('III-02', 'Helumoa', True)
+_move_photo('p1-61-111.jpg', 'III-02', 'III-03')
+_cap_from_block('p1-61-111.jpg', 'III-03', 'This Hau tree provides the only shade on the beach.')
+_move_photo('p1-60-109.jpg', 'III-02', 'III-01')  # Gabby Pahinui ("Move 1st photo – of Gabby Pahinui to stop 1")
+_cap_from_block('p1-63-113.jpg', 'III-05', 'The Royal Hawaiian Hotel on the ocean.')
+_move_photo('p1-64-114.jpg', 'III-04', 'III-05')
+_move_photo('p1-65-115.jpg', 'III-04', 'III-06')  # drawing, now shown whole (the bottom was cut off)
+_move_photo('p1-66-116.jpg', 'III-04', 'III-07'); _move_photo('p1-66-117.jpg', 'III-04', 'III-07')
+_b5 = _by['III-05']['blocks']
+if _b5[0].get('kind') != 'tagline' or not _b5[0]['text'].startswith('‘Āpuakēhau Stream, a wide freshwater'):
+    raise SystemExit('DEC25: III-05 first line changed')
+_b5[1]['text'] = _b5.pop(0)['text'] + ' ' + _b5[0]['text']
+if _by['III-11']['blocks'][0].get('text') != 'The Stones of Life':
+    raise SystemExit('DEC25: III-11 heading changed')
+_by['III-11']['blocks'].pop(0)
+_sub('III-11', 'Nā Pōhaku Ola Kapaemāhū ā Kapuni\nThe Stones of Life', True)
+if [b['text'] for b in _by['III-14']['blocks'][:2]] != ['Uluniu', 'King’s Coconut Grove']:
+    raise SystemExit('DEC25: III-14 taglines changed')
+del _by['III-14']['blocks'][:2]
+_sub('III-14', 'Uluniu\nKing’s Coconut Grove', True)
+_by['III-14']['blocks'][_one('III-14', 'King Kalākaua’s land and home were left to Prince Kūhiō.')] = {'kind': 'p', 'text':
+    'King Kalākaua and Queen Kapi‘olani’s home, known as Pualeilani ‘heavenly flower lei,’ was left to Prince Kūhiō. Prince Kūhiō, the last royal to live here until his death in 1922, also called his home Pualeilani. In turn, the land was left to Kapi‘olani Medical Center for Women and Children, named in memory and in honor of Queen Kapi‘olani.'}
+# Walk VI (the zoo signpost opens the walk: see the cover list above)
+_tag_to_sub('VI-01', 'Kāhi Hāli‘a Aloha', True)
+_move_photo('p2-19-177.jpg', 'VI-02', 'VI-01')
+_move_photo('p2-20-180.jpg', 'VI-04', 'VI-03')
+_move_photo('p2-21-181.jpg', 'VI-04', 'VI-05')
+_del_photo('p2-21-182.jpg', 'VI-04')  # "Photo 4 is a duplicate of 3"
+_move_photo('p2-22-183.jpg', 'VI-06', 'VI-07')
+_move_photo('p2-23-184.jpg', 'VI-08', 'VI-10')
+_by['VI-09']['subtitlePlain'] = True
+_k = _one('VI-10', 'Stroll away from the beach, diagonally across the park toward the Waikīkī Shell')
+_by['VI-10']['blocks'][_k:_k + 1] = [
+    {'kind': 'direction', 'text': 'Stroll away from the beach, diagonally across the park toward the back of Waikīkī shell, taking pleasure watching the picnickers, athletes, and strollers as they enjoy the park with you!'},
+    {'kind': 'p', 'text': 'Although the entrance to the amphitheater is on Monsarrat Avenue, which we will visit, a little bit of history awaits you on the way there.'}]
+_by['VI-11']['blocks'].insert(0, {'kind': 'p', 'text': 'In the area behind the theater, is a long forgotten remnant of the streams that once flowed through Waikīkī. In the late 1990s, loving hands turned this vestige into Kāneloa natural habitat and cultural gardens. This nearly two-acre site served as a living view of the past with native Hawaiian coastal and wetland plants, including Hawaiian sedge, ‘ākulikuli, and ‘ae‘ae. Perhaps someone else will take up the gauntlet and revive this well-deserved site.'})
+_by['VI-11']['blocks'][_one('VI-11', 'Walk around the back of the Waikīkī Shell')] = {'kind': 'direction', 'text': 'Now walk ‘Ewa on Paki Avenue to the garden on the corner at Monsarrat Avenue.'}
+_cut('VI-11', 'In fact, this IS the largest and best zoo')  # the signpost photo's caption; the photo now opens the walk
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):

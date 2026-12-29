@@ -2389,7 +2389,14 @@
       "text": "The walk proceeds to the beachfront, but not before paying homage to Gabby Pahinui, one of Hawai‘i’s greatest musicians. Appreciate the statue of Gabby Pahinui - labeled “Kanikapila (let’s make music)” in his overalls - at the end of “Beach Walk” on Lewers Street. How we wish we could enjoy a concert by Gabby!"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-60-109.jpg",
+      "w": 340,
+      "h": 566,
+      "caption": "Oh, the music Gabby would make! - Kanikapila!"
+     }
+    ],
     "lat": 21.278948,
     "lng": -157.831221,
     "geo": "book",
@@ -2401,10 +2408,6 @@
     "n": 2,
     "title": "Helumoa Road",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Helumoa"
-     },
      {
       "kind": "p",
       "text": "Helumoa Road runs parallel to the beach between Kālia Road and Kalākaua Avenue, one block mauka of the Halekulani Hotel."
@@ -2456,21 +2459,10 @@
     ],
     "photos": [
      {
-      "file": "p1-60-109.jpg",
-      "w": 340,
-      "h": 566,
-      "caption": "Oh, the music Gabby would make! - Kanikapila!"
-     },
-     {
       "file": "p1-60-110.jpg",
       "w": 367,
       "h": 368,
       "caption": "Helumoa – “chicken scratch” –where the monarchy lived."
-     },
-     {
-      "file": "p1-61-111.jpg",
-      "w": 1050,
-      "h": 597
      }
     ],
     "lat": 21.278594,
@@ -2479,6 +2471,8 @@
     "page": "p1-60",
     "radius": 78,
     "look": true,
+    "subtitle": "Helumoa",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.278867,
      "lng": -157.831261
@@ -2492,10 +2486,6 @@
      {
       "kind": "p",
       "text": "The beach and waters on the ‘Ewa side of this beach right-of way were called Kawehewehe, ‘the removal,’ by Hawaiians. According to mo‘olelo, sick and injured people were brought here for curative bathing treatments. Often, a seaweed lei was worn, to be removed and left behind as a symbolic request that a person’s sins, believed to be the cause of illness, be forgiven. Traditional Native Hawaiians today continue to use the ocean waters therapeutically for healing and purification rites."
-     },
-     {
-      "kind": "caption",
-      "text": "This Hau tree provides the only shade on the beach. Walking Diamond Head, the beach ends here but resumes at the Royal Hawaiian Hotel."
      },
      {
       "kind": "p",
@@ -2522,7 +2512,14 @@
       "text": "In earlier times, the beach was also known as the ‘ili of Kahāloa, ‘long or eternal breath,’ named for one of the 4 kāhuna who came to Hawai‘i from Tahiti in ancient times (Stop 11 ). However, Hāloa, was the first Hawaiian man who, because of his birth, was responsible for the kalo (‘taro’) plant. At one time, kalo grew abundantly here."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-61-111.jpg",
+      "w": 1050,
+      "h": 597,
+      "caption": "This Hau tree provides the only shade on the beach. Walking Diamond Head, the beach ends here but resumes at the Royal Hawaiian Hotel."
+     }
+    ],
     "lat": 21.27711,
     "lng": -157.83048,
     "geo": "book",
@@ -2592,27 +2589,8 @@
      {
       "file": "p1-63-113.jpg",
       "w": 1050,
-      "h": 570
-     },
-     {
-      "file": "p1-64-114.jpg",
-      "w": 1050,
-      "h": 527
-     },
-     {
-      "file": "p1-65-115.jpg",
-      "w": 579,
-      "h": 223
-     },
-     {
-      "file": "p1-66-116.jpg",
-      "w": 387,
-      "h": 329
-     },
-     {
-      "file": "p1-66-117.jpg",
-      "w": 386,
-      "h": 291
+      "h": 570,
+      "caption": "The Royal Hawaiian Hotel on the ocean. (Hawai‘i State Archives)"
      }
     ],
     "lat": 21.276869,
@@ -2631,20 +2609,12 @@
     "title": "‘Āpuakēhau Stream",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "‘Āpuakēhau Stream, a wide freshwater"
-     },
-     {
       "kind": "p",
       "text": "stream, flowed on the Diamond Head side of the sports field until the 1920s, when this river was diverted by the Mānoa-Pālolo Drainage Canal to create the Ala Wai Canal. The Mānoa and Pālolo streams came down from the Ko‘olau mountain range, flowed into this area, then out to the ocean. ‘Āpuakēhau Stream was the middle of three rivers that flowed through Waikīkī. The other two were Pi‘inaio Stream near today’s ‘Ilikai Hotel at the ‘Ewa end of Waikīkī and Kuekaunahi Stream near the Diamond Head end of the Ala Wai Canal."
      },
      {
       "kind": "p",
-      "text": "The royalty rinsed their bodies in this cool freshwater stream after swimming and surfing in the salt water ocean."
-     },
-     {
-      "kind": "caption",
-      "text": "The Royal Hawaiian Hotel on the ocean. (Hawai‘i State Archives)"
+      "text": "‘Āpuakēhau Stream, a wide freshwater stream, flowed on the Diamond Head side of the sports field until the 1920s, when this river was diverted by the Mānoa-Pālolo Drainage Canal to create the Ala Wai Canal. The Mānoa and Pālolo streams came down from the Ko‘olau mountain range, flowed into this area, then out to the ocean. ‘Āpuakēhau Stream was the middle of three rivers that flowed through Waikīkī. The other two were Pi‘inaio Stream near today’s ‘Ilikai Hotel at the ‘Ewa end of Waikīkī and Kuekaunahi Stream near the Diamond Head end of the Ala Wai Canal."
      },
      {
       "kind": "p",
@@ -2655,7 +2625,13 @@
       "text": "The name for this stream ‘Āpuakēhau, ‘basket of dew,’ may derive from the vast quantities of Ti, Hau, and Palm plants that lined its banks. There are still many areas of Hau along the beach, today. Just look for a Hibiscus-like flower"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-64-114.jpg",
+      "w": 1050,
+      "h": 527
+     }
+    ],
     "lat": 21.276948,
     "lng": -157.827486,
     "geo": "book",
@@ -2689,7 +2665,13 @@
       "text": "their website at www.waimeavalley.net for events and admission information."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-65-115.jpg",
+      "w": 579,
+      "h": 365
+     }
+    ],
     "lat": 21.276867,
     "lng": -157.828416,
     "geo": "book",
@@ -2795,7 +2777,18 @@
       "text": "(Hawai‘i State Archives)"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p1-66-116.jpg",
+      "w": 387,
+      "h": 329
+     },
+     {
+      "file": "p1-66-117.jpg",
+      "w": 386,
+      "h": 291
+     }
+    ],
     "lat": 21.276383,
     "lng": -157.82769,
     "geo": "book",
@@ -2943,12 +2936,8 @@
     "id": "III-11",
     "n": 11,
     "title": "Kāhuna Stones",
-    "subtitle": "Nā Pōhaku Ola Kapaemāhū ā Kapuni",
+    "subtitle": "Nā Pōhaku Ola Kapaemāhū ā Kapuni\nThe Stones of Life",
     "blocks": [
-     {
-      "kind": "heading",
-      "text": "The Stones of Life"
-     },
      {
       "kind": "p",
       "text": "You may have seen (or heard of) the animated movie, Kapaemāhū. Well, these magnificent stones before you are the real thing! Read on for the history of these precious stones."
@@ -3017,6 +3006,7 @@
     "geo": "book",
     "page": "p1-69",
     "radius": 63,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.275787,
      "lng": -157.826216
@@ -3077,14 +3067,6 @@
     "title": "Uluniu Street",
     "blocks": [
      {
-      "kind": "tagline",
-      "text": "Uluniu"
-     },
-     {
-      "kind": "tagline",
-      "text": "King’s Coconut Grove"
-     },
-     {
       "kind": "p",
       "text": "Uluniu, ‘coconut grove,’ referred to a grove of several thousand coconut trees that surrounded both King Kalākaua’s and Queen Lili‘uokalani’s beach residences here. Their primary royal residence, however, was ‘Iolani Palace in downtown Honolulu. Be sure to visit the only palace in the United States of America!"
      },
@@ -3098,7 +3080,7 @@
      },
      {
       "kind": "p",
-      "text": "King Kalākaua’s land and home were left to Prince Kūhiō. Prince Kūhiō, the last royal to live here until his death in 1922, called his home Pualeilani ‘Heavenly flower lei.’ In turn, the land was left to Kapi‘olani Medical Center for Women and Children, named in memory and in honor of Queen Kapi‘olani."
+      "text": "King Kalākaua and Queen Kapi‘olani’s home, known as Pualeilani ‘heavenly flower lei,’ was left to Prince Kūhiō. Prince Kūhiō, the last royal to live here until his death in 1922, also called his home Pualeilani. In turn, the land was left to Kapi‘olani Medical Center for Women and Children, named in memory and in honor of Queen Kapi‘olani."
      },
      {
       "kind": "p",
@@ -3125,7 +3107,9 @@
     "lng": -157.825158,
     "geo": "book",
     "page": "p1-71",
-    "radius": 53
+    "radius": 53,
+    "subtitle": "Uluniu\nKing’s Coconut Grove",
+    "subtitlePlain": true
    }
   ]
  },
@@ -5398,7 +5382,7 @@
     "text": "Corner of Monsarrat and Paki avenues"
    }
   ],
-  "cover": "p2-19-178.jpg",
+  "cover": "p2-25-zoo.jpg",
   "bookMap": "map-VI-c.jpg",
   "color": "#2E86AB",
   "stops": [
@@ -5407,10 +5391,6 @@
     "n": 1,
     "title": "Hawaiian Burial Memorial",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "Kāhi Hāli‘a Aloha"
-     },
      {
       "kind": "p",
       "text": "In the late 1990s, as a result of the continuing disruption of the ground at Waikīkī from the efforts to improve and update the infrastructure, many bones (iwi) of native Hawaiians were uncovered."
@@ -5432,12 +5412,21 @@
       "text": "The bronze plaque is a message to us from the lineal descendants."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-19-177.jpg",
+      "w": 394,
+      "h": 306,
+      "caption": "This memorial is a final and respectful place for the iwi (bones) of the Hawaiians who once lived in this area."
+     }
+    ],
     "lat": 21.271878,
     "lng": -157.822578,
     "geo": "book",
     "page": "p2-18",
     "radius": 55,
+    "subtitle": "Kāhi Hāli‘a Aloha",
+    "subtitlePlain": true,
     "line": {
      "lat": 21.27177,
      "lng": -157.822683
@@ -5467,12 +5456,6 @@
     ],
     "photos": [
      {
-      "file": "p2-19-177.jpg",
-      "w": 394,
-      "h": 306,
-      "caption": "This memorial is a final and respectful place for the iwi (bones) of the Hawaiians who once lived in this area."
-     },
-     {
       "file": "p2-19-178.jpg",
       "w": 785,
       "h": 435,
@@ -5498,7 +5481,14 @@
       "text": "Walk behind the statue toward the ponds and bandstand."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-20-180.jpg",
+      "w": 378,
+      "h": 587,
+      "caption": "Queen Kapi‘olani welcomes you to her park!"
+     }
+    ],
     "lat": 21.268755,
     "lng": -157.821605,
     "geo": "book",
@@ -5576,23 +5566,6 @@
       "w": 399,
       "h": 266,
       "caption": "In 1898, soldiers at Camp McKinley called Kapi‘olani Park home.(Hawai‘i State Archives)"
-     },
-     {
-      "file": "p2-20-180.jpg",
-      "w": 378,
-      "h": 587,
-      "caption": "Queen Kapi‘olani welcomes you to her park!"
-     },
-     {
-      "file": "p2-21-181.jpg",
-      "w": 658,
-      "h": 491,
-      "caption": "Makee Island in 1900 – lagoons, bridges, Ironwood and Kiawe trees – a lover’s paradise. (Hawai‘i State Archives)"
-     },
-     {
-      "file": "p2-21-182.jpg",
-      "w": 658,
-      "h": 492
      }
     ],
     "lat": 21.26677,
@@ -5623,7 +5596,14 @@
       "text": "The area around the bandstand has been landscaped with ponds and lakes to reflect Makee Island and earlier days of Kapi‘olani Park before the Ala Wai Canal. Enjoy walking around the recreated ponds, especially the sculptures, the Joy of Music and Pinao, ‘dragonfly.’"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-21-181.jpg",
+      "w": 658,
+      "h": 491,
+      "caption": "Makee Island in 1900 – lagoons, bridges, Ironwood and Kiawe trees – a lover’s paradise. (Hawai‘i State Archives)"
+     }
+    ],
     "lat": 21.269528,
     "lng": -157.821507,
     "geo": "book",
@@ -5659,14 +5639,7 @@
       "text": "Walk along Kalākaua Avenue, toward Lē‘ahi. First you will come to the bandstand. A little further down Kalākaua Avenue is a reproduction of a trolley shelter."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-22-183.jpg",
-      "w": 404,
-      "h": 488,
-      "caption": "Can you find the various poses of the hula dancers etched on the columns of Kapi‘olani Bandstand?"
-     }
-    ],
+    "photos": [],
     "lat": 21.269609,
     "lng": -157.820928,
     "geo": "book",
@@ -5703,7 +5676,14 @@
       "text": "Be sure to come back on May first for Lei Day (Stop 5 )."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-22-183.jpg",
+      "w": 404,
+      "h": 488,
+      "caption": "Can you find the various poses of the hula dancers etched on the columns of Kapi‘olani Bandstand?"
+     }
+    ],
     "lat": 21.268898,
     "lng": -157.821053,
     "geo": "book",
@@ -5723,14 +5703,7 @@
       "text": "Continue along the sidewalk on Kalākaua Avenue."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-23-184.jpg",
-      "w": 398,
-      "h": 487,
-      "caption": "Lē‘ahi is a Registered National Natural Landmark"
-     }
-    ],
+    "photos": [],
     "lat": 21.268081,
     "lng": -157.820782,
     "geo": "book",
@@ -5763,7 +5736,8 @@
     "lat": 21.267529,
     "lng": -157.821252,
     "geo": "book",
-    "page": "p2-24"
+    "page": "p2-24",
+    "subtitlePlain": true
    },
    {
     "id": "VI-10",
@@ -5776,10 +5750,21 @@
      },
      {
       "kind": "direction",
-      "text": "Stroll away from the beach, diagonally across the park toward the Waikīkī Shell, taking pleasure watching the picnickers, athletes, and strollers as they enjoy the park with you!"
+      "text": "Stroll away from the beach, diagonally across the park toward the back of Waikīkī shell, taking pleasure watching the picnickers, athletes, and strollers as they enjoy the park with you!"
+     },
+     {
+      "kind": "p",
+      "text": "Although the entrance to the amphitheater is on Monsarrat Avenue, which we will visit, a little bit of history awaits you on the way there."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p2-23-184.jpg",
+      "w": 398,
+      "h": 487,
+      "caption": "Lē‘ahi is a Registered National Natural Landmark"
+     }
+    ],
     "lat": 21.265912,
     "lng": -157.82063,
     "geo": "book",
@@ -5794,6 +5779,10 @@
     "n": 11,
     "title": "Waikīkī Shell Amphitheater",
     "blocks": [
+     {
+      "kind": "p",
+      "text": "In the area behind the theater, is a long forgotten remnant of the streams that once flowed through Waikīkī. In the late 1990s, loving hands turned this vestige into Kāneloa natural habitat and cultural gardens. This nearly two-acre site served as a living view of the past with native Hawaiian coastal and wetland plants, including Hawaiian sedge, ‘ākulikuli, and ‘ae‘ae. Perhaps someone else will take up the gauntlet and revive this well-deserved site."
+     },
      {
       "kind": "p",
       "text": "The entrance, which is closed when there are no concerts, to the Waikīkī Shell amphitheater is on Monsarrat Avenue. This outdoor theater, built in 1956, and seating 8,000, really looks like a shell, especially from the back as you walk toward it. It has been used for diverse events, ranging from University of Hawai‘i commencement ceremonies to Hawaiian music concerts by local entertainers and the Hawai‘i Symphony Orchestra’s summer series."
@@ -5823,10 +5812,6 @@
       "text": "Gabby “pops” Pahinui, one of Hawai‘i’s great musicians."
      },
      {
-      "kind": "caption",
-      "text": "In fact, this IS the largest and best zoo, with over 1200 mammals, birds, and reptiles, for 2300 miles around!"
-     },
-     {
       "kind": "p",
       "text": "If a concert is scheduled, do attend. You’ll never forget the event under the stars. The best and least expensive seats are on the lawn! Come early, bring a blanket and friends, and picnic on the grass before the event begins."
      },
@@ -5840,7 +5825,7 @@
      },
      {
       "kind": "direction",
-      "text": "Walk around the back of the Waikīkī Shell to see a remnant of the streams that once flowed through Waikīkī. Then walk ‘Ewa on Paki Avenue to the garden on the corner at Monsarrat Avenue."
+      "text": "Now walk ‘Ewa on Paki Avenue to the garden on the corner at Monsarrat Avenue."
      }
     ],
     "photos": [
@@ -6609,6 +6594,12 @@
       "w": 671,
       "h": 513,
       "caption": "The Castle mansion was so large that it presented an astonishing sight offshore. (Hawai‘i State Archives)"
+     },
+     {
+      "file": "p2-40-202.jpg",
+      "w": 391,
+      "h": 480,
+      "caption": "The foundation and pilings of the Castle Estate can be seen. The Elks Lodge is at this location today."
      }
     ],
     "lat": 21.262193,
@@ -6643,14 +6634,7 @@
       "text": "The first condominium building, a 12-story structure at 3019 Kalākaua Avenue, went up in 1961."
      }
     ],
-    "photos": [
-     {
-      "file": "p2-40-202.jpg",
-      "w": 391,
-      "h": 480,
-      "caption": "The foundation and pilings of the Castle Estate can be seen. The Elks Lodge is at this location today."
-     }
-    ],
+    "photos": [],
     "lat": 21.260781,
     "lng": -157.820391,
     "geo": "book",
@@ -7218,7 +7202,7 @@
       "file": "p2-52-214.jpg",
       "w": 367,
       "h": 275,
-      "caption": "This outrigger canoe is on the high seas, not on the Ala Wai Canal."
+      "caption": "Waikīkī’s Fire Station No. 7 is always ready"
      }
     ],
     "lat": 21.273194,
@@ -7258,7 +7242,7 @@
       "file": "p2-52-215.jpg",
       "w": 389,
       "h": 270,
-      "caption": "Waikīkī’s Fire Station No. 7 is always ready"
+      "caption": "This outrigger canoe is on the high seas, not on the Ala Wai Canal."
      }
     ],
     "lat": 21.274268,
@@ -9629,20 +9613,7 @@
       "text": "McCully Street is named for Lawrence McCully, a Justice of the Kingdom of Hawai‘i Supreme Court under King Kalākaua. He was also involved in the development of the Punahou area, which you will walk through after you cross over the freeway."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-7-267.jpg",
-      "w": 574,
-      "h": 432,
-      "caption": "Mānoa Valley in 1924, including Kūali‘i, the Cooke house. (Hawai‘i State Archives)"
-     },
-     {
-      "file": "p3-1-257.jpg",
-      "w": 882,
-      "h": 497,
-      "caption": "Wa‘ahila Ridge – the Kanaka (commoners) side of Mānoa Valley"
-     }
-    ],
+    "photos": [],
     "lat": 21.287437,
     "lng": -157.832782,
     "geo": "book",
@@ -10531,7 +10502,14 @@
       "text": "A stroll along O‘ahu Avenue, after a mile, will take you to Mānoa Heritage Center (Stop 36 ). If you would like to visit, you should make reservations for a 1-hour tour of the property and the only restored heiau in the ahupua‘a of Waikīkī. Call or email before you go: manoaheritagecenter.org or 808-988-1287"
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-1-257.jpg",
+      "w": 1050,
+      "h": 1200,
+      "caption": "Wa‘ahila Ridge – the Kanaka (commoners) side of Mānoa Valley"
+     }
+    ],
     "lat": 21.303349,
     "lng": -157.821734,
     "geo": "book",
@@ -12251,7 +12229,7 @@
     "blocks": [
      {
       "kind": "direction",
-      "text": "Turn Diamond Head after Sinclair Student Success Center (former Sinclair Library), the pink brick sandstone building, which might be undergoing renovations."
+      "text": "Turn Diamond Head after Sinclair Student Success Center (former Sinclair Library), the pink brick sandstone building."
      },
      {
       "kind": "p",
@@ -13280,7 +13258,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The Campus Center, ‘Ewa of here, has a terrific multi-international gustatory food court and multi-cultural bookstore. Starbucks holds an interesting surprise: The bottom portion of the counter is from the Ficus that once grew where the Rec Center stands today! (Read the artwork in the store)."
+      "text": "The Campus Center, ‘Ewa of here, has a terrific multi-international gustatory food court and multi-cultural bookstore. Starbucks holds an interesting surprise: The outside counter is from the Ficus that once grew where the Rec Center stands today! (Read the artwork next to it)."
      },
      {
       "kind": "p",
@@ -13611,19 +13589,7 @@
       "text": "The original intent of the configuration of the Ala Wai Canal was to have another exit to the ocean at this end, but (thankfully) the developers ran out of money."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-63-376.jpg",
-      "w": 885,
-      "h": 496,
-      "caption": "Hale at the Center for Hawaiian Studies"
-     },
-     {
-      "file": "p3-64-377.jpg",
-      "w": 885,
-      "h": 496
-     }
-    ],
+    "photos": [],
     "lat": 21.274021,
     "lng": -157.816257,
     "geo": "book",
@@ -13640,7 +13606,14 @@
       "text": "On the Diamond Head side of Kapahulu Avenue, is the local school, Thomas Jefferson Elementary. If you have a few minutes, admire the ceramic tile wall by the students and the sculpture, E Pluribus Unum, ‘one from many,’ by Eli Marozzi. In Marozzi’s words, this sculpture of intertwined faces and arms symbolizes that “we are many, but we can attain oneness in harmony.” Marozzi also has sculptures in Old Stadium Park in Mō‘ili‘ili, Walk IX. In 1776 Thomas Jefferson was one of the proponents for including the motto for the Great Seal of the United States."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-64-379.jpg",
+      "w": 326,
+      "h": 485,
+      "caption": "E Pluribus Unum - ‘one from many’"
+     }
+    ],
     "lat": 21.273962,
     "lng": -157.817433,
     "geo": "book",
@@ -13667,20 +13640,7 @@
       "text": "Davis and Fishbourne were the original architects for McKinley High School."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-64-378.jpg",
-      "w": 657,
-      "h": 459,
-      "caption": "1939 photo. Quarry excavation (1889 to 1949) is evident in the background (upper left); this will be developed as the University’s lower campus. (University Archives)"
-     },
-     {
-      "file": "p3-64-379.jpg",
-      "w": 326,
-      "h": 485,
-      "caption": "E Pluribus Unum - ‘one from many’"
-     }
-    ],
+    "photos": [],
     "lat": 21.273206,
     "lng": -157.816287,
     "geo": "book",
@@ -14226,6 +14186,12 @@
       "w": 1050,
       "h": 684,
       "caption": "Ka Papa Lo‘i ‘O Kānewai Kalo (taro) once grew abundantly in Hawai‘i. Today, this lo‘i is a model for the resurgence of kalo lo‘i (taro fields)."
+     },
+     {
+      "file": "p3-63-376.jpg",
+      "w": 885,
+      "h": 496,
+      "caption": "Hale at the Center for Hawaiian Studies"
      }
     ],
     "lat": 21.295263,
@@ -14409,14 +14375,7 @@
       "text": "Les Murakami Stadium is named after the legendary baseball Hawai‘i Rainbow Warriors’ coach who won 1,079 games."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-73-398.jpg",
-      "w": 1050,
-      "h": 668,
-      "caption": "Enjoy a leisurely walk around the Asian-styled garden on the lower level of the Athletic Center."
-     }
-    ],
+    "photos": [],
     "lat": 21.293169,
     "lng": -157.816041,
     "geo": "book",
@@ -14465,7 +14424,14 @@
       "text": "Sheriff Center. The low building with the brown roof is Klum Gym (Stop 26 )."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-73-398.jpg",
+      "w": 1050,
+      "h": 668,
+      "caption": "Enjoy a leisurely walk around the Asian-styled garden on the lower level of the Athletic Center."
+     }
+    ],
     "lat": 21.294176,
     "lng": -157.817006,
     "geo": "book",

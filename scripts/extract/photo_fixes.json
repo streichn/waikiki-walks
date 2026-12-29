@@ -179,12 +179,6 @@
    776,
    567
   ],
-  "p1-65-115.jpg": [
-   0,
-   0,
-   579,
-   223
-  ],
   "p1-67-118.jpg": [
    0,
    72,
@@ -479,5 +473,10 @@
    383,
    274
   ]
+ },
+ "full_page": {
+  "_note": "Veneeta 25 and 27 Dec 2026: whole-page photos the box pass skipped or cut; made by hand from the text-free page (see build_data.py, Veneeta 25-27 Dec). Rerunning rerender_images.py --apply would put back the cut version of p3-1-257.jpg.",
+  "p2-25-zoo.jpg": "part 2 page 25 (printed 94), top 72%",
+  "p3-1-257.jpg": "part 3 page 1, 4% to 84% of the height"
  }
 }

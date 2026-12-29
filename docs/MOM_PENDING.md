@@ -1,6 +1,6 @@
 # Veneeta's requests collected while Nick was away (Dec 2026 to Jan 2027), to apply when he is back
 
-Her words are copied as she wrote them. Nothing here has been applied to the app yet.
+Her words are copied as she wrote them. Applied 29 Dec 2026 at Nick's word (build_data.py block 'Veneeta 25 and 27 Dec 2026'), web preview updated; over-the-air update waits for nicky-janet. Open: Walk XII item 2, the quarry caption and "Walk XI, stop 40" (asked her 29 Dec).
 
 ## 2026-12-25 (HST), "RE: A few photos to check, and two small updates" (Gmail thread 1a2aa3fc182ad9d7)
 

@@ -561,3 +561,10 @@
 - Logged Veneeta's 19 Nov emails in docs/FEEDBACK.md.
 
 - 2026-11-22: From Veneeta's emails "walk III" and "Delete this in Walk III": Walk III pin 13 moved from the water onto land where stop 13 meets her dotted line; the Ho‘okela paragraph removed from Walk III stop 14. Chapter-by-chapter go/no-go list of possibly dated text sent to her.
+
+## 2026-12-29: Veneeta's 25 and 27 Dec answers (collected while Nick was away)
+- Walk III: Helumoa, Kāhuna Stones and Uluniu titles in plain type; stop 5 first line reads normally; stop 14 Pualeilani paragraph in her words; photos to stops 1, 3, 5, 6, 7; the drawing at stop 6 shown whole; two captions joined to their photos.
+- Walk VI: the zoo signpost (printed page 94) opens the walk; photos to stops 1, 3, 5, 7, 10; duplicate Makee Island photo removed; Kāhi Hāli‘a Aloha and Trolley Stop titles plain; stop 10 directions and stop 11 opening paragraph in her words.
+- Walk VII: Castle Estate pilings photo to stop 10. Walk VIII: fire station and canoe captions switched. Walk X: 1924 photo off stop 1; Wa‘ahila Ridge shown whole at stop 28.
+- Walk XI: stop 39 Starbucks counter in her words; stop 10 ends at "building." Walk XII: E Pluribus Unum to stop 2 (cut-off copy removed); quarry photo only at the start; Hale photo to stop 18; garden photo to stop 23.
+- Narration removed for the nine stops whose text changed (III-02, 05, 11, 14; VI-01, 10, 11; XI-10, 39).
