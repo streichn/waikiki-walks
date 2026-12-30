@@ -432,12 +432,6 @@
   "stopId": "IX-07"
  },
  {
-  "id": "f73",
-  "text": "The area was transferred to the University of Hawai‘i in 1953 when it was named for its first director Dr.",
-  "walkId": "X",
-  "stopId": "X-43"
- },
- {
   "id": "f74",
   "text": "Dole Street is not named for the territorial governor and major player in the overthrow of the monarchy in 1893; rather for Reverend Daniel Dole, the first teacher and administrator at Punahou School.",
   "walkId": "X",
@@ -475,7 +469,7 @@
  },
  {
   "id": "f80",
-  "text": "College Hills, the first suburban development in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i.",
+  "text": "College Hills, one of the early suburban developments in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i.",
   "walkId": "X",
   "stopId": "X-27"
  },

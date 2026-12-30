@@ -390,10 +390,10 @@
    241
   ],
   "p3-40-329.jpg": [
-   63,
-   35,
-   737,
-   390
+   30,
+   15,
+   824,
+   449
   ],
   "p3-41-331.jpg": [
    466,
@@ -477,6 +477,7 @@
  "full_page": {
   "_note": "Veneeta 25 and 27 Dec 2026: whole-page photos the box pass skipped or cut; made by hand from the text-free page (see build_data.py, Veneeta 25-27 Dec). Rerunning rerender_images.py --apply would put back the cut version of p3-1-257.jpg.",
   "p2-25-zoo.jpg": "part 2 page 25 (printed 94), top 72%",
-  "p3-1-257.jpg": "part 3 page 1, 4% to 84% of the height"
+  "p3-1-257.jpg": "part 3 page 1, 4% to 84% of the height",
+  "p3-39-mall.jpg": "part 3 page 39 (printed 188), left 60% and top 94%, clear of the caption and page number (Veneeta 29 Dec 2026: mall photo to Walk XI stop 16)"
  }
 }

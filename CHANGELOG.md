@@ -568,3 +568,9 @@
 - Walk VII: Castle Estate pilings photo to stop 10. Walk VIII: fire station and canoe captions switched. Walk X: 1924 photo off stop 1; Wa‘ahila Ridge shown whole at stop 28.
 - Walk XI: stop 39 Starbucks counter in her words; stop 10 ends at "building." Walk XII: E Pluribus Unum to stop 2 (cut-off copy removed); quarry photo only at the start; Hale photo to stop 18; garden photo to stop 23.
 - Narration removed for the nine stops whose text changed (III-02, 05, 11, 14; VI-01, 10, 11; XI-10, 39).
+
+## 2026-12-30: Veneeta's Walk XI and Walk X lists (29 Dec)
+- Walk XI: whole 1917 aerial photo opens the walk; full-page mall photo at stop 16; gate photo off stop 4; Founders' Gate caption and bench photo at stop 7; quad photo to stop 39; plaque caption to stop 23 (duplicate removed); Farrington, Griffiths and Ho‘onanea streets at stop 6; Kapa‘akea lines, construction detour, "1967", Castle Memorial and Kukui lines removed; Tamarind paragraph to stop 9.
+- Walk X: stop 7 title Dole Street with Metcalf Street and both ‘ili in plain type; Bachelot Memorial Hall at stop 15; Ka‘ala Way and Ka‘ala Street at stop 29; College Hills "one of the early"; Lyon Arboretum "Did you know?" removed; photos to stops 29 and 35; stop 32 Foo Dogs line and stop 35 lava wall sentence in her words.
+- Reader: S. and N. before King and Beretania read South and North; Bilger, Shidler; walk numerals read as words (Walk ten).
+- Narration removed for the eleven stops whose text changed.

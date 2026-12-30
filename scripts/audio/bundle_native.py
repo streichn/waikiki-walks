@@ -7,6 +7,7 @@ the paragraph being read.
 Usage: WW_AUDIO_DIR=/path/to/audio python3 -I scripts/audio/bundle_native.py   (run from the repo root; needs ffmpeg)
 """
 import hashlib, json, os, re, subprocess, tempfile
+_ROMAN = {'I': 'one', 'II': 'two', 'III': 'three', 'IV': 'four', 'V': 'five', 'VI': 'six', 'VII': 'seven', 'VIII': 'eight', 'IX': 'nine', 'X': 'ten', 'XI': 'eleven', 'XII': 'twelve'}  # Veneeta 29 Dec 2026: read 'Walk X' as Walk ten
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AUD = os.environ.get('WW_AUDIO_DIR', '/home/claude/waikiki-audio')
@@ -17,7 +18,7 @@ voice = man.get('voice', 'Sulafat')
 
 
 def prep(t):  # mirror of make_narration.py prepare()
-    t = re.sub(r'\bSt\.(?=\s+[A-Z‘’])', 'Saint', t); t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bE\.(?=\s+[A-Z‘’])', 'East', t); t = re.sub(r'\bCo\.', 'company', t); t = re.sub(r'(?<![^\W_])[‘’\']Ewa\b', 'Eh vah', t); t = re.sub(r'\bPu[‘’\']u\b', 'Pou ou', t); t = re.sub(r'\bpu[‘’\']u\b', 'pou ou', t); t = re.sub(r'\bHaukulu\b', 'How KOO loo', t); t = re.sub(r'\bKalehuawehe\b', 'kah leh hoo ah VEH heh', t); t = re.sub(r'\bHonolulu\b', 'Hoh noh LOU lou', t); t = re.sub(r'\bKal[aā]kaua\b', 'Kah lah COW ah', t); t = re.sub(r'\bN[aā]n[aā] Hope\b', 'Nānā Hoe pay', t); t = re.sub(r'\bDe ?Russy\b', 'Deh Ru see', t); t = re.sub(r'\bK[aā]lia\b', 'Kah LEE ah', t); t = re.sub(r'\bHelumoa\b', 'Heh loo MOH ah', t); t = re.sub(r'\s*•\s*', '. ', t).lstrip('. '); t = re.sub(r'([.!?])\s*\.\s', r'\1 ', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
+    t = re.sub(r'\bSt\.(?=\s+[A-Z‘’])', 'Saint', t); t = re.sub(r'\bSt\.', 'Street', t); t = re.sub(r'\bE\.(?=\s+[A-Z‘’])', 'East', t); t = re.sub(r'\bCo\.', 'company', t); t = re.sub(r'(?<![^\W_])[‘’\']Ewa\b', 'Eh vah', t); t = re.sub(r'\bPu[‘’\']u\b', 'Pou ou', t); t = re.sub(r'\bpu[‘’\']u\b', 'pou ou', t); t = re.sub(r'\bHaukulu\b', 'How KOO loo', t); t = re.sub(r'\bKalehuawehe\b', 'kah leh hoo ah VEH heh', t); t = re.sub(r'\bHonolulu\b', 'Hoh noh LOU lou', t); t = re.sub(r'\bKal[aā]kaua\b', 'Kah lah COW ah', t); t = re.sub(r'\bN[aā]n[aā] Hope\b', 'Nānā Hoe pay', t); t = re.sub(r'\bDe ?Russy\b', 'Deh Ru see', t); t = re.sub(r'\bK[aā]lia\b', 'Kah LEE ah', t); t = re.sub(r'\bHelumoa\b', 'Heh loo MOH ah', t); t = re.sub(r'\bS\.(?=\s+(?:King|Beretania|Hotel)\b)', 'South', t); t = re.sub(r'\bN\.(?=\s+(?:King|Beretania|Hotel)\b)', 'North', t); t = re.sub(r'\bBilger\b', 'Bill ger', t); t = re.sub(r'\bShidler\b', 'Shy dler', t); t = re.sub(r'\bWalk (XII|XI|IX|X|VIII|VII|VI|IV|V|III|II|I)\b', lambda m: 'Walk ' + _ROMAN[m.group(1)], t); t = re.sub(r'\s*•\s*', '. ', t).lstrip('. '); t = re.sub(r'([.!?])\s*\.\s', r'\1 ', t); t = re.sub(r'\bAve\.', 'Avenue', t); t = re.sub(r'\bBlvd\.', 'Boulevard', t)
     t = re.sub(r'\bRd\.', 'Road', t); t = re.sub(r'\bft\b', 'feet', t); t = re.sub(r'[*•]', '', t)
     t = t.replace(' – ', ', ').replace(' - ', ', ')
     return re.sub(r'\s+', ' ', t).strip()

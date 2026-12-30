@@ -9838,12 +9838,8 @@
    {
     "id": "X-07",
     "n": 7,
-    "title": "Dole Street / Metcalf Street",
+    "title": "Dole Street",
     "blocks": [
-     {
-      "kind": "tagline",
-      "text": "‘Ili of Kapa‘akea ‘Ili of Punahou"
-     },
      {
       "kind": "direction",
       "text": "After crossing the freeway, at the foot of the bridge, you will cross Dole Street. Continue one more block mauka, turn ‘Ewa onto Wilder Avenue."
@@ -9889,7 +9885,9 @@
     "lng": -157.828658,
     "geo": "book",
     "page": "p3-10",
-    "radius": 42
+    "radius": 42,
+    "subtitle": "Metcalf Street\n‘Ili of Kapa‘akea\n‘Ili of Punahou",
+    "subtitlePlain": true
    },
    {
     "id": "X-08",
@@ -10063,7 +10061,7 @@
      },
      {
       "kind": "p",
-      "text": "The church and adjacent buildings are on the National Register of Historic Places."
+      "text": "The church and adjacent buildings are on the National Register of Historic Places. Bachelot Memorial Hall, originally a dormitory for nuns, was renovated in 2024 and is now used as meeting hall."
      }
     ],
     "photos": [],
@@ -10071,7 +10069,9 @@
     "lng": -157.830771,
     "geo": "book",
     "page": "p3-12",
-    "radius": 60
+    "radius": 60,
+    "subtitle": "Bachelot Memorial Hall",
+    "subtitlePlain": false
    },
    {
     "id": "X-16",
@@ -10122,7 +10122,7 @@
      },
      {
       "kind": "p",
-      "text": "A quick side trip will take you to the intersection of two Makiki Streams: Kanahā and Makiki streams that, as one stream historically, became the Pi‘inaio and flowed into the ocean near today’s ‘Ilikai Hotel. The former Pi‘inaio / present-day Makiki Stream flows into the 1920s Ala Wai Canal. If you are interested in waterways, cross Punahou Street on the mauka side, walk two short blocks to a small bridge at 1614 Anapuni where you will see the two streams come together: Kanahā Stream, from the ‘Ewa side of Makiki, comes through the opening on the left; Makiki Stream, from the Diamond Head side of Makiki, comes in on the right.",
+      "text": "A quick side trip will take you to the intersection of two Makiki Streams: Kanahā and Makiki streams that, as one stream historically, became the Pi‘inaio and flowed into the ocean near today’s ‘Ilikai Hotel. The former Pi‘inaio / present-day Makiki Stream flows into the 1920s Ala Wai Canal. If you are interested in these waterways, cross Punahou Street on the mauka side, walk two short blocks to a small bridge at 1614 Anapuni where you will see the two streams come together: Kanahā Stream, from the ‘Ewa side of Makiki, comes through the opening on the left; Makiki Stream, from the Diamond Head side of Makiki, comes in on the right.",
       "aside": true
      },
      {
@@ -10421,7 +10421,7 @@
      },
      {
       "kind": "p",
-      "text": "College Hills, the first suburban development in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i. Frank and Eleanor Atherton lived in this stately house from 1902 and donated it to the University of Hawai‘i in 1964. Mr. Atherton was an astute businessman whose vocations included corporate secretary for the Bank of Hawai‘i, president of Castle and Cooke, and president of Honolulu Star-Bulletin newspaper (now the Star-Advertiser). He was involved in many philanthropic associations, especially the (former) YMCA, a few blocks makai of here on University Avenue, which he financed for low-income University of Hawai‘i students. Mr. Atherton was also an avid gardener"
+      "text": "College Hills, one of the early suburban developments in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i. Frank and Eleanor Atherton lived in this stately house from 1902 and donated it to the University of Hawai‘i in 1964. Mr. Atherton was an astute businessman whose vocations included corporate secretary for the Bank of Hawai‘i, president of Castle and Cooke, and president of Honolulu Star-Bulletin newspaper (now the Star-Advertiser). He was involved in many philanthropic associations, especially the (former) YMCA, a few blocks makai of here on University Avenue, which he financed for low-income University of Hawai‘i students. Mr. Atherton was also an avid gardener"
      },
      {
       "kind": "p",
@@ -10445,10 +10445,6 @@
      {
       "kind": "p",
       "text": "After admiring this over 100-year-old building, retrace your steps along Hunnewell Street to continue your journey into the Valley."
-     },
-     {
-      "kind": "heading",
-      "text": "Seaview Tract"
      },
      {
       "kind": "p",
@@ -10518,11 +10514,11 @@
    {
     "id": "X-29",
     "n": 29,
-    "title": "Ka‘ala Way/Street",
+    "title": "Ka‘ala Way",
     "blocks": [
      {
       "kind": "p",
-      "text": "The first street, Ka‘ala Way/Street is named after the tallest mountain on O‘ahu in the Wai‘anae range on the ‘Ewa side of the island, at a little over 4,000 feet. The mountain straight ahead, Kōnāhuanui - the tallest in the Ko‘olau range (this mountain range) - peaks at 3,100 feet."
+      "text": "The first streets, Ka‘ala Way and Ka‘ala Street, are named after the tallest mountain on O‘ahu in the Wai‘anae range on the ‘Ewa side of the island, at a little over 4,000 feet. The mountain straight ahead, Kōnāhuanui - the tallest in the Ko‘olau range (this mountain range) - peaks at 3,100 feet."
      },
      {
       "kind": "p",
@@ -10530,15 +10526,24 @@
      },
      {
       "kind": "p",
-      "text": "On O‘ahu Avenue just after Ka‘ala Way/ Street, are several interesting homes with Historic Residence plaques, some by well-known architects, such as Thomas Gill, Vladimir Ossipoff, and Hart Wood. Please do stop to admire the exteriors of these lovingly cared-for homes. Some homeowners with equally beautiful homes have chosen not to list their homes on the registry."
+      "text": "On O‘ahu Avenue just after Ka‘ala Way and Ka‘ala Street, are several interesting homes with Historic Residence plaques, some by well-known architects, such as Thomas Gill, Vladimir Ossipoff, and Hart Wood. Please do stop to admire the exteriors of these lovingly cared-for homes. Some homeowners with equally beautiful homes have chosen not to list their homes on the registry."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-18-288.jpg",
+      "w": 1050,
+      "h": 523,
+      "caption": "As you walk along O‘ahu avenue, look up to take in the glory of the Ko‘olau mountains. Kōnāhuanui – straight ahead – at 3,100 is the highest point."
+     }
+    ],
     "lat": 21.304236,
     "lng": -157.820083,
     "geo": "book",
     "page": "p3-18",
-    "radius": 53
+    "radius": 53,
+    "subtitle": "Ka‘ala Street",
+    "subtitlePlain": false
    },
    {
     "id": "X-30",
@@ -10576,14 +10581,7 @@
       "text": "There are two magnificent houses on Armstrong Street, which you will walk past on your way out of the valley. Armstrong Street is named after the reverend who replaced Hiram Bingham, of the first missionary group."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-18-288.jpg",
-      "w": 1050,
-      "h": 523,
-      "caption": "As you walk along O‘ahu avenue, look up to take in the glory of the Ko‘olau mountains. Kōnāhuanui – straight ahead – at 3,100 is the highest point."
-     }
-    ],
+    "photos": [],
     "lat": 21.30555,
     "lng": -157.818823,
     "geo": "book",
@@ -10602,7 +10600,7 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "The Wan Tsick Buddhist Temple graces the ‘Ewa side of the intersection of O‘ahu and University avenues. Notice the lovely plantings and Palm trees partially hidden by the high wall. Wan-Tsick Buddhist Temple, a female temple, traces its roots to Wan-Tsick Temple in Hong Kong. Wan-Tsick means ‘Illusory Traces.’ The Foo Dogs (actually lions) guard the temple and its people."
+      "text": "The Wan Tsick Buddhist Temple graces the ‘Ewa side of the intersection of O‘ahu and University avenues. Notice the lovely plantings and Palm trees partially hidden by the high wall. Wan-Tsick Buddhist Temple, a female temple, traces its roots to Wan-Tsick Temple in Hong Kong. Wan-Tsick means ‘Illusory Traces.’"
      },
      {
       "kind": "direction",
@@ -10687,14 +10685,7 @@
       "text": "After your tour at the Mānoa Heritage Center, you might want to come back to this street to walk a few blocks Diamond Head to the local Mānoa Marketplace (directions below at Stop 36A )."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-19-290.jpg",
-      "w": 405,
-      "h": 273,
-      "caption": "O‘ahu avenue with all its Historic Residences rivals Kāhala Avenue for its beauty."
-     }
-    ],
+    "photos": [],
     "lat": 21.310434,
     "lng": -157.813093,
     "geo": "book",
@@ -10717,10 +10708,17 @@
      },
      {
       "kind": "p",
-      "text": "After Cooper Road, follow the lava wall to the Mānoa Heritage Center. This interesting lichen-encrusted lava wall, which extends up and around to Mānoa Road, at one time surrounded the 1911 house and the heiau at the Mānoa Heritage Center."
+      "text": "After Cooper Road, follow the interesting lichen-encrusted lava wall to the Mānoa Heritage Center."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-19-290.jpg",
+      "w": 405,
+      "h": 273,
+      "caption": "O‘ahu avenue with all its Historic Residences rivals Kāhala Avenue for its beauty."
+     }
+    ],
     "lat": 21.310158,
     "lng": -157.814545,
     "geo": "book",
@@ -11867,10 +11865,6 @@
      {
       "kind": "p",
       "text": "McCully Street begins at Kalākaua Avenue, a block makai of the Ala Wai Canal, but for the walk mauka, the starting point from the Ala Wai Canal is perfect. McCully Street is named for Lawrence McCully, a Justice of the Kingdom of Hawai‘i Supreme Court under King Kalākaua. He was also involved in the development of the Punahou area, which you will walk past in a mile after you cross over the freeway."
-     },
-     {
-      "kind": "caption",
-      "text": "Mall at the University of Hawai‘i"
      }
     ],
     "photos": [],
@@ -11966,12 +11960,6 @@
     ],
     "photos": [
      {
-      "file": "p3-41-331.jpg",
-      "w": 355,
-      "h": 233,
-      "caption": "Judge Lawrence McCully (1831 - 1892) meets Queen Kapi‘olani (1834 – 1899)!"
-     },
-     {
       "file": "p3-41-332.jpg",
       "w": 363,
       "h": 265,
@@ -11997,11 +11985,11 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "It’s one more block to S. King and S. Beretania streets -the 2 main east-west thoroughfares – after which you will walk over the freeway. After S. Beretania Street, as you cross over to the other side of the freeway, notice the often politically incorrect sign at Hawaiian Rent-All."
+      "text": "It’s one more block to S. King and S. Beretania streets -the 2 main thoroughfares – after which you will walk over the freeway. After S. Beretania Street, as you cross over to the other side of the freeway, notice the often politically incorrect sign at Hawaiian Rent-All."
      },
      {
       "kind": "p",
-      "text": "The downtown Honolulu portion of the H1 freeway was known as Mauka Arterial in 1953, when it was first built. After Hawai‘i became a state in 1959, it became part of the Interstate system. Several extensions were added over the years."
+      "text": "After chuckling at the sign, continue across the second McCully bridge. The first McCully bridge was over the canal. The downtown Honolulu portion of the H1 freeway was known as Mauka Arterial in 1953, when it was first built. After Hawai‘i became a state in 1959, it became part of the Interstate system. Several extensions were added over the years."
      }
     ],
     "photos": [
@@ -12025,19 +12013,27 @@
     "blocks": [
      {
       "kind": "p",
-      "text": "After walking across the freeway on the McCully Bridge, turn Diamond Head to walk to the University of Hawai‘i along Dole Street, which parallels the freeway. Notice the older homes that still exist despite the destruction of many houses in order to build the freeway."
+      "text": "After walking across the freeway on the McCully Bridge, turn Diamond Head to walk to the University of Hawai‘i along Dole Street, which parallels the freeway. Notice the older plantation-style homes that still exist despite the destruction of many houses in order to build the freeway."
      },
      {
       "kind": "p",
-      "text": "Dole Street is not named for the territorial governor, Sanford Dole; rather for Reverend Daniel Dole, the first teacher and administrator at Punahou School. However, on earlier maps, this street is labeled Kapa‘akea, who was father to King Kalākaua and Queen Lili‘uokalani. There is a small street by that name in Mō‘ili‘ili. Kapa‘akea can refer to a coral or limestone surface."
+      "text": "Dole Street is not named for the territorial governor, Sanford Dole; rather for Reverend Daniel Dole, the first teacher and administrator at Punahou School."
      },
      {
       "kind": "direction",
-      "text": "At the intersection with Wilder Avenue, cross Dole Street, then Wilder Avenue at the crosswalk (carefully - because the cars are coming fast off the freeway). Continue up Dole Street, cross Ho‘onanea – ‘relax’ – Street, and go past the University of Hawai‘i Children’s Center."
+      "text": "At the intersection with Wilder Avenue, cross Dole Street, then Wilder Avenue at the crosswalk (carefully - because the cars are coming fast off the freeway). Continue up Dole Street, passing Farrington, Griffiths, and Ho‘onanea streets."
      },
      {
       "kind": "p",
-      "text": "If Dole Street and/or Wilder Avenue are under construction, go back to Metcalf Street and walk mauka-Diamond Head to the university via Metcalf Street on the makai side of the street where there is some semblance of a sidewalk."
+      "text": "Wallace Farrington was governor of the Territory of Hawai‘i and publisher of the Honolulu Star-Bulletin (predecessor of the Honolulu Star-Advertiser) in the 1920s and 30s."
+     },
+     {
+      "kind": "p",
+      "text": "Griffiths Street was named after a principal of Punahou School in the early 20th century."
+     },
+     {
+      "kind": "p",
+      "text": "Ho‘onanea, one of my favorite named streets, means ‘to relax,’ perhaps due to the relaxing views of the landscape and ocean – before houses were built."
      },
      {
       "kind": "p",
@@ -12056,18 +12052,13 @@
       "kind": "p",
       "text": "UNIVERSITY OF HAWAI‘I FOUNDING SITE In 1907, The College of Hawai‘i was founded on a portion of this site to provide advanced educational opportunities to the people of this state. Later moved to Mānoa Valley, the college in 1920 became the University of Hawai‘i, now a statewide system extending the reach of higher education throughout the Hawaiian Islands",
       "box": true
-     },
-     {
-      "kind": "p",
-      "text": "1967",
-      "box": true
      }
     ],
     "photos": [
      {
       "file": "p3-40-329.jpg",
-      "w": 737,
-      "h": 390,
+      "w": 794,
+      "h": 434,
       "caption": "The College of Hawai‘i, as it was known in 1917, 5 years after moving to Mānoa. Notice all the surrounding agricultural fields and the University Farm, fittingly since the school was founded as an agricultural college. Facing ‘Ewa, Hawai‘i Hall, built in 1912, is without steps! (University Archives)"
      }
     ],
@@ -12076,6 +12067,7 @@
     "geo": "book",
     "page": "p3-41",
     "radius": 49,
+    "subtitlePlain": true,
     "line": {
      "lat": 21.298552,
      "lng": -157.828309
@@ -12089,10 +12081,6 @@
      {
       "kind": "p",
       "text": "At the corners of University Avenue and Dole Street, you will come to Founders’ Gate - two arches and benches on either side of University Avenue. These two entry arches signify the melding of the two campuses: The University of Hawai‘i and the Normal (Teachers’ College) School in 1931, hence the intertwined UH at the top of the archways."
-     },
-     {
-      "kind": "caption",
-      "text": "1923 photo with the mountains of Mānoa in the background. Hawai‘i Hall is dead center. (University Archives)"
      },
      {
       "kind": "p",
@@ -12124,7 +12112,13 @@
       "file": "p3-41-334.jpg",
       "w": 356,
       "h": 234,
-      "caption": "On old maps, Kapa‘akea is the original name for Dole Street."
+      "caption": "The Founders’ Gates welcome you to the University of Hawai‘i at Mānoa."
+     },
+     {
+      "file": "p3-43-340.jpg",
+      "w": 780,
+      "h": 431,
+      "caption": "“Above all nations is humanity” - the translation - is inscribed on the bench across University Avenue."
      }
     ],
     "lat": 21.296989,
@@ -12148,7 +12142,7 @@
      },
      {
       "kind": "p",
-      "text": "• Castle Memorial Hall, near Dole Street, was designed by Mark Potter in 1941, who also planned Bilger Hall, the chemistry building on campus, as well as many homes in the area. Castle Memorial is part of the secured pre-school and is not visitable."
+      "text": "• Castle Memorial Hall, near Dole Street, was designed by Mark Potter in 1941, who also planned Bilger Hall, the chemistry building on campus, as well as many homes in the area."
      },
      {
       "kind": "p",
@@ -12165,20 +12159,9 @@
      {
       "kind": "p",
       "text": "Both Wist and Everly halls are easily viewed from the Diamond Head side of University Avenue, off Metcalf Street. Many native trees and plants – including Kalo and ‘Ilima plants; Kukui, Kou, and Palm trees – grow on the College of Education campus."
-     },
-     {
-      "kind": "p",
-      "text": "The Tamarind tree on the corner at RISE continues to stand tall thanks to the loving care from the Outdoor Circle."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-43-340.jpg",
-      "w": 780,
-      "h": 431,
-      "caption": "“Above all nations is humanity” - the translation - is inscribed on the bench across University Avenue."
-     }
-    ],
+    "photos": [],
     "lat": 21.297548,
     "lng": -157.821787,
     "geo": "book",
@@ -12200,7 +12183,11 @@
      },
      {
       "kind": "direction",
-      "text": "As you walk Diamond Head from University Avenue, you are entering the ‘ili of Pilipili, perhaps named after a kind of grass that grew here."
+      "text": "At Metcalf Street, turn Diamond Head from University Avenue. You are entering the ‘ili of Pilipili, perhaps named after a kind of grass that grew here."
+     },
+     {
+      "kind": "p",
+      "text": "The Tamarind tree on the corner at RISE continues to stand tall thanks to the loving care from the Outdoor Circle."
      }
     ],
     "photos": [
@@ -12310,13 +12297,7 @@
       "text": "Kamani wood is used in wood carving, such as for food vessels and boat building. The oil that can be extracted from Kamani tree is useful: it burns well and can stimulate the treatment of skin wounds."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-46-346.jpg",
-      "w": 355,
-      "h": 224
-     }
-    ],
+    "photos": [],
     "lat": 21.29982,
     "lng": -157.820789,
     "geo": "book",
@@ -12365,6 +12346,11 @@
       "w": 774,
       "h": 489,
       "caption": "1843 photo of undergrads posing at the bomb shelter near Hawai‘i Hall (University Archives)(University Archives)"
+     },
+     {
+      "file": "p3-46-346.jpg",
+      "w": 355,
+      "h": 224
      }
     ],
     "lat": 21.299945,
@@ -12491,7 +12477,14 @@
       "text": "The mall has undergone major renovations since 2025."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-39-mall.jpg",
+      "w": 536,
+      "h": 1200,
+      "caption": "Mall at the University of Hawai‘i"
+     }
+    ],
     "lat": 21.299886,
     "lng": -157.817614,
     "geo": "book",
@@ -12513,7 +12506,7 @@
      },
      {
       "kind": "p",
-      "text": "The University’s seal is composed of a Roman torch of learning with the word, Mālamalama, meaning ‘light of knowledge or enlightenment.’ Many University of Hawai‘i seals also have the Pacific Ocean etched as background. The Kukui trees surrounding the seal are symbolic of enlightenment, such as the learning through higher studies."
+      "text": "The University’s seal is composed of a Roman torch of learning with the word, Mālamalama, meaning ‘light of knowledge or enlightenment.’ Many University of Hawai‘i seals also have the Pacific Ocean etched as background."
      }
     ],
     "photos": [],
@@ -12762,7 +12755,8 @@
      {
       "file": "p3-52-359.jpg",
       "w": 279,
-      "h": 230
+      "h": 230,
+      "caption": "This building is a tribute to the architectural talent of Edward Durell Stone."
      },
      {
       "file": "p3-52-360.jpg",
@@ -12837,14 +12831,7 @@
       "text": "The surroundings have been carefully landscaped with local plants: ground cover Pohinahina and tall white Hibiscus flowering shrubs."
      }
     ],
-    "photos": [
-     {
-      "file": "p3-52-361.jpg",
-      "w": 291,
-      "h": 332,
-      "caption": "This building is a tribute to the architectural talent of Edward Durell Stone."
-     }
-    ],
+    "photos": [],
     "lat": 21.300999,
     "lng": -157.815212,
     "geo": "book",
@@ -13273,7 +13260,14 @@
       "text": "Notice the logo on the buildings: triple Cs (for Campus Center Complex) as a rainbow and back-to-back Cs as a stylized Hala tree."
      }
     ],
-    "photos": [],
+    "photos": [
+     {
+      "file": "p3-45-345.jpg",
+      "w": 380,
+      "h": 327,
+      "caption": "The “quad” in 1926 with the original Cooke Field. Today this is location of Sinclair Library, Hemenway Hall, and the Campus Center. (University Archives)"
+     }
+    ],
     "lat": 21.29854,
     "lng": -157.819134,
     "geo": "book",
@@ -13304,12 +13298,6 @@
       "w": 364,
       "h": 348,
       "caption": "1929 photo. The original engineering buildings – Young Engineering Quadrangle – is the H-shaped complex in the center. That facility was replaced by the Campus Center and the Rec Center, with one of the 5 engineering buildings attached to the gym. The University Farms have been replaced by Webster Hall, Art Building, and Kuykendall Hall. (University Archives)"
-     },
-     {
-      "file": "p3-45-345.jpg",
-      "w": 380,
-      "h": 327,
-      "caption": "The “quad” in 1926 with the original Cooke Field. Today this is location of Sinclair Library, Hemenway Hall, and the Campus Center. (University Archives)"
      }
     ],
     "lat": 21.29898,

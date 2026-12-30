@@ -817,6 +817,8 @@ for k, w in enumerate(SRC['walks']):
             cover = land[0]['file']
     # Hand-picked covers where the automatic pick was a sliver or a photo with its book caption printed on it.
     cover = {'I': 'p1-26-65.jpg', 'III': 'p1-71-122.jpg', 'VI': 'p2-25-zoo.jpg', 'X': 'p3-7-267.jpg'}.get(wid, cover)  # X: Veneeta, 6 Dec 2026, the intro photo goes back toward the end and photo 3 opens the walk. VI: Veneeta, 27 Dec 2026, the zoo signpost (printed page 94) opens the walk
+    if wid == 'XI':
+        images_used.add('p3-39-mall.jpg')  # Veneeta 29 Dec 2026: the full-page mall photo goes to stop 16 (added in the late block)
     if cover:
         images_used.add(cover)  # a hand-picked cover may be a picture no stop uses; without this it never reached the app (Walk I, 1 Dec 2026)
     # Book map page rendered as an image for the "book map" view.
@@ -1614,6 +1616,81 @@ _by['VI-10']['blocks'][_k:_k + 1] = [
 _by['VI-11']['blocks'].insert(0, {'kind': 'p', 'text': 'In the area behind the theater, is a long forgotten remnant of the streams that once flowed through Waikīkī. In the late 1990s, loving hands turned this vestige into Kāneloa natural habitat and cultural gardens. This nearly two-acre site served as a living view of the past with native Hawaiian coastal and wetland plants, including Hawaiian sedge, ‘ākulikuli, and ‘ae‘ae. Perhaps someone else will take up the gauntlet and revive this well-deserved site.'})
 _by['VI-11']['blocks'][_one('VI-11', 'Walk around the back of the Waikīkī Shell')] = {'kind': 'direction', 'text': 'Now walk ‘Ewa on Paki Avenue to the garden on the corner at Monsarrat Avenue.'}
 _cut('VI-11', 'In fact, this IS the largest and best zoo')  # the signpost photo's caption; the photo now opens the walk
+# Veneeta 29 Dec 2026: emails 'Walk XI UH campus stops 5-25 plus 39 & 40' and 'Walk X'. Applied 30 Dec at Nick's word.
+from PIL import Image as _PILImage
+def _setcap(f, sid, text):
+    _cap(f, sid)['caption'] = text
+def _rep(sid, start, new):
+    _by[sid]['blocks'][_one(sid, start)]['text'] = new
+# Walk XI
+_move_photo('p3-45-345.jpg', 'XI-40', 'XI-39')  # "Stop 40 photo #2 should be moved to stop 39"
+_cut('XI-01', 'Mall at the University of Hawai‘i')
+_mw, _mh = _PILImage.open(f'{IMG_DIR}/p3-39-mall.jpg').size
+_by['XI-16'].setdefault('photos', []).insert(0, {'file': 'p3-39-mall.jpg', 'w': _mw, 'h': _mh, 'caption': 'Mall at the University of Hawai‘i'})
+_del_photo('p3-41-331.jpg', 'XI-04')  # the gate photo
+_by['XI-04']['subtitlePlain'] = False  # "Mō‘ili‘ili Fence same font under Algaroba Street"
+_fix(_by['XI-05']['blocks'], 'the 2 main east-west thoroughfares', 'the 2 main thoroughfares', 'XI-05')
+_k = _one('XI-05', 'The downtown Honolulu portion of the H1 freeway')
+_by['XI-05']['blocks'][_k]['text'] = 'After chuckling at the sign, continue across the second McCully bridge. The first McCully bridge was over the canal. ' + _by['XI-05']['blocks'][_k]['text']
+_by['XI-06']['subtitlePlain'] = True
+_fix(_by['XI-06']['blocks'], 'Notice the older homes that still exist', 'Notice the older plantation-style homes that still exist', 'XI-06')
+_fix(_by['XI-06']['blocks'], ' However, on earlier maps, this street is labeled Kapa‘akea, who was father to King Kalākaua and Queen Lili‘uokalani. There is a small street by that name in Mō‘ili‘ili. Kapa‘akea can refer to a coral or limestone surface.', '', 'XI-06')
+_k = _one('XI-06', 'At the intersection with Wilder Avenue, cross Dole Street')
+_fix(_by['XI-06']['blocks'], 'Continue up Dole Street, cross Ho‘onanea – ‘relax’ – Street, and go past the University of Hawai‘i Children’s Center.',
+     'Continue up Dole Street, passing Farrington, Griffiths, and Ho‘onanea streets.', 'XI-06')
+_by['XI-06']['blocks'][_k + 1:_k + 1] = [
+    {'kind': 'p', 'text': 'Wallace Farrington was governor of the Territory of Hawai‘i and publisher of the Honolulu Star-Bulletin (predecessor of the Honolulu Star-Advertiser) in the 1920s and 30s.'},
+    {'kind': 'p', 'text': 'Griffiths Street was named after a principal of Punahou School in the early 20th century.'},
+    {'kind': 'p', 'text': 'Ho‘onanea, one of my favorite named streets, means ‘to relax,’ perhaps due to the relaxing views of the landscape and ocean – before houses were built.'}]
+_cut('XI-06', 'If Dole Street and/or Wilder Avenue are under construction')
+_k = [i for i, b in enumerate(_by['XI-06']['blocks']) if b.get('text') == '1967']
+if len(_k) != 1:
+    raise SystemExit('DEC29: XI-06 1967 line')
+_by['XI-06']['blocks'].pop(_k[0])
+_setcap('p3-41-334.jpg', 'XI-07', 'The Founders’ Gates welcome you to the University of Hawai‘i at Mānoa.')
+_cut('XI-07', '1923 photo with the mountains of Mānoa in the background.')
+_move_photo('p3-43-340.jpg', 'XI-08', 'XI-07')
+_fix(_by['XI-08']['blocks'], ' Castle Memorial is part of the secured pre-school and is not visitable.', '', 'XI-08')
+_k = _one('XI-08', 'The Tamarind tree on the corner at RISE')
+_by['XI-09']['blocks'].append(_by['XI-08']['blocks'].pop(_k))
+_rep('XI-09', 'As you walk Diamond Head from University Avenue, you are entering', 'At Metcalf Street, turn Diamond Head from University Avenue. You are entering the ‘ili of Pilipili, perhaps named after a kind of grass that grew here.')
+_move_photo('p3-46-346.jpg', 'XI-11', 'XI-12')
+_fix(_by['XI-17']['blocks'], ' The Kukui trees surrounding the seal are symbolic of enlightenment, such as the learning through higher studies.', '', 'XI-17')
+_setcap('p3-52-359.jpg', 'XI-23', _cap('p3-52-361.jpg', 'XI-25')['caption'])
+_del_photo('p3-52-361.jpg', 'XI-25')  # the same plaque again
+# Walk X
+_bx = _by['X-07']
+if _bx['blocks'][0].get('kind') != 'tagline' or not _bx['blocks'][0]['text'].startswith('‘Ili of Kapa‘akea'):
+    raise SystemExit('DEC29: X-07 tagline changed')
+_bx['blocks'].pop(0)
+_bx['title'] = 'Dole Street'
+_sub('X-07', 'Metcalf Street\n‘Ili of Kapa‘akea\n‘Ili of Punahou', True)
+_sub('X-15', 'Bachelot Memorial Hall', False)
+_fix(_by['X-15']['blocks'], 'The church and adjacent buildings are on the National Register of Historic Places.',
+     'The church and adjacent buildings are on the National Register of Historic Places. Bachelot Memorial Hall, originally a dormitory for nuns, was renovated in 2024 and is now used as meeting hall.', 'X-15')
+_fix(_by['X-18']['blocks'], 'If you are interested in waterways,', 'If you are interested in these waterways,', 'X-18')
+_fix(_by['X-27']['blocks'], 'College Hills, the first suburban development in the valley,', 'College Hills, one of the early suburban developments in the valley,', 'X-27')
+_k = [i for i, b in enumerate(_by['X-27']['blocks']) if b.get('kind') == 'heading' and b.get('text') == 'Seaview Tract']
+if len(_k) != 1:
+    raise SystemExit('DEC29: X-27 Seaview heading')
+_by['X-27']['blocks'].pop(_k[0])
+_by['X-29']['title'] = 'Ka‘ala Way'
+_sub('X-29', 'Ka‘ala Street', False)
+_fix(_by['X-29']['blocks'], 'The first street, Ka‘ala Way/Street is named', 'The first streets, Ka‘ala Way and Ka‘ala Street, are named', 'X-29')
+_fix(_by['X-29']['blocks'], 'just after Ka‘ala Way/ Street,', 'just after Ka‘ala Way and Ka‘ala Street,', 'X-29')
+_move_photo('p3-18-288.jpg', 'X-31', 'X-29')
+_fix(_by['X-32']['blocks'], ' The Foo Dogs (actually lions) guard the temple and its people.', '', 'X-32')
+_move_photo('p3-19-290.jpg', 'X-34', 'X-35')
+_rep('X-35', 'After Cooper Road, follow the lava wall to the Mānoa Heritage Center.', 'After Cooper Road, follow the interesting lichen-encrusted lava wall to the Mānoa Heritage Center.')
+# "Did you know?" boxes: College Hills in her new words; the Lyon Arboretum one goes
+for _f in facts:
+    if _f['stopId'] == 'X-27' and _f['text'].startswith('College Hills, the first suburban development'):
+        _f['text'] = 'College Hills, one of the early suburban developments in the valley, is named after O‘ahu College (now Punahou School), not the University of Hawai‘i.'
+_nf = len(facts)
+facts[:] = [_f for _f in facts if not _f['text'].startswith('The area was transferred to the University of Hawai‘i in 1953')]
+if len(facts) != _nf - 1:
+    raise SystemExit('DEC29: Lyon fact not found')
+json.dump(facts, open(f'{OUT}/facts.json', 'w'), ensure_ascii=False, indent=1)
 _routes = json.load(open(f'{OUT}/routes.json')) if os.path.exists(f'{OUT}/routes.json') else {}
 for w in walks:
     for i, st in enumerate(w['stops']):
